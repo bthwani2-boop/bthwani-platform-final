@@ -1,0 +1,701 @@
+{
+  "service": "KWD",
+  "pass": 1,
+  "timestamp": "2025-12-09T13:05:41.482Z",
+  "statistics": {
+    "operations": 20,
+    "endpoints": 0,
+    "frontendCalls": 0,
+    "gaps": 20,
+    "duplications": 0,
+    "contradictions": 0
+  },
+  "operations": [
+    {
+      "operationId": "kwd_listings_search",
+      "path": "/api/kawader/search",
+      "method": "GET",
+      "service": "KWD",
+      "tags": [
+        "KWD Public"
+      ],
+      "summary": "Search KoWADER job listings",
+      "description": "Search and filter job listings with pagination.\n\n**Ranking:** Sponsored > Freshness > Proximity > TextScore (weights configurable via admin).\n\n**Auth:** Optional. Anonymous for web; JWT for personalized results in app.\n\n**Filters:** keyword, region, city, skills, experience_years, entity_type, status.\n\nService Scope: KWD\nFinance Impact: none\nPrivacy Impact: low\nSurface: web:kwd/search, app-user:kwd/search\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT\n",
+      "xEntityCode": "KWD",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\kwd.openapi.yaml"
+    },
+    {
+      "operationId": "kwd_listing_get",
+      "path": "/api/kawader/{id}",
+      "method": "GET",
+      "service": "KWD",
+      "tags": [
+        "KWD Public"
+      ],
+      "summary": "Get listing details",
+      "description": "Get full details of a job listing.\n\n**Auth:** Optional. Published listings are publicly readable.\n\nService Scope: KWD\nFinance Impact: none\nPrivacy Impact: low\nSurface: web:kwd/listing, app-user:kwd/listing\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT\n",
+      "xEntityCode": "KWD",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\kwd.openapi.yaml"
+    },
+    {
+      "operationId": "kwd_listing_update",
+      "path": "/api/kawader/{id}",
+      "method": "PATCH",
+      "service": "KWD",
+      "tags": [
+        "KWD Public"
+      ],
+      "summary": "Update listing",
+      "description": "Update an existing job listing. Owner or Admin only.\n\n**Auth:** User JWT (owner) or Admin JWT.\n\n**Note:** Some fields may be locked after approval per policy.\n\nService Scope: KWD\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:kwd/listing-update\nGuard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-PRIVACY-EXPORT\n",
+      "xEntityCode": "KWD",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\kwd.openapi.yaml"
+    },
+    {
+      "operationId": "kwd_listing_delete",
+      "path": "/api/kawader/{id}",
+      "method": "DELETE",
+      "service": "KWD",
+      "tags": [
+        "KWD Public"
+      ],
+      "summary": "Delete/close listing",
+      "description": "Delete or close a job listing. Owner or Admin only.\n\n**Auth:** User JWT (owner) or Admin JWT.\n\n**Note:** Soft-delete or closed status based on policy. Audit retained up to 180 days.\n\nService Scope: KWD\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:kwd/listing-delete\nGuard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-PRIVACY-EXPORT\n",
+      "xEntityCode": "KWD",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\kwd.openapi.yaml"
+    },
+    {
+      "operationId": "kwd_listing_create",
+      "path": "/api/kawader",
+      "method": "POST",
+      "service": "KWD",
+      "tags": [
+        "KWD Public"
+      ],
+      "summary": "Create listing",
+      "description": "Create a new job listing.\n\n**Auth:** User JWT (employer/recruiter).\n\n**Idempotency:** Idempotency-Key header required.\n\n**Initial Status:** Typically pending_review (subject to moderation workflow).\n\nService Scope: KWD\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:kwd/listing-create\nGuard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-PRIVACY-EXPORT\n",
+      "xEntityCode": "KWD",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\kwd.openapi.yaml"
+    },
+    {
+      "operationId": "kwd_listing_report",
+      "path": "/api/kawader/{id}/report",
+      "method": "POST",
+      "service": "KWD",
+      "tags": [
+        "KWD Public"
+      ],
+      "summary": "Report listing",
+      "description": "Report a suspicious or inappropriate job listing.\n\n**Auth:** User JWT.\n\n**Idempotency:** Idempotency-Key header required.\n\n**Severity:** Aggregated across multiple reports.\n\nService Scope: KWD\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:kwd/listing-report\nGuard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-PRIVACY-EXPORT\n",
+      "xEntityCode": "KWD",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\kwd.openapi.yaml"
+    },
+    {
+      "operationId": "kwd_admin_listings_review",
+      "path": "/api/kawader/admin/listings",
+      "method": "GET",
+      "service": "KWD",
+      "tags": [
+        "KWD Admin"
+      ],
+      "summary": "Admin review queue",
+      "description": "Get listings pending review or filter by status/region/city.\n\n**Auth:** Admin JWT.\n\n**Pagination:** Cursor-based.\n\nService Scope: KWD\nFinance Impact: none\nPrivacy Impact: medium\nSurface: dash-admin:kwd/review-queue\nGuard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC, G-PRIVACY-EXPORT\n",
+      "xEntityCode": "KWD",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\kwd.openapi.yaml"
+    },
+    {
+      "operationId": "kwd_admin_listing_decision",
+      "path": "/api/kawader/admin/listings/{id}/decision",
+      "method": "POST",
+      "service": "KWD",
+      "tags": [
+        "KWD Admin"
+      ],
+      "summary": "Admin approve/reject listing",
+      "description": "Approve or reject a listing.\n\n**Auth:** Admin JWT + Step-Up (for impactful decisions).\n\n**Idempotency:** Idempotency-Key header required.\n\n**Audit:** Immutable audit log; affects KPIs (admin_approval_time, rejection_rate).\n\nService Scope: KWD\nFinance Impact: none\nPrivacy Impact: low\nSurface: dash-admin:kwd/decision\nGuard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY, G-BAR-RBAC/ABAC\n",
+      "xEntityCode": "KWD",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\kwd.openapi.yaml"
+    },
+    {
+      "operationId": "kwd_admin_catalog",
+      "path": "/api/kawader/admin/catalog/skills",
+      "method": "GET",
+      "service": "KWD",
+      "tags": [
+        "KWD Admin"
+      ],
+      "summary": "Get skills catalog",
+      "description": "Get skills catalog with synonyms for autocomplete and filters.\n\n**Auth:** Admin JWT.\n\nService Scope: KWD\nFinance Impact: none\nPrivacy Impact: low\nSurface: dash-admin:kwd/catalog/skills\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC\n",
+      "xEntityCode": "KWD",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\kwd.openapi.yaml"
+    },
+    {
+      "operationId": "kwd_admin_catalog_update",
+      "path": "/api/kawader/admin/catalog/skills",
+      "method": "PATCH",
+      "service": "KWD",
+      "tags": [
+        "KWD Admin"
+      ],
+      "summary": "Update skills catalog",
+      "description": "Update skills catalog (add/remove/update skills or synonyms).\n\n**Auth:** Admin JWT + Step-Up.\n\n**Audit:** Immutable audit log; may trigger search index rebuild.\n\nService Scope: KWD\nFinance Impact: none\nPrivacy Impact: low\nSurface: dash-admin:kwd/catalog/skills\nGuard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC\n",
+      "xEntityCode": "KWD",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\kwd.openapi.yaml"
+    },
+    {
+      "operationId": "kwd_admin_ranking_config",
+      "path": "/api/kawader/admin/ranking/config",
+      "method": "GET",
+      "service": "KWD",
+      "tags": [
+        "KWD Admin"
+      ],
+      "summary": "Get ranking weights",
+      "description": "Get current ranking configuration (weights for sponsored, freshness, proximity, text_score).\n\n**Auth:** Admin JWT.\n\nService Scope: KWD\nFinance Impact: none\nPrivacy Impact: low\nSurface: dash-admin:kwd/ranking\nGuard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC\n",
+      "xEntityCode": "KWD",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\kwd.openapi.yaml"
+    },
+    {
+      "operationId": "kwd_admin_ranking_update",
+      "path": "/api/kawader/admin/ranking/config",
+      "method": "PATCH",
+      "service": "KWD",
+      "tags": [
+        "KWD Admin"
+      ],
+      "summary": "Update ranking weights",
+      "description": "Update ranking weights (preview then publish).\n\n**Auth:** Admin JWT + Step-Up.\n\n**Audit:** Immutable audit log.\n\nService Scope: KWD\nFinance Impact: none\nPrivacy Impact: low\nSurface: dash-admin:kwd/ranking\nGuard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC\n",
+      "xEntityCode": "KWD",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\kwd.openapi.yaml"
+    },
+    {
+      "operationId": "kwd_support_reports_inbox",
+      "path": "/api/kawader/support/reports",
+      "method": "GET",
+      "service": "KWD",
+      "tags": [
+        "KWD Support"
+      ],
+      "summary": "Support reports inbox",
+      "description": "Get reports inbox filtered by reason/region/status, sorted by severity/freshness.\n\n**Auth:** Support JWT.\n\n**Pagination:** Cursor-based.\n\nService Scope: KWD\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-support:kwd/reports\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-PAGINATION\n",
+      "xEntityCode": "KWD",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\kwd.openapi.yaml"
+    },
+    {
+      "operationId": "kwd_support_listing_detail",
+      "path": "/api/kawader/support/listings/{id}",
+      "method": "GET",
+      "service": "KWD",
+      "tags": [
+        "KWD Support"
+      ],
+      "summary": "Support listing detail with full history",
+      "description": "Get full listing details including all reports and prior actions.\n\n**Auth:** Support JWT.\n\nService Scope: KWD\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-support:kwd/listing-detail\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC\n",
+      "xEntityCode": "KWD",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\kwd.openapi.yaml"
+    },
+    {
+      "operationId": "kwd_support_action_apply",
+      "path": "/api/kawader/support/actions",
+      "method": "POST",
+      "service": "KWD",
+      "tags": [
+        "KWD Support"
+      ],
+      "summary": "Apply moderation action",
+      "description": "Apply moderation action: hide, soft_delete, warn, temp_block.\n\n**Auth:** Support JWT + Step-Up (for strong actions).\n\n**Idempotency:** Idempotency-Key header required.\n\n**Audit:** Immutable audit log; reason required.\n\nService Scope: KWD\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-support:kwd/actions\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-IDEMPOTENCY, G-BAR-RBAC/ABAC\n",
+      "xEntityCode": "KWD",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\kwd.openapi.yaml"
+    },
+    {
+      "operationId": "kwd_application_list",
+      "path": "/api/kawader/applications",
+      "method": "GET",
+      "service": "KWD",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "List job applications",
+      "description": "List job applications for the authenticated user.\n\nService Scope: KWD\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:kwd/applications-list\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "KWD",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\kwd.openapi.yaml"
+    },
+    {
+      "operationId": "kwd_application_create",
+      "path": "/api/kawader/applications",
+      "method": "POST",
+      "service": "KWD",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Create job application",
+      "description": "Create a new job application.\n\nService Scope: KWD\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:kwd/create-application\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "KWD",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\kwd.openapi.yaml"
+    },
+    {
+      "operationId": "kwd_application_status",
+      "path": "/api/kawader/applications/{application_id}",
+      "method": "GET",
+      "service": "KWD",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get job application status",
+      "description": "Get detailed status of a job application.\n\nService Scope: KWD\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:kwd/application-status\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "KWD",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\kwd.openapi.yaml"
+    },
+    {
+      "operationId": "kwd_favorites_list",
+      "path": "/api/kawader/favorites",
+      "method": "GET",
+      "service": "KWD",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "List favorite jobs",
+      "description": "List user's favorite jobs.\n\nService Scope: KWD\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:kwd/favorites-list\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "KWD",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\kwd.openapi.yaml"
+    },
+    {
+      "operationId": "kwd_favorite_toggle",
+      "path": "/api/kawader/{id}/favorite",
+      "method": "POST",
+      "service": "KWD",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Toggle job favorite",
+      "description": "Add or remove a job from favorites.\n\nService Scope: KWD\nFinance Impact: low\nPrivacy Impact: low\nSurface: app-user:kwd/toggle-favorite\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "KWD",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\kwd.openapi.yaml"
+    }
+  ],
+  "endpoints": [],
+  "frontendCalls": [],
+  "gaps": [
+    {
+      "type": "missing_in_backend",
+      "service": "KWD",
+      "item": "GET /api/kawader/search",
+      "details": {
+        "operation": {
+          "operationId": "kwd_listings_search",
+          "path": "/api/kawader/search",
+          "method": "GET",
+          "service": "KWD",
+          "tags": [
+            "KWD Public"
+          ],
+          "summary": "Search KoWADER job listings",
+          "description": "Search and filter job listings with pagination.\n\n**Ranking:** Sponsored > Freshness > Proximity > TextScore (weights configurable via admin).\n\n**Auth:** Optional. Anonymous for web; JWT for personalized results in app.\n\n**Filters:** keyword, region, city, skills, experience_years, entity_type, status.\n\nService Scope: KWD\nFinance Impact: none\nPrivacy Impact: low\nSurface: web:kwd/search, app-user:kwd/search\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT\n",
+          "xEntityCode": "KWD",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\kwd.openapi.yaml"
+        },
+        "operationId": "kwd_listings_search"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KWD",
+      "item": "GET /api/kawader/{id}",
+      "details": {
+        "operation": {
+          "operationId": "kwd_listing_get",
+          "path": "/api/kawader/{id}",
+          "method": "GET",
+          "service": "KWD",
+          "tags": [
+            "KWD Public"
+          ],
+          "summary": "Get listing details",
+          "description": "Get full details of a job listing.\n\n**Auth:** Optional. Published listings are publicly readable.\n\nService Scope: KWD\nFinance Impact: none\nPrivacy Impact: low\nSurface: web:kwd/listing, app-user:kwd/listing\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT\n",
+          "xEntityCode": "KWD",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\kwd.openapi.yaml"
+        },
+        "operationId": "kwd_listing_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KWD",
+      "item": "PATCH /api/kawader/{id}",
+      "details": {
+        "operation": {
+          "operationId": "kwd_listing_update",
+          "path": "/api/kawader/{id}",
+          "method": "PATCH",
+          "service": "KWD",
+          "tags": [
+            "KWD Public"
+          ],
+          "summary": "Update listing",
+          "description": "Update an existing job listing. Owner or Admin only.\n\n**Auth:** User JWT (owner) or Admin JWT.\n\n**Note:** Some fields may be locked after approval per policy.\n\nService Scope: KWD\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:kwd/listing-update\nGuard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-PRIVACY-EXPORT\n",
+          "xEntityCode": "KWD",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\kwd.openapi.yaml"
+        },
+        "operationId": "kwd_listing_update"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KWD",
+      "item": "DELETE /api/kawader/{id}",
+      "details": {
+        "operation": {
+          "operationId": "kwd_listing_delete",
+          "path": "/api/kawader/{id}",
+          "method": "DELETE",
+          "service": "KWD",
+          "tags": [
+            "KWD Public"
+          ],
+          "summary": "Delete/close listing",
+          "description": "Delete or close a job listing. Owner or Admin only.\n\n**Auth:** User JWT (owner) or Admin JWT.\n\n**Note:** Soft-delete or closed status based on policy. Audit retained up to 180 days.\n\nService Scope: KWD\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:kwd/listing-delete\nGuard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-PRIVACY-EXPORT\n",
+          "xEntityCode": "KWD",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\kwd.openapi.yaml"
+        },
+        "operationId": "kwd_listing_delete"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KWD",
+      "item": "POST /api/kawader",
+      "details": {
+        "operation": {
+          "operationId": "kwd_listing_create",
+          "path": "/api/kawader",
+          "method": "POST",
+          "service": "KWD",
+          "tags": [
+            "KWD Public"
+          ],
+          "summary": "Create listing",
+          "description": "Create a new job listing.\n\n**Auth:** User JWT (employer/recruiter).\n\n**Idempotency:** Idempotency-Key header required.\n\n**Initial Status:** Typically pending_review (subject to moderation workflow).\n\nService Scope: KWD\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:kwd/listing-create\nGuard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-PRIVACY-EXPORT\n",
+          "xEntityCode": "KWD",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\kwd.openapi.yaml"
+        },
+        "operationId": "kwd_listing_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KWD",
+      "item": "POST /api/kawader/{id}/report",
+      "details": {
+        "operation": {
+          "operationId": "kwd_listing_report",
+          "path": "/api/kawader/{id}/report",
+          "method": "POST",
+          "service": "KWD",
+          "tags": [
+            "KWD Public"
+          ],
+          "summary": "Report listing",
+          "description": "Report a suspicious or inappropriate job listing.\n\n**Auth:** User JWT.\n\n**Idempotency:** Idempotency-Key header required.\n\n**Severity:** Aggregated across multiple reports.\n\nService Scope: KWD\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:kwd/listing-report\nGuard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-PRIVACY-EXPORT\n",
+          "xEntityCode": "KWD",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\kwd.openapi.yaml"
+        },
+        "operationId": "kwd_listing_report"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KWD",
+      "item": "GET /api/kawader/admin/listings",
+      "details": {
+        "operation": {
+          "operationId": "kwd_admin_listings_review",
+          "path": "/api/kawader/admin/listings",
+          "method": "GET",
+          "service": "KWD",
+          "tags": [
+            "KWD Admin"
+          ],
+          "summary": "Admin review queue",
+          "description": "Get listings pending review or filter by status/region/city.\n\n**Auth:** Admin JWT.\n\n**Pagination:** Cursor-based.\n\nService Scope: KWD\nFinance Impact: none\nPrivacy Impact: medium\nSurface: dash-admin:kwd/review-queue\nGuard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC, G-PRIVACY-EXPORT\n",
+          "xEntityCode": "KWD",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\kwd.openapi.yaml"
+        },
+        "operationId": "kwd_admin_listings_review"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KWD",
+      "item": "POST /api/kawader/admin/listings/{id}/decision",
+      "details": {
+        "operation": {
+          "operationId": "kwd_admin_listing_decision",
+          "path": "/api/kawader/admin/listings/{id}/decision",
+          "method": "POST",
+          "service": "KWD",
+          "tags": [
+            "KWD Admin"
+          ],
+          "summary": "Admin approve/reject listing",
+          "description": "Approve or reject a listing.\n\n**Auth:** Admin JWT + Step-Up (for impactful decisions).\n\n**Idempotency:** Idempotency-Key header required.\n\n**Audit:** Immutable audit log; affects KPIs (admin_approval_time, rejection_rate).\n\nService Scope: KWD\nFinance Impact: none\nPrivacy Impact: low\nSurface: dash-admin:kwd/decision\nGuard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY, G-BAR-RBAC/ABAC\n",
+          "xEntityCode": "KWD",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\kwd.openapi.yaml"
+        },
+        "operationId": "kwd_admin_listing_decision"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KWD",
+      "item": "GET /api/kawader/admin/catalog/skills",
+      "details": {
+        "operation": {
+          "operationId": "kwd_admin_catalog",
+          "path": "/api/kawader/admin/catalog/skills",
+          "method": "GET",
+          "service": "KWD",
+          "tags": [
+            "KWD Admin"
+          ],
+          "summary": "Get skills catalog",
+          "description": "Get skills catalog with synonyms for autocomplete and filters.\n\n**Auth:** Admin JWT.\n\nService Scope: KWD\nFinance Impact: none\nPrivacy Impact: low\nSurface: dash-admin:kwd/catalog/skills\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC\n",
+          "xEntityCode": "KWD",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\kwd.openapi.yaml"
+        },
+        "operationId": "kwd_admin_catalog"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KWD",
+      "item": "PATCH /api/kawader/admin/catalog/skills",
+      "details": {
+        "operation": {
+          "operationId": "kwd_admin_catalog_update",
+          "path": "/api/kawader/admin/catalog/skills",
+          "method": "PATCH",
+          "service": "KWD",
+          "tags": [
+            "KWD Admin"
+          ],
+          "summary": "Update skills catalog",
+          "description": "Update skills catalog (add/remove/update skills or synonyms).\n\n**Auth:** Admin JWT + Step-Up.\n\n**Audit:** Immutable audit log; may trigger search index rebuild.\n\nService Scope: KWD\nFinance Impact: none\nPrivacy Impact: low\nSurface: dash-admin:kwd/catalog/skills\nGuard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC\n",
+          "xEntityCode": "KWD",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\kwd.openapi.yaml"
+        },
+        "operationId": "kwd_admin_catalog_update"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KWD",
+      "item": "GET /api/kawader/admin/ranking/config",
+      "details": {
+        "operation": {
+          "operationId": "kwd_admin_ranking_config",
+          "path": "/api/kawader/admin/ranking/config",
+          "method": "GET",
+          "service": "KWD",
+          "tags": [
+            "KWD Admin"
+          ],
+          "summary": "Get ranking weights",
+          "description": "Get current ranking configuration (weights for sponsored, freshness, proximity, text_score).\n\n**Auth:** Admin JWT.\n\nService Scope: KWD\nFinance Impact: none\nPrivacy Impact: low\nSurface: dash-admin:kwd/ranking\nGuard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC\n",
+          "xEntityCode": "KWD",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\kwd.openapi.yaml"
+        },
+        "operationId": "kwd_admin_ranking_config"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KWD",
+      "item": "PATCH /api/kawader/admin/ranking/config",
+      "details": {
+        "operation": {
+          "operationId": "kwd_admin_ranking_update",
+          "path": "/api/kawader/admin/ranking/config",
+          "method": "PATCH",
+          "service": "KWD",
+          "tags": [
+            "KWD Admin"
+          ],
+          "summary": "Update ranking weights",
+          "description": "Update ranking weights (preview then publish).\n\n**Auth:** Admin JWT + Step-Up.\n\n**Audit:** Immutable audit log.\n\nService Scope: KWD\nFinance Impact: none\nPrivacy Impact: low\nSurface: dash-admin:kwd/ranking\nGuard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC\n",
+          "xEntityCode": "KWD",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\kwd.openapi.yaml"
+        },
+        "operationId": "kwd_admin_ranking_update"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KWD",
+      "item": "GET /api/kawader/support/reports",
+      "details": {
+        "operation": {
+          "operationId": "kwd_support_reports_inbox",
+          "path": "/api/kawader/support/reports",
+          "method": "GET",
+          "service": "KWD",
+          "tags": [
+            "KWD Support"
+          ],
+          "summary": "Support reports inbox",
+          "description": "Get reports inbox filtered by reason/region/status, sorted by severity/freshness.\n\n**Auth:** Support JWT.\n\n**Pagination:** Cursor-based.\n\nService Scope: KWD\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-support:kwd/reports\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-PAGINATION\n",
+          "xEntityCode": "KWD",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\kwd.openapi.yaml"
+        },
+        "operationId": "kwd_support_reports_inbox"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KWD",
+      "item": "GET /api/kawader/support/listings/{id}",
+      "details": {
+        "operation": {
+          "operationId": "kwd_support_listing_detail",
+          "path": "/api/kawader/support/listings/{id}",
+          "method": "GET",
+          "service": "KWD",
+          "tags": [
+            "KWD Support"
+          ],
+          "summary": "Support listing detail with full history",
+          "description": "Get full listing details including all reports and prior actions.\n\n**Auth:** Support JWT.\n\nService Scope: KWD\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-support:kwd/listing-detail\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC\n",
+          "xEntityCode": "KWD",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\kwd.openapi.yaml"
+        },
+        "operationId": "kwd_support_listing_detail"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KWD",
+      "item": "POST /api/kawader/support/actions",
+      "details": {
+        "operation": {
+          "operationId": "kwd_support_action_apply",
+          "path": "/api/kawader/support/actions",
+          "method": "POST",
+          "service": "KWD",
+          "tags": [
+            "KWD Support"
+          ],
+          "summary": "Apply moderation action",
+          "description": "Apply moderation action: hide, soft_delete, warn, temp_block.\n\n**Auth:** Support JWT + Step-Up (for strong actions).\n\n**Idempotency:** Idempotency-Key header required.\n\n**Audit:** Immutable audit log; reason required.\n\nService Scope: KWD\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-support:kwd/actions\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-IDEMPOTENCY, G-BAR-RBAC/ABAC\n",
+          "xEntityCode": "KWD",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\kwd.openapi.yaml"
+        },
+        "operationId": "kwd_support_action_apply"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KWD",
+      "item": "GET /api/kawader/applications",
+      "details": {
+        "operation": {
+          "operationId": "kwd_application_list",
+          "path": "/api/kawader/applications",
+          "method": "GET",
+          "service": "KWD",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "List job applications",
+          "description": "List job applications for the authenticated user.\n\nService Scope: KWD\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:kwd/applications-list\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "KWD",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\kwd.openapi.yaml"
+        },
+        "operationId": "kwd_application_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KWD",
+      "item": "POST /api/kawader/applications",
+      "details": {
+        "operation": {
+          "operationId": "kwd_application_create",
+          "path": "/api/kawader/applications",
+          "method": "POST",
+          "service": "KWD",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Create job application",
+          "description": "Create a new job application.\n\nService Scope: KWD\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:kwd/create-application\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "KWD",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\kwd.openapi.yaml"
+        },
+        "operationId": "kwd_application_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KWD",
+      "item": "GET /api/kawader/applications/{application_id}",
+      "details": {
+        "operation": {
+          "operationId": "kwd_application_status",
+          "path": "/api/kawader/applications/{application_id}",
+          "method": "GET",
+          "service": "KWD",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get job application status",
+          "description": "Get detailed status of a job application.\n\nService Scope: KWD\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:kwd/application-status\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "KWD",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\kwd.openapi.yaml"
+        },
+        "operationId": "kwd_application_status"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KWD",
+      "item": "GET /api/kawader/favorites",
+      "details": {
+        "operation": {
+          "operationId": "kwd_favorites_list",
+          "path": "/api/kawader/favorites",
+          "method": "GET",
+          "service": "KWD",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "List favorite jobs",
+          "description": "List user's favorite jobs.\n\nService Scope: KWD\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:kwd/favorites-list\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "KWD",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\kwd.openapi.yaml"
+        },
+        "operationId": "kwd_favorites_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KWD",
+      "item": "POST /api/kawader/{id}/favorite",
+      "details": {
+        "operation": {
+          "operationId": "kwd_favorite_toggle",
+          "path": "/api/kawader/{id}/favorite",
+          "method": "POST",
+          "service": "KWD",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Toggle job favorite",
+          "description": "Add or remove a job from favorites.\n\nService Scope: KWD\nFinance Impact: low\nPrivacy Impact: low\nSurface: app-user:kwd/toggle-favorite\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "KWD",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\kwd.openapi.yaml"
+        },
+        "operationId": "kwd_favorite_toggle"
+      }
+    }
+  ],
+  "duplications": [],
+  "contradictions": []
+}

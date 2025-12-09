@@ -1,0 +1,463 @@
+{
+  "service": "DASH-MKT",
+  "pass": 1,
+  "timestamp": "2025-12-09T13:05:41.444Z",
+  "statistics": {
+    "operations": 13,
+    "endpoints": 0,
+    "frontendCalls": 0,
+    "gaps": 13,
+    "duplications": 0,
+    "contradictions": 0
+  },
+  "operations": [
+    {
+      "operationId": "mktCampaignsList",
+      "path": "/api/mkt/campaigns",
+      "method": "GET",
+      "service": "DASH-MKT",
+      "tags": [
+        "DASH-MKT"
+      ],
+      "description": "Lists outbound marketing campaigns filtered by pagination parameters.",
+      "xActionId": "list_campaigns",
+      "xEntityCode": "DASH-MKT",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "mktCampaignsCreate",
+      "path": "/api/mkt/campaigns",
+      "method": "POST",
+      "service": "DASH-MKT",
+      "tags": [
+        "DASH-MKT"
+      ],
+      "description": "Creates a new outbound marketing campaign with audience and scheduling details.",
+      "xActionId": "create_campaign",
+      "xEntityCode": "DASH-MKT",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "mktCampaignsGet",
+      "path": "/api/mkt/campaigns/{campaign_id}",
+      "method": "GET",
+      "service": "DASH-MKT",
+      "tags": [
+        "DASH-MKT"
+      ],
+      "description": "Retrieves the full definition and current status of a marketing campaign.",
+      "xActionId": "get_campaign",
+      "xEntityCode": "DASH-MKT",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "mktCampaignsUpdate",
+      "path": "/api/mkt/campaigns/{campaign_id}",
+      "method": "PATCH",
+      "service": "DASH-MKT",
+      "tags": [
+        "DASH-MKT"
+      ],
+      "description": "Updates targeting or content for an existing marketing campaign.",
+      "xActionId": "update_campaign",
+      "xEntityCode": "DASH-MKT",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "mktCampaignsSend",
+      "path": "/api/mkt/campaigns/{campaign_id}/send",
+      "method": "POST",
+      "service": "DASH-MKT",
+      "tags": [
+        "DASH-MKT"
+      ],
+      "description": "Triggers immediate delivery of a campaign to its approved audience.",
+      "xActionId": "send_campaign",
+      "xEntityCode": "DASH-MKT",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "mktChannelsSmsTest",
+      "path": "/api/mkt/channels/sms/test",
+      "method": "POST",
+      "service": "DASH-MKT",
+      "tags": [
+        "DASH-MKT"
+      ],
+      "description": "Sends a single SMS test message to validate channel configuration and templates.",
+      "xActionId": "sms_test",
+      "xEntityCode": "DASH-MKT",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "mktChannelsWaTest",
+      "path": "/api/mkt/channels/whatsapp/test",
+      "method": "POST",
+      "service": "DASH-MKT",
+      "tags": [
+        "DASH-MKT"
+      ],
+      "description": "Triggers a WhatsApp test to ensure credentials and templates are approved.",
+      "xActionId": "wa_test",
+      "xEntityCode": "DASH-MKT",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "mktConsentOptIn",
+      "path": "/api/mkt/consent/opt-in",
+      "method": "POST",
+      "service": "DASH-MKT",
+      "tags": [
+        "DASH-MKT"
+      ],
+      "description": "Records a customer opt-in event and updates consent state.",
+      "xActionId": "opt_in",
+      "xEntityCode": "DASH-MKT",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "mktConsentOptOut",
+      "path": "/api/mkt/consent/opt-out",
+      "method": "POST",
+      "service": "DASH-MKT",
+      "tags": [
+        "DASH-MKT"
+      ],
+      "description": "Registers a marketing opt-out request and suppresses future outreach.",
+      "xActionId": "opt_out",
+      "xEntityCode": "DASH-MKT",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "mktSubscribersList",
+      "path": "/api/mkt/subscribers",
+      "method": "GET",
+      "service": "DASH-MKT",
+      "tags": [
+        "DASH-MKT"
+      ],
+      "description": "Lists marketing subscribers and segmentation attributes with pagination.",
+      "xActionId": "list_subscribers",
+      "xEntityCode": "DASH-MKT",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "mktSubscribersImport",
+      "path": "/api/mkt/subscribers/import",
+      "method": "POST",
+      "service": "DASH-MKT",
+      "tags": [
+        "DASH-MKT"
+      ],
+      "description": "Imports or updates subscribers in bulk and queues downstream processing.",
+      "xActionId": "import_subscribers",
+      "xEntityCode": "DASH-MKT",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "mktInboundSmsWebhook",
+      "path": "/api/mkt/webhooks/inbound/sms",
+      "method": "POST",
+      "service": "DASH-MKT",
+      "tags": [
+        "DASH-MKT"
+      ],
+      "description": "Ingests inbound SMS delivery receipts or replies from the telecom provider.",
+      "xActionId": "sms_inbound",
+      "xEntityCode": "DASH-MKT",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "mktInboundWaWebhook",
+      "path": "/api/mkt/webhooks/inbound/whatsapp",
+      "method": "POST",
+      "service": "DASH-MKT",
+      "tags": [
+        "DASH-MKT"
+      ],
+      "description": "Processes inbound WhatsApp delivery callbacks or customer responses.",
+      "xActionId": "wa_inbound",
+      "xEntityCode": "DASH-MKT",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    }
+  ],
+  "endpoints": [],
+  "frontendCalls": [],
+  "gaps": [
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-MKT",
+      "item": "GET /api/mkt/campaigns",
+      "details": {
+        "operation": {
+          "operationId": "mktCampaignsList",
+          "path": "/api/mkt/campaigns",
+          "method": "GET",
+          "service": "DASH-MKT",
+          "tags": [
+            "DASH-MKT"
+          ],
+          "description": "Lists outbound marketing campaigns filtered by pagination parameters.",
+          "xActionId": "list_campaigns",
+          "xEntityCode": "DASH-MKT",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "mktCampaignsList"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-MKT",
+      "item": "POST /api/mkt/campaigns",
+      "details": {
+        "operation": {
+          "operationId": "mktCampaignsCreate",
+          "path": "/api/mkt/campaigns",
+          "method": "POST",
+          "service": "DASH-MKT",
+          "tags": [
+            "DASH-MKT"
+          ],
+          "description": "Creates a new outbound marketing campaign with audience and scheduling details.",
+          "xActionId": "create_campaign",
+          "xEntityCode": "DASH-MKT",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "mktCampaignsCreate"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-MKT",
+      "item": "GET /api/mkt/campaigns/{campaign_id}",
+      "details": {
+        "operation": {
+          "operationId": "mktCampaignsGet",
+          "path": "/api/mkt/campaigns/{campaign_id}",
+          "method": "GET",
+          "service": "DASH-MKT",
+          "tags": [
+            "DASH-MKT"
+          ],
+          "description": "Retrieves the full definition and current status of a marketing campaign.",
+          "xActionId": "get_campaign",
+          "xEntityCode": "DASH-MKT",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "mktCampaignsGet"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-MKT",
+      "item": "PATCH /api/mkt/campaigns/{campaign_id}",
+      "details": {
+        "operation": {
+          "operationId": "mktCampaignsUpdate",
+          "path": "/api/mkt/campaigns/{campaign_id}",
+          "method": "PATCH",
+          "service": "DASH-MKT",
+          "tags": [
+            "DASH-MKT"
+          ],
+          "description": "Updates targeting or content for an existing marketing campaign.",
+          "xActionId": "update_campaign",
+          "xEntityCode": "DASH-MKT",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "mktCampaignsUpdate"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-MKT",
+      "item": "POST /api/mkt/campaigns/{campaign_id}/send",
+      "details": {
+        "operation": {
+          "operationId": "mktCampaignsSend",
+          "path": "/api/mkt/campaigns/{campaign_id}/send",
+          "method": "POST",
+          "service": "DASH-MKT",
+          "tags": [
+            "DASH-MKT"
+          ],
+          "description": "Triggers immediate delivery of a campaign to its approved audience.",
+          "xActionId": "send_campaign",
+          "xEntityCode": "DASH-MKT",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "mktCampaignsSend"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-MKT",
+      "item": "POST /api/mkt/channels/sms/test",
+      "details": {
+        "operation": {
+          "operationId": "mktChannelsSmsTest",
+          "path": "/api/mkt/channels/sms/test",
+          "method": "POST",
+          "service": "DASH-MKT",
+          "tags": [
+            "DASH-MKT"
+          ],
+          "description": "Sends a single SMS test message to validate channel configuration and templates.",
+          "xActionId": "sms_test",
+          "xEntityCode": "DASH-MKT",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "mktChannelsSmsTest"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-MKT",
+      "item": "POST /api/mkt/channels/whatsapp/test",
+      "details": {
+        "operation": {
+          "operationId": "mktChannelsWaTest",
+          "path": "/api/mkt/channels/whatsapp/test",
+          "method": "POST",
+          "service": "DASH-MKT",
+          "tags": [
+            "DASH-MKT"
+          ],
+          "description": "Triggers a WhatsApp test to ensure credentials and templates are approved.",
+          "xActionId": "wa_test",
+          "xEntityCode": "DASH-MKT",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "mktChannelsWaTest"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-MKT",
+      "item": "POST /api/mkt/consent/opt-in",
+      "details": {
+        "operation": {
+          "operationId": "mktConsentOptIn",
+          "path": "/api/mkt/consent/opt-in",
+          "method": "POST",
+          "service": "DASH-MKT",
+          "tags": [
+            "DASH-MKT"
+          ],
+          "description": "Records a customer opt-in event and updates consent state.",
+          "xActionId": "opt_in",
+          "xEntityCode": "DASH-MKT",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "mktConsentOptIn"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-MKT",
+      "item": "POST /api/mkt/consent/opt-out",
+      "details": {
+        "operation": {
+          "operationId": "mktConsentOptOut",
+          "path": "/api/mkt/consent/opt-out",
+          "method": "POST",
+          "service": "DASH-MKT",
+          "tags": [
+            "DASH-MKT"
+          ],
+          "description": "Registers a marketing opt-out request and suppresses future outreach.",
+          "xActionId": "opt_out",
+          "xEntityCode": "DASH-MKT",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "mktConsentOptOut"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-MKT",
+      "item": "GET /api/mkt/subscribers",
+      "details": {
+        "operation": {
+          "operationId": "mktSubscribersList",
+          "path": "/api/mkt/subscribers",
+          "method": "GET",
+          "service": "DASH-MKT",
+          "tags": [
+            "DASH-MKT"
+          ],
+          "description": "Lists marketing subscribers and segmentation attributes with pagination.",
+          "xActionId": "list_subscribers",
+          "xEntityCode": "DASH-MKT",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "mktSubscribersList"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-MKT",
+      "item": "POST /api/mkt/subscribers/import",
+      "details": {
+        "operation": {
+          "operationId": "mktSubscribersImport",
+          "path": "/api/mkt/subscribers/import",
+          "method": "POST",
+          "service": "DASH-MKT",
+          "tags": [
+            "DASH-MKT"
+          ],
+          "description": "Imports or updates subscribers in bulk and queues downstream processing.",
+          "xActionId": "import_subscribers",
+          "xEntityCode": "DASH-MKT",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "mktSubscribersImport"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-MKT",
+      "item": "POST /api/mkt/webhooks/inbound/sms",
+      "details": {
+        "operation": {
+          "operationId": "mktInboundSmsWebhook",
+          "path": "/api/mkt/webhooks/inbound/sms",
+          "method": "POST",
+          "service": "DASH-MKT",
+          "tags": [
+            "DASH-MKT"
+          ],
+          "description": "Ingests inbound SMS delivery receipts or replies from the telecom provider.",
+          "xActionId": "sms_inbound",
+          "xEntityCode": "DASH-MKT",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "mktInboundSmsWebhook"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-MKT",
+      "item": "POST /api/mkt/webhooks/inbound/whatsapp",
+      "details": {
+        "operation": {
+          "operationId": "mktInboundWaWebhook",
+          "path": "/api/mkt/webhooks/inbound/whatsapp",
+          "method": "POST",
+          "service": "DASH-MKT",
+          "tags": [
+            "DASH-MKT"
+          ],
+          "description": "Processes inbound WhatsApp delivery callbacks or customer responses.",
+          "xActionId": "wa_inbound",
+          "xEntityCode": "DASH-MKT",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "mktInboundWaWebhook"
+      }
+    }
+  ],
+  "duplications": [],
+  "contradictions": []
+}

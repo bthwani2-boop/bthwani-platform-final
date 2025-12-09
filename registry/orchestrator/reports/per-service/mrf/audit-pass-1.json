@@ -1,0 +1,55 @@
+{
+  "service": "MRF",
+  "pass": 1,
+  "timestamp": "2025-12-09T13:05:41.484Z",
+  "statistics": {
+    "operations": 1,
+    "endpoints": 0,
+    "frontendCalls": 0,
+    "gaps": 1,
+    "duplications": 0,
+    "contradictions": 0
+  },
+  "operations": [
+    {
+      "operationId": "mrf_health",
+      "path": "/api/mrf/health",
+      "method": "GET",
+      "service": "MRF",
+      "tags": [
+        "SYSTEM"
+      ],
+      "summary": "Service health probe",
+      "description": "Liveness/readiness probe for infrastructure monitoring.\n\nService Scope: MRF\nFinance Impact: none\nPrivacy Impact: none\nSurface: system:health\nGuard Tags: G-TRACE=1.0\n",
+      "xEntityCode": "MRF",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\mrf.openapi.yaml"
+    }
+  ],
+  "endpoints": [],
+  "frontendCalls": [],
+  "gaps": [
+    {
+      "type": "missing_in_backend",
+      "service": "MRF",
+      "item": "GET /api/mrf/health",
+      "details": {
+        "operation": {
+          "operationId": "mrf_health",
+          "path": "/api/mrf/health",
+          "method": "GET",
+          "service": "MRF",
+          "tags": [
+            "SYSTEM"
+          ],
+          "summary": "Service health probe",
+          "description": "Liveness/readiness probe for infrastructure monitoring.\n\nService Scope: MRF\nFinance Impact: none\nPrivacy Impact: none\nSurface: system:health\nGuard Tags: G-TRACE=1.0\n",
+          "xEntityCode": "MRF",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\mrf.openapi.yaml"
+        },
+        "operationId": "mrf_health"
+      }
+    }
+  ],
+  "duplications": [],
+  "contradictions": []
+}

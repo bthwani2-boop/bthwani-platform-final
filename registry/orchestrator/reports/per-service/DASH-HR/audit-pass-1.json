@@ -1,0 +1,1416 @@
+{
+  "service": "DASH-HR",
+  "pass": 1,
+  "timestamp": "2025-12-09T13:05:41.439Z",
+  "statistics": {
+    "operations": 30,
+    "endpoints": 0,
+    "frontendCalls": 0,
+    "gaps": 30,
+    "duplications": 22,
+    "contradictions": 0
+  },
+  "operations": [
+    {
+      "operationId": "hr_attendance_adjust",
+      "path": "/api/hr/attendance/{employee_id}/adjust",
+      "method": "POST",
+      "service": "DASH-HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "Adjust attendance record with audit..",
+      "xActionId": "adjust_attendance",
+      "xEntityCode": "DASH-HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "hr_attendance_range_get",
+      "path": "/api/hr/attendance",
+      "method": "GET",
+      "service": "DASH-HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "Attendance window summary..",
+      "xActionId": "load_attendance",
+      "xEntityCode": "DASH-HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "hr_benefits_list",
+      "path": "/api/hr/benefits",
+      "method": "GET",
+      "service": "DASH-HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "List benefits..",
+      "xActionId": "list_benefits",
+      "xEntityCode": "DASH-HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "hr_benefit_update",
+      "path": "/api/hr/benefits/{benefit_id}",
+      "method": "PATCH",
+      "service": "DASH-HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "Update benefit..",
+      "xActionId": "update_benefit",
+      "xEntityCode": "DASH-HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "hr_contracts_list",
+      "path": "/api/hr/contracts",
+      "method": "GET",
+      "service": "DASH-HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "List contracts..",
+      "xActionId": "list_contracts",
+      "xEntityCode": "DASH-HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "hr_contract_create",
+      "path": "/api/hr/contracts",
+      "method": "POST",
+      "service": "DASH-HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "Create new contract..",
+      "xActionId": "create_contract",
+      "xEntityCode": "DASH-HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "hr_contract_update",
+      "path": "/api/hr/contracts/{contract_id}",
+      "method": "PATCH",
+      "service": "DASH-HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "Update contract..",
+      "xActionId": "update_contract",
+      "xEntityCode": "DASH-HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "hr_employees_list",
+      "path": "/api/dsh/hr/employees",
+      "method": "GET",
+      "service": "DASH-HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "List employees with pagination..",
+      "xActionId": "list_employees",
+      "xEntityCode": "DASH-HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "hr_employee_create",
+      "path": "/api/dsh/hr/employees",
+      "method": "POST",
+      "service": "DASH-HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "Create employee..",
+      "xActionId": "create_employee",
+      "xEntityCode": "DASH-HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "hr_employee_get",
+      "path": "/api/dsh/hr/employees/{employee_id}",
+      "method": "GET",
+      "service": "DASH-HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "Get employee profile..",
+      "xActionId": "load_employee",
+      "xEntityCode": "DASH-HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "hr_employee_update",
+      "path": "/api/dsh/hr/employees/{employee_id}",
+      "method": "PATCH",
+      "service": "DASH-HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "Update employee..",
+      "xActionId": "update_employee",
+      "xEntityCode": "DASH-HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "hr_employee_deactivate",
+      "path": "/api/dsh/hr/employees/{employee_id}/deactivate",
+      "method": "POST",
+      "service": "DASH-HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "Deactivate employee (requires Step-Up)..",
+      "xActionId": "deactivate_employee",
+      "xEntityCode": "DASH-HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "hr_holidays_list",
+      "path": "/api/hr/holidays",
+      "method": "GET",
+      "service": "DASH-HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "List holidays calendar..",
+      "xActionId": "list_holidays",
+      "xEntityCode": "DASH-HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "hr_holiday_create",
+      "path": "/api/hr/holidays",
+      "method": "POST",
+      "service": "DASH-HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "Create holiday..",
+      "xActionId": "create_holiday",
+      "xEntityCode": "DASH-HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "hr_payroll_status_webhook",
+      "path": "/api/hr/inbound/payroll-status",
+      "method": "POST",
+      "service": "DASH-HR",
+      "tags": [
+        "SYSTEM"
+      ],
+      "summary": "Inbound payroll processing status..",
+      "xActionId": "payroll_status_webhook",
+      "xEntityCode": "DASH-HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "hr_incentives_configure",
+      "path": "/api/hr/incentives/configure",
+      "method": "POST",
+      "service": "DASH-HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "Configure incentive pool and rules..",
+      "xActionId": "configure_incentives",
+      "xEntityCode": "DASH-HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "hr_leaves_list",
+      "path": "/api/hr/leaves",
+      "method": "GET",
+      "service": "DASH-HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "List leave requests..",
+      "xActionId": "list_leaves",
+      "xEntityCode": "DASH-HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "hr_leave_approve",
+      "path": "/api/hr/leaves/{leave_id}/approve",
+      "method": "POST",
+      "service": "DASH-HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "Approve leave..",
+      "xActionId": "approve_leave",
+      "xEntityCode": "DASH-HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "hr_leave_reject",
+      "path": "/api/hr/leaves/{leave_id}/reject",
+      "method": "POST",
+      "service": "DASH-HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "Reject leave..",
+      "xActionId": "reject_leave",
+      "xEntityCode": "DASH-HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "hr_metrics_get",
+      "path": "/api/hr/metrics",
+      "method": "GET",
+      "service": "DASH-HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "Load HR KPIs summary..",
+      "xActionId": "load_metrics",
+      "xEntityCode": "DASH-HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "hr_payroll_build",
+      "path": "/api/hr/payroll/build",
+      "method": "POST",
+      "service": "DASH-HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "Build payroll draft for a period..",
+      "xActionId": "build_payroll",
+      "xEntityCode": "DASH-HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "hr_payroll_runs_list",
+      "path": "/api/hr/payroll/runs",
+      "method": "GET",
+      "service": "DASH-HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "List payroll runs..",
+      "xActionId": "list_runs",
+      "xEntityCode": "DASH-HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "hr_payroll_approve",
+      "path": "/api/hr/payroll/runs/{run_id}/approve",
+      "method": "POST",
+      "service": "DASH-HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "Approve payroll run..",
+      "xActionId": "approve_payroll",
+      "xEntityCode": "DASH-HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "hr_payroll_export",
+      "path": "/api/hr/payroll/runs/{run_id}/export",
+      "method": "POST",
+      "service": "DASH-HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "Export masked payroll for bank file..",
+      "xActionId": "export_payroll",
+      "xEntityCode": "DASH-HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "hr_payroll_lock",
+      "path": "/api/hr/payroll/runs/{run_id}/lock",
+      "method": "POST",
+      "service": "DASH-HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "Lock payroll run (no further edits)..",
+      "xActionId": "lock_payroll",
+      "xEntityCode": "DASH-HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "hr_payroll_payouts_queue",
+      "path": "/api/hr/payroll/runs/{run_id}/payouts/queue",
+      "method": "POST",
+      "service": "DASH-HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "Queue bank payouts batch with dual-sign policy..",
+      "xActionId": "queue_payouts",
+      "xEntityCode": "DASH-HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "hr_shifts_list",
+      "path": "/api/hr/shifts",
+      "method": "GET",
+      "service": "DASH-HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "List shifts..",
+      "xActionId": "list_shifts",
+      "xEntityCode": "DASH-HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "hr_shift_assign",
+      "path": "/api/hr/shifts/{shift_id}/assign",
+      "method": "POST",
+      "service": "DASH-HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "Assign shift to employee..",
+      "xActionId": "assign_shift",
+      "xEntityCode": "DASH-HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "hr_timesheets_list",
+      "path": "/api/hr/timesheets",
+      "method": "GET",
+      "service": "DASH-HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "List timesheets..",
+      "xActionId": "list_timesheets",
+      "xEntityCode": "DASH-HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "hr_timesheet_approve",
+      "path": "/api/hr/timesheets/{timesheet_id}/approve",
+      "method": "POST",
+      "service": "DASH-HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "Approve timesheet..",
+      "xActionId": "approve_timesheet",
+      "xEntityCode": "DASH-HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    }
+  ],
+  "endpoints": [],
+  "frontendCalls": [],
+  "gaps": [
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-HR",
+      "item": "POST /api/hr/attendance/{employee_id}/adjust",
+      "details": {
+        "operation": {
+          "operationId": "hr_attendance_adjust",
+          "path": "/api/hr/attendance/{employee_id}/adjust",
+          "method": "POST",
+          "service": "DASH-HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "Adjust attendance record with audit..",
+          "xActionId": "adjust_attendance",
+          "xEntityCode": "DASH-HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "hr_attendance_adjust"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-HR",
+      "item": "GET /api/hr/attendance",
+      "details": {
+        "operation": {
+          "operationId": "hr_attendance_range_get",
+          "path": "/api/hr/attendance",
+          "method": "GET",
+          "service": "DASH-HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "Attendance window summary..",
+          "xActionId": "load_attendance",
+          "xEntityCode": "DASH-HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "hr_attendance_range_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-HR",
+      "item": "GET /api/hr/benefits",
+      "details": {
+        "operation": {
+          "operationId": "hr_benefits_list",
+          "path": "/api/hr/benefits",
+          "method": "GET",
+          "service": "DASH-HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "List benefits..",
+          "xActionId": "list_benefits",
+          "xEntityCode": "DASH-HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "hr_benefits_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-HR",
+      "item": "PATCH /api/hr/benefits/{benefit_id}",
+      "details": {
+        "operation": {
+          "operationId": "hr_benefit_update",
+          "path": "/api/hr/benefits/{benefit_id}",
+          "method": "PATCH",
+          "service": "DASH-HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "Update benefit..",
+          "xActionId": "update_benefit",
+          "xEntityCode": "DASH-HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "hr_benefit_update"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-HR",
+      "item": "GET /api/hr/contracts",
+      "details": {
+        "operation": {
+          "operationId": "hr_contracts_list",
+          "path": "/api/hr/contracts",
+          "method": "GET",
+          "service": "DASH-HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "List contracts..",
+          "xActionId": "list_contracts",
+          "xEntityCode": "DASH-HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "hr_contracts_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-HR",
+      "item": "POST /api/hr/contracts",
+      "details": {
+        "operation": {
+          "operationId": "hr_contract_create",
+          "path": "/api/hr/contracts",
+          "method": "POST",
+          "service": "DASH-HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "Create new contract..",
+          "xActionId": "create_contract",
+          "xEntityCode": "DASH-HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "hr_contract_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-HR",
+      "item": "PATCH /api/hr/contracts/{contract_id}",
+      "details": {
+        "operation": {
+          "operationId": "hr_contract_update",
+          "path": "/api/hr/contracts/{contract_id}",
+          "method": "PATCH",
+          "service": "DASH-HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "Update contract..",
+          "xActionId": "update_contract",
+          "xEntityCode": "DASH-HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "hr_contract_update"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-HR",
+      "item": "GET /api/dsh/hr/employees",
+      "details": {
+        "operation": {
+          "operationId": "hr_employees_list",
+          "path": "/api/dsh/hr/employees",
+          "method": "GET",
+          "service": "DASH-HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "List employees with pagination..",
+          "xActionId": "list_employees",
+          "xEntityCode": "DASH-HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "hr_employees_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-HR",
+      "item": "POST /api/dsh/hr/employees",
+      "details": {
+        "operation": {
+          "operationId": "hr_employee_create",
+          "path": "/api/dsh/hr/employees",
+          "method": "POST",
+          "service": "DASH-HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "Create employee..",
+          "xActionId": "create_employee",
+          "xEntityCode": "DASH-HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "hr_employee_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-HR",
+      "item": "GET /api/dsh/hr/employees/{employee_id}",
+      "details": {
+        "operation": {
+          "operationId": "hr_employee_get",
+          "path": "/api/dsh/hr/employees/{employee_id}",
+          "method": "GET",
+          "service": "DASH-HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "Get employee profile..",
+          "xActionId": "load_employee",
+          "xEntityCode": "DASH-HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "hr_employee_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-HR",
+      "item": "PATCH /api/dsh/hr/employees/{employee_id}",
+      "details": {
+        "operation": {
+          "operationId": "hr_employee_update",
+          "path": "/api/dsh/hr/employees/{employee_id}",
+          "method": "PATCH",
+          "service": "DASH-HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "Update employee..",
+          "xActionId": "update_employee",
+          "xEntityCode": "DASH-HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "hr_employee_update"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-HR",
+      "item": "POST /api/dsh/hr/employees/{employee_id}/deactivate",
+      "details": {
+        "operation": {
+          "operationId": "hr_employee_deactivate",
+          "path": "/api/dsh/hr/employees/{employee_id}/deactivate",
+          "method": "POST",
+          "service": "DASH-HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "Deactivate employee (requires Step-Up)..",
+          "xActionId": "deactivate_employee",
+          "xEntityCode": "DASH-HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "hr_employee_deactivate"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-HR",
+      "item": "GET /api/hr/holidays",
+      "details": {
+        "operation": {
+          "operationId": "hr_holidays_list",
+          "path": "/api/hr/holidays",
+          "method": "GET",
+          "service": "DASH-HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "List holidays calendar..",
+          "xActionId": "list_holidays",
+          "xEntityCode": "DASH-HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "hr_holidays_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-HR",
+      "item": "POST /api/hr/holidays",
+      "details": {
+        "operation": {
+          "operationId": "hr_holiday_create",
+          "path": "/api/hr/holidays",
+          "method": "POST",
+          "service": "DASH-HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "Create holiday..",
+          "xActionId": "create_holiday",
+          "xEntityCode": "DASH-HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "hr_holiday_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-HR",
+      "item": "POST /api/hr/inbound/payroll-status",
+      "details": {
+        "operation": {
+          "operationId": "hr_payroll_status_webhook",
+          "path": "/api/hr/inbound/payroll-status",
+          "method": "POST",
+          "service": "DASH-HR",
+          "tags": [
+            "SYSTEM"
+          ],
+          "summary": "Inbound payroll processing status..",
+          "xActionId": "payroll_status_webhook",
+          "xEntityCode": "DASH-HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "hr_payroll_status_webhook"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-HR",
+      "item": "POST /api/hr/incentives/configure",
+      "details": {
+        "operation": {
+          "operationId": "hr_incentives_configure",
+          "path": "/api/hr/incentives/configure",
+          "method": "POST",
+          "service": "DASH-HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "Configure incentive pool and rules..",
+          "xActionId": "configure_incentives",
+          "xEntityCode": "DASH-HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "hr_incentives_configure"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-HR",
+      "item": "GET /api/hr/leaves",
+      "details": {
+        "operation": {
+          "operationId": "hr_leaves_list",
+          "path": "/api/hr/leaves",
+          "method": "GET",
+          "service": "DASH-HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "List leave requests..",
+          "xActionId": "list_leaves",
+          "xEntityCode": "DASH-HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "hr_leaves_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-HR",
+      "item": "POST /api/hr/leaves/{leave_id}/approve",
+      "details": {
+        "operation": {
+          "operationId": "hr_leave_approve",
+          "path": "/api/hr/leaves/{leave_id}/approve",
+          "method": "POST",
+          "service": "DASH-HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "Approve leave..",
+          "xActionId": "approve_leave",
+          "xEntityCode": "DASH-HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "hr_leave_approve"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-HR",
+      "item": "POST /api/hr/leaves/{leave_id}/reject",
+      "details": {
+        "operation": {
+          "operationId": "hr_leave_reject",
+          "path": "/api/hr/leaves/{leave_id}/reject",
+          "method": "POST",
+          "service": "DASH-HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "Reject leave..",
+          "xActionId": "reject_leave",
+          "xEntityCode": "DASH-HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "hr_leave_reject"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-HR",
+      "item": "GET /api/hr/metrics",
+      "details": {
+        "operation": {
+          "operationId": "hr_metrics_get",
+          "path": "/api/hr/metrics",
+          "method": "GET",
+          "service": "DASH-HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "Load HR KPIs summary..",
+          "xActionId": "load_metrics",
+          "xEntityCode": "DASH-HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "hr_metrics_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-HR",
+      "item": "POST /api/hr/payroll/build",
+      "details": {
+        "operation": {
+          "operationId": "hr_payroll_build",
+          "path": "/api/hr/payroll/build",
+          "method": "POST",
+          "service": "DASH-HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "Build payroll draft for a period..",
+          "xActionId": "build_payroll",
+          "xEntityCode": "DASH-HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "hr_payroll_build"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-HR",
+      "item": "GET /api/hr/payroll/runs",
+      "details": {
+        "operation": {
+          "operationId": "hr_payroll_runs_list",
+          "path": "/api/hr/payroll/runs",
+          "method": "GET",
+          "service": "DASH-HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "List payroll runs..",
+          "xActionId": "list_runs",
+          "xEntityCode": "DASH-HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "hr_payroll_runs_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-HR",
+      "item": "POST /api/hr/payroll/runs/{run_id}/approve",
+      "details": {
+        "operation": {
+          "operationId": "hr_payroll_approve",
+          "path": "/api/hr/payroll/runs/{run_id}/approve",
+          "method": "POST",
+          "service": "DASH-HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "Approve payroll run..",
+          "xActionId": "approve_payroll",
+          "xEntityCode": "DASH-HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "hr_payroll_approve"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-HR",
+      "item": "POST /api/hr/payroll/runs/{run_id}/export",
+      "details": {
+        "operation": {
+          "operationId": "hr_payroll_export",
+          "path": "/api/hr/payroll/runs/{run_id}/export",
+          "method": "POST",
+          "service": "DASH-HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "Export masked payroll for bank file..",
+          "xActionId": "export_payroll",
+          "xEntityCode": "DASH-HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "hr_payroll_export"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-HR",
+      "item": "POST /api/hr/payroll/runs/{run_id}/lock",
+      "details": {
+        "operation": {
+          "operationId": "hr_payroll_lock",
+          "path": "/api/hr/payroll/runs/{run_id}/lock",
+          "method": "POST",
+          "service": "DASH-HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "Lock payroll run (no further edits)..",
+          "xActionId": "lock_payroll",
+          "xEntityCode": "DASH-HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "hr_payroll_lock"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-HR",
+      "item": "POST /api/hr/payroll/runs/{run_id}/payouts/queue",
+      "details": {
+        "operation": {
+          "operationId": "hr_payroll_payouts_queue",
+          "path": "/api/hr/payroll/runs/{run_id}/payouts/queue",
+          "method": "POST",
+          "service": "DASH-HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "Queue bank payouts batch with dual-sign policy..",
+          "xActionId": "queue_payouts",
+          "xEntityCode": "DASH-HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "hr_payroll_payouts_queue"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-HR",
+      "item": "GET /api/hr/shifts",
+      "details": {
+        "operation": {
+          "operationId": "hr_shifts_list",
+          "path": "/api/hr/shifts",
+          "method": "GET",
+          "service": "DASH-HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "List shifts..",
+          "xActionId": "list_shifts",
+          "xEntityCode": "DASH-HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "hr_shifts_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-HR",
+      "item": "POST /api/hr/shifts/{shift_id}/assign",
+      "details": {
+        "operation": {
+          "operationId": "hr_shift_assign",
+          "path": "/api/hr/shifts/{shift_id}/assign",
+          "method": "POST",
+          "service": "DASH-HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "Assign shift to employee..",
+          "xActionId": "assign_shift",
+          "xEntityCode": "DASH-HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "hr_shift_assign"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-HR",
+      "item": "GET /api/hr/timesheets",
+      "details": {
+        "operation": {
+          "operationId": "hr_timesheets_list",
+          "path": "/api/hr/timesheets",
+          "method": "GET",
+          "service": "DASH-HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "List timesheets..",
+          "xActionId": "list_timesheets",
+          "xEntityCode": "DASH-HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "hr_timesheets_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-HR",
+      "item": "POST /api/hr/timesheets/{timesheet_id}/approve",
+      "details": {
+        "operation": {
+          "operationId": "hr_timesheet_approve",
+          "path": "/api/hr/timesheets/{timesheet_id}/approve",
+          "method": "POST",
+          "service": "DASH-HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "Approve timesheet..",
+          "xActionId": "approve_timesheet",
+          "xEntityCode": "DASH-HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "hr_timesheet_approve"
+      }
+    }
+  ],
+  "duplications": [
+    {
+      "type": "operationId",
+      "items": [
+        "hr_attendance_adjust"
+      ],
+      "locations": [
+        {
+          "service": "DASH-HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "hr_attendance_range_get"
+      ],
+      "locations": [
+        {
+          "service": "DASH-HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "hr_benefits_list"
+      ],
+      "locations": [
+        {
+          "service": "DASH-HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "hr_benefit_update"
+      ],
+      "locations": [
+        {
+          "service": "DASH-HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "hr_contracts_list"
+      ],
+      "locations": [
+        {
+          "service": "DASH-HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "hr_contract_create"
+      ],
+      "locations": [
+        {
+          "service": "DASH-HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "hr_contract_update"
+      ],
+      "locations": [
+        {
+          "service": "DASH-HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "hr_holidays_list"
+      ],
+      "locations": [
+        {
+          "service": "DASH-HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "hr_holiday_create"
+      ],
+      "locations": [
+        {
+          "service": "DASH-HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "hr_payroll_status_webhook"
+      ],
+      "locations": [
+        {
+          "service": "DASH-HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "hr_incentives_configure"
+      ],
+      "locations": [
+        {
+          "service": "DASH-HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "hr_leaves_list"
+      ],
+      "locations": [
+        {
+          "service": "DASH-HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "hr_leave_reject"
+      ],
+      "locations": [
+        {
+          "service": "DASH-HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "hr_metrics_get"
+      ],
+      "locations": [
+        {
+          "service": "DASH-HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "hr_payroll_build"
+      ],
+      "locations": [
+        {
+          "service": "DASH-HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "hr_payroll_runs_list"
+      ],
+      "locations": [
+        {
+          "service": "DASH-HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "hr_payroll_export"
+      ],
+      "locations": [
+        {
+          "service": "DASH-HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "hr_payroll_payouts_queue"
+      ],
+      "locations": [
+        {
+          "service": "DASH-HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "hr_shifts_list"
+      ],
+      "locations": [
+        {
+          "service": "DASH-HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "hr_shift_assign"
+      ],
+      "locations": [
+        {
+          "service": "DASH-HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "hr_timesheets_list"
+      ],
+      "locations": [
+        {
+          "service": "DASH-HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "hr_timesheet_approve"
+      ],
+      "locations": [
+        {
+          "service": "DASH-HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    }
+  ],
+  "contradictions": []
+}

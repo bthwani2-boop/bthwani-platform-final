@@ -1,0 +1,395 @@
+{
+  "service": "DASH-ADMIN",
+  "pass": 1,
+  "timestamp": "2025-12-09T13:05:41.423Z",
+  "statistics": {
+    "operations": 11,
+    "endpoints": 0,
+    "frontendCalls": 0,
+    "gaps": 11,
+    "duplications": 0,
+    "contradictions": 0
+  },
+  "operations": [
+    {
+      "operationId": "dash_admin_audit_search",
+      "path": "/admin/audit/logs",
+      "method": "GET",
+      "service": "DASH-ADMIN",
+      "tags": [
+        "DASH-ADMIN"
+      ],
+      "summary": "Search audit logs by entity/action/date",
+      "xActionId": "search_audit",
+      "xEntityCode": "DASH-ADMIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dash_admin_orders_list",
+      "path": "/admin/dls/orders",
+      "method": "GET",
+      "service": "DASH-ADMIN",
+      "tags": [
+        "DASH-ADMIN"
+      ],
+      "summary": "List platform orders with filters",
+      "xActionId": "list_orders",
+      "xEntityCode": "DASH-ADMIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dash_admin_orders_get",
+      "path": "/admin/dls/orders/{order_id}",
+      "method": "GET",
+      "service": "DASH-ADMIN",
+      "tags": [
+        "DASH-ADMIN"
+      ],
+      "summary": "Get order details with audit trail",
+      "xActionId": "get_order",
+      "xEntityCode": "DASH-ADMIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dash_admin_fin_settlement_create",
+      "path": "/admin/fin/settlements",
+      "method": "POST",
+      "service": "DASH-ADMIN",
+      "tags": [
+        "DASH-ADMIN"
+      ],
+      "summary": "Create vendor settlement batch (dual-sign required)",
+      "xActionId": "create_batch",
+      "xEntityCode": "DASH-ADMIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dash_admin_fin_settlement_approve",
+      "path": "/admin/fin/settlements/{batch_id}/approve",
+      "method": "POST",
+      "service": "DASH-ADMIN",
+      "tags": [
+        "DASH-ADMIN"
+      ],
+      "summary": "Approve settlement batch (dual-sign)",
+      "xActionId": "approve_batch",
+      "xEntityCode": "DASH-ADMIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dash_admin_metrics_get",
+      "path": "/admin/metrics",
+      "method": "GET",
+      "service": "DASH-ADMIN",
+      "tags": [
+        "DASH-ADMIN"
+      ],
+      "summary": "Admin overview metrics",
+      "xActionId": "load_metrics",
+      "xEntityCode": "DASH-ADMIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dash_admin_partners_list",
+      "path": "/admin/partners",
+      "method": "GET",
+      "service": "DASH-ADMIN",
+      "tags": [
+        "DASH-ADMIN"
+      ],
+      "summary": "List partners with filters",
+      "xActionId": "list_partners",
+      "xEntityCode": "DASH-ADMIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dash_admin_partners_create",
+      "path": "/admin/partners",
+      "method": "POST",
+      "service": "DASH-ADMIN",
+      "tags": [
+        "DASH-ADMIN"
+      ],
+      "summary": "Create partner account",
+      "xActionId": "create_partner",
+      "xEntityCode": "DASH-ADMIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dash_admin_partners_update",
+      "path": "/admin/partners/{partner_id}",
+      "method": "PATCH",
+      "service": "DASH-ADMIN",
+      "tags": [
+        "DASH-ADMIN"
+      ],
+      "summary": "Update partner profile and policies",
+      "xActionId": "update_partner",
+      "xEntityCode": "DASH-ADMIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dash_admin_runtime_vars_update",
+      "path": "/admin/runtime/vars",
+      "method": "PATCH",
+      "service": "DASH-ADMIN",
+      "tags": [
+        "DASH-ADMIN"
+      ],
+      "summary": "Update runtime VAR_* with audit and previews",
+      "xActionId": "update_vars",
+      "xEntityCode": "DASH-ADMIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dash_admin_security_rotate_keys",
+      "path": "/admin/security/rotate-keys",
+      "method": "POST",
+      "service": "DASH-ADMIN",
+      "tags": [
+        "DASH-ADMIN"
+      ],
+      "summary": "Rotate keys; enforce vault storage; record audit",
+      "xActionId": "rotate_keys",
+      "xEntityCode": "DASH-ADMIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    }
+  ],
+  "endpoints": [],
+  "frontendCalls": [],
+  "gaps": [
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-ADMIN",
+      "item": "GET /admin/audit/logs",
+      "details": {
+        "operation": {
+          "operationId": "dash_admin_audit_search",
+          "path": "/admin/audit/logs",
+          "method": "GET",
+          "service": "DASH-ADMIN",
+          "tags": [
+            "DASH-ADMIN"
+          ],
+          "summary": "Search audit logs by entity/action/date",
+          "xActionId": "search_audit",
+          "xEntityCode": "DASH-ADMIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dash_admin_audit_search"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-ADMIN",
+      "item": "GET /admin/dls/orders",
+      "details": {
+        "operation": {
+          "operationId": "dash_admin_orders_list",
+          "path": "/admin/dls/orders",
+          "method": "GET",
+          "service": "DASH-ADMIN",
+          "tags": [
+            "DASH-ADMIN"
+          ],
+          "summary": "List platform orders with filters",
+          "xActionId": "list_orders",
+          "xEntityCode": "DASH-ADMIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dash_admin_orders_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-ADMIN",
+      "item": "GET /admin/dls/orders/{order_id}",
+      "details": {
+        "operation": {
+          "operationId": "dash_admin_orders_get",
+          "path": "/admin/dls/orders/{order_id}",
+          "method": "GET",
+          "service": "DASH-ADMIN",
+          "tags": [
+            "DASH-ADMIN"
+          ],
+          "summary": "Get order details with audit trail",
+          "xActionId": "get_order",
+          "xEntityCode": "DASH-ADMIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dash_admin_orders_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-ADMIN",
+      "item": "POST /admin/fin/settlements",
+      "details": {
+        "operation": {
+          "operationId": "dash_admin_fin_settlement_create",
+          "path": "/admin/fin/settlements",
+          "method": "POST",
+          "service": "DASH-ADMIN",
+          "tags": [
+            "DASH-ADMIN"
+          ],
+          "summary": "Create vendor settlement batch (dual-sign required)",
+          "xActionId": "create_batch",
+          "xEntityCode": "DASH-ADMIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dash_admin_fin_settlement_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-ADMIN",
+      "item": "POST /admin/fin/settlements/{batch_id}/approve",
+      "details": {
+        "operation": {
+          "operationId": "dash_admin_fin_settlement_approve",
+          "path": "/admin/fin/settlements/{batch_id}/approve",
+          "method": "POST",
+          "service": "DASH-ADMIN",
+          "tags": [
+            "DASH-ADMIN"
+          ],
+          "summary": "Approve settlement batch (dual-sign)",
+          "xActionId": "approve_batch",
+          "xEntityCode": "DASH-ADMIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dash_admin_fin_settlement_approve"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-ADMIN",
+      "item": "GET /admin/metrics",
+      "details": {
+        "operation": {
+          "operationId": "dash_admin_metrics_get",
+          "path": "/admin/metrics",
+          "method": "GET",
+          "service": "DASH-ADMIN",
+          "tags": [
+            "DASH-ADMIN"
+          ],
+          "summary": "Admin overview metrics",
+          "xActionId": "load_metrics",
+          "xEntityCode": "DASH-ADMIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dash_admin_metrics_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-ADMIN",
+      "item": "GET /admin/partners",
+      "details": {
+        "operation": {
+          "operationId": "dash_admin_partners_list",
+          "path": "/admin/partners",
+          "method": "GET",
+          "service": "DASH-ADMIN",
+          "tags": [
+            "DASH-ADMIN"
+          ],
+          "summary": "List partners with filters",
+          "xActionId": "list_partners",
+          "xEntityCode": "DASH-ADMIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dash_admin_partners_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-ADMIN",
+      "item": "POST /admin/partners",
+      "details": {
+        "operation": {
+          "operationId": "dash_admin_partners_create",
+          "path": "/admin/partners",
+          "method": "POST",
+          "service": "DASH-ADMIN",
+          "tags": [
+            "DASH-ADMIN"
+          ],
+          "summary": "Create partner account",
+          "xActionId": "create_partner",
+          "xEntityCode": "DASH-ADMIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dash_admin_partners_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-ADMIN",
+      "item": "PATCH /admin/partners/{partner_id}",
+      "details": {
+        "operation": {
+          "operationId": "dash_admin_partners_update",
+          "path": "/admin/partners/{partner_id}",
+          "method": "PATCH",
+          "service": "DASH-ADMIN",
+          "tags": [
+            "DASH-ADMIN"
+          ],
+          "summary": "Update partner profile and policies",
+          "xActionId": "update_partner",
+          "xEntityCode": "DASH-ADMIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dash_admin_partners_update"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-ADMIN",
+      "item": "PATCH /admin/runtime/vars",
+      "details": {
+        "operation": {
+          "operationId": "dash_admin_runtime_vars_update",
+          "path": "/admin/runtime/vars",
+          "method": "PATCH",
+          "service": "DASH-ADMIN",
+          "tags": [
+            "DASH-ADMIN"
+          ],
+          "summary": "Update runtime VAR_* with audit and previews",
+          "xActionId": "update_vars",
+          "xEntityCode": "DASH-ADMIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dash_admin_runtime_vars_update"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-ADMIN",
+      "item": "POST /admin/security/rotate-keys",
+      "details": {
+        "operation": {
+          "operationId": "dash_admin_security_rotate_keys",
+          "path": "/admin/security/rotate-keys",
+          "method": "POST",
+          "service": "DASH-ADMIN",
+          "tags": [
+            "DASH-ADMIN"
+          ],
+          "summary": "Rotate keys; enforce vault storage; record audit",
+          "xActionId": "rotate_keys",
+          "xEntityCode": "DASH-ADMIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dash_admin_security_rotate_keys"
+      }
+    }
+  ],
+  "duplications": [],
+  "contradictions": []
+}

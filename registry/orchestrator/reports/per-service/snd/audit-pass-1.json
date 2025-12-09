@@ -1,0 +1,939 @@
+{
+  "service": "SND",
+  "pass": 1,
+  "timestamp": "2025-12-09T13:05:41.487Z",
+  "statistics": {
+    "operations": 27,
+    "endpoints": 0,
+    "frontendCalls": 0,
+    "gaps": 27,
+    "duplications": 0,
+    "contradictions": 0
+  },
+  "operations": [
+    {
+      "operationId": "snd_request_close_with_code",
+      "path": "/api/snd/requests/{request_id}/close",
+      "method": "POST",
+      "service": "SND",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Close service request",
+      "description": "Close a service request with completion code.\n\nService Scope: SND\nFinance Impact: medium\nPrivacy Impact: low\nSurface: app-user:snd-requests\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "SND",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+    },
+    {
+      "operationId": "snd_provider_dashboard",
+      "path": "/api/snd/provider/dashboard",
+      "method": "GET",
+      "service": "SND",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get provider dashboard",
+      "description": "Get service provider dashboard with key metrics.\n\nService Scope: SND\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:snd-provider-dashboard\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "SND",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+    },
+    {
+      "operationId": "snd_provider_earnings",
+      "path": "/api/snd/provider/earnings",
+      "method": "GET",
+      "service": "SND",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get provider earnings",
+      "description": "Get service provider earnings summary.\n\nService Scope: SND\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:snd-provider-earnings\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "SND",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+    },
+    {
+      "operationId": "snd_provider_payout_request",
+      "path": "/api/snd/provider/payouts",
+      "method": "POST",
+      "service": "SND",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Request provider payout",
+      "description": "Request payout for service provider earnings.\n\nService Scope: SND\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-user:snd-provider-payouts\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "SND",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+    },
+    {
+      "operationId": "snd_request_assign",
+      "path": "/api/snd/requests/{request_id}/assign",
+      "method": "POST",
+      "service": "SND",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Assign service request",
+      "description": "Assign a service request to a provider.\n\nService Scope: SND\nFinance Impact: low\nPrivacy Impact: low\nSurface: app-user:snd-requests\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "SND",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+    },
+    {
+      "operationId": "snd_request_complete",
+      "path": "/api/snd/requests/{request_id}/complete",
+      "method": "POST",
+      "service": "SND",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Complete service request",
+      "description": "Mark a service request as completed.\n\nService Scope: SND\nFinance Impact: medium\nPrivacy Impact: low\nSurface: app-user:snd-requests\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "SND",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+    },
+    {
+      "operationId": "snd_request_cancel",
+      "path": "/api/snd/requests/{request_id}/cancel",
+      "method": "POST",
+      "service": "SND",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Cancel service request",
+      "description": "Cancel a service request.\n\nService Scope: SND\nFinance Impact: medium\nPrivacy Impact: low\nSurface: app-user:snd-requests\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "SND",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+    },
+    {
+      "operationId": "snd_requests_list",
+      "path": "/api/snd/requests",
+      "method": "GET",
+      "service": "SND",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "List service requests",
+      "description": "List service requests for the authenticated user.\n\nService Scope: SND\nFinance Impact: low\nPrivacy Impact: low\nSurface: app-user:snd-requests\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "SND",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+    },
+    {
+      "operationId": "snd_requests_create",
+      "path": "/api/snd/requests",
+      "method": "POST",
+      "service": "SND",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Create service request",
+      "description": "Create a new service request.\n\nService Scope: SND\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:snd-create-request\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "SND",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+    },
+    {
+      "operationId": "snd_request_get_user",
+      "path": "/api/snd/requests/{request_id}",
+      "method": "GET",
+      "service": "SND",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get service request details",
+      "description": "Get detailed information about a service request.\n\nService Scope: SND\nFinance Impact: low\nPrivacy Impact: low\nSurface: app-user:snd-request-details\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "SND",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+    },
+    {
+      "operationId": "snd_request_status_update",
+      "path": "/api/snd/requests/{request_id}",
+      "method": "POST",
+      "service": "SND",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Update service request status",
+      "description": "Update the status of a service request.\n\nService Scope: SND\nFinance Impact: low\nPrivacy Impact: low\nSurface: app-user:snd-request-status\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "SND",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+    },
+    {
+      "operationId": "snd_messages_list",
+      "path": "/api/snd/requests/{request_id}/messages",
+      "method": "GET",
+      "service": "SND",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "List request messages",
+      "description": "List chat messages for a service request.\n\nService Scope: SND\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:snd-chat\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "SND",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+    },
+    {
+      "operationId": "snd_message_create",
+      "path": "/api/snd/requests/{request_id}/messages",
+      "method": "POST",
+      "service": "SND",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Send message",
+      "description": "Send a chat message for a service request.\n\nService Scope: SND\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:snd-chat-send\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "SND",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+    },
+    {
+      "operationId": "snd_requests_list_captain",
+      "path": "/api/snd/captain/requests",
+      "method": "GET",
+      "service": "SND",
+      "tags": [
+        "APP-CAPTAIN"
+      ],
+      "summary": "List captain requests",
+      "description": "List service requests assigned to the captain.\n\nService Scope: SND\nFinance Impact: low\nPrivacy Impact: low\nSurface: app-captain:snd-requests\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "SND",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+    },
+    {
+      "operationId": "snd_request_get_captain",
+      "path": "/api/snd/captain/requests/{request_id}",
+      "method": "GET",
+      "service": "SND",
+      "tags": [
+        "APP-CAPTAIN"
+      ],
+      "summary": "Get captain request details",
+      "description": "Get detailed information about a captain's service request.\n\nService Scope: SND\nFinance Impact: low\nPrivacy Impact: low\nSurface: app-captain:snd-request-details\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "SND",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+    },
+    {
+      "operationId": "snd_request_accept_captain",
+      "path": "/api/snd/captain/requests/{request_id}/accept",
+      "method": "POST",
+      "service": "SND",
+      "tags": [
+        "APP-CAPTAIN"
+      ],
+      "summary": "Accept captain request",
+      "description": "Accept a service request as captain.\n\nService Scope: SND\nFinance Impact: low\nPrivacy Impact: low\nSurface: app-captain:snd-request-accept\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "SND",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+    },
+    {
+      "operationId": "snd_request_generate_close_code",
+      "path": "/api/snd/captain/requests/{request_id}/close-code",
+      "method": "POST",
+      "service": "SND",
+      "tags": [
+        "APP-CAPTAIN"
+      ],
+      "summary": "Generate close code",
+      "description": "Generate a close code for completing a service request.\n\nService Scope: SND\nFinance Impact: low\nPrivacy Impact: low\nSurface: app-captain:snd-request-close-code\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "SND",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+    },
+    {
+      "operationId": "snd_request_status_update_captain",
+      "path": "/api/snd/captain/requests/{request_id}/status",
+      "method": "POST",
+      "service": "SND",
+      "tags": [
+        "APP-CAPTAIN"
+      ],
+      "summary": "Update captain request status",
+      "description": "Update the status of a captain's service request.\n\nService Scope: SND\nFinance Impact: low\nPrivacy Impact: low\nSurface: app-captain:snd-request-status\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "SND",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+    },
+    {
+      "operationId": "snd_messages_list_captain",
+      "path": "/api/snd/captain/requests/{request_id}/messages",
+      "method": "GET",
+      "service": "SND",
+      "tags": [
+        "APP-CAPTAIN"
+      ],
+      "summary": "List captain messages",
+      "description": "List chat messages for a captain's service request.\n\nService Scope: SND\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-captain:snd-chat-list\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "SND",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+    },
+    {
+      "operationId": "snd_message_create_captain",
+      "path": "/api/snd/captain/requests/{request_id}/messages",
+      "method": "POST",
+      "service": "SND",
+      "tags": [
+        "APP-CAPTAIN"
+      ],
+      "summary": "Send captain message",
+      "description": "Send a chat message for a captain's service request.\n\nService Scope: SND\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-captain:snd-chat-send\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "SND",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+    },
+    {
+      "operationId": "snd_provider_requests_list",
+      "path": "/api/snd/provider/requests",
+      "method": "GET",
+      "service": "SND",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "List provider requests",
+      "description": "List service requests available to the provider.\n\nService Scope: SND\nFinance Impact: low\nPrivacy Impact: low\nSurface: app-partner:snd-provider-requests\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "SND",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+    },
+    {
+      "operationId": "snd_provider_request_get",
+      "path": "/api/snd/provider/requests/{request_id}",
+      "method": "GET",
+      "service": "SND",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Get provider request details",
+      "description": "Get detailed information about a provider's service request.\n\nService Scope: SND\nFinance Impact: low\nPrivacy Impact: low\nSurface: app-partner:snd-provider-request\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "SND",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+    },
+    {
+      "operationId": "snd_provider_request_accept",
+      "path": "/api/snd/provider/requests/{request_id}/accept",
+      "method": "POST",
+      "service": "SND",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Accept provider request",
+      "description": "Accept a service request as provider.\n\nService Scope: SND\nFinance Impact: low\nPrivacy Impact: low\nSurface: app-partner:snd-provider-accept\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "SND",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+    },
+    {
+      "operationId": "snd_provider_request_status_update",
+      "path": "/api/snd/provider/requests/{request_id}/status",
+      "method": "PATCH",
+      "service": "SND",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Update provider request status",
+      "description": "Update the status of a provider's service request.\n\nService Scope: SND\nFinance Impact: low\nPrivacy Impact: low\nSurface: app-partner:snd-provider-status\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "SND",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+    },
+    {
+      "operationId": "snd_provider_messages_list",
+      "path": "/api/snd/provider/requests/{request_id}/messages",
+      "method": "GET",
+      "service": "SND",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "List provider messages",
+      "description": "List chat messages for a provider's service request.\n\nService Scope: SND\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-partner:snd-provider-messages\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "SND",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+    },
+    {
+      "operationId": "snd_provider_message_create",
+      "path": "/api/snd/provider/requests/{request_id}/messages",
+      "method": "POST",
+      "service": "SND",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Send provider message",
+      "description": "Send a chat message for a provider's service request.\n\nService Scope: SND\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-partner:snd-provider-message-send\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "SND",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+    },
+    {
+      "operationId": "snd_provider_request_complete",
+      "path": "/api/snd/provider/requests/{request_id}/complete",
+      "method": "POST",
+      "service": "SND",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Complete provider request",
+      "description": "Mark a provider's service request as completed.\n\nService Scope: SND\nFinance Impact: medium\nPrivacy Impact: low\nSurface: app-partner:snd-provider-complete\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "SND",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+    }
+  ],
+  "endpoints": [],
+  "frontendCalls": [],
+  "gaps": [
+    {
+      "type": "missing_in_backend",
+      "service": "SND",
+      "item": "POST /api/snd/requests/{request_id}/close",
+      "details": {
+        "operation": {
+          "operationId": "snd_request_close_with_code",
+          "path": "/api/snd/requests/{request_id}/close",
+          "method": "POST",
+          "service": "SND",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Close service request",
+          "description": "Close a service request with completion code.\n\nService Scope: SND\nFinance Impact: medium\nPrivacy Impact: low\nSurface: app-user:snd-requests\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "SND",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+        },
+        "operationId": "snd_request_close_with_code"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SND",
+      "item": "GET /api/snd/provider/dashboard",
+      "details": {
+        "operation": {
+          "operationId": "snd_provider_dashboard",
+          "path": "/api/snd/provider/dashboard",
+          "method": "GET",
+          "service": "SND",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get provider dashboard",
+          "description": "Get service provider dashboard with key metrics.\n\nService Scope: SND\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:snd-provider-dashboard\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "SND",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+        },
+        "operationId": "snd_provider_dashboard"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SND",
+      "item": "GET /api/snd/provider/earnings",
+      "details": {
+        "operation": {
+          "operationId": "snd_provider_earnings",
+          "path": "/api/snd/provider/earnings",
+          "method": "GET",
+          "service": "SND",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get provider earnings",
+          "description": "Get service provider earnings summary.\n\nService Scope: SND\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:snd-provider-earnings\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "SND",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+        },
+        "operationId": "snd_provider_earnings"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SND",
+      "item": "POST /api/snd/provider/payouts",
+      "details": {
+        "operation": {
+          "operationId": "snd_provider_payout_request",
+          "path": "/api/snd/provider/payouts",
+          "method": "POST",
+          "service": "SND",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Request provider payout",
+          "description": "Request payout for service provider earnings.\n\nService Scope: SND\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-user:snd-provider-payouts\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "SND",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+        },
+        "operationId": "snd_provider_payout_request"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SND",
+      "item": "POST /api/snd/requests/{request_id}/assign",
+      "details": {
+        "operation": {
+          "operationId": "snd_request_assign",
+          "path": "/api/snd/requests/{request_id}/assign",
+          "method": "POST",
+          "service": "SND",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Assign service request",
+          "description": "Assign a service request to a provider.\n\nService Scope: SND\nFinance Impact: low\nPrivacy Impact: low\nSurface: app-user:snd-requests\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "SND",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+        },
+        "operationId": "snd_request_assign"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SND",
+      "item": "POST /api/snd/requests/{request_id}/complete",
+      "details": {
+        "operation": {
+          "operationId": "snd_request_complete",
+          "path": "/api/snd/requests/{request_id}/complete",
+          "method": "POST",
+          "service": "SND",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Complete service request",
+          "description": "Mark a service request as completed.\n\nService Scope: SND\nFinance Impact: medium\nPrivacy Impact: low\nSurface: app-user:snd-requests\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "SND",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+        },
+        "operationId": "snd_request_complete"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SND",
+      "item": "POST /api/snd/requests/{request_id}/cancel",
+      "details": {
+        "operation": {
+          "operationId": "snd_request_cancel",
+          "path": "/api/snd/requests/{request_id}/cancel",
+          "method": "POST",
+          "service": "SND",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Cancel service request",
+          "description": "Cancel a service request.\n\nService Scope: SND\nFinance Impact: medium\nPrivacy Impact: low\nSurface: app-user:snd-requests\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "SND",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+        },
+        "operationId": "snd_request_cancel"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SND",
+      "item": "GET /api/snd/requests",
+      "details": {
+        "operation": {
+          "operationId": "snd_requests_list",
+          "path": "/api/snd/requests",
+          "method": "GET",
+          "service": "SND",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "List service requests",
+          "description": "List service requests for the authenticated user.\n\nService Scope: SND\nFinance Impact: low\nPrivacy Impact: low\nSurface: app-user:snd-requests\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "SND",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+        },
+        "operationId": "snd_requests_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SND",
+      "item": "POST /api/snd/requests",
+      "details": {
+        "operation": {
+          "operationId": "snd_requests_create",
+          "path": "/api/snd/requests",
+          "method": "POST",
+          "service": "SND",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Create service request",
+          "description": "Create a new service request.\n\nService Scope: SND\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:snd-create-request\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "SND",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+        },
+        "operationId": "snd_requests_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SND",
+      "item": "GET /api/snd/requests/{request_id}",
+      "details": {
+        "operation": {
+          "operationId": "snd_request_get_user",
+          "path": "/api/snd/requests/{request_id}",
+          "method": "GET",
+          "service": "SND",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get service request details",
+          "description": "Get detailed information about a service request.\n\nService Scope: SND\nFinance Impact: low\nPrivacy Impact: low\nSurface: app-user:snd-request-details\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "SND",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+        },
+        "operationId": "snd_request_get_user"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SND",
+      "item": "POST /api/snd/requests/{request_id}",
+      "details": {
+        "operation": {
+          "operationId": "snd_request_status_update",
+          "path": "/api/snd/requests/{request_id}",
+          "method": "POST",
+          "service": "SND",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Update service request status",
+          "description": "Update the status of a service request.\n\nService Scope: SND\nFinance Impact: low\nPrivacy Impact: low\nSurface: app-user:snd-request-status\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "SND",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+        },
+        "operationId": "snd_request_status_update"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SND",
+      "item": "GET /api/snd/requests/{request_id}/messages",
+      "details": {
+        "operation": {
+          "operationId": "snd_messages_list",
+          "path": "/api/snd/requests/{request_id}/messages",
+          "method": "GET",
+          "service": "SND",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "List request messages",
+          "description": "List chat messages for a service request.\n\nService Scope: SND\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:snd-chat\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "SND",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+        },
+        "operationId": "snd_messages_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SND",
+      "item": "POST /api/snd/requests/{request_id}/messages",
+      "details": {
+        "operation": {
+          "operationId": "snd_message_create",
+          "path": "/api/snd/requests/{request_id}/messages",
+          "method": "POST",
+          "service": "SND",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Send message",
+          "description": "Send a chat message for a service request.\n\nService Scope: SND\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:snd-chat-send\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "SND",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+        },
+        "operationId": "snd_message_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SND",
+      "item": "GET /api/snd/captain/requests",
+      "details": {
+        "operation": {
+          "operationId": "snd_requests_list_captain",
+          "path": "/api/snd/captain/requests",
+          "method": "GET",
+          "service": "SND",
+          "tags": [
+            "APP-CAPTAIN"
+          ],
+          "summary": "List captain requests",
+          "description": "List service requests assigned to the captain.\n\nService Scope: SND\nFinance Impact: low\nPrivacy Impact: low\nSurface: app-captain:snd-requests\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "SND",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+        },
+        "operationId": "snd_requests_list_captain"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SND",
+      "item": "GET /api/snd/captain/requests/{request_id}",
+      "details": {
+        "operation": {
+          "operationId": "snd_request_get_captain",
+          "path": "/api/snd/captain/requests/{request_id}",
+          "method": "GET",
+          "service": "SND",
+          "tags": [
+            "APP-CAPTAIN"
+          ],
+          "summary": "Get captain request details",
+          "description": "Get detailed information about a captain's service request.\n\nService Scope: SND\nFinance Impact: low\nPrivacy Impact: low\nSurface: app-captain:snd-request-details\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "SND",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+        },
+        "operationId": "snd_request_get_captain"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SND",
+      "item": "POST /api/snd/captain/requests/{request_id}/accept",
+      "details": {
+        "operation": {
+          "operationId": "snd_request_accept_captain",
+          "path": "/api/snd/captain/requests/{request_id}/accept",
+          "method": "POST",
+          "service": "SND",
+          "tags": [
+            "APP-CAPTAIN"
+          ],
+          "summary": "Accept captain request",
+          "description": "Accept a service request as captain.\n\nService Scope: SND\nFinance Impact: low\nPrivacy Impact: low\nSurface: app-captain:snd-request-accept\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "SND",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+        },
+        "operationId": "snd_request_accept_captain"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SND",
+      "item": "POST /api/snd/captain/requests/{request_id}/close-code",
+      "details": {
+        "operation": {
+          "operationId": "snd_request_generate_close_code",
+          "path": "/api/snd/captain/requests/{request_id}/close-code",
+          "method": "POST",
+          "service": "SND",
+          "tags": [
+            "APP-CAPTAIN"
+          ],
+          "summary": "Generate close code",
+          "description": "Generate a close code for completing a service request.\n\nService Scope: SND\nFinance Impact: low\nPrivacy Impact: low\nSurface: app-captain:snd-request-close-code\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "SND",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+        },
+        "operationId": "snd_request_generate_close_code"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SND",
+      "item": "POST /api/snd/captain/requests/{request_id}/status",
+      "details": {
+        "operation": {
+          "operationId": "snd_request_status_update_captain",
+          "path": "/api/snd/captain/requests/{request_id}/status",
+          "method": "POST",
+          "service": "SND",
+          "tags": [
+            "APP-CAPTAIN"
+          ],
+          "summary": "Update captain request status",
+          "description": "Update the status of a captain's service request.\n\nService Scope: SND\nFinance Impact: low\nPrivacy Impact: low\nSurface: app-captain:snd-request-status\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "SND",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+        },
+        "operationId": "snd_request_status_update_captain"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SND",
+      "item": "GET /api/snd/captain/requests/{request_id}/messages",
+      "details": {
+        "operation": {
+          "operationId": "snd_messages_list_captain",
+          "path": "/api/snd/captain/requests/{request_id}/messages",
+          "method": "GET",
+          "service": "SND",
+          "tags": [
+            "APP-CAPTAIN"
+          ],
+          "summary": "List captain messages",
+          "description": "List chat messages for a captain's service request.\n\nService Scope: SND\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-captain:snd-chat-list\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "SND",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+        },
+        "operationId": "snd_messages_list_captain"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SND",
+      "item": "POST /api/snd/captain/requests/{request_id}/messages",
+      "details": {
+        "operation": {
+          "operationId": "snd_message_create_captain",
+          "path": "/api/snd/captain/requests/{request_id}/messages",
+          "method": "POST",
+          "service": "SND",
+          "tags": [
+            "APP-CAPTAIN"
+          ],
+          "summary": "Send captain message",
+          "description": "Send a chat message for a captain's service request.\n\nService Scope: SND\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-captain:snd-chat-send\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "SND",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+        },
+        "operationId": "snd_message_create_captain"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SND",
+      "item": "GET /api/snd/provider/requests",
+      "details": {
+        "operation": {
+          "operationId": "snd_provider_requests_list",
+          "path": "/api/snd/provider/requests",
+          "method": "GET",
+          "service": "SND",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "List provider requests",
+          "description": "List service requests available to the provider.\n\nService Scope: SND\nFinance Impact: low\nPrivacy Impact: low\nSurface: app-partner:snd-provider-requests\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "SND",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+        },
+        "operationId": "snd_provider_requests_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SND",
+      "item": "GET /api/snd/provider/requests/{request_id}",
+      "details": {
+        "operation": {
+          "operationId": "snd_provider_request_get",
+          "path": "/api/snd/provider/requests/{request_id}",
+          "method": "GET",
+          "service": "SND",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "Get provider request details",
+          "description": "Get detailed information about a provider's service request.\n\nService Scope: SND\nFinance Impact: low\nPrivacy Impact: low\nSurface: app-partner:snd-provider-request\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "SND",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+        },
+        "operationId": "snd_provider_request_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SND",
+      "item": "POST /api/snd/provider/requests/{request_id}/accept",
+      "details": {
+        "operation": {
+          "operationId": "snd_provider_request_accept",
+          "path": "/api/snd/provider/requests/{request_id}/accept",
+          "method": "POST",
+          "service": "SND",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "Accept provider request",
+          "description": "Accept a service request as provider.\n\nService Scope: SND\nFinance Impact: low\nPrivacy Impact: low\nSurface: app-partner:snd-provider-accept\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "SND",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+        },
+        "operationId": "snd_provider_request_accept"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SND",
+      "item": "PATCH /api/snd/provider/requests/{request_id}/status",
+      "details": {
+        "operation": {
+          "operationId": "snd_provider_request_status_update",
+          "path": "/api/snd/provider/requests/{request_id}/status",
+          "method": "PATCH",
+          "service": "SND",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "Update provider request status",
+          "description": "Update the status of a provider's service request.\n\nService Scope: SND\nFinance Impact: low\nPrivacy Impact: low\nSurface: app-partner:snd-provider-status\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "SND",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+        },
+        "operationId": "snd_provider_request_status_update"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SND",
+      "item": "GET /api/snd/provider/requests/{request_id}/messages",
+      "details": {
+        "operation": {
+          "operationId": "snd_provider_messages_list",
+          "path": "/api/snd/provider/requests/{request_id}/messages",
+          "method": "GET",
+          "service": "SND",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "List provider messages",
+          "description": "List chat messages for a provider's service request.\n\nService Scope: SND\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-partner:snd-provider-messages\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "SND",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+        },
+        "operationId": "snd_provider_messages_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SND",
+      "item": "POST /api/snd/provider/requests/{request_id}/messages",
+      "details": {
+        "operation": {
+          "operationId": "snd_provider_message_create",
+          "path": "/api/snd/provider/requests/{request_id}/messages",
+          "method": "POST",
+          "service": "SND",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "Send provider message",
+          "description": "Send a chat message for a provider's service request.\n\nService Scope: SND\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-partner:snd-provider-message-send\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "SND",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+        },
+        "operationId": "snd_provider_message_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SND",
+      "item": "POST /api/snd/provider/requests/{request_id}/complete",
+      "details": {
+        "operation": {
+          "operationId": "snd_provider_request_complete",
+          "path": "/api/snd/provider/requests/{request_id}/complete",
+          "method": "POST",
+          "service": "SND",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "Complete provider request",
+          "description": "Mark a provider's service request as completed.\n\nService Scope: SND\nFinance Impact: medium\nPrivacy Impact: low\nSurface: app-partner:snd-provider-complete\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "SND",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\snd.openapi.yaml"
+        },
+        "operationId": "snd_provider_request_complete"
+      }
+    }
+  ],
+  "duplications": [],
+  "contradictions": []
+}

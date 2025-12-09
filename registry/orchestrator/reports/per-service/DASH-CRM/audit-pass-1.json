@@ -1,0 +1,531 @@
+{
+  "service": "DASH-CRM",
+  "pass": 1,
+  "timestamp": "2025-12-09T13:05:41.435Z",
+  "statistics": {
+    "operations": 15,
+    "endpoints": 0,
+    "frontendCalls": 0,
+    "gaps": 15,
+    "duplications": 0,
+    "contradictions": 0
+  },
+  "operations": [
+    {
+      "operationId": "crm_customers_search",
+      "path": "/api/crm/customers",
+      "method": "GET",
+      "service": "DASH-CRM",
+      "tags": [
+        "DASH-CRM"
+      ],
+      "summary": "Search customers, masked PII, cursor pagination.",
+      "xActionId": "search",
+      "xEntityCode": "DASH-CRM",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "crm_customer_get",
+      "path": "/api/crm/customers/{customer_id}",
+      "method": "GET",
+      "service": "DASH-CRM",
+      "tags": [
+        "DASH-CRM"
+      ],
+      "summary": "Customer profile with masking and role-based reveal.",
+      "xActionId": "details",
+      "xEntityCode": "DASH-CRM",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "crm_customer_unmask_request",
+      "path": "/api/crm/customers/{customer_id}/unmask-request",
+      "method": "POST",
+      "service": "DASH-CRM",
+      "tags": [
+        "DASH-CRM"
+      ],
+      "summary": "Create controlled unmask request; requires Step-Up and auditing.",
+      "xActionId": "request_unmask",
+      "xEntityCode": "DASH-CRM",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "crm_export_masked",
+      "path": "/api/crm/exports/masked",
+      "method": "POST",
+      "service": "DASH-CRM",
+      "tags": [
+        "DASH-CRM"
+      ],
+      "summary": "Start masked export; Privacy-Export enforced.",
+      "xActionId": "export_masked",
+      "xEntityCode": "DASH-CRM",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "crm_export_unmasked_dryrun",
+      "path": "/api/crm/exports/unmasked/dry-run",
+      "method": "POST",
+      "service": "DASH-CRM",
+      "tags": [
+        "DASH-CRM"
+      ],
+      "summary": "Dry-run only unmasked export; blocked in Sensitive Mode.",
+      "xActionId": "export_unmasked_dryrun",
+      "xEntityCode": "DASH-CRM",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "crm_inbound_webhook",
+      "path": "/api/crm/inbound/messages",
+      "method": "POST",
+      "service": "DASH-CRM",
+      "tags": [
+        "DASH-CRM"
+      ],
+      "summary": "Inbound provider messages; signature + anti-replay enforced.",
+      "xActionId": "inbound_webhook",
+      "xEntityCode": "DASH-CRM",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "crm_reports_list",
+      "path": "/api/crm/reports",
+      "method": "GET",
+      "service": "DASH-CRM",
+      "tags": [
+        "DASH-CRM"
+      ],
+      "summary": "List available CRM reports.",
+      "xActionId": "list",
+      "xEntityCode": "DASH-CRM",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "crm_reports_generate",
+      "path": "/api/crm/reports",
+      "method": "POST",
+      "service": "DASH-CRM",
+      "tags": [
+        "DASH-CRM"
+      ],
+      "summary": "Generate a report; background job id returned.",
+      "xActionId": "generate",
+      "xEntityCode": "DASH-CRM",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "crm_tickets_list",
+      "path": "/api/crm/tickets",
+      "method": "GET",
+      "service": "DASH-CRM",
+      "tags": [
+        "DASH-CRM"
+      ],
+      "summary": "List tickets with cursor pagination; masked PII.",
+      "xActionId": "load_inbox",
+      "xEntityCode": "DASH-CRM",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "crm_ticket_get",
+      "path": "/api/crm/tickets/{ticket_id}",
+      "method": "GET",
+      "service": "DASH-CRM",
+      "tags": [
+        "DASH-CRM"
+      ],
+      "summary": "Get ticket details and timeline.",
+      "xActionId": "open_ticket",
+      "xEntityCode": "DASH-CRM",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "crm_ticket_assign",
+      "path": "/api/crm/tickets/{ticket_id}/assign",
+      "method": "POST",
+      "service": "DASH-CRM",
+      "tags": [
+        "DASH-CRM"
+      ],
+      "summary": "Assign ticket to agent; step-up may be required.",
+      "xActionId": "assign_owner",
+      "xEntityCode": "DASH-CRM",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "crm_ticket_reply",
+      "path": "/api/crm/tickets/{ticket_id}/messages",
+      "method": "POST",
+      "service": "DASH-CRM",
+      "tags": [
+        "DASH-CRM"
+      ],
+      "summary": "Post a masked reply; AES-GCM field encryption; audit log.",
+      "xActionId": "reply",
+      "xEntityCode": "DASH-CRM",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "crm_ticket_read_ack",
+      "path": "/api/crm/tickets/{ticket_id}/read-ack",
+      "method": "POST",
+      "service": "DASH-CRM",
+      "tags": [
+        "DASH-CRM"
+      ],
+      "summary": "Acknowledge messages as read.",
+      "xActionId": "ack_read",
+      "xEntityCode": "DASH-CRM",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "crm_ticket_tags_update",
+      "path": "/api/crm/tickets/{ticket_id}/tags",
+      "method": "PATCH",
+      "service": "DASH-CRM",
+      "tags": [
+        "DASH-CRM"
+      ],
+      "summary": "Update tags.",
+      "xActionId": "update_tags",
+      "xEntityCode": "DASH-CRM",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "crm_customer_unmask_approve",
+      "path": "/api/crm/unmask/{request_id}/approve",
+      "method": "POST",
+      "service": "DASH-CRM",
+      "tags": [
+        "DASH-CRM"
+      ],
+      "summary": "Approve unmask after dual control.",
+      "xActionId": "approve_unmask",
+      "xEntityCode": "DASH-CRM",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    }
+  ],
+  "endpoints": [],
+  "frontendCalls": [],
+  "gaps": [
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-CRM",
+      "item": "GET /api/crm/customers",
+      "details": {
+        "operation": {
+          "operationId": "crm_customers_search",
+          "path": "/api/crm/customers",
+          "method": "GET",
+          "service": "DASH-CRM",
+          "tags": [
+            "DASH-CRM"
+          ],
+          "summary": "Search customers, masked PII, cursor pagination.",
+          "xActionId": "search",
+          "xEntityCode": "DASH-CRM",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "crm_customers_search"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-CRM",
+      "item": "GET /api/crm/customers/{customer_id}",
+      "details": {
+        "operation": {
+          "operationId": "crm_customer_get",
+          "path": "/api/crm/customers/{customer_id}",
+          "method": "GET",
+          "service": "DASH-CRM",
+          "tags": [
+            "DASH-CRM"
+          ],
+          "summary": "Customer profile with masking and role-based reveal.",
+          "xActionId": "details",
+          "xEntityCode": "DASH-CRM",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "crm_customer_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-CRM",
+      "item": "POST /api/crm/customers/{customer_id}/unmask-request",
+      "details": {
+        "operation": {
+          "operationId": "crm_customer_unmask_request",
+          "path": "/api/crm/customers/{customer_id}/unmask-request",
+          "method": "POST",
+          "service": "DASH-CRM",
+          "tags": [
+            "DASH-CRM"
+          ],
+          "summary": "Create controlled unmask request; requires Step-Up and auditing.",
+          "xActionId": "request_unmask",
+          "xEntityCode": "DASH-CRM",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "crm_customer_unmask_request"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-CRM",
+      "item": "POST /api/crm/exports/masked",
+      "details": {
+        "operation": {
+          "operationId": "crm_export_masked",
+          "path": "/api/crm/exports/masked",
+          "method": "POST",
+          "service": "DASH-CRM",
+          "tags": [
+            "DASH-CRM"
+          ],
+          "summary": "Start masked export; Privacy-Export enforced.",
+          "xActionId": "export_masked",
+          "xEntityCode": "DASH-CRM",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "crm_export_masked"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-CRM",
+      "item": "POST /api/crm/exports/unmasked/dry-run",
+      "details": {
+        "operation": {
+          "operationId": "crm_export_unmasked_dryrun",
+          "path": "/api/crm/exports/unmasked/dry-run",
+          "method": "POST",
+          "service": "DASH-CRM",
+          "tags": [
+            "DASH-CRM"
+          ],
+          "summary": "Dry-run only unmasked export; blocked in Sensitive Mode.",
+          "xActionId": "export_unmasked_dryrun",
+          "xEntityCode": "DASH-CRM",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "crm_export_unmasked_dryrun"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-CRM",
+      "item": "POST /api/crm/inbound/messages",
+      "details": {
+        "operation": {
+          "operationId": "crm_inbound_webhook",
+          "path": "/api/crm/inbound/messages",
+          "method": "POST",
+          "service": "DASH-CRM",
+          "tags": [
+            "DASH-CRM"
+          ],
+          "summary": "Inbound provider messages; signature + anti-replay enforced.",
+          "xActionId": "inbound_webhook",
+          "xEntityCode": "DASH-CRM",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "crm_inbound_webhook"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-CRM",
+      "item": "GET /api/crm/reports",
+      "details": {
+        "operation": {
+          "operationId": "crm_reports_list",
+          "path": "/api/crm/reports",
+          "method": "GET",
+          "service": "DASH-CRM",
+          "tags": [
+            "DASH-CRM"
+          ],
+          "summary": "List available CRM reports.",
+          "xActionId": "list",
+          "xEntityCode": "DASH-CRM",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "crm_reports_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-CRM",
+      "item": "POST /api/crm/reports",
+      "details": {
+        "operation": {
+          "operationId": "crm_reports_generate",
+          "path": "/api/crm/reports",
+          "method": "POST",
+          "service": "DASH-CRM",
+          "tags": [
+            "DASH-CRM"
+          ],
+          "summary": "Generate a report; background job id returned.",
+          "xActionId": "generate",
+          "xEntityCode": "DASH-CRM",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "crm_reports_generate"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-CRM",
+      "item": "GET /api/crm/tickets",
+      "details": {
+        "operation": {
+          "operationId": "crm_tickets_list",
+          "path": "/api/crm/tickets",
+          "method": "GET",
+          "service": "DASH-CRM",
+          "tags": [
+            "DASH-CRM"
+          ],
+          "summary": "List tickets with cursor pagination; masked PII.",
+          "xActionId": "load_inbox",
+          "xEntityCode": "DASH-CRM",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "crm_tickets_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-CRM",
+      "item": "GET /api/crm/tickets/{ticket_id}",
+      "details": {
+        "operation": {
+          "operationId": "crm_ticket_get",
+          "path": "/api/crm/tickets/{ticket_id}",
+          "method": "GET",
+          "service": "DASH-CRM",
+          "tags": [
+            "DASH-CRM"
+          ],
+          "summary": "Get ticket details and timeline.",
+          "xActionId": "open_ticket",
+          "xEntityCode": "DASH-CRM",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "crm_ticket_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-CRM",
+      "item": "POST /api/crm/tickets/{ticket_id}/assign",
+      "details": {
+        "operation": {
+          "operationId": "crm_ticket_assign",
+          "path": "/api/crm/tickets/{ticket_id}/assign",
+          "method": "POST",
+          "service": "DASH-CRM",
+          "tags": [
+            "DASH-CRM"
+          ],
+          "summary": "Assign ticket to agent; step-up may be required.",
+          "xActionId": "assign_owner",
+          "xEntityCode": "DASH-CRM",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "crm_ticket_assign"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-CRM",
+      "item": "POST /api/crm/tickets/{ticket_id}/messages",
+      "details": {
+        "operation": {
+          "operationId": "crm_ticket_reply",
+          "path": "/api/crm/tickets/{ticket_id}/messages",
+          "method": "POST",
+          "service": "DASH-CRM",
+          "tags": [
+            "DASH-CRM"
+          ],
+          "summary": "Post a masked reply; AES-GCM field encryption; audit log.",
+          "xActionId": "reply",
+          "xEntityCode": "DASH-CRM",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "crm_ticket_reply"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-CRM",
+      "item": "POST /api/crm/tickets/{ticket_id}/read-ack",
+      "details": {
+        "operation": {
+          "operationId": "crm_ticket_read_ack",
+          "path": "/api/crm/tickets/{ticket_id}/read-ack",
+          "method": "POST",
+          "service": "DASH-CRM",
+          "tags": [
+            "DASH-CRM"
+          ],
+          "summary": "Acknowledge messages as read.",
+          "xActionId": "ack_read",
+          "xEntityCode": "DASH-CRM",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "crm_ticket_read_ack"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-CRM",
+      "item": "PATCH /api/crm/tickets/{ticket_id}/tags",
+      "details": {
+        "operation": {
+          "operationId": "crm_ticket_tags_update",
+          "path": "/api/crm/tickets/{ticket_id}/tags",
+          "method": "PATCH",
+          "service": "DASH-CRM",
+          "tags": [
+            "DASH-CRM"
+          ],
+          "summary": "Update tags.",
+          "xActionId": "update_tags",
+          "xEntityCode": "DASH-CRM",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "crm_ticket_tags_update"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-CRM",
+      "item": "POST /api/crm/unmask/{request_id}/approve",
+      "details": {
+        "operation": {
+          "operationId": "crm_customer_unmask_approve",
+          "path": "/api/crm/unmask/{request_id}/approve",
+          "method": "POST",
+          "service": "DASH-CRM",
+          "tags": [
+            "DASH-CRM"
+          ],
+          "summary": "Approve unmask after dual control.",
+          "xActionId": "approve_unmask",
+          "xEntityCode": "DASH-CRM",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "crm_customer_unmask_approve"
+      }
+    }
+  ],
+  "duplications": [],
+  "contradictions": []
+}

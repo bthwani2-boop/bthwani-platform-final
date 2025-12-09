@@ -1,0 +1,669 @@
+{
+  "service": "SRV-ESF-01",
+  "pass": 1,
+  "timestamp": "2025-12-09T13:05:41.469Z",
+  "statistics": {
+    "operations": 18,
+    "endpoints": 0,
+    "frontendCalls": 0,
+    "gaps": 18,
+    "duplications": 0,
+    "contradictions": 0
+  },
+  "operations": [
+    {
+      "operationId": "esf_request_create",
+      "path": "/esf/requests",
+      "method": "POST",
+      "service": "SRV-ESF-01",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Create ESF request",
+      "description": "Create a new blood donation request. Triggers matching engine and notifications.\n\nService Scope: ESF\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:esf/request-create\nGuard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-NO-SECRETS\n",
+      "xActionId": "create_request",
+      "xEntityCode": "SRV-ESF-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\esf.openapi.yaml"
+    },
+    {
+      "operationId": "esf_requests_list",
+      "path": "/esf/requests",
+      "method": "GET",
+      "service": "SRV-ESF-01",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "List my requests",
+      "description": "List all requests created by the authenticated user.\n\nService Scope: ESF\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:esf/requests\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION\n",
+      "xActionId": "list_requests",
+      "xEntityCode": "SRV-ESF-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\esf.openapi.yaml"
+    },
+    {
+      "operationId": "esf_request_get",
+      "path": "/esf/requests/{request_id}",
+      "method": "GET",
+      "service": "SRV-ESF-01",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get request details",
+      "description": "Get details of a specific request. Accessible by requester or matched donor.\n\nService Scope: ESF\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:esf/request-details\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT\n",
+      "xActionId": "get_request",
+      "xEntityCode": "SRV-ESF-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\esf.openapi.yaml"
+    },
+    {
+      "operationId": "esf_donor_matches_inbox",
+      "path": "/esf/matches/inbox",
+      "method": "GET",
+      "service": "SRV-ESF-01",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Donor matches inbox",
+      "description": "List all matches for the authenticated donor.\n\nService Scope: ESF\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:esf/matches\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT\n",
+      "xActionId": "list_matches",
+      "xEntityCode": "SRV-ESF-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\esf.openapi.yaml"
+    },
+    {
+      "operationId": "esf_donor_availability_update",
+      "path": "/esf/me/availability",
+      "method": "PATCH",
+      "service": "SRV-ESF-01",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Update donor availability",
+      "description": "Update donor availability status and profile information.\n\nService Scope: ESF\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:esf/me/availability\nGuard Tags: G-TRACE=1.0, G-IDEMPOTENCY\n",
+      "xActionId": "update_availability",
+      "xEntityCode": "SRV-ESF-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\esf.openapi.yaml"
+    },
+    {
+      "operationId": "esf_me_profile_get",
+      "path": "/esf/me/profile",
+      "method": "GET",
+      "service": "SRV-ESF-01",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get ESF donor profile",
+      "description": "Get the authenticated user's ESF donor profile.\n\nService Scope: ESF\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:esf/me/profile\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT\n",
+      "xActionId": "get_profile",
+      "xEntityCode": "SRV-ESF-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\esf.openapi.yaml"
+    },
+    {
+      "operationId": "esf_request_messages_list",
+      "path": "/esf/requests/{request_id}/messages",
+      "method": "GET",
+      "service": "SRV-ESF-01",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "List chat messages",
+      "description": "List chat messages for a request. Messages are decrypted automatically.\n\nService Scope: ESF\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-user:esf/requests/{request_id}/messages\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION\n",
+      "xActionId": "list_messages",
+      "xEntityCode": "SRV-ESF-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\esf.openapi.yaml"
+    },
+    {
+      "operationId": "esf_request_message_create",
+      "path": "/esf/requests/{request_id}/messages",
+      "method": "POST",
+      "service": "SRV-ESF-01",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Send chat message",
+      "description": "Send an encrypted chat message. Phone numbers and payment content are filtered.\n\nService Scope: ESF\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-user:esf/requests/{request_id}/messages\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-IDEMPOTENCY\n",
+      "xActionId": "create_message",
+      "xEntityCode": "SRV-ESF-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\esf.openapi.yaml"
+    },
+    {
+      "operationId": "esf_match_accept",
+      "path": "/esf/matches/{match_id}/accept",
+      "method": "PATCH",
+      "service": "SRV-ESF-01",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Accept match",
+      "description": "Accept a blood donation match. Updates request status to confirmed and notifies requester.\n\nService Scope: ESF\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:esf/matches/{match_id}/accept\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT\n",
+      "xActionId": "accept_match",
+      "xEntityCode": "SRV-ESF-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\esf.openapi.yaml"
+    },
+    {
+      "operationId": "esf_match_decline",
+      "path": "/esf/matches/{match_id}/decline",
+      "method": "PATCH",
+      "service": "SRV-ESF-01",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Decline match",
+      "description": "Decline a blood donation match. Does not affect request status.\n\nService Scope: ESF\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:esf/matches/{match_id}/decline\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT\n",
+      "xActionId": "decline_match",
+      "xEntityCode": "SRV-ESF-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\esf.openapi.yaml"
+    },
+    {
+      "operationId": "esf_admin_requests_search",
+      "path": "/esf/admin/requests",
+      "method": "GET",
+      "service": "SRV-ESF-01",
+      "tags": [
+        "DASH-ADMIN"
+      ],
+      "summary": "Admin search",
+      "description": "Search requests with filters. Step-Up authentication required.\n\nService Scope: ESF\nFinance Impact: low\nPrivacy Impact: high\nSurface: dash-admin:esf/requests\nGuard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-PRIVACY-EXPORT\n",
+      "xActionId": "search_requests",
+      "xEntityCode": "SRV-ESF-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\esf.openapi.yaml"
+    },
+    {
+      "operationId": "esf_admin_config_get",
+      "path": "/esf/admin/config",
+      "method": "GET",
+      "service": "SRV-ESF-01",
+      "tags": [
+        "DASH-ADMIN"
+      ],
+      "summary": "Get runtime config",
+      "description": "Get runtime configuration. Step-Up authentication required.\n\nService Scope: ESF\nFinance Impact: low\nPrivacy Impact: medium\nSurface: dash-admin:esf/config\nGuard Tags: G-TRACE=1.0, G-STEPUP-GUARD\n",
+      "xActionId": "get_config",
+      "xEntityCode": "SRV-ESF-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\esf.openapi.yaml"
+    },
+    {
+      "operationId": "esf_admin_config_update",
+      "path": "/esf/admin/config",
+      "method": "PATCH",
+      "service": "SRV-ESF-01",
+      "tags": [
+        "DASH-ADMIN"
+      ],
+      "summary": "Update runtime config",
+      "description": "Update runtime configuration. Step-Up authentication required.\n\nService Scope: ESF\nFinance Impact: none\nPrivacy Impact: medium\nSurface: dash-admin:esf/config\nGuard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY\n",
+      "xActionId": "update_config",
+      "xEntityCode": "SRV-ESF-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\esf.openapi.yaml"
+    },
+    {
+      "operationId": "esf_admin_metrics_get",
+      "path": "/esf/admin/metrics",
+      "method": "GET",
+      "service": "SRV-ESF-01",
+      "tags": [
+        "DASH-ADMIN"
+      ],
+      "summary": "Get metrics",
+      "description": "Get service metrics and KPIs. Step-Up authentication required.\n\nService Scope: ESF\nFinance Impact: none\nPrivacy Impact: medium\nSurface: dash-admin:esf/metrics\nGuard Tags: G-TRACE=1.0, G-STEPUP-GUARD\n",
+      "xActionId": "get_metrics",
+      "xEntityCode": "SRV-ESF-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\esf.openapi.yaml"
+    },
+    {
+      "operationId": "esf_admin_alerts_get",
+      "path": "/esf/admin/alerts",
+      "method": "GET",
+      "service": "SRV-ESF-01",
+      "tags": [
+        "DASH-ADMIN"
+      ],
+      "summary": "Get alerts",
+      "description": "Get yellow/red alerts. Step-Up authentication required.\n\nService Scope: ESF\nFinance Impact: none\nPrivacy Impact: medium\nSurface: dash-admin:esf/alerts\nGuard Tags: G-TRACE=1.0, G-STEPUP-GUARD\n",
+      "xActionId": "get_alerts",
+      "xEntityCode": "SRV-ESF-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\esf.openapi.yaml"
+    },
+    {
+      "operationId": "esf_support_request_detail",
+      "path": "/esf/support/requests/{request_id}",
+      "method": "GET",
+      "service": "SRV-ESF-01",
+      "tags": [
+        "DASH-SUPPORT"
+      ],
+      "summary": "Support view of a request",
+      "description": "Get request details with masking. RBAC/ABAC enforced.\n\nService Scope: ESF\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-support:esf/requests/{request_id}\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC\n",
+      "xActionId": "get_request_support",
+      "xEntityCode": "SRV-ESF-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\esf.openapi.yaml"
+    },
+    {
+      "operationId": "esf_support_messages_list",
+      "path": "/esf/support/requests/{request_id}/messages",
+      "method": "GET",
+      "service": "SRV-ESF-01",
+      "tags": [
+        "DASH-SUPPORT"
+      ],
+      "summary": "Support messages (masked)",
+      "description": "Get chat messages with masking. Strict RBAC/ABAC enforced.\n\nService Scope: ESF\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-support:esf/requests/{request_id}/messages\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-PAGINATION\n",
+      "xActionId": "list_messages_support",
+      "xEntityCode": "SRV-ESF-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\esf.openapi.yaml"
+    },
+    {
+      "operationId": "esf_support_action_apply",
+      "path": "/esf/support/actions",
+      "method": "POST",
+      "service": "SRV-ESF-01",
+      "tags": [
+        "DASH-SUPPORT"
+      ],
+      "summary": "Apply moderation action",
+      "description": "Apply moderation action (warn, mute, temp ban, mark abuse, close request, escalate). Step-Up authentication required.\n\nService Scope: ESF\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-support:esf/actions\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-IDEMPOTENCY\n",
+      "xActionId": "apply_action",
+      "xEntityCode": "SRV-ESF-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\esf.openapi.yaml"
+    }
+  ],
+  "endpoints": [],
+  "frontendCalls": [],
+  "gaps": [
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-ESF-01",
+      "item": "POST /esf/requests",
+      "details": {
+        "operation": {
+          "operationId": "esf_request_create",
+          "path": "/esf/requests",
+          "method": "POST",
+          "service": "SRV-ESF-01",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Create ESF request",
+          "description": "Create a new blood donation request. Triggers matching engine and notifications.\n\nService Scope: ESF\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:esf/request-create\nGuard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-NO-SECRETS\n",
+          "xActionId": "create_request",
+          "xEntityCode": "SRV-ESF-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\esf.openapi.yaml"
+        },
+        "operationId": "esf_request_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-ESF-01",
+      "item": "GET /esf/requests",
+      "details": {
+        "operation": {
+          "operationId": "esf_requests_list",
+          "path": "/esf/requests",
+          "method": "GET",
+          "service": "SRV-ESF-01",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "List my requests",
+          "description": "List all requests created by the authenticated user.\n\nService Scope: ESF\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:esf/requests\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION\n",
+          "xActionId": "list_requests",
+          "xEntityCode": "SRV-ESF-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\esf.openapi.yaml"
+        },
+        "operationId": "esf_requests_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-ESF-01",
+      "item": "GET /esf/requests/{request_id}",
+      "details": {
+        "operation": {
+          "operationId": "esf_request_get",
+          "path": "/esf/requests/{request_id}",
+          "method": "GET",
+          "service": "SRV-ESF-01",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get request details",
+          "description": "Get details of a specific request. Accessible by requester or matched donor.\n\nService Scope: ESF\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:esf/request-details\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT\n",
+          "xActionId": "get_request",
+          "xEntityCode": "SRV-ESF-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\esf.openapi.yaml"
+        },
+        "operationId": "esf_request_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-ESF-01",
+      "item": "GET /esf/matches/inbox",
+      "details": {
+        "operation": {
+          "operationId": "esf_donor_matches_inbox",
+          "path": "/esf/matches/inbox",
+          "method": "GET",
+          "service": "SRV-ESF-01",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Donor matches inbox",
+          "description": "List all matches for the authenticated donor.\n\nService Scope: ESF\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:esf/matches\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT\n",
+          "xActionId": "list_matches",
+          "xEntityCode": "SRV-ESF-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\esf.openapi.yaml"
+        },
+        "operationId": "esf_donor_matches_inbox"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-ESF-01",
+      "item": "PATCH /esf/me/availability",
+      "details": {
+        "operation": {
+          "operationId": "esf_donor_availability_update",
+          "path": "/esf/me/availability",
+          "method": "PATCH",
+          "service": "SRV-ESF-01",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Update donor availability",
+          "description": "Update donor availability status and profile information.\n\nService Scope: ESF\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:esf/me/availability\nGuard Tags: G-TRACE=1.0, G-IDEMPOTENCY\n",
+          "xActionId": "update_availability",
+          "xEntityCode": "SRV-ESF-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\esf.openapi.yaml"
+        },
+        "operationId": "esf_donor_availability_update"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-ESF-01",
+      "item": "GET /esf/me/profile",
+      "details": {
+        "operation": {
+          "operationId": "esf_me_profile_get",
+          "path": "/esf/me/profile",
+          "method": "GET",
+          "service": "SRV-ESF-01",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get ESF donor profile",
+          "description": "Get the authenticated user's ESF donor profile.\n\nService Scope: ESF\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:esf/me/profile\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT\n",
+          "xActionId": "get_profile",
+          "xEntityCode": "SRV-ESF-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\esf.openapi.yaml"
+        },
+        "operationId": "esf_me_profile_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-ESF-01",
+      "item": "GET /esf/requests/{request_id}/messages",
+      "details": {
+        "operation": {
+          "operationId": "esf_request_messages_list",
+          "path": "/esf/requests/{request_id}/messages",
+          "method": "GET",
+          "service": "SRV-ESF-01",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "List chat messages",
+          "description": "List chat messages for a request. Messages are decrypted automatically.\n\nService Scope: ESF\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-user:esf/requests/{request_id}/messages\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION\n",
+          "xActionId": "list_messages",
+          "xEntityCode": "SRV-ESF-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\esf.openapi.yaml"
+        },
+        "operationId": "esf_request_messages_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-ESF-01",
+      "item": "POST /esf/requests/{request_id}/messages",
+      "details": {
+        "operation": {
+          "operationId": "esf_request_message_create",
+          "path": "/esf/requests/{request_id}/messages",
+          "method": "POST",
+          "service": "SRV-ESF-01",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Send chat message",
+          "description": "Send an encrypted chat message. Phone numbers and payment content are filtered.\n\nService Scope: ESF\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-user:esf/requests/{request_id}/messages\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-IDEMPOTENCY\n",
+          "xActionId": "create_message",
+          "xEntityCode": "SRV-ESF-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\esf.openapi.yaml"
+        },
+        "operationId": "esf_request_message_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-ESF-01",
+      "item": "PATCH /esf/matches/{match_id}/accept",
+      "details": {
+        "operation": {
+          "operationId": "esf_match_accept",
+          "path": "/esf/matches/{match_id}/accept",
+          "method": "PATCH",
+          "service": "SRV-ESF-01",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Accept match",
+          "description": "Accept a blood donation match. Updates request status to confirmed and notifies requester.\n\nService Scope: ESF\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:esf/matches/{match_id}/accept\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT\n",
+          "xActionId": "accept_match",
+          "xEntityCode": "SRV-ESF-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\esf.openapi.yaml"
+        },
+        "operationId": "esf_match_accept"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-ESF-01",
+      "item": "PATCH /esf/matches/{match_id}/decline",
+      "details": {
+        "operation": {
+          "operationId": "esf_match_decline",
+          "path": "/esf/matches/{match_id}/decline",
+          "method": "PATCH",
+          "service": "SRV-ESF-01",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Decline match",
+          "description": "Decline a blood donation match. Does not affect request status.\n\nService Scope: ESF\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:esf/matches/{match_id}/decline\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT\n",
+          "xActionId": "decline_match",
+          "xEntityCode": "SRV-ESF-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\esf.openapi.yaml"
+        },
+        "operationId": "esf_match_decline"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-ESF-01",
+      "item": "GET /esf/admin/requests",
+      "details": {
+        "operation": {
+          "operationId": "esf_admin_requests_search",
+          "path": "/esf/admin/requests",
+          "method": "GET",
+          "service": "SRV-ESF-01",
+          "tags": [
+            "DASH-ADMIN"
+          ],
+          "summary": "Admin search",
+          "description": "Search requests with filters. Step-Up authentication required.\n\nService Scope: ESF\nFinance Impact: low\nPrivacy Impact: high\nSurface: dash-admin:esf/requests\nGuard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-PRIVACY-EXPORT\n",
+          "xActionId": "search_requests",
+          "xEntityCode": "SRV-ESF-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\esf.openapi.yaml"
+        },
+        "operationId": "esf_admin_requests_search"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-ESF-01",
+      "item": "GET /esf/admin/config",
+      "details": {
+        "operation": {
+          "operationId": "esf_admin_config_get",
+          "path": "/esf/admin/config",
+          "method": "GET",
+          "service": "SRV-ESF-01",
+          "tags": [
+            "DASH-ADMIN"
+          ],
+          "summary": "Get runtime config",
+          "description": "Get runtime configuration. Step-Up authentication required.\n\nService Scope: ESF\nFinance Impact: low\nPrivacy Impact: medium\nSurface: dash-admin:esf/config\nGuard Tags: G-TRACE=1.0, G-STEPUP-GUARD\n",
+          "xActionId": "get_config",
+          "xEntityCode": "SRV-ESF-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\esf.openapi.yaml"
+        },
+        "operationId": "esf_admin_config_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-ESF-01",
+      "item": "PATCH /esf/admin/config",
+      "details": {
+        "operation": {
+          "operationId": "esf_admin_config_update",
+          "path": "/esf/admin/config",
+          "method": "PATCH",
+          "service": "SRV-ESF-01",
+          "tags": [
+            "DASH-ADMIN"
+          ],
+          "summary": "Update runtime config",
+          "description": "Update runtime configuration. Step-Up authentication required.\n\nService Scope: ESF\nFinance Impact: none\nPrivacy Impact: medium\nSurface: dash-admin:esf/config\nGuard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY\n",
+          "xActionId": "update_config",
+          "xEntityCode": "SRV-ESF-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\esf.openapi.yaml"
+        },
+        "operationId": "esf_admin_config_update"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-ESF-01",
+      "item": "GET /esf/admin/metrics",
+      "details": {
+        "operation": {
+          "operationId": "esf_admin_metrics_get",
+          "path": "/esf/admin/metrics",
+          "method": "GET",
+          "service": "SRV-ESF-01",
+          "tags": [
+            "DASH-ADMIN"
+          ],
+          "summary": "Get metrics",
+          "description": "Get service metrics and KPIs. Step-Up authentication required.\n\nService Scope: ESF\nFinance Impact: none\nPrivacy Impact: medium\nSurface: dash-admin:esf/metrics\nGuard Tags: G-TRACE=1.0, G-STEPUP-GUARD\n",
+          "xActionId": "get_metrics",
+          "xEntityCode": "SRV-ESF-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\esf.openapi.yaml"
+        },
+        "operationId": "esf_admin_metrics_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-ESF-01",
+      "item": "GET /esf/admin/alerts",
+      "details": {
+        "operation": {
+          "operationId": "esf_admin_alerts_get",
+          "path": "/esf/admin/alerts",
+          "method": "GET",
+          "service": "SRV-ESF-01",
+          "tags": [
+            "DASH-ADMIN"
+          ],
+          "summary": "Get alerts",
+          "description": "Get yellow/red alerts. Step-Up authentication required.\n\nService Scope: ESF\nFinance Impact: none\nPrivacy Impact: medium\nSurface: dash-admin:esf/alerts\nGuard Tags: G-TRACE=1.0, G-STEPUP-GUARD\n",
+          "xActionId": "get_alerts",
+          "xEntityCode": "SRV-ESF-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\esf.openapi.yaml"
+        },
+        "operationId": "esf_admin_alerts_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-ESF-01",
+      "item": "GET /esf/support/requests/{request_id}",
+      "details": {
+        "operation": {
+          "operationId": "esf_support_request_detail",
+          "path": "/esf/support/requests/{request_id}",
+          "method": "GET",
+          "service": "SRV-ESF-01",
+          "tags": [
+            "DASH-SUPPORT"
+          ],
+          "summary": "Support view of a request",
+          "description": "Get request details with masking. RBAC/ABAC enforced.\n\nService Scope: ESF\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-support:esf/requests/{request_id}\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC\n",
+          "xActionId": "get_request_support",
+          "xEntityCode": "SRV-ESF-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\esf.openapi.yaml"
+        },
+        "operationId": "esf_support_request_detail"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-ESF-01",
+      "item": "GET /esf/support/requests/{request_id}/messages",
+      "details": {
+        "operation": {
+          "operationId": "esf_support_messages_list",
+          "path": "/esf/support/requests/{request_id}/messages",
+          "method": "GET",
+          "service": "SRV-ESF-01",
+          "tags": [
+            "DASH-SUPPORT"
+          ],
+          "summary": "Support messages (masked)",
+          "description": "Get chat messages with masking. Strict RBAC/ABAC enforced.\n\nService Scope: ESF\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-support:esf/requests/{request_id}/messages\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-PAGINATION\n",
+          "xActionId": "list_messages_support",
+          "xEntityCode": "SRV-ESF-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\esf.openapi.yaml"
+        },
+        "operationId": "esf_support_messages_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-ESF-01",
+      "item": "POST /esf/support/actions",
+      "details": {
+        "operation": {
+          "operationId": "esf_support_action_apply",
+          "path": "/esf/support/actions",
+          "method": "POST",
+          "service": "SRV-ESF-01",
+          "tags": [
+            "DASH-SUPPORT"
+          ],
+          "summary": "Apply moderation action",
+          "description": "Apply moderation action (warn, mute, temp ban, mark abuse, close request, escalate). Step-Up authentication required.\n\nService Scope: ESF\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-support:esf/actions\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-IDEMPOTENCY\n",
+          "xActionId": "apply_action",
+          "xEntityCode": "SRV-ESF-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\esf.openapi.yaml"
+        },
+        "operationId": "esf_support_action_apply"
+      }
+    }
+  ],
+  "duplications": [],
+  "contradictions": []
+}

@@ -1,0 +1,845 @@
+{
+  "service": "ARB",
+  "pass": 1,
+  "timestamp": "2025-12-09T13:05:41.419Z",
+  "statistics": {
+    "operations": 24,
+    "endpoints": 0,
+    "frontendCalls": 0,
+    "gaps": 24,
+    "duplications": 0,
+    "contradictions": 0
+  },
+  "operations": [
+    {
+      "operationId": "arb_offers_search",
+      "path": "/api/arb/offers",
+      "method": "GET",
+      "service": "ARB",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Search offers",
+      "description": "Search and filter service offers.\n\nService Scope: ARB\nFinance Impact: none\nPrivacy Impact: low\nSurface: app-user:arb/offers, web-app:arb/offers\nGuard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms\n",
+      "xEntityCode": "ARB",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+    },
+    {
+      "operationId": "arb_offers_get",
+      "path": "/api/arb/offers/{offer_id}",
+      "method": "GET",
+      "service": "ARB",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get offer details",
+      "description": "Get offer details by ID.\n\nService Scope: ARB\nFinance Impact: none\nPrivacy Impact: low\nSurface: app-user:arb/offer-details, web-app:arb/offer-details\nGuard Tags: G-TRACE=1.0\n",
+      "xEntityCode": "ARB",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+    },
+    {
+      "operationId": "arb_bookings_list",
+      "path": "/api/arb/bookings",
+      "method": "GET",
+      "service": "ARB",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "List customer bookings",
+      "description": "List bookings for authenticated customer.\n\nService Scope: ARB\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:arb/bookings, web-app:arb/bookings\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "ARB",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+    },
+    {
+      "operationId": "arb_bookings_get",
+      "path": "/api/arb/bookings/{booking_id}",
+      "method": "GET",
+      "service": "ARB",
+      "tags": [
+        "APP-USER",
+        "APP-PARTNER"
+      ],
+      "summary": "Get booking details",
+      "description": "Get booking details by ID (customer or partner).\n\nService Scope: ARB\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:arb/booking-details, app-partner:arb/booking-details\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "ARB",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+    },
+    {
+      "operationId": "arb_chat_messages_list",
+      "path": "/api/arb/bookings/{booking_id}/chat/messages",
+      "method": "GET",
+      "service": "ARB",
+      "tags": [
+        "APP-USER",
+        "APP-PARTNER"
+      ],
+      "summary": "List chat messages",
+      "description": "List chat messages for a booking (customer or partner).\n\nService Scope: ARB\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-user:arb/booking-chat, app-partner:arb/booking-chat\nGuard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0\n",
+      "xEntityCode": "ARB",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+    },
+    {
+      "operationId": "arb_chat_audit_get",
+      "path": "/api/arb/bookings/{booking_id}/chat/audit",
+      "method": "GET",
+      "service": "ARB",
+      "tags": [
+        "DASH-SUPPORT",
+        "DASH-ADMIN"
+      ],
+      "summary": "Get audit chat messages",
+      "description": "Get unencrypted chat messages for compliance (support/admin only, step-up required).\n\nService Scope: ARB\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-support:arb/chat-audit, dash-admin:arb/chat-audit\nGuard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+      "xEntityCode": "ARB",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+    },
+    {
+      "operationId": "arb_amendments_list",
+      "path": "/api/arb/bookings/{booking_id}/amendments",
+      "method": "GET",
+      "service": "ARB",
+      "tags": [
+        "APP-USER",
+        "APP-PARTNER"
+      ],
+      "summary": "List booking amendments",
+      "description": "List amendments for a booking (customer or partner).\n\nService Scope: ARB\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:arb/booking-amendments, app-partner:arb/booking-amendments\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "ARB",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+    },
+    {
+      "operationId": "arb_partner_bookings_list",
+      "path": "/api/arb/partner/bookings",
+      "method": "GET",
+      "service": "ARB",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "List partner bookings",
+      "description": "List bookings for authenticated partner.\n\nService Scope: ARB\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-partner:arb/bookings, web-partner:arb/bookings\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "ARB",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+    },
+    {
+      "operationId": "arb_partner_bookings_get",
+      "path": "/api/arb/partner/bookings/{booking_id}",
+      "method": "GET",
+      "service": "ARB",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Get partner booking details",
+      "description": "Get booking details by ID (partner only).\n\nService Scope: ARB\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-partner:arb/booking-details, web-partner:arb/booking-details\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "ARB",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+    },
+    {
+      "operationId": "arb_admin_config_get",
+      "path": "/api/arb/admin/config",
+      "method": "GET",
+      "service": "ARB",
+      "tags": [
+        "DASH-ADMIN"
+      ],
+      "summary": "Get configuration",
+      "description": "Get ARB service configuration (admin only).\n\nService Scope: ARB\nFinance Impact: none\nPrivacy Impact: medium\nSurface: dash-admin:arb/config\nGuard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC\n",
+      "xEntityCode": "ARB",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+    },
+    {
+      "operationId": "arb_admin_kpis_get",
+      "path": "/api/arb/admin/kpis",
+      "method": "GET",
+      "service": "ARB",
+      "tags": [
+        "DASH-ADMIN"
+      ],
+      "summary": "Get KPIs",
+      "description": "Get ARB service KPIs (admin only).\n\nService Scope: ARB\nFinance Impact: none\nPrivacy Impact: medium\nSurface: dash-admin:arb/kpis\nGuard Tags: G-TRACE=1.0, G-BAR-A11Y, G-BAR-PERF<=150ms\n",
+      "xEntityCode": "ARB",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+    },
+    {
+      "operationId": "arb_support_disputes_list",
+      "path": "/api/arb/support/disputes",
+      "method": "GET",
+      "service": "ARB",
+      "tags": [
+        "DASH-SUPPORT"
+      ],
+      "summary": "List disputes",
+      "description": "List booking disputes (support only).\n\nService Scope: ARB\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-support:arb/disputes\nGuard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+      "xEntityCode": "ARB",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+    },
+    {
+      "operationId": "arb_support_bookings_get",
+      "path": "/api/arb/support/bookings/{booking_id}",
+      "method": "GET",
+      "service": "ARB",
+      "tags": [
+        "DASH-SUPPORT"
+      ],
+      "summary": "Get support booking",
+      "description": "Get booking details with audit messages (support only).\n\nService Scope: ARB\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-support:arb/booking-details\nGuard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+      "xEntityCode": "ARB",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+    },
+    {
+      "operationId": "arb_dispute_messages_list",
+      "path": "/api/arb/disputes/{dispute_id}/messages",
+      "method": "GET",
+      "service": "ARB",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "List dispute messages",
+      "description": "List chat messages for a dispute.\n\nService Scope: ARB\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:arb/dispute-chat\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "ARB",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+    },
+    {
+      "operationId": "arb_dispute_message_send",
+      "path": "/api/arb/disputes/{dispute_id}/messages",
+      "method": "POST",
+      "service": "ARB",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Send dispute message",
+      "description": "Send a chat message in a dispute.\n\nService Scope: ARB\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:arb/dispute-chat\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "ARB",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+    },
+    {
+      "operationId": "arb_dispute_escalate",
+      "path": "/api/arb/disputes/{dispute_id}/escalate",
+      "method": "POST",
+      "service": "ARB",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Escalate dispute",
+      "description": "Escalate a dispute to support.\n\nService Scope: ARB\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:arb/dispute-escalate\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "ARB",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+    },
+    {
+      "operationId": "arb_vouchers_list",
+      "path": "/api/arb/vouchers",
+      "method": "GET",
+      "service": "ARB",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "List user vouchers",
+      "description": "List vouchers available to the authenticated user.\n\nService Scope: ARB\nFinance Impact: none\nPrivacy Impact: low\nSurface: app-user:arb/vouchers\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "ARB",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+    },
+    {
+      "operationId": "arb_personal_offers_list",
+      "path": "/api/arb/personal/offers",
+      "method": "GET",
+      "service": "ARB",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "List personal offers",
+      "description": "List personalized offers for the authenticated user.\n\nService Scope: ARB\nFinance Impact: none\nPrivacy Impact: low\nSurface: app-user:arb/personal-offers\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "ARB",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+    },
+    {
+      "operationId": "arb_personal_offer_update",
+      "path": "/api/arb/personal/offers/{offer_id}",
+      "method": "PATCH",
+      "service": "ARB",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Update personal offer",
+      "description": "Update a personal offer (accept/reject/modify).\n\nService Scope: ARB\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:arb/personal-offers\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "ARB",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+    },
+    {
+      "operationId": "arb_partner_personal_offers_list",
+      "path": "/api/arb/partner/personal/offers",
+      "method": "GET",
+      "service": "ARB",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "List partner personal offers",
+      "description": "List personal offers for the authenticated partner.\n\nService Scope: ARB\nFinance Impact: none\nPrivacy Impact: low\nSurface: app-partner:arb/personal-offers\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "ARB",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+    },
+    {
+      "operationId": "arb_partner_finance_overview",
+      "path": "/api/arb/partner/finance/overview",
+      "method": "GET",
+      "service": "ARB",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Partner finance overview",
+      "description": "Get financial overview for the authenticated partner.\n\nService Scope: ARB+WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-partner:arb/finance\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "ARB",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+    },
+    {
+      "operationId": "arb_partner_finance_ledger",
+      "path": "/api/arb/partner/finance/ledger",
+      "method": "GET",
+      "service": "ARB",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Partner finance ledger",
+      "description": "Get financial ledger entries for the authenticated partner.\n\nService Scope: ARB+WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-partner:arb/finance\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "ARB",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+    },
+    {
+      "operationId": "arb_partner_chat_messages_list",
+      "path": "/api/arb/partner/bookings/{booking_id}/chat/messages",
+      "method": "GET",
+      "service": "ARB",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "List partner booking chat messages",
+      "description": "List chat messages for a partner booking.\n\nService Scope: ARB\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-partner:arb/booking-chat\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "ARB",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+    },
+    {
+      "operationId": "arb_partner_chat_messages_create",
+      "path": "/api/arb/partner/bookings/{booking_id}/chat/messages",
+      "method": "POST",
+      "service": "ARB",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Send partner booking chat message",
+      "description": "Send a chat message in a partner booking.\n\nService Scope: ARB\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-partner:arb/booking-chat\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "ARB",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+    }
+  ],
+  "endpoints": [],
+  "frontendCalls": [],
+  "gaps": [
+    {
+      "type": "missing_in_backend",
+      "service": "ARB",
+      "item": "GET /api/arb/offers",
+      "details": {
+        "operation": {
+          "operationId": "arb_offers_search",
+          "path": "/api/arb/offers",
+          "method": "GET",
+          "service": "ARB",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Search offers",
+          "description": "Search and filter service offers.\n\nService Scope: ARB\nFinance Impact: none\nPrivacy Impact: low\nSurface: app-user:arb/offers, web-app:arb/offers\nGuard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms\n",
+          "xEntityCode": "ARB",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+        },
+        "operationId": "arb_offers_search"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "ARB",
+      "item": "GET /api/arb/offers/{offer_id}",
+      "details": {
+        "operation": {
+          "operationId": "arb_offers_get",
+          "path": "/api/arb/offers/{offer_id}",
+          "method": "GET",
+          "service": "ARB",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get offer details",
+          "description": "Get offer details by ID.\n\nService Scope: ARB\nFinance Impact: none\nPrivacy Impact: low\nSurface: app-user:arb/offer-details, web-app:arb/offer-details\nGuard Tags: G-TRACE=1.0\n",
+          "xEntityCode": "ARB",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+        },
+        "operationId": "arb_offers_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "ARB",
+      "item": "GET /api/arb/bookings",
+      "details": {
+        "operation": {
+          "operationId": "arb_bookings_list",
+          "path": "/api/arb/bookings",
+          "method": "GET",
+          "service": "ARB",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "List customer bookings",
+          "description": "List bookings for authenticated customer.\n\nService Scope: ARB\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:arb/bookings, web-app:arb/bookings\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "ARB",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+        },
+        "operationId": "arb_bookings_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "ARB",
+      "item": "GET /api/arb/bookings/{booking_id}",
+      "details": {
+        "operation": {
+          "operationId": "arb_bookings_get",
+          "path": "/api/arb/bookings/{booking_id}",
+          "method": "GET",
+          "service": "ARB",
+          "tags": [
+            "APP-USER",
+            "APP-PARTNER"
+          ],
+          "summary": "Get booking details",
+          "description": "Get booking details by ID (customer or partner).\n\nService Scope: ARB\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:arb/booking-details, app-partner:arb/booking-details\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "ARB",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+        },
+        "operationId": "arb_bookings_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "ARB",
+      "item": "GET /api/arb/bookings/{booking_id}/chat/messages",
+      "details": {
+        "operation": {
+          "operationId": "arb_chat_messages_list",
+          "path": "/api/arb/bookings/{booking_id}/chat/messages",
+          "method": "GET",
+          "service": "ARB",
+          "tags": [
+            "APP-USER",
+            "APP-PARTNER"
+          ],
+          "summary": "List chat messages",
+          "description": "List chat messages for a booking (customer or partner).\n\nService Scope: ARB\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-user:arb/booking-chat, app-partner:arb/booking-chat\nGuard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0\n",
+          "xEntityCode": "ARB",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+        },
+        "operationId": "arb_chat_messages_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "ARB",
+      "item": "GET /api/arb/bookings/{booking_id}/chat/audit",
+      "details": {
+        "operation": {
+          "operationId": "arb_chat_audit_get",
+          "path": "/api/arb/bookings/{booking_id}/chat/audit",
+          "method": "GET",
+          "service": "ARB",
+          "tags": [
+            "DASH-SUPPORT",
+            "DASH-ADMIN"
+          ],
+          "summary": "Get audit chat messages",
+          "description": "Get unencrypted chat messages for compliance (support/admin only, step-up required).\n\nService Scope: ARB\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-support:arb/chat-audit, dash-admin:arb/chat-audit\nGuard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+          "xEntityCode": "ARB",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+        },
+        "operationId": "arb_chat_audit_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "ARB",
+      "item": "GET /api/arb/bookings/{booking_id}/amendments",
+      "details": {
+        "operation": {
+          "operationId": "arb_amendments_list",
+          "path": "/api/arb/bookings/{booking_id}/amendments",
+          "method": "GET",
+          "service": "ARB",
+          "tags": [
+            "APP-USER",
+            "APP-PARTNER"
+          ],
+          "summary": "List booking amendments",
+          "description": "List amendments for a booking (customer or partner).\n\nService Scope: ARB\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:arb/booking-amendments, app-partner:arb/booking-amendments\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "ARB",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+        },
+        "operationId": "arb_amendments_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "ARB",
+      "item": "GET /api/arb/partner/bookings",
+      "details": {
+        "operation": {
+          "operationId": "arb_partner_bookings_list",
+          "path": "/api/arb/partner/bookings",
+          "method": "GET",
+          "service": "ARB",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "List partner bookings",
+          "description": "List bookings for authenticated partner.\n\nService Scope: ARB\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-partner:arb/bookings, web-partner:arb/bookings\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "ARB",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+        },
+        "operationId": "arb_partner_bookings_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "ARB",
+      "item": "GET /api/arb/partner/bookings/{booking_id}",
+      "details": {
+        "operation": {
+          "operationId": "arb_partner_bookings_get",
+          "path": "/api/arb/partner/bookings/{booking_id}",
+          "method": "GET",
+          "service": "ARB",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "Get partner booking details",
+          "description": "Get booking details by ID (partner only).\n\nService Scope: ARB\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-partner:arb/booking-details, web-partner:arb/booking-details\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "ARB",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+        },
+        "operationId": "arb_partner_bookings_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "ARB",
+      "item": "GET /api/arb/admin/config",
+      "details": {
+        "operation": {
+          "operationId": "arb_admin_config_get",
+          "path": "/api/arb/admin/config",
+          "method": "GET",
+          "service": "ARB",
+          "tags": [
+            "DASH-ADMIN"
+          ],
+          "summary": "Get configuration",
+          "description": "Get ARB service configuration (admin only).\n\nService Scope: ARB\nFinance Impact: none\nPrivacy Impact: medium\nSurface: dash-admin:arb/config\nGuard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC\n",
+          "xEntityCode": "ARB",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+        },
+        "operationId": "arb_admin_config_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "ARB",
+      "item": "GET /api/arb/admin/kpis",
+      "details": {
+        "operation": {
+          "operationId": "arb_admin_kpis_get",
+          "path": "/api/arb/admin/kpis",
+          "method": "GET",
+          "service": "ARB",
+          "tags": [
+            "DASH-ADMIN"
+          ],
+          "summary": "Get KPIs",
+          "description": "Get ARB service KPIs (admin only).\n\nService Scope: ARB\nFinance Impact: none\nPrivacy Impact: medium\nSurface: dash-admin:arb/kpis\nGuard Tags: G-TRACE=1.0, G-BAR-A11Y, G-BAR-PERF<=150ms\n",
+          "xEntityCode": "ARB",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+        },
+        "operationId": "arb_admin_kpis_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "ARB",
+      "item": "GET /api/arb/support/disputes",
+      "details": {
+        "operation": {
+          "operationId": "arb_support_disputes_list",
+          "path": "/api/arb/support/disputes",
+          "method": "GET",
+          "service": "ARB",
+          "tags": [
+            "DASH-SUPPORT"
+          ],
+          "summary": "List disputes",
+          "description": "List booking disputes (support only).\n\nService Scope: ARB\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-support:arb/disputes\nGuard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+          "xEntityCode": "ARB",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+        },
+        "operationId": "arb_support_disputes_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "ARB",
+      "item": "GET /api/arb/support/bookings/{booking_id}",
+      "details": {
+        "operation": {
+          "operationId": "arb_support_bookings_get",
+          "path": "/api/arb/support/bookings/{booking_id}",
+          "method": "GET",
+          "service": "ARB",
+          "tags": [
+            "DASH-SUPPORT"
+          ],
+          "summary": "Get support booking",
+          "description": "Get booking details with audit messages (support only).\n\nService Scope: ARB\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-support:arb/booking-details\nGuard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+          "xEntityCode": "ARB",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+        },
+        "operationId": "arb_support_bookings_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "ARB",
+      "item": "GET /api/arb/disputes/{dispute_id}/messages",
+      "details": {
+        "operation": {
+          "operationId": "arb_dispute_messages_list",
+          "path": "/api/arb/disputes/{dispute_id}/messages",
+          "method": "GET",
+          "service": "ARB",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "List dispute messages",
+          "description": "List chat messages for a dispute.\n\nService Scope: ARB\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:arb/dispute-chat\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "ARB",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+        },
+        "operationId": "arb_dispute_messages_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "ARB",
+      "item": "POST /api/arb/disputes/{dispute_id}/messages",
+      "details": {
+        "operation": {
+          "operationId": "arb_dispute_message_send",
+          "path": "/api/arb/disputes/{dispute_id}/messages",
+          "method": "POST",
+          "service": "ARB",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Send dispute message",
+          "description": "Send a chat message in a dispute.\n\nService Scope: ARB\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:arb/dispute-chat\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "ARB",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+        },
+        "operationId": "arb_dispute_message_send"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "ARB",
+      "item": "POST /api/arb/disputes/{dispute_id}/escalate",
+      "details": {
+        "operation": {
+          "operationId": "arb_dispute_escalate",
+          "path": "/api/arb/disputes/{dispute_id}/escalate",
+          "method": "POST",
+          "service": "ARB",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Escalate dispute",
+          "description": "Escalate a dispute to support.\n\nService Scope: ARB\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:arb/dispute-escalate\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "ARB",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+        },
+        "operationId": "arb_dispute_escalate"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "ARB",
+      "item": "GET /api/arb/vouchers",
+      "details": {
+        "operation": {
+          "operationId": "arb_vouchers_list",
+          "path": "/api/arb/vouchers",
+          "method": "GET",
+          "service": "ARB",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "List user vouchers",
+          "description": "List vouchers available to the authenticated user.\n\nService Scope: ARB\nFinance Impact: none\nPrivacy Impact: low\nSurface: app-user:arb/vouchers\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "ARB",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+        },
+        "operationId": "arb_vouchers_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "ARB",
+      "item": "GET /api/arb/personal/offers",
+      "details": {
+        "operation": {
+          "operationId": "arb_personal_offers_list",
+          "path": "/api/arb/personal/offers",
+          "method": "GET",
+          "service": "ARB",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "List personal offers",
+          "description": "List personalized offers for the authenticated user.\n\nService Scope: ARB\nFinance Impact: none\nPrivacy Impact: low\nSurface: app-user:arb/personal-offers\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "ARB",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+        },
+        "operationId": "arb_personal_offers_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "ARB",
+      "item": "PATCH /api/arb/personal/offers/{offer_id}",
+      "details": {
+        "operation": {
+          "operationId": "arb_personal_offer_update",
+          "path": "/api/arb/personal/offers/{offer_id}",
+          "method": "PATCH",
+          "service": "ARB",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Update personal offer",
+          "description": "Update a personal offer (accept/reject/modify).\n\nService Scope: ARB\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:arb/personal-offers\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "ARB",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+        },
+        "operationId": "arb_personal_offer_update"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "ARB",
+      "item": "GET /api/arb/partner/personal/offers",
+      "details": {
+        "operation": {
+          "operationId": "arb_partner_personal_offers_list",
+          "path": "/api/arb/partner/personal/offers",
+          "method": "GET",
+          "service": "ARB",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "List partner personal offers",
+          "description": "List personal offers for the authenticated partner.\n\nService Scope: ARB\nFinance Impact: none\nPrivacy Impact: low\nSurface: app-partner:arb/personal-offers\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "ARB",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+        },
+        "operationId": "arb_partner_personal_offers_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "ARB",
+      "item": "GET /api/arb/partner/finance/overview",
+      "details": {
+        "operation": {
+          "operationId": "arb_partner_finance_overview",
+          "path": "/api/arb/partner/finance/overview",
+          "method": "GET",
+          "service": "ARB",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "Partner finance overview",
+          "description": "Get financial overview for the authenticated partner.\n\nService Scope: ARB+WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-partner:arb/finance\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "ARB",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+        },
+        "operationId": "arb_partner_finance_overview"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "ARB",
+      "item": "GET /api/arb/partner/finance/ledger",
+      "details": {
+        "operation": {
+          "operationId": "arb_partner_finance_ledger",
+          "path": "/api/arb/partner/finance/ledger",
+          "method": "GET",
+          "service": "ARB",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "Partner finance ledger",
+          "description": "Get financial ledger entries for the authenticated partner.\n\nService Scope: ARB+WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-partner:arb/finance\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "ARB",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+        },
+        "operationId": "arb_partner_finance_ledger"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "ARB",
+      "item": "GET /api/arb/partner/bookings/{booking_id}/chat/messages",
+      "details": {
+        "operation": {
+          "operationId": "arb_partner_chat_messages_list",
+          "path": "/api/arb/partner/bookings/{booking_id}/chat/messages",
+          "method": "GET",
+          "service": "ARB",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "List partner booking chat messages",
+          "description": "List chat messages for a partner booking.\n\nService Scope: ARB\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-partner:arb/booking-chat\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "ARB",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+        },
+        "operationId": "arb_partner_chat_messages_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "ARB",
+      "item": "POST /api/arb/partner/bookings/{booking_id}/chat/messages",
+      "details": {
+        "operation": {
+          "operationId": "arb_partner_chat_messages_create",
+          "path": "/api/arb/partner/bookings/{booking_id}/chat/messages",
+          "method": "POST",
+          "service": "ARB",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "Send partner booking chat message",
+          "description": "Send a chat message in a partner booking.\n\nService Scope: ARB\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-partner:arb/booking-chat\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "ARB",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\arb.openapi.yaml"
+        },
+        "operationId": "arb_partner_chat_messages_create"
+      }
+    }
+  ],
+  "duplications": [],
+  "contradictions": []
+}

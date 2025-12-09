@@ -1,0 +1,361 @@
+{
+  "service": "SRV-SSOT-01",
+  "pass": 1,
+  "timestamp": "2025-12-09T13:05:41.446Z",
+  "statistics": {
+    "operations": 10,
+    "endpoints": 0,
+    "frontendCalls": 0,
+    "gaps": 10,
+    "duplications": 0,
+    "contradictions": 0
+  },
+  "operations": [
+    {
+      "operationId": "ssot_decisions_list",
+      "path": "/api/ssot/decisions",
+      "method": "GET",
+      "service": "SRV-SSOT-01",
+      "tags": [
+        "DASH-SSOT"
+      ],
+      "summary": "List decisions with pagination and filters..",
+      "xActionId": "list_decisions",
+      "xEntityCode": "SRV-SSOT-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "ssot_decisions_create",
+      "path": "/api/ssot/decisions",
+      "method": "POST",
+      "service": "SRV-SSOT-01",
+      "tags": [
+        "DASH-SSOT"
+      ],
+      "summary": "Create a new decision record, immutable with audit trail..",
+      "xActionId": "create_decision",
+      "xEntityCode": "SRV-SSOT-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "ssot_guards_report_get",
+      "path": "/api/ssot/guards/report",
+      "method": "GET",
+      "service": "SRV-SSOT-01",
+      "tags": [
+        "DASH-SSOT"
+      ],
+      "summary": "Fetch latest guards report and metrics..",
+      "xActionId": "open_report",
+      "xEntityCode": "SRV-SSOT-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "ssot_guards_run",
+      "path": "/api/ssot/guards/run",
+      "method": "POST",
+      "service": "SRV-SSOT-01",
+      "tags": [
+        "DASH-SSOT"
+      ],
+      "summary": "Trigger guards execution with scope selection. Step-Up required..",
+      "xActionId": "run_guards",
+      "xEntityCode": "SRV-SSOT-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "ssot_inbound_webhook",
+      "path": "/api/ssot/inbound",
+      "method": "POST",
+      "service": "SRV-SSOT-01",
+      "tags": [
+        "DASH-SSOT"
+      ],
+      "summary": "Inbound provider webhook with HMAC and anti-replay..",
+      "xActionId": "inbound_webhook",
+      "xEntityCode": "SRV-SSOT-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "ssot_index_get",
+      "path": "/api/ssot/index",
+      "method": "GET",
+      "service": "SRV-SSOT-01",
+      "tags": [
+        "DASH-SSOT"
+      ],
+      "summary": "Fetch global SSOT index summary with locks and guards status..",
+      "xActionId": "load_index",
+      "xEntityCode": "SRV-SSOT-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "ssot_index_put",
+      "path": "/api/ssot/index",
+      "method": "PUT",
+      "service": "SRV-SSOT-01",
+      "tags": [
+        "DASH-SSOT"
+      ],
+      "summary": "Update SSOT index fields (locked services/apps, guards)..",
+      "xActionId": "update_index",
+      "xEntityCode": "SRV-SSOT-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "ssot_registry_chats_list",
+      "path": "/api/ssot/registry/chats",
+      "method": "GET",
+      "service": "SRV-SSOT-01",
+      "tags": [
+        "DASH-SSOT"
+      ],
+      "summary": "List chat registry entries and link status..",
+      "xActionId": "list_chats",
+      "xEntityCode": "SRV-SSOT-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "ssot_registry_patch",
+      "path": "/api/ssot/registry/patch",
+      "method": "POST",
+      "service": "SRV-SSOT-01",
+      "tags": [
+        "DASH-SSOT"
+      ],
+      "summary": "Apply chat registry patch (append-only)..",
+      "xActionId": "apply_patch",
+      "xEntityCode": "SRV-SSOT-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "ssot_snapshots_create",
+      "path": "/api/ssot/snapshots",
+      "method": "POST",
+      "service": "SRV-SSOT-01",
+      "tags": [
+        "DASH-SSOT"
+      ],
+      "summary": "Produce a pre/post snapshot with SHA256 of artifacts..",
+      "xActionId": "create_snapshot",
+      "xEntityCode": "SRV-SSOT-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    }
+  ],
+  "endpoints": [],
+  "frontendCalls": [],
+  "gaps": [
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-SSOT-01",
+      "item": "GET /api/ssot/decisions",
+      "details": {
+        "operation": {
+          "operationId": "ssot_decisions_list",
+          "path": "/api/ssot/decisions",
+          "method": "GET",
+          "service": "SRV-SSOT-01",
+          "tags": [
+            "DASH-SSOT"
+          ],
+          "summary": "List decisions with pagination and filters..",
+          "xActionId": "list_decisions",
+          "xEntityCode": "SRV-SSOT-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "ssot_decisions_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-SSOT-01",
+      "item": "POST /api/ssot/decisions",
+      "details": {
+        "operation": {
+          "operationId": "ssot_decisions_create",
+          "path": "/api/ssot/decisions",
+          "method": "POST",
+          "service": "SRV-SSOT-01",
+          "tags": [
+            "DASH-SSOT"
+          ],
+          "summary": "Create a new decision record, immutable with audit trail..",
+          "xActionId": "create_decision",
+          "xEntityCode": "SRV-SSOT-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "ssot_decisions_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-SSOT-01",
+      "item": "GET /api/ssot/guards/report",
+      "details": {
+        "operation": {
+          "operationId": "ssot_guards_report_get",
+          "path": "/api/ssot/guards/report",
+          "method": "GET",
+          "service": "SRV-SSOT-01",
+          "tags": [
+            "DASH-SSOT"
+          ],
+          "summary": "Fetch latest guards report and metrics..",
+          "xActionId": "open_report",
+          "xEntityCode": "SRV-SSOT-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "ssot_guards_report_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-SSOT-01",
+      "item": "POST /api/ssot/guards/run",
+      "details": {
+        "operation": {
+          "operationId": "ssot_guards_run",
+          "path": "/api/ssot/guards/run",
+          "method": "POST",
+          "service": "SRV-SSOT-01",
+          "tags": [
+            "DASH-SSOT"
+          ],
+          "summary": "Trigger guards execution with scope selection. Step-Up required..",
+          "xActionId": "run_guards",
+          "xEntityCode": "SRV-SSOT-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "ssot_guards_run"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-SSOT-01",
+      "item": "POST /api/ssot/inbound",
+      "details": {
+        "operation": {
+          "operationId": "ssot_inbound_webhook",
+          "path": "/api/ssot/inbound",
+          "method": "POST",
+          "service": "SRV-SSOT-01",
+          "tags": [
+            "DASH-SSOT"
+          ],
+          "summary": "Inbound provider webhook with HMAC and anti-replay..",
+          "xActionId": "inbound_webhook",
+          "xEntityCode": "SRV-SSOT-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "ssot_inbound_webhook"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-SSOT-01",
+      "item": "GET /api/ssot/index",
+      "details": {
+        "operation": {
+          "operationId": "ssot_index_get",
+          "path": "/api/ssot/index",
+          "method": "GET",
+          "service": "SRV-SSOT-01",
+          "tags": [
+            "DASH-SSOT"
+          ],
+          "summary": "Fetch global SSOT index summary with locks and guards status..",
+          "xActionId": "load_index",
+          "xEntityCode": "SRV-SSOT-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "ssot_index_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-SSOT-01",
+      "item": "PUT /api/ssot/index",
+      "details": {
+        "operation": {
+          "operationId": "ssot_index_put",
+          "path": "/api/ssot/index",
+          "method": "PUT",
+          "service": "SRV-SSOT-01",
+          "tags": [
+            "DASH-SSOT"
+          ],
+          "summary": "Update SSOT index fields (locked services/apps, guards)..",
+          "xActionId": "update_index",
+          "xEntityCode": "SRV-SSOT-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "ssot_index_put"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-SSOT-01",
+      "item": "GET /api/ssot/registry/chats",
+      "details": {
+        "operation": {
+          "operationId": "ssot_registry_chats_list",
+          "path": "/api/ssot/registry/chats",
+          "method": "GET",
+          "service": "SRV-SSOT-01",
+          "tags": [
+            "DASH-SSOT"
+          ],
+          "summary": "List chat registry entries and link status..",
+          "xActionId": "list_chats",
+          "xEntityCode": "SRV-SSOT-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "ssot_registry_chats_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-SSOT-01",
+      "item": "POST /api/ssot/registry/patch",
+      "details": {
+        "operation": {
+          "operationId": "ssot_registry_patch",
+          "path": "/api/ssot/registry/patch",
+          "method": "POST",
+          "service": "SRV-SSOT-01",
+          "tags": [
+            "DASH-SSOT"
+          ],
+          "summary": "Apply chat registry patch (append-only)..",
+          "xActionId": "apply_patch",
+          "xEntityCode": "SRV-SSOT-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "ssot_registry_patch"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-SSOT-01",
+      "item": "POST /api/ssot/snapshots",
+      "details": {
+        "operation": {
+          "operationId": "ssot_snapshots_create",
+          "path": "/api/ssot/snapshots",
+          "method": "POST",
+          "service": "SRV-SSOT-01",
+          "tags": [
+            "DASH-SSOT"
+          ],
+          "summary": "Produce a pre/post snapshot with SHA256 of artifacts..",
+          "xActionId": "create_snapshot",
+          "xEntityCode": "SRV-SSOT-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "ssot_snapshots_create"
+      }
+    }
+  ],
+  "duplications": [],
+  "contradictions": []
+}

@@ -1,0 +1,2215 @@
+{
+  "service": "FIN",
+  "pass": 2,
+  "timestamp": "2025-12-09T13:03:57.123Z",
+  "statistics": {
+    "operations": 54,
+    "endpoints": 0,
+    "frontendCalls": 0,
+    "gaps": 54,
+    "duplications": 17,
+    "contradictions": 0
+  },
+  "operations": [
+    {
+      "operationId": "fin_create_ledger_account",
+      "path": "/fin/ledger/accounts",
+      "method": "POST",
+      "service": "FIN",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "Create ledger account",
+      "description": "Create a new ledger account in chart of accounts",
+      "xActionId": "create_ledger_account",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_list_ledger_accounts",
+      "path": "/fin/ledger/accounts",
+      "method": "GET",
+      "service": "FIN",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "List all ledger accounts",
+      "description": "List all ledger accounts",
+      "xActionId": "list_ledger_accounts",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_get_chart_of_accounts_tree",
+      "path": "/fin/ledger/accounts/tree",
+      "method": "GET",
+      "service": "FIN",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "Get chart of accounts tree",
+      "description": "Get hierarchical chart of accounts tree",
+      "xActionId": "get_chart_of_accounts_tree",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_get_ledger_account",
+      "path": "/fin/ledger/accounts/{id}",
+      "method": "GET",
+      "service": "FIN",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "Get ledger account by ID",
+      "description": "Get ledger account details by ID",
+      "xActionId": "get_ledger_account",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_create_journal_entry",
+      "path": "/fin/journal",
+      "method": "POST",
+      "service": "FIN",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "Create journal entry",
+      "description": "Create a new journal entry",
+      "xActionId": "create_journal_entry",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_get_journal_entry",
+      "path": "/fin/journal/{id}",
+      "method": "GET",
+      "service": "FIN",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "Get journal entry by ID",
+      "description": "Get journal entry details by ID",
+      "xActionId": "get_journal_entry",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_post_journal_entry",
+      "path": "/fin/journal/{id}",
+      "method": "POST",
+      "service": "FIN",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "Post journal entry",
+      "description": "Post a journal entry to ledger",
+      "xActionId": "post_journal_entry",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_reverse_journal_entry",
+      "path": "/fin/journal/{id}/reverse",
+      "method": "POST",
+      "service": "FIN",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "Reverse journal entry",
+      "description": "Reverse a posted journal entry",
+      "xActionId": "reverse_journal_entry",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_create_party",
+      "path": "/fin/parties",
+      "method": "POST",
+      "service": "FIN",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "Create party",
+      "description": "Create a new financial party",
+      "xActionId": "create_party",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_list_parties",
+      "path": "/fin/parties",
+      "method": "GET",
+      "service": "FIN",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "List parties",
+      "description": "List all financial parties",
+      "xActionId": "list_parties",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_get_party",
+      "path": "/fin/parties/{id}",
+      "method": "GET",
+      "service": "FIN",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "Get party by ID",
+      "description": "Get party details by ID",
+      "xActionId": "get_party",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_export_payroll",
+      "path": "/fin/export/payroll",
+      "method": "POST",
+      "service": "FIN",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "Export payroll data",
+      "description": "Export payroll data for processing",
+      "xActionId": "export_payroll",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_export_settlement",
+      "path": "/fin/export/settlement",
+      "method": "POST",
+      "service": "FIN",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "Export settlement data",
+      "description": "Export settlement data for processing",
+      "xActionId": "export_settlement",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "partner_payout_request",
+      "path": "/api/fin/settlements/requests",
+      "method": "POST",
+      "service": "FIN",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "Create payout request (dual-sign later)",
+      "description": "Create payout request (dual-sign later)",
+      "xActionId": "request_payout",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "partner_settlement_get",
+      "path": "/api/fin/settlements/{settlement_id}",
+      "method": "GET",
+      "service": "FIN",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "Settlement details",
+      "description": "Settlement details",
+      "xActionId": "load_settlement",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "partner_settlements_list",
+      "path": "/api/fin/settlements",
+      "method": "GET",
+      "service": "FIN",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "Settlement batches for store",
+      "description": "Settlement batches for store",
+      "xActionId": "list_settlements",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_settlement_create",
+      "path": "/api/fin/settlements",
+      "method": "POST",
+      "service": "FIN",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "Create settlement batch",
+      "description": "Builds a new settlement batch awaiting finance approval",
+      "xActionId": "create_settlement_batch",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_settlements_list",
+      "path": "/api/fin/admin/settlements",
+      "method": "GET",
+      "service": "FIN",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "List settlement batches",
+      "description": "Provides paginated settlement batches with filters for finance teams",
+      "xActionId": "list_settlements",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_cod_controls_update",
+      "path": "/api/fin/cod/controls",
+      "method": "PATCH",
+      "service": "FIN",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "Update COD settlement controls",
+      "description": "Updates cash-on-delivery risk controls and thresholds managed by finance",
+      "xActionId": "update_cod_controls",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_export_create",
+      "path": "/api/fin/exports",
+      "method": "POST",
+      "service": "FIN",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "Create finance export job",
+      "description": "Starts an asynchronous finance export and returns its tracking reference",
+      "xActionId": "create_export",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_export_get",
+      "path": "/api/fin/exports/{id}",
+      "method": "GET",
+      "service": "FIN",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "Fetch finance export details",
+      "description": "Loads the status and download metadata for a finance export job",
+      "xActionId": "get_export",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_ledger_entries_list",
+      "path": "/api/fin/ledger/entries",
+      "method": "GET",
+      "service": "FIN",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "List general ledger entries",
+      "description": "Provides paginated general ledger entries filtered by cursor parameters",
+      "xActionId": "list_ledger",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_journal_post",
+      "path": "/api/fin/ledger/journal",
+      "method": "POST",
+      "service": "FIN",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "Post manual journal entry",
+      "description": "Records a balanced manual journal entry with audit and step-up controls",
+      "xActionId": "post_journal_entry",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_payouts_list",
+      "path": "/api/fin/payouts",
+      "method": "GET",
+      "service": "FIN",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "List payout runs",
+      "description": "Returns paginated payout batches with optional cursor controls",
+      "xActionId": "list_payouts",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_payout_create",
+      "path": "/api/fin/payouts",
+      "method": "POST",
+      "service": "FIN",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "Create payout run",
+      "description": "Initiates a new payout batch for suppliers with dual approval controls",
+      "xActionId": "create_payout",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_payout_get",
+      "path": "/api/fin/payouts/{id}",
+      "method": "GET",
+      "service": "FIN",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "Fetch payout run details",
+      "description": "Retrieves status, totals, and audit info for a payout batch",
+      "xActionId": "load_payout",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_reconcile_run",
+      "path": "/api/fin/reconcile/run",
+      "method": "POST",
+      "service": "FIN",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "Trigger reconciliation run",
+      "description": "Launches an on-demand reconciliation process across ledgers and payouts",
+      "xActionId": "run_reconcile",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_reports_kpis",
+      "path": "/api/fin/reports/kpis",
+      "method": "GET",
+      "service": "FIN",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "Retrieve finance KPI report",
+      "description": "Returns current finance key performance indicator metrics for dashboards",
+      "xActionId": "load_fin_kpis",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_settlement_get",
+      "path": "/api/fin/settlements/{id}",
+      "method": "GET",
+      "service": "FIN",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "Fetch settlement batch details",
+      "description": "Retrieves totals, approvals, and status for a settlement batch",
+      "xActionId": "load_settlement",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_settlement_approve",
+      "path": "/api/fin/settlements/{id}/approve",
+      "method": "POST",
+      "service": "FIN",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "Approve settlement batch",
+      "description": "Finalizes a settlement batch after dual approval and audit checks",
+      "xActionId": "approve_settlement",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_reports_list",
+      "path": "/api/finance/reports",
+      "method": "GET",
+      "service": "FIN",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "List user reports",
+      "description": "List financial reports available to the authenticated user.\n\nService Scope: FIN\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:finance-reports\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_report_create",
+      "path": "/api/finance/reports",
+      "method": "POST",
+      "service": "FIN",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Generate financial report",
+      "description": "Generate a new financial report for the authenticated user.\n\nService Scope: FIN+WLT\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:finance-reports\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_report_status",
+      "path": "/api/finance/reports/{report_id}",
+      "method": "GET",
+      "service": "FIN",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get report status",
+      "description": "Get the status and details of a specific financial report.\n\nService Scope: FIN\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:finance-reports\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_settlement_requests",
+      "path": "/api/finance/settlements/requests",
+      "method": "GET",
+      "service": "FIN",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "List settlement requests",
+      "description": "List settlement requests available to the authenticated user.\n\nService Scope: FIN+WLT\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:finance-settlements\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_settlement_accept",
+      "path": "/api/finance/settlements/{settlement_id}/accept",
+      "method": "POST",
+      "service": "FIN",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Accept settlement",
+      "description": "Accept a settlement request.\n\nService Scope: FIN+WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-user:finance-settlements\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_settlement_cancel",
+      "path": "/api/finance/settlements/{settlement_id}/cancel",
+      "method": "POST",
+      "service": "FIN",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Cancel settlement",
+      "description": "Cancel a pending settlement request.\n\nService Scope: FIN+WLT\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:finance-settlements\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_budget_monitor",
+      "path": "/api/finance/budgets/user",
+      "method": "GET",
+      "service": "FIN",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get user budget",
+      "description": "Get current budget status and spending for the authenticated user.\n\nService Scope: FIN+WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:finance-budget\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_budget_update",
+      "path": "/api/finance/budgets/user",
+      "method": "PATCH",
+      "service": "FIN",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Update user budget",
+      "description": "Update budget settings for the authenticated user.\n\nService Scope: FIN+WLT\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:finance-budget\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_payments_list",
+      "path": "/api/finance/payments",
+      "method": "GET",
+      "service": "FIN",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "List user payments",
+      "description": "List payment transactions for the authenticated user.\n\nService Scope: FIN+WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:finance-payments\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_payment_request",
+      "path": "/api/finance/payments",
+      "method": "POST",
+      "service": "FIN",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Request payment",
+      "description": "Request a new payment transaction.\n\nService Scope: FIN+WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-user:finance-payments\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_payment_get",
+      "path": "/api/finance/payments/{payment_id}",
+      "method": "GET",
+      "service": "FIN",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get payment details",
+      "description": "Get detailed information about a specific payment.\n\nService Scope: FIN+WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:finance-payments\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_payment_cancel",
+      "path": "/api/finance/payments/{payment_id}/cancel",
+      "method": "POST",
+      "service": "FIN",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Cancel payment",
+      "description": "Cancel a pending payment request.\n\nService Scope: FIN+WLT\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:finance-payments\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_refund_list",
+      "path": "/api/finance/refunds",
+      "method": "GET",
+      "service": "FIN",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "List user refunds",
+      "description": "List refund requests for the authenticated user.\n\nService Scope: FIN+WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:finance-refunds\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_refund_request",
+      "path": "/api/finance/refunds",
+      "method": "POST",
+      "service": "FIN",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Request refund",
+      "description": "Request a refund for a completed transaction.\n\nService Scope: FIN+WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-user:finance-refunds\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_refund_detail",
+      "path": "/api/finance/refunds/{refund_id}",
+      "method": "GET",
+      "service": "FIN",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get refund details",
+      "description": "Get detailed information about a specific refund.\n\nService Scope: FIN+WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:finance-refunds\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_refund_cod",
+      "path": "/api/finance/refunds/{refund_id}/cod",
+      "method": "POST",
+      "service": "FIN",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Process COD refund",
+      "description": "Process cash on delivery refund.\n\nService Scope: FIN+WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-user:finance-refunds\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_statements_list",
+      "path": "/api/finance/statements",
+      "method": "GET",
+      "service": "FIN",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "List user statements",
+      "description": "List financial statements available to the authenticated user.\n\nService Scope: FIN+WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:finance-statements\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_statement_detail",
+      "path": "/api/finance/statements/{statement_id}",
+      "method": "GET",
+      "service": "FIN",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get statement details",
+      "description": "Get detailed financial statement.\n\nService Scope: FIN+WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:finance-statements\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_payment_methods_list",
+      "path": "/api/finance/payment-methods",
+      "method": "GET",
+      "service": "FIN",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "List payment methods",
+      "description": "List available payment methods for the authenticated user.\n\nService Scope: FIN+WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:finance-payment-methods\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_payment_method_add",
+      "path": "/api/finance/payment-methods",
+      "method": "POST",
+      "service": "FIN",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Add payment method",
+      "description": "Add a new payment method for the authenticated user.\n\nService Scope: FIN+WLT\nFinance Impact: medium\nPrivacy Impact: high\nSurface: app-user:finance-payment-methods\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_subscription_status",
+      "path": "/api/finance/subscriptions/{subscription_id}",
+      "method": "GET",
+      "service": "FIN",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get subscription status",
+      "description": "Get status of a specific subscription.\n\nService Scope: FIN+WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:finance-subscriptions\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_payouts_list",
+      "path": "/api/finance/payouts",
+      "method": "GET",
+      "service": "FIN",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "List user payouts",
+      "description": "List payout transactions for the authenticated user.\n\nService Scope: FIN+WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:finance-payouts\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_payout_create",
+      "path": "/api/finance/payouts",
+      "method": "POST",
+      "service": "FIN",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Request payout",
+      "description": "Request a new payout transaction.\n\nService Scope: FIN+WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-user:finance-payouts\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    },
+    {
+      "operationId": "fin_payout_status",
+      "path": "/api/finance/payouts/{payout_id}",
+      "method": "GET",
+      "service": "FIN",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get payout status",
+      "description": "Get status and details of a specific payout.\n\nService Scope: FIN+WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:finance-payouts\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "FIN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+    }
+  ],
+  "endpoints": [],
+  "frontendCalls": [],
+  "gaps": [
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "POST /fin/ledger/accounts",
+      "details": {
+        "operation": {
+          "operationId": "fin_create_ledger_account",
+          "path": "/fin/ledger/accounts",
+          "method": "POST",
+          "service": "FIN",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "Create ledger account",
+          "description": "Create a new ledger account in chart of accounts",
+          "xActionId": "create_ledger_account",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_create_ledger_account"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "GET /fin/ledger/accounts",
+      "details": {
+        "operation": {
+          "operationId": "fin_list_ledger_accounts",
+          "path": "/fin/ledger/accounts",
+          "method": "GET",
+          "service": "FIN",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "List all ledger accounts",
+          "description": "List all ledger accounts",
+          "xActionId": "list_ledger_accounts",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_list_ledger_accounts"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "GET /fin/ledger/accounts/tree",
+      "details": {
+        "operation": {
+          "operationId": "fin_get_chart_of_accounts_tree",
+          "path": "/fin/ledger/accounts/tree",
+          "method": "GET",
+          "service": "FIN",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "Get chart of accounts tree",
+          "description": "Get hierarchical chart of accounts tree",
+          "xActionId": "get_chart_of_accounts_tree",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_get_chart_of_accounts_tree"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "GET /fin/ledger/accounts/{id}",
+      "details": {
+        "operation": {
+          "operationId": "fin_get_ledger_account",
+          "path": "/fin/ledger/accounts/{id}",
+          "method": "GET",
+          "service": "FIN",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "Get ledger account by ID",
+          "description": "Get ledger account details by ID",
+          "xActionId": "get_ledger_account",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_get_ledger_account"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "POST /fin/journal",
+      "details": {
+        "operation": {
+          "operationId": "fin_create_journal_entry",
+          "path": "/fin/journal",
+          "method": "POST",
+          "service": "FIN",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "Create journal entry",
+          "description": "Create a new journal entry",
+          "xActionId": "create_journal_entry",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_create_journal_entry"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "GET /fin/journal/{id}",
+      "details": {
+        "operation": {
+          "operationId": "fin_get_journal_entry",
+          "path": "/fin/journal/{id}",
+          "method": "GET",
+          "service": "FIN",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "Get journal entry by ID",
+          "description": "Get journal entry details by ID",
+          "xActionId": "get_journal_entry",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_get_journal_entry"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "POST /fin/journal/{id}",
+      "details": {
+        "operation": {
+          "operationId": "fin_post_journal_entry",
+          "path": "/fin/journal/{id}",
+          "method": "POST",
+          "service": "FIN",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "Post journal entry",
+          "description": "Post a journal entry to ledger",
+          "xActionId": "post_journal_entry",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_post_journal_entry"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "POST /fin/journal/{id}/reverse",
+      "details": {
+        "operation": {
+          "operationId": "fin_reverse_journal_entry",
+          "path": "/fin/journal/{id}/reverse",
+          "method": "POST",
+          "service": "FIN",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "Reverse journal entry",
+          "description": "Reverse a posted journal entry",
+          "xActionId": "reverse_journal_entry",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_reverse_journal_entry"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "POST /fin/parties",
+      "details": {
+        "operation": {
+          "operationId": "fin_create_party",
+          "path": "/fin/parties",
+          "method": "POST",
+          "service": "FIN",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "Create party",
+          "description": "Create a new financial party",
+          "xActionId": "create_party",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_create_party"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "GET /fin/parties",
+      "details": {
+        "operation": {
+          "operationId": "fin_list_parties",
+          "path": "/fin/parties",
+          "method": "GET",
+          "service": "FIN",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "List parties",
+          "description": "List all financial parties",
+          "xActionId": "list_parties",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_list_parties"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "GET /fin/parties/{id}",
+      "details": {
+        "operation": {
+          "operationId": "fin_get_party",
+          "path": "/fin/parties/{id}",
+          "method": "GET",
+          "service": "FIN",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "Get party by ID",
+          "description": "Get party details by ID",
+          "xActionId": "get_party",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_get_party"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "POST /fin/export/payroll",
+      "details": {
+        "operation": {
+          "operationId": "fin_export_payroll",
+          "path": "/fin/export/payroll",
+          "method": "POST",
+          "service": "FIN",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "Export payroll data",
+          "description": "Export payroll data for processing",
+          "xActionId": "export_payroll",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_export_payroll"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "POST /fin/export/settlement",
+      "details": {
+        "operation": {
+          "operationId": "fin_export_settlement",
+          "path": "/fin/export/settlement",
+          "method": "POST",
+          "service": "FIN",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "Export settlement data",
+          "description": "Export settlement data for processing",
+          "xActionId": "export_settlement",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_export_settlement"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "POST /api/fin/settlements/requests",
+      "details": {
+        "operation": {
+          "operationId": "partner_payout_request",
+          "path": "/api/fin/settlements/requests",
+          "method": "POST",
+          "service": "FIN",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "Create payout request (dual-sign later)",
+          "description": "Create payout request (dual-sign later)",
+          "xActionId": "request_payout",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "partner_payout_request"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "GET /api/fin/settlements/{settlement_id}",
+      "details": {
+        "operation": {
+          "operationId": "partner_settlement_get",
+          "path": "/api/fin/settlements/{settlement_id}",
+          "method": "GET",
+          "service": "FIN",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "Settlement details",
+          "description": "Settlement details",
+          "xActionId": "load_settlement",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "partner_settlement_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "GET /api/fin/settlements",
+      "details": {
+        "operation": {
+          "operationId": "partner_settlements_list",
+          "path": "/api/fin/settlements",
+          "method": "GET",
+          "service": "FIN",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "Settlement batches for store",
+          "description": "Settlement batches for store",
+          "xActionId": "list_settlements",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "partner_settlements_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "POST /api/fin/settlements",
+      "details": {
+        "operation": {
+          "operationId": "fin_settlement_create",
+          "path": "/api/fin/settlements",
+          "method": "POST",
+          "service": "FIN",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "Create settlement batch",
+          "description": "Builds a new settlement batch awaiting finance approval",
+          "xActionId": "create_settlement_batch",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_settlement_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "GET /api/fin/admin/settlements",
+      "details": {
+        "operation": {
+          "operationId": "fin_settlements_list",
+          "path": "/api/fin/admin/settlements",
+          "method": "GET",
+          "service": "FIN",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "List settlement batches",
+          "description": "Provides paginated settlement batches with filters for finance teams",
+          "xActionId": "list_settlements",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_settlements_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "PATCH /api/fin/cod/controls",
+      "details": {
+        "operation": {
+          "operationId": "fin_cod_controls_update",
+          "path": "/api/fin/cod/controls",
+          "method": "PATCH",
+          "service": "FIN",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "Update COD settlement controls",
+          "description": "Updates cash-on-delivery risk controls and thresholds managed by finance",
+          "xActionId": "update_cod_controls",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_cod_controls_update"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "POST /api/fin/exports",
+      "details": {
+        "operation": {
+          "operationId": "fin_export_create",
+          "path": "/api/fin/exports",
+          "method": "POST",
+          "service": "FIN",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "Create finance export job",
+          "description": "Starts an asynchronous finance export and returns its tracking reference",
+          "xActionId": "create_export",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_export_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "GET /api/fin/exports/{id}",
+      "details": {
+        "operation": {
+          "operationId": "fin_export_get",
+          "path": "/api/fin/exports/{id}",
+          "method": "GET",
+          "service": "FIN",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "Fetch finance export details",
+          "description": "Loads the status and download metadata for a finance export job",
+          "xActionId": "get_export",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_export_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "GET /api/fin/ledger/entries",
+      "details": {
+        "operation": {
+          "operationId": "fin_ledger_entries_list",
+          "path": "/api/fin/ledger/entries",
+          "method": "GET",
+          "service": "FIN",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "List general ledger entries",
+          "description": "Provides paginated general ledger entries filtered by cursor parameters",
+          "xActionId": "list_ledger",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_ledger_entries_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "POST /api/fin/ledger/journal",
+      "details": {
+        "operation": {
+          "operationId": "fin_journal_post",
+          "path": "/api/fin/ledger/journal",
+          "method": "POST",
+          "service": "FIN",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "Post manual journal entry",
+          "description": "Records a balanced manual journal entry with audit and step-up controls",
+          "xActionId": "post_journal_entry",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_journal_post"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "GET /api/fin/payouts",
+      "details": {
+        "operation": {
+          "operationId": "fin_payouts_list",
+          "path": "/api/fin/payouts",
+          "method": "GET",
+          "service": "FIN",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "List payout runs",
+          "description": "Returns paginated payout batches with optional cursor controls",
+          "xActionId": "list_payouts",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_payouts_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "POST /api/fin/payouts",
+      "details": {
+        "operation": {
+          "operationId": "fin_payout_create",
+          "path": "/api/fin/payouts",
+          "method": "POST",
+          "service": "FIN",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "Create payout run",
+          "description": "Initiates a new payout batch for suppliers with dual approval controls",
+          "xActionId": "create_payout",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_payout_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "GET /api/fin/payouts/{id}",
+      "details": {
+        "operation": {
+          "operationId": "fin_payout_get",
+          "path": "/api/fin/payouts/{id}",
+          "method": "GET",
+          "service": "FIN",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "Fetch payout run details",
+          "description": "Retrieves status, totals, and audit info for a payout batch",
+          "xActionId": "load_payout",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_payout_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "POST /api/fin/reconcile/run",
+      "details": {
+        "operation": {
+          "operationId": "fin_reconcile_run",
+          "path": "/api/fin/reconcile/run",
+          "method": "POST",
+          "service": "FIN",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "Trigger reconciliation run",
+          "description": "Launches an on-demand reconciliation process across ledgers and payouts",
+          "xActionId": "run_reconcile",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_reconcile_run"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "GET /api/fin/reports/kpis",
+      "details": {
+        "operation": {
+          "operationId": "fin_reports_kpis",
+          "path": "/api/fin/reports/kpis",
+          "method": "GET",
+          "service": "FIN",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "Retrieve finance KPI report",
+          "description": "Returns current finance key performance indicator metrics for dashboards",
+          "xActionId": "load_fin_kpis",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_reports_kpis"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "GET /api/fin/settlements/{id}",
+      "details": {
+        "operation": {
+          "operationId": "fin_settlement_get",
+          "path": "/api/fin/settlements/{id}",
+          "method": "GET",
+          "service": "FIN",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "Fetch settlement batch details",
+          "description": "Retrieves totals, approvals, and status for a settlement batch",
+          "xActionId": "load_settlement",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_settlement_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "POST /api/fin/settlements/{id}/approve",
+      "details": {
+        "operation": {
+          "operationId": "fin_settlement_approve",
+          "path": "/api/fin/settlements/{id}/approve",
+          "method": "POST",
+          "service": "FIN",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "Approve settlement batch",
+          "description": "Finalizes a settlement batch after dual approval and audit checks",
+          "xActionId": "approve_settlement",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_settlement_approve"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "GET /api/finance/reports",
+      "details": {
+        "operation": {
+          "operationId": "fin_reports_list",
+          "path": "/api/finance/reports",
+          "method": "GET",
+          "service": "FIN",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "List user reports",
+          "description": "List financial reports available to the authenticated user.\n\nService Scope: FIN\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:finance-reports\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_reports_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "POST /api/finance/reports",
+      "details": {
+        "operation": {
+          "operationId": "fin_report_create",
+          "path": "/api/finance/reports",
+          "method": "POST",
+          "service": "FIN",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Generate financial report",
+          "description": "Generate a new financial report for the authenticated user.\n\nService Scope: FIN+WLT\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:finance-reports\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_report_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "GET /api/finance/reports/{report_id}",
+      "details": {
+        "operation": {
+          "operationId": "fin_report_status",
+          "path": "/api/finance/reports/{report_id}",
+          "method": "GET",
+          "service": "FIN",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get report status",
+          "description": "Get the status and details of a specific financial report.\n\nService Scope: FIN\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:finance-reports\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_report_status"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "GET /api/finance/settlements/requests",
+      "details": {
+        "operation": {
+          "operationId": "fin_settlement_requests",
+          "path": "/api/finance/settlements/requests",
+          "method": "GET",
+          "service": "FIN",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "List settlement requests",
+          "description": "List settlement requests available to the authenticated user.\n\nService Scope: FIN+WLT\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:finance-settlements\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_settlement_requests"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "POST /api/finance/settlements/{settlement_id}/accept",
+      "details": {
+        "operation": {
+          "operationId": "fin_settlement_accept",
+          "path": "/api/finance/settlements/{settlement_id}/accept",
+          "method": "POST",
+          "service": "FIN",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Accept settlement",
+          "description": "Accept a settlement request.\n\nService Scope: FIN+WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-user:finance-settlements\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_settlement_accept"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "POST /api/finance/settlements/{settlement_id}/cancel",
+      "details": {
+        "operation": {
+          "operationId": "fin_settlement_cancel",
+          "path": "/api/finance/settlements/{settlement_id}/cancel",
+          "method": "POST",
+          "service": "FIN",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Cancel settlement",
+          "description": "Cancel a pending settlement request.\n\nService Scope: FIN+WLT\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:finance-settlements\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_settlement_cancel"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "GET /api/finance/budgets/user",
+      "details": {
+        "operation": {
+          "operationId": "fin_budget_monitor",
+          "path": "/api/finance/budgets/user",
+          "method": "GET",
+          "service": "FIN",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get user budget",
+          "description": "Get current budget status and spending for the authenticated user.\n\nService Scope: FIN+WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:finance-budget\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_budget_monitor"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "PATCH /api/finance/budgets/user",
+      "details": {
+        "operation": {
+          "operationId": "fin_budget_update",
+          "path": "/api/finance/budgets/user",
+          "method": "PATCH",
+          "service": "FIN",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Update user budget",
+          "description": "Update budget settings for the authenticated user.\n\nService Scope: FIN+WLT\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:finance-budget\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_budget_update"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "GET /api/finance/payments",
+      "details": {
+        "operation": {
+          "operationId": "fin_payments_list",
+          "path": "/api/finance/payments",
+          "method": "GET",
+          "service": "FIN",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "List user payments",
+          "description": "List payment transactions for the authenticated user.\n\nService Scope: FIN+WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:finance-payments\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_payments_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "POST /api/finance/payments",
+      "details": {
+        "operation": {
+          "operationId": "fin_payment_request",
+          "path": "/api/finance/payments",
+          "method": "POST",
+          "service": "FIN",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Request payment",
+          "description": "Request a new payment transaction.\n\nService Scope: FIN+WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-user:finance-payments\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_payment_request"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "GET /api/finance/payments/{payment_id}",
+      "details": {
+        "operation": {
+          "operationId": "fin_payment_get",
+          "path": "/api/finance/payments/{payment_id}",
+          "method": "GET",
+          "service": "FIN",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get payment details",
+          "description": "Get detailed information about a specific payment.\n\nService Scope: FIN+WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:finance-payments\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_payment_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "POST /api/finance/payments/{payment_id}/cancel",
+      "details": {
+        "operation": {
+          "operationId": "fin_payment_cancel",
+          "path": "/api/finance/payments/{payment_id}/cancel",
+          "method": "POST",
+          "service": "FIN",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Cancel payment",
+          "description": "Cancel a pending payment request.\n\nService Scope: FIN+WLT\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:finance-payments\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_payment_cancel"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "GET /api/finance/refunds",
+      "details": {
+        "operation": {
+          "operationId": "fin_refund_list",
+          "path": "/api/finance/refunds",
+          "method": "GET",
+          "service": "FIN",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "List user refunds",
+          "description": "List refund requests for the authenticated user.\n\nService Scope: FIN+WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:finance-refunds\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_refund_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "POST /api/finance/refunds",
+      "details": {
+        "operation": {
+          "operationId": "fin_refund_request",
+          "path": "/api/finance/refunds",
+          "method": "POST",
+          "service": "FIN",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Request refund",
+          "description": "Request a refund for a completed transaction.\n\nService Scope: FIN+WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-user:finance-refunds\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_refund_request"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "GET /api/finance/refunds/{refund_id}",
+      "details": {
+        "operation": {
+          "operationId": "fin_refund_detail",
+          "path": "/api/finance/refunds/{refund_id}",
+          "method": "GET",
+          "service": "FIN",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get refund details",
+          "description": "Get detailed information about a specific refund.\n\nService Scope: FIN+WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:finance-refunds\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_refund_detail"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "POST /api/finance/refunds/{refund_id}/cod",
+      "details": {
+        "operation": {
+          "operationId": "fin_refund_cod",
+          "path": "/api/finance/refunds/{refund_id}/cod",
+          "method": "POST",
+          "service": "FIN",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Process COD refund",
+          "description": "Process cash on delivery refund.\n\nService Scope: FIN+WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-user:finance-refunds\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_refund_cod"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "GET /api/finance/statements",
+      "details": {
+        "operation": {
+          "operationId": "fin_statements_list",
+          "path": "/api/finance/statements",
+          "method": "GET",
+          "service": "FIN",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "List user statements",
+          "description": "List financial statements available to the authenticated user.\n\nService Scope: FIN+WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:finance-statements\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_statements_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "GET /api/finance/statements/{statement_id}",
+      "details": {
+        "operation": {
+          "operationId": "fin_statement_detail",
+          "path": "/api/finance/statements/{statement_id}",
+          "method": "GET",
+          "service": "FIN",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get statement details",
+          "description": "Get detailed financial statement.\n\nService Scope: FIN+WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:finance-statements\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_statement_detail"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "GET /api/finance/payment-methods",
+      "details": {
+        "operation": {
+          "operationId": "fin_payment_methods_list",
+          "path": "/api/finance/payment-methods",
+          "method": "GET",
+          "service": "FIN",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "List payment methods",
+          "description": "List available payment methods for the authenticated user.\n\nService Scope: FIN+WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:finance-payment-methods\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_payment_methods_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "POST /api/finance/payment-methods",
+      "details": {
+        "operation": {
+          "operationId": "fin_payment_method_add",
+          "path": "/api/finance/payment-methods",
+          "method": "POST",
+          "service": "FIN",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Add payment method",
+          "description": "Add a new payment method for the authenticated user.\n\nService Scope: FIN+WLT\nFinance Impact: medium\nPrivacy Impact: high\nSurface: app-user:finance-payment-methods\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_payment_method_add"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "GET /api/finance/subscriptions/{subscription_id}",
+      "details": {
+        "operation": {
+          "operationId": "fin_subscription_status",
+          "path": "/api/finance/subscriptions/{subscription_id}",
+          "method": "GET",
+          "service": "FIN",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get subscription status",
+          "description": "Get status of a specific subscription.\n\nService Scope: FIN+WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:finance-subscriptions\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_subscription_status"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "GET /api/finance/payouts",
+      "details": {
+        "operation": {
+          "operationId": "fin_payouts_list",
+          "path": "/api/finance/payouts",
+          "method": "GET",
+          "service": "FIN",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "List user payouts",
+          "description": "List payout transactions for the authenticated user.\n\nService Scope: FIN+WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:finance-payouts\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_payouts_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "POST /api/finance/payouts",
+      "details": {
+        "operation": {
+          "operationId": "fin_payout_create",
+          "path": "/api/finance/payouts",
+          "method": "POST",
+          "service": "FIN",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Request payout",
+          "description": "Request a new payout transaction.\n\nService Scope: FIN+WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-user:finance-payouts\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_payout_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "FIN",
+      "item": "GET /api/finance/payouts/{payout_id}",
+      "details": {
+        "operation": {
+          "operationId": "fin_payout_status",
+          "path": "/api/finance/payouts/{payout_id}",
+          "method": "GET",
+          "service": "FIN",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get payout status",
+          "description": "Get status and details of a specific payout.\n\nService Scope: FIN+WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:finance-payouts\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "FIN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        "operationId": "fin_payout_status"
+      }
+    }
+  ],
+  "duplications": [
+    {
+      "type": "operationId",
+      "items": [
+        "partner_payout_request"
+      ],
+      "locations": [
+        {
+          "service": "DSH",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "FIN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "partner_settlement_get"
+      ],
+      "locations": [
+        {
+          "service": "DSH",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "FIN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "partner_settlements_list"
+      ],
+      "locations": [
+        {
+          "service": "DSH",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "FIN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "fin_cod_controls_update"
+      ],
+      "locations": [
+        {
+          "service": "DSH",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "FIN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "fin_export_create"
+      ],
+      "locations": [
+        {
+          "service": "DSH",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "FIN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "fin_export_get"
+      ],
+      "locations": [
+        {
+          "service": "DSH",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "FIN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "fin_ledger_entries_list"
+      ],
+      "locations": [
+        {
+          "service": "DSH",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "FIN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "fin_journal_post"
+      ],
+      "locations": [
+        {
+          "service": "DSH",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "FIN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "fin_payouts_list"
+      ],
+      "locations": [
+        {
+          "service": "DSH",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "FIN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        {
+          "service": "FIN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "fin_payout_create"
+      ],
+      "locations": [
+        {
+          "service": "DSH",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "FIN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        },
+        {
+          "service": "FIN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "fin_payout_get"
+      ],
+      "locations": [
+        {
+          "service": "DSH",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "FIN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "fin_reconcile_run"
+      ],
+      "locations": [
+        {
+          "service": "DSH",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "FIN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "fin_reports_kpis"
+      ],
+      "locations": [
+        {
+          "service": "DSH",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "FIN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "fin_settlements_list"
+      ],
+      "locations": [
+        {
+          "service": "DSH",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "FIN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "fin_settlement_create"
+      ],
+      "locations": [
+        {
+          "service": "DSH",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "FIN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "fin_settlement_get"
+      ],
+      "locations": [
+        {
+          "service": "DSH",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "FIN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "fin_settlement_approve"
+      ],
+      "locations": [
+        {
+          "service": "DSH",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "FIN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\fin.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    }
+  ],
+  "contradictions": []
+}

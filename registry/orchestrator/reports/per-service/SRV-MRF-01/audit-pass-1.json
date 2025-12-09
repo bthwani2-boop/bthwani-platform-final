@@ -1,0 +1,705 @@
+{
+  "service": "SRV-MRF-01",
+  "pass": 1,
+  "timestamp": "2025-12-09T13:05:41.485Z",
+  "statistics": {
+    "operations": 19,
+    "endpoints": 0,
+    "frontendCalls": 0,
+    "gaps": 19,
+    "duplications": 0,
+    "contradictions": 0
+  },
+  "operations": [
+    {
+      "operationId": "mrf_report_create",
+      "path": "/api/mrf/reports",
+      "method": "POST",
+      "service": "SRV-MRF-01",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Create lost/found report",
+      "description": "Create a new lost or found item report. Triggers matching engine and notifications.\n\nService Scope: MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-user:mrf/report-create, web-app:mrf/report-create\nGuard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0\n",
+      "xActionId": "create_report",
+      "xEntityCode": "SRV-MRF-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\mrf.openapi.yaml"
+    },
+    {
+      "operationId": "mrf_reports_list",
+      "path": "/api/mrf/reports",
+      "method": "GET",
+      "service": "SRV-MRF-01",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "List reports",
+      "description": "List user's lost/found reports with optional filters.\n\nService Scope: MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-user:mrf/reports, web-app:mrf/reports\nGuard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0\n",
+      "xActionId": "list_reports",
+      "xEntityCode": "SRV-MRF-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\mrf.openapi.yaml"
+    },
+    {
+      "operationId": "mrf_report_get",
+      "path": "/api/mrf/reports/{id}",
+      "method": "GET",
+      "service": "SRV-MRF-01",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get report details",
+      "description": "Get detailed information about a specific report.\n\nService Scope: MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-user:mrf/report-details, web-app:mrf/report-details\nGuard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0\n",
+      "xActionId": "get_report",
+      "xEntityCode": "SRV-MRF-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\mrf.openapi.yaml"
+    },
+    {
+      "operationId": "mrf_report_matches_list",
+      "path": "/api/mrf/reports/{id}/matches",
+      "method": "GET",
+      "service": "SRV-MRF-01",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get matches for report",
+      "description": "List all matches found for a specific report.\n\nService Scope: MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-user:mrf/report-matches, web-app:mrf/report-matches\nGuard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0\n",
+      "xActionId": "list_matches",
+      "xEntityCode": "SRV-MRF-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\mrf.openapi.yaml"
+    },
+    {
+      "operationId": "mrf_match_respond",
+      "path": "/api/mrf/matches/{id}/respond",
+      "method": "POST",
+      "service": "SRV-MRF-01",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Respond to match",
+      "description": "Accept or decline a match. Triggers notifications.\n\nService Scope: MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-user:mrf/match-respond, web-app:mrf/match-respond\nGuard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0\n",
+      "xActionId": "respond_match",
+      "xEntityCode": "SRV-MRF-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\mrf.openapi.yaml"
+    },
+    {
+      "operationId": "mrf_claim_create",
+      "path": "/api/mrf/matches/{id}/claims",
+      "method": "POST",
+      "service": "SRV-MRF-01",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Create claim",
+      "description": "Create a claim for item recovery. Requires match to be accepted.\n\nService Scope: MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-user:mrf/claim-create, web-app:mrf/claim-create\nGuard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0\n",
+      "xActionId": "create_claim",
+      "xEntityCode": "SRV-MRF-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\mrf.openapi.yaml"
+    },
+    {
+      "operationId": "mrf_message_create",
+      "path": "/api/mrf/matches/{id}/messages",
+      "method": "POST",
+      "service": "SRV-MRF-01",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Send chat message",
+      "description": "Send an encrypted chat message. Content is encrypted with AES-256-GCM.\n\nService Scope: MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-user:mrf/chat, web-app:mrf/chat\nGuard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0\n",
+      "xActionId": "create_message",
+      "xEntityCode": "SRV-MRF-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\mrf.openapi.yaml"
+    },
+    {
+      "operationId": "mrf_messages_list",
+      "path": "/api/mrf/matches/{id}/messages",
+      "method": "GET",
+      "service": "SRV-MRF-01",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "List chat messages",
+      "description": "List chat messages for a match. Messages are decrypted automatically.\n\nService Scope: MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-user:mrf/chat, web-app:mrf/chat\nGuard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0\n",
+      "xActionId": "list_messages",
+      "xEntityCode": "SRV-MRF-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\mrf.openapi.yaml"
+    },
+    {
+      "operationId": "mrf_admin_reports_list",
+      "path": "/api/mrf/admin/reports",
+      "method": "GET",
+      "service": "SRV-MRF-01",
+      "tags": [
+        "DASH-ADMIN"
+      ],
+      "summary": "Admin list all reports",
+      "description": "List all reports with filters. Step-Up authentication required.\n\nService Scope: MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-admin:mrf/reports\nGuard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+      "xActionId": "admin_list_reports",
+      "xEntityCode": "SRV-MRF-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\mrf.openapi.yaml"
+    },
+    {
+      "operationId": "mrf_admin_report_get",
+      "path": "/api/mrf/admin/reports/{id}",
+      "method": "GET",
+      "service": "SRV-MRF-01",
+      "tags": [
+        "DASH-ADMIN"
+      ],
+      "summary": "Admin get report details",
+      "description": "Get detailed information about a specific report. Step-Up authentication required.\n\nService Scope: MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-admin:mrf/report-details\nGuard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+      "xActionId": "admin_get_report",
+      "xEntityCode": "SRV-MRF-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\mrf.openapi.yaml"
+    },
+    {
+      "operationId": "mrf_admin_report_status_update",
+      "path": "/api/mrf/admin/reports/{id}/status",
+      "method": "POST",
+      "service": "SRV-MRF-01",
+      "tags": [
+        "DASH-ADMIN"
+      ],
+      "summary": "Update report status",
+      "description": "Update report status. Step-Up authentication required.\n\nService Scope: MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-admin:mrf/report-details\nGuard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+      "xActionId": "admin_update_report_status",
+      "xEntityCode": "SRV-MRF-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\mrf.openapi.yaml"
+    },
+    {
+      "operationId": "mrf_admin_claims_list",
+      "path": "/api/mrf/admin/claims",
+      "method": "GET",
+      "service": "SRV-MRF-01",
+      "tags": [
+        "DASH-ADMIN"
+      ],
+      "summary": "Admin list all claims",
+      "description": "List all claims with optional status filter. Step-Up authentication required.\n\nService Scope: MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-admin:mrf/claims\nGuard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+      "xActionId": "admin_list_claims",
+      "xEntityCode": "SRV-MRF-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\mrf.openapi.yaml"
+    },
+    {
+      "operationId": "mrf_admin_claim_get",
+      "path": "/api/mrf/admin/claims/{id}",
+      "method": "GET",
+      "service": "SRV-MRF-01",
+      "tags": [
+        "DASH-ADMIN"
+      ],
+      "summary": "Admin get claim details",
+      "description": "Get detailed information about a specific claim. Step-Up authentication required.\n\nService Scope: MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-admin:mrf/claim-details\nGuard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+      "xActionId": "admin_get_claim",
+      "xEntityCode": "SRV-MRF-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\mrf.openapi.yaml"
+    },
+    {
+      "operationId": "mrf_admin_claim_approve",
+      "path": "/api/mrf/admin/claims/{id}/approve",
+      "method": "POST",
+      "service": "SRV-MRF-01",
+      "tags": [
+        "DASH-ADMIN"
+      ],
+      "summary": "Approve claim",
+      "description": "Approve a claim. Step-Up authentication required.\n\nService Scope: MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-admin:mrf/claim-details\nGuard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+      "xActionId": "admin_approve_claim",
+      "xEntityCode": "SRV-MRF-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\mrf.openapi.yaml"
+    },
+    {
+      "operationId": "mrf_admin_claim_reject",
+      "path": "/api/mrf/admin/claims/{id}/reject",
+      "method": "POST",
+      "service": "SRV-MRF-01",
+      "tags": [
+        "DASH-ADMIN"
+      ],
+      "summary": "Reject claim",
+      "description": "Reject a claim with reason. Step-Up authentication required.\n\nService Scope: MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-admin:mrf/claim-details\nGuard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+      "xActionId": "admin_reject_claim",
+      "xEntityCode": "SRV-MRF-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\mrf.openapi.yaml"
+    },
+    {
+      "operationId": "mrf_support_reports_list",
+      "path": "/api/mrf/support/reports",
+      "method": "GET",
+      "service": "SRV-MRF-01",
+      "tags": [
+        "DASH-SUPPORT"
+      ],
+      "summary": "Support list reports",
+      "description": "List reports for support operations.\n\nService Scope: MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-support:mrf/reports\nGuard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+      "xActionId": "support_list_reports",
+      "xEntityCode": "SRV-MRF-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\mrf.openapi.yaml"
+    },
+    {
+      "operationId": "mrf_support_report_get",
+      "path": "/api/mrf/support/reports/{id}",
+      "method": "GET",
+      "service": "SRV-MRF-01",
+      "tags": [
+        "DASH-SUPPORT"
+      ],
+      "summary": "Support get report details",
+      "description": "Get detailed information about a specific report for support.\n\nService Scope: MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-support:mrf/report-details\nGuard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+      "xActionId": "support_get_report",
+      "xEntityCode": "SRV-MRF-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\mrf.openapi.yaml"
+    },
+    {
+      "operationId": "mrf_support_match_get",
+      "path": "/api/mrf/support/matches/{id}",
+      "method": "GET",
+      "service": "SRV-MRF-01",
+      "tags": [
+        "DASH-SUPPORT"
+      ],
+      "summary": "Support get match details",
+      "description": "Get detailed information about a specific match for support.\n\nService Scope: MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-support:mrf/match-details\nGuard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+      "xActionId": "support_get_match",
+      "xEntityCode": "SRV-MRF-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\mrf.openapi.yaml"
+    },
+    {
+      "operationId": "mrf_support_claim_get",
+      "path": "/api/mrf/support/claims/{id}",
+      "method": "GET",
+      "service": "SRV-MRF-01",
+      "tags": [
+        "DASH-SUPPORT"
+      ],
+      "summary": "Support get claim details",
+      "description": "Get detailed information about a specific claim for support.\n\nService Scope: MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-support:mrf/claim-details\nGuard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+      "xActionId": "support_get_claim",
+      "xEntityCode": "SRV-MRF-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\mrf.openapi.yaml"
+    }
+  ],
+  "endpoints": [],
+  "frontendCalls": [],
+  "gaps": [
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-MRF-01",
+      "item": "POST /api/mrf/reports",
+      "details": {
+        "operation": {
+          "operationId": "mrf_report_create",
+          "path": "/api/mrf/reports",
+          "method": "POST",
+          "service": "SRV-MRF-01",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Create lost/found report",
+          "description": "Create a new lost or found item report. Triggers matching engine and notifications.\n\nService Scope: MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-user:mrf/report-create, web-app:mrf/report-create\nGuard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0\n",
+          "xActionId": "create_report",
+          "xEntityCode": "SRV-MRF-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\mrf.openapi.yaml"
+        },
+        "operationId": "mrf_report_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-MRF-01",
+      "item": "GET /api/mrf/reports",
+      "details": {
+        "operation": {
+          "operationId": "mrf_reports_list",
+          "path": "/api/mrf/reports",
+          "method": "GET",
+          "service": "SRV-MRF-01",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "List reports",
+          "description": "List user's lost/found reports with optional filters.\n\nService Scope: MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-user:mrf/reports, web-app:mrf/reports\nGuard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0\n",
+          "xActionId": "list_reports",
+          "xEntityCode": "SRV-MRF-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\mrf.openapi.yaml"
+        },
+        "operationId": "mrf_reports_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-MRF-01",
+      "item": "GET /api/mrf/reports/{id}",
+      "details": {
+        "operation": {
+          "operationId": "mrf_report_get",
+          "path": "/api/mrf/reports/{id}",
+          "method": "GET",
+          "service": "SRV-MRF-01",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get report details",
+          "description": "Get detailed information about a specific report.\n\nService Scope: MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-user:mrf/report-details, web-app:mrf/report-details\nGuard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0\n",
+          "xActionId": "get_report",
+          "xEntityCode": "SRV-MRF-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\mrf.openapi.yaml"
+        },
+        "operationId": "mrf_report_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-MRF-01",
+      "item": "GET /api/mrf/reports/{id}/matches",
+      "details": {
+        "operation": {
+          "operationId": "mrf_report_matches_list",
+          "path": "/api/mrf/reports/{id}/matches",
+          "method": "GET",
+          "service": "SRV-MRF-01",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get matches for report",
+          "description": "List all matches found for a specific report.\n\nService Scope: MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-user:mrf/report-matches, web-app:mrf/report-matches\nGuard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0\n",
+          "xActionId": "list_matches",
+          "xEntityCode": "SRV-MRF-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\mrf.openapi.yaml"
+        },
+        "operationId": "mrf_report_matches_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-MRF-01",
+      "item": "POST /api/mrf/matches/{id}/respond",
+      "details": {
+        "operation": {
+          "operationId": "mrf_match_respond",
+          "path": "/api/mrf/matches/{id}/respond",
+          "method": "POST",
+          "service": "SRV-MRF-01",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Respond to match",
+          "description": "Accept or decline a match. Triggers notifications.\n\nService Scope: MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-user:mrf/match-respond, web-app:mrf/match-respond\nGuard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0\n",
+          "xActionId": "respond_match",
+          "xEntityCode": "SRV-MRF-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\mrf.openapi.yaml"
+        },
+        "operationId": "mrf_match_respond"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-MRF-01",
+      "item": "POST /api/mrf/matches/{id}/claims",
+      "details": {
+        "operation": {
+          "operationId": "mrf_claim_create",
+          "path": "/api/mrf/matches/{id}/claims",
+          "method": "POST",
+          "service": "SRV-MRF-01",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Create claim",
+          "description": "Create a claim for item recovery. Requires match to be accepted.\n\nService Scope: MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-user:mrf/claim-create, web-app:mrf/claim-create\nGuard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0\n",
+          "xActionId": "create_claim",
+          "xEntityCode": "SRV-MRF-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\mrf.openapi.yaml"
+        },
+        "operationId": "mrf_claim_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-MRF-01",
+      "item": "POST /api/mrf/matches/{id}/messages",
+      "details": {
+        "operation": {
+          "operationId": "mrf_message_create",
+          "path": "/api/mrf/matches/{id}/messages",
+          "method": "POST",
+          "service": "SRV-MRF-01",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Send chat message",
+          "description": "Send an encrypted chat message. Content is encrypted with AES-256-GCM.\n\nService Scope: MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-user:mrf/chat, web-app:mrf/chat\nGuard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0\n",
+          "xActionId": "create_message",
+          "xEntityCode": "SRV-MRF-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\mrf.openapi.yaml"
+        },
+        "operationId": "mrf_message_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-MRF-01",
+      "item": "GET /api/mrf/matches/{id}/messages",
+      "details": {
+        "operation": {
+          "operationId": "mrf_messages_list",
+          "path": "/api/mrf/matches/{id}/messages",
+          "method": "GET",
+          "service": "SRV-MRF-01",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "List chat messages",
+          "description": "List chat messages for a match. Messages are decrypted automatically.\n\nService Scope: MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-user:mrf/chat, web-app:mrf/chat\nGuard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0\n",
+          "xActionId": "list_messages",
+          "xEntityCode": "SRV-MRF-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\mrf.openapi.yaml"
+        },
+        "operationId": "mrf_messages_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-MRF-01",
+      "item": "GET /api/mrf/admin/reports",
+      "details": {
+        "operation": {
+          "operationId": "mrf_admin_reports_list",
+          "path": "/api/mrf/admin/reports",
+          "method": "GET",
+          "service": "SRV-MRF-01",
+          "tags": [
+            "DASH-ADMIN"
+          ],
+          "summary": "Admin list all reports",
+          "description": "List all reports with filters. Step-Up authentication required.\n\nService Scope: MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-admin:mrf/reports\nGuard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+          "xActionId": "admin_list_reports",
+          "xEntityCode": "SRV-MRF-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\mrf.openapi.yaml"
+        },
+        "operationId": "mrf_admin_reports_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-MRF-01",
+      "item": "GET /api/mrf/admin/reports/{id}",
+      "details": {
+        "operation": {
+          "operationId": "mrf_admin_report_get",
+          "path": "/api/mrf/admin/reports/{id}",
+          "method": "GET",
+          "service": "SRV-MRF-01",
+          "tags": [
+            "DASH-ADMIN"
+          ],
+          "summary": "Admin get report details",
+          "description": "Get detailed information about a specific report. Step-Up authentication required.\n\nService Scope: MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-admin:mrf/report-details\nGuard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+          "xActionId": "admin_get_report",
+          "xEntityCode": "SRV-MRF-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\mrf.openapi.yaml"
+        },
+        "operationId": "mrf_admin_report_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-MRF-01",
+      "item": "POST /api/mrf/admin/reports/{id}/status",
+      "details": {
+        "operation": {
+          "operationId": "mrf_admin_report_status_update",
+          "path": "/api/mrf/admin/reports/{id}/status",
+          "method": "POST",
+          "service": "SRV-MRF-01",
+          "tags": [
+            "DASH-ADMIN"
+          ],
+          "summary": "Update report status",
+          "description": "Update report status. Step-Up authentication required.\n\nService Scope: MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-admin:mrf/report-details\nGuard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+          "xActionId": "admin_update_report_status",
+          "xEntityCode": "SRV-MRF-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\mrf.openapi.yaml"
+        },
+        "operationId": "mrf_admin_report_status_update"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-MRF-01",
+      "item": "GET /api/mrf/admin/claims",
+      "details": {
+        "operation": {
+          "operationId": "mrf_admin_claims_list",
+          "path": "/api/mrf/admin/claims",
+          "method": "GET",
+          "service": "SRV-MRF-01",
+          "tags": [
+            "DASH-ADMIN"
+          ],
+          "summary": "Admin list all claims",
+          "description": "List all claims with optional status filter. Step-Up authentication required.\n\nService Scope: MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-admin:mrf/claims\nGuard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+          "xActionId": "admin_list_claims",
+          "xEntityCode": "SRV-MRF-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\mrf.openapi.yaml"
+        },
+        "operationId": "mrf_admin_claims_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-MRF-01",
+      "item": "GET /api/mrf/admin/claims/{id}",
+      "details": {
+        "operation": {
+          "operationId": "mrf_admin_claim_get",
+          "path": "/api/mrf/admin/claims/{id}",
+          "method": "GET",
+          "service": "SRV-MRF-01",
+          "tags": [
+            "DASH-ADMIN"
+          ],
+          "summary": "Admin get claim details",
+          "description": "Get detailed information about a specific claim. Step-Up authentication required.\n\nService Scope: MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-admin:mrf/claim-details\nGuard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+          "xActionId": "admin_get_claim",
+          "xEntityCode": "SRV-MRF-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\mrf.openapi.yaml"
+        },
+        "operationId": "mrf_admin_claim_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-MRF-01",
+      "item": "POST /api/mrf/admin/claims/{id}/approve",
+      "details": {
+        "operation": {
+          "operationId": "mrf_admin_claim_approve",
+          "path": "/api/mrf/admin/claims/{id}/approve",
+          "method": "POST",
+          "service": "SRV-MRF-01",
+          "tags": [
+            "DASH-ADMIN"
+          ],
+          "summary": "Approve claim",
+          "description": "Approve a claim. Step-Up authentication required.\n\nService Scope: MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-admin:mrf/claim-details\nGuard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+          "xActionId": "admin_approve_claim",
+          "xEntityCode": "SRV-MRF-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\mrf.openapi.yaml"
+        },
+        "operationId": "mrf_admin_claim_approve"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-MRF-01",
+      "item": "POST /api/mrf/admin/claims/{id}/reject",
+      "details": {
+        "operation": {
+          "operationId": "mrf_admin_claim_reject",
+          "path": "/api/mrf/admin/claims/{id}/reject",
+          "method": "POST",
+          "service": "SRV-MRF-01",
+          "tags": [
+            "DASH-ADMIN"
+          ],
+          "summary": "Reject claim",
+          "description": "Reject a claim with reason. Step-Up authentication required.\n\nService Scope: MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-admin:mrf/claim-details\nGuard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+          "xActionId": "admin_reject_claim",
+          "xEntityCode": "SRV-MRF-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\mrf.openapi.yaml"
+        },
+        "operationId": "mrf_admin_claim_reject"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-MRF-01",
+      "item": "GET /api/mrf/support/reports",
+      "details": {
+        "operation": {
+          "operationId": "mrf_support_reports_list",
+          "path": "/api/mrf/support/reports",
+          "method": "GET",
+          "service": "SRV-MRF-01",
+          "tags": [
+            "DASH-SUPPORT"
+          ],
+          "summary": "Support list reports",
+          "description": "List reports for support operations.\n\nService Scope: MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-support:mrf/reports\nGuard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+          "xActionId": "support_list_reports",
+          "xEntityCode": "SRV-MRF-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\mrf.openapi.yaml"
+        },
+        "operationId": "mrf_support_reports_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-MRF-01",
+      "item": "GET /api/mrf/support/reports/{id}",
+      "details": {
+        "operation": {
+          "operationId": "mrf_support_report_get",
+          "path": "/api/mrf/support/reports/{id}",
+          "method": "GET",
+          "service": "SRV-MRF-01",
+          "tags": [
+            "DASH-SUPPORT"
+          ],
+          "summary": "Support get report details",
+          "description": "Get detailed information about a specific report for support.\n\nService Scope: MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-support:mrf/report-details\nGuard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+          "xActionId": "support_get_report",
+          "xEntityCode": "SRV-MRF-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\mrf.openapi.yaml"
+        },
+        "operationId": "mrf_support_report_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-MRF-01",
+      "item": "GET /api/mrf/support/matches/{id}",
+      "details": {
+        "operation": {
+          "operationId": "mrf_support_match_get",
+          "path": "/api/mrf/support/matches/{id}",
+          "method": "GET",
+          "service": "SRV-MRF-01",
+          "tags": [
+            "DASH-SUPPORT"
+          ],
+          "summary": "Support get match details",
+          "description": "Get detailed information about a specific match for support.\n\nService Scope: MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-support:mrf/match-details\nGuard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+          "xActionId": "support_get_match",
+          "xEntityCode": "SRV-MRF-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\mrf.openapi.yaml"
+        },
+        "operationId": "mrf_support_match_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-MRF-01",
+      "item": "GET /api/mrf/support/claims/{id}",
+      "details": {
+        "operation": {
+          "operationId": "mrf_support_claim_get",
+          "path": "/api/mrf/support/claims/{id}",
+          "method": "GET",
+          "service": "SRV-MRF-01",
+          "tags": [
+            "DASH-SUPPORT"
+          ],
+          "summary": "Support get claim details",
+          "description": "Get detailed information about a specific claim for support.\n\nService Scope: MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-support:mrf/claim-details\nGuard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+          "xActionId": "support_get_claim",
+          "xEntityCode": "SRV-MRF-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\mrf.openapi.yaml"
+        },
+        "operationId": "mrf_support_claim_get"
+      }
+    }
+  ],
+  "duplications": [],
+  "contradictions": []
+}

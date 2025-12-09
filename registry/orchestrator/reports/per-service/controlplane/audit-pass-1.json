@@ -1,0 +1,543 @@
+{
+  "service": "CONTROLPLANE",
+  "pass": 1,
+  "timestamp": "2025-12-09T13:05:41.420Z",
+  "statistics": {
+    "operations": 15,
+    "endpoints": 0,
+    "frontendCalls": 0,
+    "gaps": 15,
+    "duplications": 0,
+    "contradictions": 0
+  },
+  "operations": [
+    {
+      "operationId": "controlplane_create_runtime_var",
+      "path": "/api/control-plane/runtime-vars",
+      "method": "POST",
+      "service": "CONTROLPLANE",
+      "tags": [
+        "DASH-SSOT"
+      ],
+      "summary": "Create runtime variable",
+      "description": "Create a new runtime variable",
+      "xActionId": "create_runtime_var",
+      "xEntityCode": "CONTROLPLANE",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\controlplane.openapi.yaml"
+    },
+    {
+      "operationId": "controlplane_list_runtime_vars",
+      "path": "/api/control-plane/runtime-vars",
+      "method": "GET",
+      "service": "CONTROLPLANE",
+      "tags": [
+        "DASH-SSOT"
+      ],
+      "summary": "List runtime variables",
+      "description": "List runtime variables with filters",
+      "xEntityCode": "CONTROLPLANE",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\controlplane.openapi.yaml"
+    },
+    {
+      "operationId": "controlplane_get_runtime_var",
+      "path": "/api/control-plane/runtime-vars/{id}",
+      "method": "GET",
+      "service": "CONTROLPLANE",
+      "tags": [
+        "DASH-SSOT"
+      ],
+      "summary": "Get runtime variable by ID",
+      "description": "Get runtime variable details by ID",
+      "xEntityCode": "CONTROLPLANE",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\controlplane.openapi.yaml"
+    },
+    {
+      "operationId": "controlplane_update_runtime_var",
+      "path": "/api/control-plane/runtime-vars/{id}",
+      "method": "PUT",
+      "service": "CONTROLPLANE",
+      "tags": [
+        "DASH-SSOT"
+      ],
+      "summary": "Update runtime variable",
+      "description": "Update runtime variable (requires step-up auth for sensitive variables)",
+      "xActionId": "update_runtime_var",
+      "xEntityCode": "CONTROLPLANE",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\controlplane.openapi.yaml"
+    },
+    {
+      "operationId": "controlplane_get_runtime_var_by_key",
+      "path": "/api/control-plane/runtime-vars/key/{key}",
+      "method": "GET",
+      "service": "CONTROLPLANE",
+      "tags": [
+        "DASH-SSOT"
+      ],
+      "summary": "Get runtime variable by key",
+      "description": "Get runtime variable by key",
+      "xEntityCode": "CONTROLPLANE",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\controlplane.openapi.yaml"
+    },
+    {
+      "operationId": "controlplane_resolve_runtime_var",
+      "path": "/api/control-plane/runtime-vars/{key}/resolve",
+      "method": "GET",
+      "service": "CONTROLPLANE",
+      "tags": [
+        "DASH-SSOT"
+      ],
+      "summary": "Resolve runtime variable",
+      "description": "Resolve runtime variable value with scoping (global → region → city → zone)",
+      "xEntityCode": "CONTROLPLANE",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\controlplane.openapi.yaml"
+    },
+    {
+      "operationId": "controlplane_get_runtime_var_history",
+      "path": "/api/control-plane/runtime-vars/{key}/history",
+      "method": "GET",
+      "service": "CONTROLPLANE",
+      "tags": [
+        "DASH-SSOT"
+      ],
+      "summary": "Get runtime variable history",
+      "description": "Get audit history for a runtime variable",
+      "xEntityCode": "CONTROLPLANE",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\controlplane.openapi.yaml"
+    },
+    {
+      "operationId": "controlplane_deprecate_runtime_var",
+      "path": "/api/control-plane/runtime-vars/{id}/deprecate",
+      "method": "DELETE",
+      "service": "CONTROLPLANE",
+      "tags": [
+        "DASH-SSOT"
+      ],
+      "summary": "Deprecate runtime variable",
+      "description": "Deprecate a runtime variable (requires reason)",
+      "xActionId": "deprecate_runtime_var",
+      "xEntityCode": "CONTROLPLANE",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\controlplane.openapi.yaml"
+    },
+    {
+      "operationId": "controlplane_create_feature_flag",
+      "path": "/api/control-plane/feature-flags",
+      "method": "POST",
+      "service": "CONTROLPLANE",
+      "tags": [
+        "DASH-SSOT"
+      ],
+      "summary": "Create feature flag",
+      "description": "Create a new feature flag",
+      "xActionId": "create_feature_flag",
+      "xEntityCode": "CONTROLPLANE",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\controlplane.openapi.yaml"
+    },
+    {
+      "operationId": "controlplane_list_feature_flags",
+      "path": "/api/control-plane/feature-flags",
+      "method": "GET",
+      "service": "CONTROLPLANE",
+      "tags": [
+        "DASH-SSOT"
+      ],
+      "summary": "List feature flags",
+      "description": "List feature flags with filters",
+      "xEntityCode": "CONTROLPLANE",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\controlplane.openapi.yaml"
+    },
+    {
+      "operationId": "controlplane_get_feature_flag",
+      "path": "/api/control-plane/feature-flags/{id}",
+      "method": "GET",
+      "service": "CONTROLPLANE",
+      "tags": [
+        "DASH-SSOT"
+      ],
+      "summary": "Get feature flag by ID",
+      "description": "Get feature flag details by ID",
+      "xEntityCode": "CONTROLPLANE",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\controlplane.openapi.yaml"
+    },
+    {
+      "operationId": "controlplane_toggle_feature_flag",
+      "path": "/api/control-plane/feature-flags/{id}/toggle",
+      "method": "PUT",
+      "service": "CONTROLPLANE",
+      "tags": [
+        "DASH-SSOT"
+      ],
+      "summary": "Toggle feature flag",
+      "description": "Enable or disable a feature flag",
+      "xActionId": "toggle_feature_flag",
+      "xEntityCode": "CONTROLPLANE",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\controlplane.openapi.yaml"
+    },
+    {
+      "operationId": "controlplane_rollout_feature_flag",
+      "path": "/api/control-plane/feature-flags/{id}/rollout",
+      "method": "POST",
+      "service": "CONTROLPLANE",
+      "tags": [
+        "DASH-SSOT"
+      ],
+      "summary": "Rollout feature flag",
+      "description": "Gradual rollout of a feature flag",
+      "xActionId": "rollout_feature_flag",
+      "xEntityCode": "CONTROLPLANE",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\controlplane.openapi.yaml"
+    },
+    {
+      "operationId": "controlplane_health_check",
+      "path": "/health",
+      "method": "GET",
+      "service": "CONTROLPLANE",
+      "tags": [
+        "SYSTEM"
+      ],
+      "summary": "Health check (liveness)",
+      "description": "Service health probe",
+      "xEntityCode": "CONTROLPLANE",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\controlplane.openapi.yaml"
+    },
+    {
+      "operationId": "controlplane_health_ready",
+      "path": "/health/ready",
+      "method": "GET",
+      "service": "CONTROLPLANE",
+      "tags": [
+        "SYSTEM"
+      ],
+      "summary": "Readiness check",
+      "description": "Service readiness probe",
+      "xEntityCode": "CONTROLPLANE",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\controlplane.openapi.yaml"
+    }
+  ],
+  "endpoints": [],
+  "frontendCalls": [],
+  "gaps": [
+    {
+      "type": "missing_in_backend",
+      "service": "CONTROLPLANE",
+      "item": "POST /api/control-plane/runtime-vars",
+      "details": {
+        "operation": {
+          "operationId": "controlplane_create_runtime_var",
+          "path": "/api/control-plane/runtime-vars",
+          "method": "POST",
+          "service": "CONTROLPLANE",
+          "tags": [
+            "DASH-SSOT"
+          ],
+          "summary": "Create runtime variable",
+          "description": "Create a new runtime variable",
+          "xActionId": "create_runtime_var",
+          "xEntityCode": "CONTROLPLANE",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\controlplane.openapi.yaml"
+        },
+        "operationId": "controlplane_create_runtime_var"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "CONTROLPLANE",
+      "item": "GET /api/control-plane/runtime-vars",
+      "details": {
+        "operation": {
+          "operationId": "controlplane_list_runtime_vars",
+          "path": "/api/control-plane/runtime-vars",
+          "method": "GET",
+          "service": "CONTROLPLANE",
+          "tags": [
+            "DASH-SSOT"
+          ],
+          "summary": "List runtime variables",
+          "description": "List runtime variables with filters",
+          "xEntityCode": "CONTROLPLANE",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\controlplane.openapi.yaml"
+        },
+        "operationId": "controlplane_list_runtime_vars"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "CONTROLPLANE",
+      "item": "GET /api/control-plane/runtime-vars/{id}",
+      "details": {
+        "operation": {
+          "operationId": "controlplane_get_runtime_var",
+          "path": "/api/control-plane/runtime-vars/{id}",
+          "method": "GET",
+          "service": "CONTROLPLANE",
+          "tags": [
+            "DASH-SSOT"
+          ],
+          "summary": "Get runtime variable by ID",
+          "description": "Get runtime variable details by ID",
+          "xEntityCode": "CONTROLPLANE",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\controlplane.openapi.yaml"
+        },
+        "operationId": "controlplane_get_runtime_var"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "CONTROLPLANE",
+      "item": "PUT /api/control-plane/runtime-vars/{id}",
+      "details": {
+        "operation": {
+          "operationId": "controlplane_update_runtime_var",
+          "path": "/api/control-plane/runtime-vars/{id}",
+          "method": "PUT",
+          "service": "CONTROLPLANE",
+          "tags": [
+            "DASH-SSOT"
+          ],
+          "summary": "Update runtime variable",
+          "description": "Update runtime variable (requires step-up auth for sensitive variables)",
+          "xActionId": "update_runtime_var",
+          "xEntityCode": "CONTROLPLANE",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\controlplane.openapi.yaml"
+        },
+        "operationId": "controlplane_update_runtime_var"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "CONTROLPLANE",
+      "item": "GET /api/control-plane/runtime-vars/key/{key}",
+      "details": {
+        "operation": {
+          "operationId": "controlplane_get_runtime_var_by_key",
+          "path": "/api/control-plane/runtime-vars/key/{key}",
+          "method": "GET",
+          "service": "CONTROLPLANE",
+          "tags": [
+            "DASH-SSOT"
+          ],
+          "summary": "Get runtime variable by key",
+          "description": "Get runtime variable by key",
+          "xEntityCode": "CONTROLPLANE",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\controlplane.openapi.yaml"
+        },
+        "operationId": "controlplane_get_runtime_var_by_key"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "CONTROLPLANE",
+      "item": "GET /api/control-plane/runtime-vars/{key}/resolve",
+      "details": {
+        "operation": {
+          "operationId": "controlplane_resolve_runtime_var",
+          "path": "/api/control-plane/runtime-vars/{key}/resolve",
+          "method": "GET",
+          "service": "CONTROLPLANE",
+          "tags": [
+            "DASH-SSOT"
+          ],
+          "summary": "Resolve runtime variable",
+          "description": "Resolve runtime variable value with scoping (global → region → city → zone)",
+          "xEntityCode": "CONTROLPLANE",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\controlplane.openapi.yaml"
+        },
+        "operationId": "controlplane_resolve_runtime_var"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "CONTROLPLANE",
+      "item": "GET /api/control-plane/runtime-vars/{key}/history",
+      "details": {
+        "operation": {
+          "operationId": "controlplane_get_runtime_var_history",
+          "path": "/api/control-plane/runtime-vars/{key}/history",
+          "method": "GET",
+          "service": "CONTROLPLANE",
+          "tags": [
+            "DASH-SSOT"
+          ],
+          "summary": "Get runtime variable history",
+          "description": "Get audit history for a runtime variable",
+          "xEntityCode": "CONTROLPLANE",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\controlplane.openapi.yaml"
+        },
+        "operationId": "controlplane_get_runtime_var_history"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "CONTROLPLANE",
+      "item": "DELETE /api/control-plane/runtime-vars/{id}/deprecate",
+      "details": {
+        "operation": {
+          "operationId": "controlplane_deprecate_runtime_var",
+          "path": "/api/control-plane/runtime-vars/{id}/deprecate",
+          "method": "DELETE",
+          "service": "CONTROLPLANE",
+          "tags": [
+            "DASH-SSOT"
+          ],
+          "summary": "Deprecate runtime variable",
+          "description": "Deprecate a runtime variable (requires reason)",
+          "xActionId": "deprecate_runtime_var",
+          "xEntityCode": "CONTROLPLANE",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\controlplane.openapi.yaml"
+        },
+        "operationId": "controlplane_deprecate_runtime_var"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "CONTROLPLANE",
+      "item": "POST /api/control-plane/feature-flags",
+      "details": {
+        "operation": {
+          "operationId": "controlplane_create_feature_flag",
+          "path": "/api/control-plane/feature-flags",
+          "method": "POST",
+          "service": "CONTROLPLANE",
+          "tags": [
+            "DASH-SSOT"
+          ],
+          "summary": "Create feature flag",
+          "description": "Create a new feature flag",
+          "xActionId": "create_feature_flag",
+          "xEntityCode": "CONTROLPLANE",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\controlplane.openapi.yaml"
+        },
+        "operationId": "controlplane_create_feature_flag"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "CONTROLPLANE",
+      "item": "GET /api/control-plane/feature-flags",
+      "details": {
+        "operation": {
+          "operationId": "controlplane_list_feature_flags",
+          "path": "/api/control-plane/feature-flags",
+          "method": "GET",
+          "service": "CONTROLPLANE",
+          "tags": [
+            "DASH-SSOT"
+          ],
+          "summary": "List feature flags",
+          "description": "List feature flags with filters",
+          "xEntityCode": "CONTROLPLANE",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\controlplane.openapi.yaml"
+        },
+        "operationId": "controlplane_list_feature_flags"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "CONTROLPLANE",
+      "item": "GET /api/control-plane/feature-flags/{id}",
+      "details": {
+        "operation": {
+          "operationId": "controlplane_get_feature_flag",
+          "path": "/api/control-plane/feature-flags/{id}",
+          "method": "GET",
+          "service": "CONTROLPLANE",
+          "tags": [
+            "DASH-SSOT"
+          ],
+          "summary": "Get feature flag by ID",
+          "description": "Get feature flag details by ID",
+          "xEntityCode": "CONTROLPLANE",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\controlplane.openapi.yaml"
+        },
+        "operationId": "controlplane_get_feature_flag"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "CONTROLPLANE",
+      "item": "PUT /api/control-plane/feature-flags/{id}/toggle",
+      "details": {
+        "operation": {
+          "operationId": "controlplane_toggle_feature_flag",
+          "path": "/api/control-plane/feature-flags/{id}/toggle",
+          "method": "PUT",
+          "service": "CONTROLPLANE",
+          "tags": [
+            "DASH-SSOT"
+          ],
+          "summary": "Toggle feature flag",
+          "description": "Enable or disable a feature flag",
+          "xActionId": "toggle_feature_flag",
+          "xEntityCode": "CONTROLPLANE",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\controlplane.openapi.yaml"
+        },
+        "operationId": "controlplane_toggle_feature_flag"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "CONTROLPLANE",
+      "item": "POST /api/control-plane/feature-flags/{id}/rollout",
+      "details": {
+        "operation": {
+          "operationId": "controlplane_rollout_feature_flag",
+          "path": "/api/control-plane/feature-flags/{id}/rollout",
+          "method": "POST",
+          "service": "CONTROLPLANE",
+          "tags": [
+            "DASH-SSOT"
+          ],
+          "summary": "Rollout feature flag",
+          "description": "Gradual rollout of a feature flag",
+          "xActionId": "rollout_feature_flag",
+          "xEntityCode": "CONTROLPLANE",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\controlplane.openapi.yaml"
+        },
+        "operationId": "controlplane_rollout_feature_flag"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "CONTROLPLANE",
+      "item": "GET /health",
+      "details": {
+        "operation": {
+          "operationId": "controlplane_health_check",
+          "path": "/health",
+          "method": "GET",
+          "service": "CONTROLPLANE",
+          "tags": [
+            "SYSTEM"
+          ],
+          "summary": "Health check (liveness)",
+          "description": "Service health probe",
+          "xEntityCode": "CONTROLPLANE",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\controlplane.openapi.yaml"
+        },
+        "operationId": "controlplane_health_check"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "CONTROLPLANE",
+      "item": "GET /health/ready",
+      "details": {
+        "operation": {
+          "operationId": "controlplane_health_ready",
+          "path": "/health/ready",
+          "method": "GET",
+          "service": "CONTROLPLANE",
+          "tags": [
+            "SYSTEM"
+          ],
+          "summary": "Readiness check",
+          "description": "Service readiness probe",
+          "xEntityCode": "CONTROLPLANE",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\controlplane.openapi.yaml"
+        },
+        "operationId": "controlplane_health_ready"
+      }
+    }
+  ],
+  "duplications": [],
+  "contradictions": []
+}

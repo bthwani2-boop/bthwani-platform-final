@@ -1,0 +1,4000 @@
+{
+  "service": "SRV-DSH-01",
+  "pass": 1,
+  "timestamp": "2025-12-09T13:05:41.404Z",
+  "statistics": {
+    "operations": 103,
+    "endpoints": 0,
+    "frontendCalls": 0,
+    "gaps": 113,
+    "duplications": 0,
+    "contradictions": 0
+  },
+  "operations": [
+    {
+      "operationId": "partner_orders_accept",
+      "path": "/partner/orders/{order_id}/accept",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "DSH Orders"
+      ],
+      "summary": "Accept order",
+      "description": "Accept order for fulfillment (partner or pickup modes)",
+      "xActionId": "accept_order",
+      "xEntityCode": "SRV-DSH-01",
+      "xSurface": [
+        "APP-PARTNER"
+      ],
+      "xScreen": [
+        "screen.order_detail"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_orders_reject",
+      "path": "/partner/orders/{order_id}/reject",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "DSH Orders"
+      ],
+      "summary": "Reject order",
+      "description": "Reject order with reason",
+      "xActionId": "reject_order",
+      "xEntityCode": "SRV-DSH-01",
+      "xSurface": [
+        "APP-PARTNER"
+      ],
+      "xScreen": [
+        "screen.order_detail"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_orders_ready",
+      "path": "/partner/orders/{order_id}/ready",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "DSH Orders"
+      ],
+      "summary": "Mark order as ready",
+      "description": "Mark order as ready for pickup/delivery",
+      "xActionId": "mark_order_ready",
+      "xEntityCode": "SRV-DSH-01",
+      "xSurface": [
+        "APP-PARTNER"
+      ],
+      "xScreen": [
+        "screen.order_detail"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_orders_handoff",
+      "path": "/partner/orders/{order_id}/handoff",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "DSH Orders"
+      ],
+      "summary": "Handoff order to platform",
+      "description": "Handoff order to platform captain for delivery",
+      "xActionId": "handoff_order",
+      "xEntityCode": "SRV-DSH-01",
+      "xSurface": [
+        "APP-PARTNER"
+      ],
+      "xScreen": [
+        "screen.order_detail"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_chat_messages_create",
+      "path": "/partner/orders/{order_id}/chat/messages",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "DSH Orders"
+      ],
+      "summary": "Send chat message",
+      "description": "Send a chat message (phone numbers and links masked)",
+      "xActionId": "send_chat_message",
+      "xEntityCode": "SRV-DSH-01",
+      "xSurface": [
+        "APP-PARTNER"
+      ],
+      "xScreen": [
+        "screen.order_chat"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_store_toggle",
+      "path": "/partner/store/toggle",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "Store"
+      ],
+      "summary": "Toggle store open/close",
+      "description": "Toggle store open/close status",
+      "xActionId": "toggle_store_status",
+      "xEntityCode": "SRV-DSH-01",
+      "xSurface": [
+        "APP-PARTNER"
+      ],
+      "xScreen": [
+        "screen.partner_dashboard"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_portal_orders_accept",
+      "path": "/partner/portal/orders/{order_id}/accept",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "DSH Orders"
+      ],
+      "summary": "Accept order",
+      "description": "Accept order for fulfillment",
+      "xActionId": "accept_order",
+      "xEntityCode": "SRV-DSH-01",
+      "xSurface": [
+        "WEB-PARTNER"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_portal_orders_reject",
+      "path": "/partner/portal/orders/{order_id}/reject",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "DSH Orders"
+      ],
+      "summary": "Reject order",
+      "description": "Reject order with reason",
+      "xActionId": "reject_order",
+      "xEntityCode": "SRV-DSH-01",
+      "xSurface": [
+        "WEB-PARTNER"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_portal_orders_ready",
+      "path": "/partner/portal/orders/{order_id}/ready",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "DSH Orders"
+      ],
+      "summary": "Mark order as ready",
+      "description": "Mark order as ready for pickup/delivery",
+      "xActionId": "mark_order_ready",
+      "xEntityCode": "SRV-DSH-01",
+      "xSurface": [
+        "WEB-PARTNER"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_portal_orders_handoff",
+      "path": "/partner/portal/orders/{order_id}/handoff",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "DSH Orders"
+      ],
+      "summary": "Handoff order to platform",
+      "description": "Handoff order to platform captain for delivery",
+      "xActionId": "handoff_order",
+      "xEntityCode": "SRV-DSH-01",
+      "xSurface": [
+        "WEB-PARTNER"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_portal_store_toggle_post",
+      "path": "/partner/portal/store/toggle",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "Store"
+      ],
+      "summary": "Toggle store open/close",
+      "description": "Toggle store open/close status",
+      "xActionId": "toggle_store_status",
+      "xEntityCode": "SRV-DSH-01",
+      "xSurface": [
+        "WEB-PARTNER"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "dls_cancel_reasons_list",
+      "path": "/api/dls/cancel-reasons",
+      "method": "GET",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "List allowed cancel reasons.",
+      "xActionId": "dls_cancel_reasons_list",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_captain_status_toggle",
+      "path": "/api/dls/captain/status",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-CAPTAIN"
+      ],
+      "summary": "Toggle captain status (on-duty/off-duty).",
+      "xActionId": "toggle_status",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_captain_cod_balance",
+      "path": "/api/dls/captain/cod-balance",
+      "method": "GET",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-CAPTAIN"
+      ],
+      "summary": "Get captain COD (Cash on Delivery) balance.",
+      "xActionId": "get_cod_balance",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_inbound_messages_webhook",
+      "path": "/api/dls/inbound/messages",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "SYSTEM",
+        "APP-USER"
+      ],
+      "summary": "Inbound provider messages webhook.",
+      "xActionId": "inbound_msg_webhook",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_orders_list",
+      "path": "/api/dls/orders",
+      "method": "GET",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "List user orders with pagination.",
+      "xActionId": "dls_orders_list",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_orders_create",
+      "path": "/api/dls/orders",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Create order according to channel and payment.",
+      "xActionId": "dls_orders_create",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_orders_get",
+      "path": "/api/dls/orders/{order_id}",
+      "method": "GET",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get order details including state history.",
+      "xActionId": "dls_orders_get",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_orders_update",
+      "path": "/api/dls/orders/{order_id}",
+      "method": "PATCH",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Confirm Dark-Store slot or update order minor fields.",
+      "xActionId": "dls_orders_update",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_orders_cancel",
+      "path": "/api/dls/orders/{order_id}/cancel",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Cancel order within free window if allowed.",
+      "xActionId": "dls_orders_cancel",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_chat_list",
+      "path": "/api/dls/orders/{order_id}/chat/messages",
+      "method": "GET",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "List chat messages with cursor pagination..",
+      "description": "? PLANNED: Customer-facing chat messages feature scheduled for future implementation.",
+      "xActionId": "dls_chat_list",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_chat_send",
+      "path": "/api/dls/orders/{order_id}/chat/messages",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Send chat message with masking and field encryption..",
+      "description": "? PLANNED: Customer-facing chat send feature scheduled for future implementation.",
+      "xActionId": "dls_chat_send",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_chat_read_ack",
+      "path": "/api/dls/orders/{order_id}/chat/read-ack",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Acknowledge chat messages as read..",
+      "description": "? PLANNED: Customer-facing chat read acknowledgment feature scheduled for future implementation.",
+      "xActionId": "dls_chat_read_ack",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_orders_eta_get",
+      "path": "/api/dls/orders/{order_id}/eta",
+      "method": "GET",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get ETA independent of tracking UI..",
+      "xActionId": "dls_orders_eta_get",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_feedback_create",
+      "path": "/api/dls/orders/{order_id}/feedback",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Submit feedback for order/store/captain..",
+      "description": "? PLANNED: Order feedback feature scheduled for future implementation.",
+      "xActionId": "dls_feedback_create",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_order_notes_list",
+      "path": "/api/dls/orders/{order_id}/notes",
+      "method": "GET",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "List order notes with pagination..",
+      "description": "? PLANNED: Customer-facing order notes list feature scheduled for future implementation.",
+      "xActionId": "dls_order_notes_list",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_order_notes_create",
+      "path": "/api/dls/orders/{order_id}/notes",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Add short encrypted note to order timeline..",
+      "description": "? PLANNED: Customer-facing order notes create feature scheduled for future implementation.",
+      "xActionId": "dls_order_notes_create",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_pickup_close",
+      "path": "/api/dls/orders/{order_id}/pickup/close",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Close pickup using 6-digit code..",
+      "description": "? PLANNED: Pickup close feature scheduled for future implementation.",
+      "xActionId": "dls_pickup_close",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_pod_verify",
+      "path": "/api/dls/orders/{order_id}/pod/verify",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Verify proof of delivery for platform channel..",
+      "description": "? PLANNED: Proof of delivery verification feature scheduled for future implementation.",
+      "xActionId": "dls_pod_verify",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_receipt_get",
+      "path": "/api/dls/orders/{order_id}/receipt",
+      "method": "GET",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get final receipt for the order..",
+      "description": "? PLANNED: Order receipt feature scheduled for future implementation.",
+      "xActionId": "dls_receipt_get",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_orders_reorder",
+      "path": "/api/dls/orders/{order_id}/reorder",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Reorder quickly from a previous order..",
+      "xActionId": "dls_orders_reorder",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_orders_timeline_get",
+      "path": "/api/dls/orders/{order_id}/timeline",
+      "method": "GET",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get order timeline with timestamps and notes..",
+      "xActionId": "dls_orders_timeline_get",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_tracking_get",
+      "path": "/api/dls/orders/{order_id}/tracking",
+      "method": "GET",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get delivery tracking info..",
+      "description": "? PLANNED: Order tracking feature scheduled for future implementation.",
+      "xActionId": "dls_tracking_get",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_store_get",
+      "path": "/api/dls/partner/store",
+      "method": "GET",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Get current partner store profile.",
+      "xActionId": "get_store_profile",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_store_update",
+      "path": "/api/dls/partner/store",
+      "method": "PATCH",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Update current partner store profile.",
+      "xActionId": "update_store_profile",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_store_toggle_open",
+      "path": "/api/dls/partner/store/toggle-open",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Toggle store open/closed status.",
+      "xActionId": "toggle_store_open",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_menu_items_list",
+      "path": "/api/dls/partner/menu/items",
+      "method": "GET",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "List menu items for current partner store.",
+      "xActionId": "list_menu_items",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_menu_items_create",
+      "path": "/api/dls/partner/menu/items",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Create new menu item.",
+      "xActionId": "create_menu_item",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_menu_items_update",
+      "path": "/api/dls/partner/menu/items",
+      "method": "PATCH",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Update menu item.",
+      "xActionId": "update_menu_item",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_menu_items_toggle_availability",
+      "path": "/api/dls/partner/menu/items/{itemId}/toggle-availability",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Toggle menu item availability.",
+      "xActionId": "toggle_item_availability",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_finance_summary",
+      "path": "/api/dls/partner/finance/summary",
+      "method": "GET",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Get partner finance summary.",
+      "xActionId": "get_finance_summary",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_inbound_status_webhook",
+      "path": "/api/dls/partner/inbound/status",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "SYSTEM"
+      ],
+      "summary": "Inbound status webhook from external partner middleware..",
+      "xActionId": "inbound_status_webhook",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_orders_list",
+      "path": "/api/dls/partner/orders",
+      "method": "GET",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "List partner orders with cursor/limit and filters..",
+      "xActionId": "list_orders",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_orders_get",
+      "path": "/api/dls/partner/orders/{order_id}",
+      "method": "GET",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Get order details including items and timeline pointer..",
+      "xActionId": "load_order",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_orders_accept",
+      "path": "/api/dls/partner/orders/{order_id}/accept",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Accept order for fulfillment (partner or pickup modes)..",
+      "xActionId": "accept_order",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_orders_preparing",
+      "path": "/api/dls/partner/orders/{order_id}/preparing",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Mark order as preparing.",
+      "xActionId": "mark_preparing",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_chat_list",
+      "path": "/api/dls/partner/orders/{order_id}/chat/messages",
+      "method": "GET",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "List chat messages with pagination..",
+      "xActionId": "list_messages",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_chat_send",
+      "path": "/api/dls/partner/orders/{order_id}/chat/messages",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Send chat message with masking and AES-GCM field encryption..",
+      "xActionId": "send_message",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_chat_read_ack",
+      "path": "/api/dls/partner/orders/{order_id}/chat/read-ack",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Acknowledge chat read status..",
+      "xActionId": "ack_read",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_orders_handoff",
+      "path": "/api/dls/partner/orders/{order_id}/handoff",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Confirm handoff to platform captain with PoD token scan if applicable..",
+      "xActionId": "handoff_to_captain",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_order_notes_list",
+      "path": "/api/dls/partner/orders/{order_id}/notes",
+      "method": "GET",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "List order notes with pagination..",
+      "xActionId": "list_notes",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_order_notes_create",
+      "path": "/api/dls/partner/orders/{order_id}/notes",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Create encrypted short note visible to staff and user as policy allows.",
+      "xActionId": "create_note",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_pickup_close",
+      "path": "/api/dls/partner/orders/{order_id}/pickup/close",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Close pickup by verifying 6-digit code from customer..",
+      "xActionId": "submit_pickup_code",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_orders_ready",
+      "path": "/api/dls/partner/orders/{order_id}/ready",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Mark order as ready for pickup/hand-off..",
+      "xActionId": "mark_ready",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_receipt_issue",
+      "path": "/api/dls/partner/orders/{order_id}/receipt/issue",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Issue final receipt payload after fulfillment review..",
+      "description": "? PLANNED: Feature scheduled for future implementation.",
+      "xActionId": "issue_receipt",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_orders_reject",
+      "path": "/api/dls/partner/orders/{order_id}/reject",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Reject order with a standard reason catalog..",
+      "xActionId": "reject_order",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_orders_timeline_get",
+      "path": "/api/dls/partner/orders/{order_id}/timeline",
+      "method": "GET",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "View order timeline for auditing..",
+      "xActionId": "view_timeline",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_field_store_prospect_create",
+      "path": "/api/dls/field/stores/prospects",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "summary": "Create store prospect for field agent.",
+      "xActionId": "create_store_prospect",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_field_store_visit_log",
+      "path": "/api/dls/field/stores/{storeId}/visits",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "summary": "Log field visit to store.",
+      "xActionId": "log_store_visit",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_field_store_geo_pin",
+      "path": "/api/dls/field/stores/{storeId}/geo",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "summary": "Pin/update store geo location.",
+      "xActionId": "pin_store_geo",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_field_store_activation_request",
+      "path": "/api/dls/field/stores/{storeId}/activation-request",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "summary": "Request store activation.",
+      "xActionId": "request_store_activation",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_intake_start",
+      "path": "/api/dls/partners/intake",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "summary": "Start partner intake case and create a provisional partner record..",
+      "description": "? PLANNED: Partner intake feature scheduled for future implementation.",
+      "xActionId": "start_intake",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_admin_order_force_reassign",
+      "path": "/api/dls/admin/orders/{orderId}/force-reassign",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "DASH-ADMIN"
+      ],
+      "summary": "Force reassign order to different captain.",
+      "xActionId": "force_reassign_order",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_admin_pricing_profiles_list",
+      "path": "/api/dls/admin/pricing/profiles",
+      "method": "GET",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "DASH-ADMIN"
+      ],
+      "summary": "List pricing profiles.",
+      "xActionId": "list_pricing_profiles",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_admin_pricing_profiles_update",
+      "path": "/api/dls/admin/pricing/profiles/{profileId}",
+      "method": "PATCH",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "DASH-ADMIN"
+      ],
+      "summary": "Update pricing profile.",
+      "xActionId": "update_pricing_profile",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_fin_settlements_batches_list",
+      "path": "/api/dls/fin/settlements/batches",
+      "method": "GET",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "List settlement batches.",
+      "xActionId": "list_settlement_batches",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_fin_settlements_batches_run",
+      "path": "/api/dls/fin/settlements/batches/run",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "Run settlement batch.",
+      "xActionId": "run_settlement_batch",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_crm_cases_get",
+      "path": "/api/dls/crm/cases/{caseId}",
+      "method": "GET",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "DASH-CRM"
+      ],
+      "summary": "Get CRM case details.",
+      "xActionId": "get_crm_case",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_fin_adjustments_create",
+      "path": "/api/dls/fin/adjustments",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "Issue financial adjustment.",
+      "xActionId": "issue_adjustment",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_fleet_captains_map",
+      "path": "/api/dls/fleet/captains/map",
+      "method": "GET",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "DASH-FLEET"
+      ],
+      "summary": "Get fleet captains map view.",
+      "xActionId": "get_captains_map",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_bi_kpis_get",
+      "path": "/api/dls/bi/kpis",
+      "method": "GET",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "DASH-BI"
+      ],
+      "summary": "Get DSH KPIs.",
+      "xActionId": "get_dsh_kpis",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_inventory_adjust",
+      "path": "/api/dls/partners/me/inventory/adjust",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Adjust stock/count for specific SKUs (optional profile)..",
+      "description": "? PLANNED: Partner inventory adjustment feature scheduled for future implementation.",
+      "xActionId": "adjust_inventory",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_policies_me_get",
+      "path": "/api/dls/partners/me/policies",
+      "method": "GET",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Get active delivery modes/platform-partner-pickup policy toggles..",
+      "description": "? PLANNED: Partner policies management feature scheduled for future implementation.",
+      "xActionId": "load_partner_policies",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_policies_update",
+      "path": "/api/dls/partners/me/policies",
+      "method": "PATCH",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Update partner policy toggles subject to admin approval gates..",
+      "description": "? PLANNED: Partner policies update feature scheduled for future implementation.",
+      "xActionId": "update_partner_policies",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_slots_list",
+      "path": "/api/dls/partners/me/slots",
+      "method": "GET",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "List partner-defined pickup/delivery time slots for dark-store mode.",
+      "description": "? PLANNED: Partner slots management feature scheduled for future implementation.",
+      "xActionId": "list_slots",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_slots_upsert",
+      "path": "/api/dls/partners/me/slots",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Create or update a time slot definition..",
+      "description": "? PLANNED: Partner slots upsert feature scheduled for future implementation.",
+      "xActionId": "upsert_slot",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_slots_delete",
+      "path": "/api/dls/partners/me/slots/{slot_id}",
+      "method": "DELETE",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Delete an existing time slot definition..",
+      "description": "? PLANNED: Partner slot deletion feature scheduled for future implementation.",
+      "xActionId": "delete_slot",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_zones_me_get",
+      "path": "/api/dls/partners/me/zones",
+      "method": "GET",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Get coverage zones of the store..",
+      "description": "? PLANNED: Partner zones management feature scheduled for future implementation.",
+      "xActionId": "load_partner_zones",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_zones_update",
+      "path": "/api/dls/partners/me/zones",
+      "method": "PATCH",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Update coverage zones subject to review/approval if flagged..",
+      "description": "? PLANNED: Partner zones update feature scheduled for future implementation.",
+      "xActionId": "update_partner_zones",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_pending_list",
+      "path": "/api/dls/partners/pending",
+      "method": "GET",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "summary": "List pending partner intakes with pagination..",
+      "description": "? PLANNED: Pending partners list feature scheduled for future implementation.",
+      "xActionId": "list_pending",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_get",
+      "path": "/api/dls/partners/{partner_id}",
+      "method": "GET",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "summary": "Get partner details..",
+      "description": "? PLANNED: Partner details feature scheduled for future implementation.",
+      "xActionId": "get_partner",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_approve",
+      "path": "/api/dls/partners/{partner_id}/approve",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "summary": "Approve partner; requires step-up; writes immutable audit..",
+      "description": "? PLANNED: Partner approval feature scheduled for future implementation.",
+      "xActionId": "approve",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_bank_set",
+      "path": "/api/dls/partners/{partner_id}/bank",
+      "method": "PUT",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "summary": "Set payout bank details with step-up verification..",
+      "description": "? PLANNED: Partner bank details feature scheduled for future implementation.",
+      "xActionId": "set_bank",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_doc_upload",
+      "path": "/api/dls/partners/{partner_id}/documents",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "summary": "Upload KYC/permit documents with AV scan and immutable audit trail..",
+      "description": "? PLANNED: Partner document upload feature scheduled for future implementation.",
+      "xActionId": "upload_doc",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_identity_submit",
+      "path": "/api/dls/partners/{partner_id}/identity",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "summary": "Submit legal name, CRN, tax id, owner info. Sensitive fields masked on export.",
+      "description": "? PLANNED: Partner identity submission feature scheduled for future implementation.",
+      "xActionId": "submit_identity",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_notifications_dispatch",
+      "path": "/api/dls/partners/{partner_id}/notifications",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "SYSTEM",
+        "APP-USER"
+      ],
+      "summary": "Dispatch SMS/WhatsApp notification to partner..",
+      "description": "? PLANNED: Partner notifications dispatch feature scheduled for future implementation.",
+      "xActionId": "dispatch_partner_notify",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_policies_get",
+      "path": "/api/dls/partners/{partner_id}/policies",
+      "method": "GET",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get partner policies for platform/partner/pickup modes..",
+      "description": "? PLANNED: Partner policies retrieval feature scheduled for future implementation.",
+      "xActionId": "dls_partner_policies_get",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_reject",
+      "path": "/api/dls/partners/{partner_id}/reject",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "summary": "Reject with reason; ticket remains for follow up..",
+      "description": "? PLANNED: Partner rejection feature scheduled for future implementation.",
+      "xActionId": "reject",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_store_create",
+      "path": "/api/dls/partners/{partner_id}/stores",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "summary": "Create a store under the partner..",
+      "xActionId": "create_store",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_submit_review",
+      "path": "/api/dls/partners/{partner_id}/submit-review",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "summary": "Submit partner onboarding package for Ops review..",
+      "description": "? PLANNED: Partner review submission feature scheduled for future implementation.",
+      "xActionId": "submit_for_review",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_manager_invite",
+      "path": "/api/dls/partners/{partner_id}/users/invite",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "summary": "Invite partner manager to Partner App..",
+      "description": "? PLANNED: Partner manager invitation feature scheduled for future implementation.",
+      "xActionId": "invite_manager",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_partner_zones_get",
+      "path": "/api/dls/partners/{partner_id}/zones",
+      "method": "GET",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get partner coverage zones..",
+      "description": "? PLANNED: Partner zones retrieval feature scheduled for future implementation.",
+      "xActionId": "dls_partner_zones_get",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_quotes_create",
+      "path": "/api/dls/quotes",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Create preliminary quote or slot for Dark-Store..",
+      "xActionId": "dls_quotes_create",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_slots_list",
+      "path": "/api/dls/slots",
+      "method": "GET",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "List general Dark-Store delivery/pickup slots..",
+      "xActionId": "dls_slots_list",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_store_get",
+      "path": "/api/dls/stores/{store_id}",
+      "method": "GET",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "summary": "Get store details..",
+      "xActionId": "get_store",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_store_update",
+      "path": "/api/dls/stores/{store_id}",
+      "method": "PATCH",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "summary": "Update store profile, hours, contacts..",
+      "xActionId": "update_store",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_store_commission_set",
+      "path": "/api/dls/stores/{store_id}/commission",
+      "method": "PUT",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "summary": "Set sales commission policy; write to audit logs..",
+      "xActionId": "set_commission",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_store_modes_set",
+      "path": "/api/dls/stores/{store_id}/delivery-modes",
+      "method": "PUT",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "summary": "Enable platform/partner/pickup modes as agreed with the partner..",
+      "xActionId": "set_modes",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "dls_store_zones_set",
+      "path": "/api/dls/stores/{store_id}/zones",
+      "method": "PUT",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "summary": "Define delivery coverage zones for the store..",
+      "xActionId": "set_zones",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "pay_confirm",
+      "path": "/pay/confirm",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Confirm payment after provider callback..",
+      "xActionId": "pay_confirm",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "wallet_capture_adjust",
+      "path": "/wallet/captures/adjust",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "SYSTEM"
+      ],
+      "summary": "Adjust capture amount for substitutions/returns (server-side)",
+      "xActionId": "dsh_capture_adjust",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "wallet_intents_create",
+      "path": "/wallet/intents",
+      "method": "POST",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Create payment intent for goods amount..",
+      "xActionId": "wallet_intents_create",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "wallet_intents_get",
+      "path": "/wallet/intents/{id}",
+      "method": "GET",
+      "service": "SRV-DSH-01",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Poll payment intent status..",
+      "xActionId": "wallet_intents_get",
+      "xEntityCode": "SRV-DSH-01",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    }
+  ],
+  "endpoints": [],
+  "frontendCalls": [],
+  "gaps": [
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /partner/orders/{order_id}/accept",
+      "details": {
+        "operation": {
+          "operationId": "partner_orders_accept",
+          "path": "/partner/orders/{order_id}/accept",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "DSH Orders"
+          ],
+          "summary": "Accept order",
+          "description": "Accept order for fulfillment (partner or pickup modes)",
+          "xActionId": "accept_order",
+          "xEntityCode": "SRV-DSH-01",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.order_detail"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_orders_accept"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /partner/orders/{order_id}/reject",
+      "details": {
+        "operation": {
+          "operationId": "partner_orders_reject",
+          "path": "/partner/orders/{order_id}/reject",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "DSH Orders"
+          ],
+          "summary": "Reject order",
+          "description": "Reject order with reason",
+          "xActionId": "reject_order",
+          "xEntityCode": "SRV-DSH-01",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.order_detail"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_orders_reject"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /partner/orders/{order_id}/ready",
+      "details": {
+        "operation": {
+          "operationId": "partner_orders_ready",
+          "path": "/partner/orders/{order_id}/ready",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "DSH Orders"
+          ],
+          "summary": "Mark order as ready",
+          "description": "Mark order as ready for pickup/delivery",
+          "xActionId": "mark_order_ready",
+          "xEntityCode": "SRV-DSH-01",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.order_detail"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_orders_ready"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /partner/orders/{order_id}/handoff",
+      "details": {
+        "operation": {
+          "operationId": "partner_orders_handoff",
+          "path": "/partner/orders/{order_id}/handoff",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "DSH Orders"
+          ],
+          "summary": "Handoff order to platform",
+          "description": "Handoff order to platform captain for delivery",
+          "xActionId": "handoff_order",
+          "xEntityCode": "SRV-DSH-01",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.order_detail"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_orders_handoff"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /partner/orders/{order_id}/chat/messages",
+      "details": {
+        "operation": {
+          "operationId": "partner_chat_messages_create",
+          "path": "/partner/orders/{order_id}/chat/messages",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "DSH Orders"
+          ],
+          "summary": "Send chat message",
+          "description": "Send a chat message (phone numbers and links masked)",
+          "xActionId": "send_chat_message",
+          "xEntityCode": "SRV-DSH-01",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.order_chat"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_chat_messages_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /partner/store/toggle",
+      "details": {
+        "operation": {
+          "operationId": "partner_store_toggle",
+          "path": "/partner/store/toggle",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "Store"
+          ],
+          "summary": "Toggle store open/close",
+          "description": "Toggle store open/close status",
+          "xActionId": "toggle_store_status",
+          "xEntityCode": "SRV-DSH-01",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.partner_dashboard"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_store_toggle"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /partner/portal/orders/{order_id}/accept",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_orders_accept",
+          "path": "/partner/portal/orders/{order_id}/accept",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "DSH Orders"
+          ],
+          "summary": "Accept order",
+          "description": "Accept order for fulfillment",
+          "xActionId": "accept_order",
+          "xEntityCode": "SRV-DSH-01",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_portal_orders_accept"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /partner/portal/orders/{order_id}/reject",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_orders_reject",
+          "path": "/partner/portal/orders/{order_id}/reject",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "DSH Orders"
+          ],
+          "summary": "Reject order",
+          "description": "Reject order with reason",
+          "xActionId": "reject_order",
+          "xEntityCode": "SRV-DSH-01",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_portal_orders_reject"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /partner/portal/orders/{order_id}/ready",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_orders_ready",
+          "path": "/partner/portal/orders/{order_id}/ready",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "DSH Orders"
+          ],
+          "summary": "Mark order as ready",
+          "description": "Mark order as ready for pickup/delivery",
+          "xActionId": "mark_order_ready",
+          "xEntityCode": "SRV-DSH-01",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_portal_orders_ready"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /partner/portal/orders/{order_id}/handoff",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_orders_handoff",
+          "path": "/partner/portal/orders/{order_id}/handoff",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "DSH Orders"
+          ],
+          "summary": "Handoff order to platform",
+          "description": "Handoff order to platform captain for delivery",
+          "xActionId": "handoff_order",
+          "xEntityCode": "SRV-DSH-01",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_portal_orders_handoff"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /partner/portal/store/toggle",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_store_toggle_post",
+          "path": "/partner/portal/store/toggle",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "Store"
+          ],
+          "summary": "Toggle store open/close",
+          "description": "Toggle store open/close status",
+          "xActionId": "toggle_store_status",
+          "xEntityCode": "SRV-DSH-01",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_portal_store_toggle_post"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "GET /api/dls/cancel-reasons",
+      "details": {
+        "operation": {
+          "operationId": "dls_cancel_reasons_list",
+          "path": "/api/dls/cancel-reasons",
+          "method": "GET",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "List allowed cancel reasons.",
+          "xActionId": "dls_cancel_reasons_list",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_cancel_reasons_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /api/dls/captain/status",
+      "details": {
+        "operation": {
+          "operationId": "dls_captain_status_toggle",
+          "path": "/api/dls/captain/status",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-CAPTAIN"
+          ],
+          "summary": "Toggle captain status (on-duty/off-duty).",
+          "xActionId": "toggle_status",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_captain_status_toggle"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "GET /api/dls/captain/cod-balance",
+      "details": {
+        "operation": {
+          "operationId": "dls_captain_cod_balance",
+          "path": "/api/dls/captain/cod-balance",
+          "method": "GET",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-CAPTAIN"
+          ],
+          "summary": "Get captain COD (Cash on Delivery) balance.",
+          "xActionId": "get_cod_balance",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_captain_cod_balance"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /api/dls/inbound/messages",
+      "details": {
+        "operation": {
+          "operationId": "dls_inbound_messages_webhook",
+          "path": "/api/dls/inbound/messages",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "SYSTEM",
+            "APP-USER"
+          ],
+          "summary": "Inbound provider messages webhook.",
+          "xActionId": "inbound_msg_webhook",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_inbound_messages_webhook"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "GET /api/dls/orders",
+      "details": {
+        "operation": {
+          "operationId": "dls_orders_list",
+          "path": "/api/dls/orders",
+          "method": "GET",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "List user orders with pagination.",
+          "xActionId": "dls_orders_list",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_orders_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /api/dls/orders",
+      "details": {
+        "operation": {
+          "operationId": "dls_orders_create",
+          "path": "/api/dls/orders",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Create order according to channel and payment.",
+          "xActionId": "dls_orders_create",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_orders_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "GET /api/dls/orders/{order_id}",
+      "details": {
+        "operation": {
+          "operationId": "dls_orders_get",
+          "path": "/api/dls/orders/{order_id}",
+          "method": "GET",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get order details including state history.",
+          "xActionId": "dls_orders_get",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_orders_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "PATCH /api/dls/orders/{order_id}",
+      "details": {
+        "operation": {
+          "operationId": "dls_orders_update",
+          "path": "/api/dls/orders/{order_id}",
+          "method": "PATCH",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Confirm Dark-Store slot or update order minor fields.",
+          "xActionId": "dls_orders_update",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_orders_update"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /api/dls/orders/{order_id}/cancel",
+      "details": {
+        "operation": {
+          "operationId": "dls_orders_cancel",
+          "path": "/api/dls/orders/{order_id}/cancel",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Cancel order within free window if allowed.",
+          "xActionId": "dls_orders_cancel",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_orders_cancel"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "GET /api/dls/orders/{order_id}/chat/messages",
+      "details": {
+        "operation": {
+          "operationId": "dls_chat_list",
+          "path": "/api/dls/orders/{order_id}/chat/messages",
+          "method": "GET",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "List chat messages with cursor pagination..",
+          "description": "? PLANNED: Customer-facing chat messages feature scheduled for future implementation.",
+          "xActionId": "dls_chat_list",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_chat_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /api/dls/orders/{order_id}/chat/messages",
+      "details": {
+        "operation": {
+          "operationId": "dls_chat_send",
+          "path": "/api/dls/orders/{order_id}/chat/messages",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Send chat message with masking and field encryption..",
+          "description": "? PLANNED: Customer-facing chat send feature scheduled for future implementation.",
+          "xActionId": "dls_chat_send",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_chat_send"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /api/dls/orders/{order_id}/chat/read-ack",
+      "details": {
+        "operation": {
+          "operationId": "dls_chat_read_ack",
+          "path": "/api/dls/orders/{order_id}/chat/read-ack",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Acknowledge chat messages as read..",
+          "description": "? PLANNED: Customer-facing chat read acknowledgment feature scheduled for future implementation.",
+          "xActionId": "dls_chat_read_ack",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_chat_read_ack"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "GET /api/dls/orders/{order_id}/eta",
+      "details": {
+        "operation": {
+          "operationId": "dls_orders_eta_get",
+          "path": "/api/dls/orders/{order_id}/eta",
+          "method": "GET",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get ETA independent of tracking UI..",
+          "xActionId": "dls_orders_eta_get",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_orders_eta_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /api/dls/orders/{order_id}/feedback",
+      "details": {
+        "operation": {
+          "operationId": "dls_feedback_create",
+          "path": "/api/dls/orders/{order_id}/feedback",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Submit feedback for order/store/captain..",
+          "description": "? PLANNED: Order feedback feature scheduled for future implementation.",
+          "xActionId": "dls_feedback_create",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_feedback_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "GET /api/dls/orders/{order_id}/notes",
+      "details": {
+        "operation": {
+          "operationId": "dls_order_notes_list",
+          "path": "/api/dls/orders/{order_id}/notes",
+          "method": "GET",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "List order notes with pagination..",
+          "description": "? PLANNED: Customer-facing order notes list feature scheduled for future implementation.",
+          "xActionId": "dls_order_notes_list",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_order_notes_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /api/dls/orders/{order_id}/notes",
+      "details": {
+        "operation": {
+          "operationId": "dls_order_notes_create",
+          "path": "/api/dls/orders/{order_id}/notes",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Add short encrypted note to order timeline..",
+          "description": "? PLANNED: Customer-facing order notes create feature scheduled for future implementation.",
+          "xActionId": "dls_order_notes_create",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_order_notes_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /api/dls/orders/{order_id}/pickup/close",
+      "details": {
+        "operation": {
+          "operationId": "dls_pickup_close",
+          "path": "/api/dls/orders/{order_id}/pickup/close",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Close pickup using 6-digit code..",
+          "description": "? PLANNED: Pickup close feature scheduled for future implementation.",
+          "xActionId": "dls_pickup_close",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_pickup_close"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /api/dls/orders/{order_id}/pod/verify",
+      "details": {
+        "operation": {
+          "operationId": "dls_pod_verify",
+          "path": "/api/dls/orders/{order_id}/pod/verify",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Verify proof of delivery for platform channel..",
+          "description": "? PLANNED: Proof of delivery verification feature scheduled for future implementation.",
+          "xActionId": "dls_pod_verify",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_pod_verify"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "GET /api/dls/orders/{order_id}/receipt",
+      "details": {
+        "operation": {
+          "operationId": "dls_receipt_get",
+          "path": "/api/dls/orders/{order_id}/receipt",
+          "method": "GET",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get final receipt for the order..",
+          "description": "? PLANNED: Order receipt feature scheduled for future implementation.",
+          "xActionId": "dls_receipt_get",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_receipt_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /api/dls/orders/{order_id}/reorder",
+      "details": {
+        "operation": {
+          "operationId": "dls_orders_reorder",
+          "path": "/api/dls/orders/{order_id}/reorder",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Reorder quickly from a previous order..",
+          "xActionId": "dls_orders_reorder",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_orders_reorder"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "GET /api/dls/orders/{order_id}/timeline",
+      "details": {
+        "operation": {
+          "operationId": "dls_orders_timeline_get",
+          "path": "/api/dls/orders/{order_id}/timeline",
+          "method": "GET",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get order timeline with timestamps and notes..",
+          "xActionId": "dls_orders_timeline_get",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_orders_timeline_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "GET /api/dls/orders/{order_id}/tracking",
+      "details": {
+        "operation": {
+          "operationId": "dls_tracking_get",
+          "path": "/api/dls/orders/{order_id}/tracking",
+          "method": "GET",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get delivery tracking info..",
+          "description": "? PLANNED: Order tracking feature scheduled for future implementation.",
+          "xActionId": "dls_tracking_get",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_tracking_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "GET /api/dls/partner/store",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_store_get",
+          "path": "/api/dls/partner/store",
+          "method": "GET",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "Get current partner store profile.",
+          "xActionId": "get_store_profile",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_store_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "PATCH /api/dls/partner/store",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_store_update",
+          "path": "/api/dls/partner/store",
+          "method": "PATCH",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "Update current partner store profile.",
+          "xActionId": "update_store_profile",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_store_update"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /api/dls/partner/store/toggle-open",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_store_toggle_open",
+          "path": "/api/dls/partner/store/toggle-open",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "Toggle store open/closed status.",
+          "xActionId": "toggle_store_open",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_store_toggle_open"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "GET /api/dls/partner/menu/items",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_menu_items_list",
+          "path": "/api/dls/partner/menu/items",
+          "method": "GET",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "List menu items for current partner store.",
+          "xActionId": "list_menu_items",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_menu_items_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /api/dls/partner/menu/items",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_menu_items_create",
+          "path": "/api/dls/partner/menu/items",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "Create new menu item.",
+          "xActionId": "create_menu_item",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_menu_items_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "PATCH /api/dls/partner/menu/items",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_menu_items_update",
+          "path": "/api/dls/partner/menu/items",
+          "method": "PATCH",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "Update menu item.",
+          "xActionId": "update_menu_item",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_menu_items_update"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /api/dls/partner/menu/items/{itemId}/toggle-availability",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_menu_items_toggle_availability",
+          "path": "/api/dls/partner/menu/items/{itemId}/toggle-availability",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "Toggle menu item availability.",
+          "xActionId": "toggle_item_availability",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_menu_items_toggle_availability"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "GET /api/dls/partner/finance/summary",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_finance_summary",
+          "path": "/api/dls/partner/finance/summary",
+          "method": "GET",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "Get partner finance summary.",
+          "xActionId": "get_finance_summary",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_finance_summary"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /api/dls/partner/inbound/status",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_inbound_status_webhook",
+          "path": "/api/dls/partner/inbound/status",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "SYSTEM"
+          ],
+          "summary": "Inbound status webhook from external partner middleware..",
+          "xActionId": "inbound_status_webhook",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_inbound_status_webhook"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "GET /api/dls/partner/orders",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_orders_list",
+          "path": "/api/dls/partner/orders",
+          "method": "GET",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "List partner orders with cursor/limit and filters..",
+          "xActionId": "list_orders",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_orders_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "GET /api/dls/partner/orders/{order_id}",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_orders_get",
+          "path": "/api/dls/partner/orders/{order_id}",
+          "method": "GET",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "Get order details including items and timeline pointer..",
+          "xActionId": "load_order",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_orders_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /api/dls/partner/orders/{order_id}/accept",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_orders_accept",
+          "path": "/api/dls/partner/orders/{order_id}/accept",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "Accept order for fulfillment (partner or pickup modes)..",
+          "xActionId": "accept_order",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_orders_accept"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /api/dls/partner/orders/{order_id}/preparing",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_orders_preparing",
+          "path": "/api/dls/partner/orders/{order_id}/preparing",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "Mark order as preparing.",
+          "xActionId": "mark_preparing",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_orders_preparing"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "GET /api/dls/partner/orders/{order_id}/chat/messages",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_chat_list",
+          "path": "/api/dls/partner/orders/{order_id}/chat/messages",
+          "method": "GET",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "List chat messages with pagination..",
+          "xActionId": "list_messages",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_chat_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /api/dls/partner/orders/{order_id}/chat/messages",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_chat_send",
+          "path": "/api/dls/partner/orders/{order_id}/chat/messages",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "Send chat message with masking and AES-GCM field encryption..",
+          "xActionId": "send_message",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_chat_send"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /api/dls/partner/orders/{order_id}/chat/read-ack",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_chat_read_ack",
+          "path": "/api/dls/partner/orders/{order_id}/chat/read-ack",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "Acknowledge chat read status..",
+          "xActionId": "ack_read",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_chat_read_ack"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /api/dls/partner/orders/{order_id}/handoff",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_orders_handoff",
+          "path": "/api/dls/partner/orders/{order_id}/handoff",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "Confirm handoff to platform captain with PoD token scan if applicable..",
+          "xActionId": "handoff_to_captain",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_orders_handoff"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "GET /api/dls/partner/orders/{order_id}/notes",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_order_notes_list",
+          "path": "/api/dls/partner/orders/{order_id}/notes",
+          "method": "GET",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "List order notes with pagination..",
+          "xActionId": "list_notes",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_order_notes_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /api/dls/partner/orders/{order_id}/notes",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_order_notes_create",
+          "path": "/api/dls/partner/orders/{order_id}/notes",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "Create encrypted short note visible to staff and user as policy allows.",
+          "xActionId": "create_note",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_order_notes_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /api/dls/partner/orders/{order_id}/pickup/close",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_pickup_close",
+          "path": "/api/dls/partner/orders/{order_id}/pickup/close",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "Close pickup by verifying 6-digit code from customer..",
+          "xActionId": "submit_pickup_code",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_pickup_close"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /api/dls/partner/orders/{order_id}/ready",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_orders_ready",
+          "path": "/api/dls/partner/orders/{order_id}/ready",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "Mark order as ready for pickup/hand-off..",
+          "xActionId": "mark_ready",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_orders_ready"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /api/dls/partner/orders/{order_id}/receipt/issue",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_receipt_issue",
+          "path": "/api/dls/partner/orders/{order_id}/receipt/issue",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "Issue final receipt payload after fulfillment review..",
+          "description": "? PLANNED: Feature scheduled for future implementation.",
+          "xActionId": "issue_receipt",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_receipt_issue"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /api/dls/partner/orders/{order_id}/reject",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_orders_reject",
+          "path": "/api/dls/partner/orders/{order_id}/reject",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "Reject order with a standard reason catalog..",
+          "xActionId": "reject_order",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_orders_reject"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "GET /api/dls/partner/orders/{order_id}/timeline",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_orders_timeline_get",
+          "path": "/api/dls/partner/orders/{order_id}/timeline",
+          "method": "GET",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "View order timeline for auditing..",
+          "xActionId": "view_timeline",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_orders_timeline_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /api/dls/field/stores/prospects",
+      "details": {
+        "operation": {
+          "operationId": "dls_field_store_prospect_create",
+          "path": "/api/dls/field/stores/prospects",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-FIELD"
+          ],
+          "summary": "Create store prospect for field agent.",
+          "xActionId": "create_store_prospect",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_field_store_prospect_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /api/dls/field/stores/{storeId}/visits",
+      "details": {
+        "operation": {
+          "operationId": "dls_field_store_visit_log",
+          "path": "/api/dls/field/stores/{storeId}/visits",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-FIELD"
+          ],
+          "summary": "Log field visit to store.",
+          "xActionId": "log_store_visit",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_field_store_visit_log"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /api/dls/field/stores/{storeId}/geo",
+      "details": {
+        "operation": {
+          "operationId": "dls_field_store_geo_pin",
+          "path": "/api/dls/field/stores/{storeId}/geo",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-FIELD"
+          ],
+          "summary": "Pin/update store geo location.",
+          "xActionId": "pin_store_geo",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_field_store_geo_pin"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /api/dls/field/stores/{storeId}/activation-request",
+      "details": {
+        "operation": {
+          "operationId": "dls_field_store_activation_request",
+          "path": "/api/dls/field/stores/{storeId}/activation-request",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-FIELD"
+          ],
+          "summary": "Request store activation.",
+          "xActionId": "request_store_activation",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_field_store_activation_request"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /api/dls/partners/intake",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_intake_start",
+          "path": "/api/dls/partners/intake",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-FIELD"
+          ],
+          "summary": "Start partner intake case and create a provisional partner record..",
+          "description": "? PLANNED: Partner intake feature scheduled for future implementation.",
+          "xActionId": "start_intake",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_intake_start"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /api/dls/admin/orders/{orderId}/force-reassign",
+      "details": {
+        "operation": {
+          "operationId": "dls_admin_order_force_reassign",
+          "path": "/api/dls/admin/orders/{orderId}/force-reassign",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "DASH-ADMIN"
+          ],
+          "summary": "Force reassign order to different captain.",
+          "xActionId": "force_reassign_order",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_admin_order_force_reassign"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "GET /api/dls/admin/pricing/profiles",
+      "details": {
+        "operation": {
+          "operationId": "dls_admin_pricing_profiles_list",
+          "path": "/api/dls/admin/pricing/profiles",
+          "method": "GET",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "DASH-ADMIN"
+          ],
+          "summary": "List pricing profiles.",
+          "xActionId": "list_pricing_profiles",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_admin_pricing_profiles_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "PATCH /api/dls/admin/pricing/profiles/{profileId}",
+      "details": {
+        "operation": {
+          "operationId": "dls_admin_pricing_profiles_update",
+          "path": "/api/dls/admin/pricing/profiles/{profileId}",
+          "method": "PATCH",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "DASH-ADMIN"
+          ],
+          "summary": "Update pricing profile.",
+          "xActionId": "update_pricing_profile",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_admin_pricing_profiles_update"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "GET /api/dls/fin/settlements/batches",
+      "details": {
+        "operation": {
+          "operationId": "dls_fin_settlements_batches_list",
+          "path": "/api/dls/fin/settlements/batches",
+          "method": "GET",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "List settlement batches.",
+          "xActionId": "list_settlement_batches",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_fin_settlements_batches_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /api/dls/fin/settlements/batches/run",
+      "details": {
+        "operation": {
+          "operationId": "dls_fin_settlements_batches_run",
+          "path": "/api/dls/fin/settlements/batches/run",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "Run settlement batch.",
+          "xActionId": "run_settlement_batch",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_fin_settlements_batches_run"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "GET /api/dls/crm/cases/{caseId}",
+      "details": {
+        "operation": {
+          "operationId": "dls_crm_cases_get",
+          "path": "/api/dls/crm/cases/{caseId}",
+          "method": "GET",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "DASH-CRM"
+          ],
+          "summary": "Get CRM case details.",
+          "xActionId": "get_crm_case",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_crm_cases_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /api/dls/fin/adjustments",
+      "details": {
+        "operation": {
+          "operationId": "dls_fin_adjustments_create",
+          "path": "/api/dls/fin/adjustments",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "Issue financial adjustment.",
+          "xActionId": "issue_adjustment",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_fin_adjustments_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "GET /api/dls/fleet/captains/map",
+      "details": {
+        "operation": {
+          "operationId": "dls_fleet_captains_map",
+          "path": "/api/dls/fleet/captains/map",
+          "method": "GET",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "DASH-FLEET"
+          ],
+          "summary": "Get fleet captains map view.",
+          "xActionId": "get_captains_map",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_fleet_captains_map"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "GET /api/dls/bi/kpis",
+      "details": {
+        "operation": {
+          "operationId": "dls_bi_kpis_get",
+          "path": "/api/dls/bi/kpis",
+          "method": "GET",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "DASH-BI"
+          ],
+          "summary": "Get DSH KPIs.",
+          "xActionId": "get_dsh_kpis",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_bi_kpis_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /api/dls/partners/me/inventory/adjust",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_inventory_adjust",
+          "path": "/api/dls/partners/me/inventory/adjust",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "Adjust stock/count for specific SKUs (optional profile)..",
+          "description": "? PLANNED: Partner inventory adjustment feature scheduled for future implementation.",
+          "xActionId": "adjust_inventory",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_inventory_adjust"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "GET /api/dls/partners/me/policies",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_policies_me_get",
+          "path": "/api/dls/partners/me/policies",
+          "method": "GET",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "Get active delivery modes/platform-partner-pickup policy toggles..",
+          "description": "? PLANNED: Partner policies management feature scheduled for future implementation.",
+          "xActionId": "load_partner_policies",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_policies_me_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "PATCH /api/dls/partners/me/policies",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_policies_update",
+          "path": "/api/dls/partners/me/policies",
+          "method": "PATCH",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "Update partner policy toggles subject to admin approval gates..",
+          "description": "? PLANNED: Partner policies update feature scheduled for future implementation.",
+          "xActionId": "update_partner_policies",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_policies_update"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "GET /api/dls/partners/me/slots",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_slots_list",
+          "path": "/api/dls/partners/me/slots",
+          "method": "GET",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "List partner-defined pickup/delivery time slots for dark-store mode.",
+          "description": "? PLANNED: Partner slots management feature scheduled for future implementation.",
+          "xActionId": "list_slots",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_slots_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /api/dls/partners/me/slots",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_slots_upsert",
+          "path": "/api/dls/partners/me/slots",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "Create or update a time slot definition..",
+          "description": "? PLANNED: Partner slots upsert feature scheduled for future implementation.",
+          "xActionId": "upsert_slot",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_slots_upsert"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "DELETE /api/dls/partners/me/slots/{slot_id}",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_slots_delete",
+          "path": "/api/dls/partners/me/slots/{slot_id}",
+          "method": "DELETE",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "Delete an existing time slot definition..",
+          "description": "? PLANNED: Partner slot deletion feature scheduled for future implementation.",
+          "xActionId": "delete_slot",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_slots_delete"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "GET /api/dls/partners/me/zones",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_zones_me_get",
+          "path": "/api/dls/partners/me/zones",
+          "method": "GET",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "Get coverage zones of the store..",
+          "description": "? PLANNED: Partner zones management feature scheduled for future implementation.",
+          "xActionId": "load_partner_zones",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_zones_me_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "PATCH /api/dls/partners/me/zones",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_zones_update",
+          "path": "/api/dls/partners/me/zones",
+          "method": "PATCH",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-PARTNER"
+          ],
+          "summary": "Update coverage zones subject to review/approval if flagged..",
+          "description": "? PLANNED: Partner zones update feature scheduled for future implementation.",
+          "xActionId": "update_partner_zones",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_zones_update"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "GET /api/dls/partners/pending",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_pending_list",
+          "path": "/api/dls/partners/pending",
+          "method": "GET",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-FIELD"
+          ],
+          "summary": "List pending partner intakes with pagination..",
+          "description": "? PLANNED: Pending partners list feature scheduled for future implementation.",
+          "xActionId": "list_pending",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_pending_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "GET /api/dls/partners/{partner_id}",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_get",
+          "path": "/api/dls/partners/{partner_id}",
+          "method": "GET",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-FIELD"
+          ],
+          "summary": "Get partner details..",
+          "description": "? PLANNED: Partner details feature scheduled for future implementation.",
+          "xActionId": "get_partner",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /api/dls/partners/{partner_id}/approve",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_approve",
+          "path": "/api/dls/partners/{partner_id}/approve",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-FIELD"
+          ],
+          "summary": "Approve partner; requires step-up; writes immutable audit..",
+          "description": "? PLANNED: Partner approval feature scheduled for future implementation.",
+          "xActionId": "approve",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_approve"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "PUT /api/dls/partners/{partner_id}/bank",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_bank_set",
+          "path": "/api/dls/partners/{partner_id}/bank",
+          "method": "PUT",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-FIELD"
+          ],
+          "summary": "Set payout bank details with step-up verification..",
+          "description": "? PLANNED: Partner bank details feature scheduled for future implementation.",
+          "xActionId": "set_bank",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_bank_set"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /api/dls/partners/{partner_id}/documents",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_doc_upload",
+          "path": "/api/dls/partners/{partner_id}/documents",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-FIELD"
+          ],
+          "summary": "Upload KYC/permit documents with AV scan and immutable audit trail..",
+          "description": "? PLANNED: Partner document upload feature scheduled for future implementation.",
+          "xActionId": "upload_doc",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_doc_upload"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /api/dls/partners/{partner_id}/identity",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_identity_submit",
+          "path": "/api/dls/partners/{partner_id}/identity",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-FIELD"
+          ],
+          "summary": "Submit legal name, CRN, tax id, owner info. Sensitive fields masked on export.",
+          "description": "? PLANNED: Partner identity submission feature scheduled for future implementation.",
+          "xActionId": "submit_identity",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_identity_submit"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /api/dls/partners/{partner_id}/notifications",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_notifications_dispatch",
+          "path": "/api/dls/partners/{partner_id}/notifications",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "SYSTEM",
+            "APP-USER"
+          ],
+          "summary": "Dispatch SMS/WhatsApp notification to partner..",
+          "description": "? PLANNED: Partner notifications dispatch feature scheduled for future implementation.",
+          "xActionId": "dispatch_partner_notify",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_notifications_dispatch"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "GET /api/dls/partners/{partner_id}/policies",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_policies_get",
+          "path": "/api/dls/partners/{partner_id}/policies",
+          "method": "GET",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get partner policies for platform/partner/pickup modes..",
+          "description": "? PLANNED: Partner policies retrieval feature scheduled for future implementation.",
+          "xActionId": "dls_partner_policies_get",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_policies_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /api/dls/partners/{partner_id}/reject",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_reject",
+          "path": "/api/dls/partners/{partner_id}/reject",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-FIELD"
+          ],
+          "summary": "Reject with reason; ticket remains for follow up..",
+          "description": "? PLANNED: Partner rejection feature scheduled for future implementation.",
+          "xActionId": "reject",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_reject"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /api/dls/partners/{partner_id}/stores",
+      "details": {
+        "operation": {
+          "operationId": "dls_store_create",
+          "path": "/api/dls/partners/{partner_id}/stores",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-FIELD"
+          ],
+          "summary": "Create a store under the partner..",
+          "xActionId": "create_store",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_store_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /api/dls/partners/{partner_id}/submit-review",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_submit_review",
+          "path": "/api/dls/partners/{partner_id}/submit-review",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-FIELD"
+          ],
+          "summary": "Submit partner onboarding package for Ops review..",
+          "description": "? PLANNED: Partner review submission feature scheduled for future implementation.",
+          "xActionId": "submit_for_review",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_submit_review"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /api/dls/partners/{partner_id}/users/invite",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_manager_invite",
+          "path": "/api/dls/partners/{partner_id}/users/invite",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-FIELD"
+          ],
+          "summary": "Invite partner manager to Partner App..",
+          "description": "? PLANNED: Partner manager invitation feature scheduled for future implementation.",
+          "xActionId": "invite_manager",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_manager_invite"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "GET /api/dls/partners/{partner_id}/zones",
+      "details": {
+        "operation": {
+          "operationId": "dls_partner_zones_get",
+          "path": "/api/dls/partners/{partner_id}/zones",
+          "method": "GET",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get partner coverage zones..",
+          "description": "? PLANNED: Partner zones retrieval feature scheduled for future implementation.",
+          "xActionId": "dls_partner_zones_get",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_partner_zones_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /api/dls/quotes",
+      "details": {
+        "operation": {
+          "operationId": "dls_quotes_create",
+          "path": "/api/dls/quotes",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Create preliminary quote or slot for Dark-Store..",
+          "xActionId": "dls_quotes_create",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_quotes_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "GET /api/dls/slots",
+      "details": {
+        "operation": {
+          "operationId": "dls_slots_list",
+          "path": "/api/dls/slots",
+          "method": "GET",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "List general Dark-Store delivery/pickup slots..",
+          "xActionId": "dls_slots_list",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_slots_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "GET /api/dls/stores/{store_id}",
+      "details": {
+        "operation": {
+          "operationId": "dls_store_get",
+          "path": "/api/dls/stores/{store_id}",
+          "method": "GET",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-FIELD"
+          ],
+          "summary": "Get store details..",
+          "xActionId": "get_store",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_store_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "PATCH /api/dls/stores/{store_id}",
+      "details": {
+        "operation": {
+          "operationId": "dls_store_update",
+          "path": "/api/dls/stores/{store_id}",
+          "method": "PATCH",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-FIELD"
+          ],
+          "summary": "Update store profile, hours, contacts..",
+          "xActionId": "update_store",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_store_update"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "PUT /api/dls/stores/{store_id}/commission",
+      "details": {
+        "operation": {
+          "operationId": "dls_store_commission_set",
+          "path": "/api/dls/stores/{store_id}/commission",
+          "method": "PUT",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-FIELD"
+          ],
+          "summary": "Set sales commission policy; write to audit logs..",
+          "xActionId": "set_commission",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_store_commission_set"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "PUT /api/dls/stores/{store_id}/delivery-modes",
+      "details": {
+        "operation": {
+          "operationId": "dls_store_modes_set",
+          "path": "/api/dls/stores/{store_id}/delivery-modes",
+          "method": "PUT",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-FIELD"
+          ],
+          "summary": "Enable platform/partner/pickup modes as agreed with the partner..",
+          "xActionId": "set_modes",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_store_modes_set"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "PUT /api/dls/stores/{store_id}/zones",
+      "details": {
+        "operation": {
+          "operationId": "dls_store_zones_set",
+          "path": "/api/dls/stores/{store_id}/zones",
+          "method": "PUT",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-FIELD"
+          ],
+          "summary": "Define delivery coverage zones for the store..",
+          "xActionId": "set_zones",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "dls_store_zones_set"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /pay/confirm",
+      "details": {
+        "operation": {
+          "operationId": "pay_confirm",
+          "path": "/pay/confirm",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Confirm payment after provider callback..",
+          "xActionId": "pay_confirm",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "pay_confirm"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /wallet/captures/adjust",
+      "details": {
+        "operation": {
+          "operationId": "wallet_capture_adjust",
+          "path": "/wallet/captures/adjust",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "SYSTEM"
+          ],
+          "summary": "Adjust capture amount for substitutions/returns (server-side)",
+          "xActionId": "dsh_capture_adjust",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "wallet_capture_adjust"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "POST /wallet/intents",
+      "details": {
+        "operation": {
+          "operationId": "wallet_intents_create",
+          "path": "/wallet/intents",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Create payment intent for goods amount..",
+          "xActionId": "wallet_intents_create",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "wallet_intents_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-DSH-01",
+      "item": "GET /wallet/intents/{id}",
+      "details": {
+        "operation": {
+          "operationId": "wallet_intents_get",
+          "path": "/wallet/intents/{id}",
+          "method": "GET",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Poll payment intent status..",
+          "xActionId": "wallet_intents_get",
+          "xEntityCode": "SRV-DSH-01",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "wallet_intents_get"
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "SRV-DSH-01",
+      "item": "POST /partner/orders/{order_id}/accept",
+      "details": {
+        "operation": {
+          "operationId": "partner_orders_accept",
+          "path": "/partner/orders/{order_id}/accept",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "DSH Orders"
+          ],
+          "summary": "Accept order",
+          "description": "Accept order for fulfillment (partner or pickup modes)",
+          "xActionId": "accept_order",
+          "xEntityCode": "SRV-DSH-01",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.order_detail"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "APP-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "SRV-DSH-01",
+      "item": "POST /partner/orders/{order_id}/reject",
+      "details": {
+        "operation": {
+          "operationId": "partner_orders_reject",
+          "path": "/partner/orders/{order_id}/reject",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "DSH Orders"
+          ],
+          "summary": "Reject order",
+          "description": "Reject order with reason",
+          "xActionId": "reject_order",
+          "xEntityCode": "SRV-DSH-01",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.order_detail"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "APP-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "SRV-DSH-01",
+      "item": "POST /partner/orders/{order_id}/ready",
+      "details": {
+        "operation": {
+          "operationId": "partner_orders_ready",
+          "path": "/partner/orders/{order_id}/ready",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "DSH Orders"
+          ],
+          "summary": "Mark order as ready",
+          "description": "Mark order as ready for pickup/delivery",
+          "xActionId": "mark_order_ready",
+          "xEntityCode": "SRV-DSH-01",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.order_detail"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "APP-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "SRV-DSH-01",
+      "item": "POST /partner/orders/{order_id}/handoff",
+      "details": {
+        "operation": {
+          "operationId": "partner_orders_handoff",
+          "path": "/partner/orders/{order_id}/handoff",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "DSH Orders"
+          ],
+          "summary": "Handoff order to platform",
+          "description": "Handoff order to platform captain for delivery",
+          "xActionId": "handoff_order",
+          "xEntityCode": "SRV-DSH-01",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.order_detail"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "APP-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "SRV-DSH-01",
+      "item": "POST /partner/store/toggle",
+      "details": {
+        "operation": {
+          "operationId": "partner_store_toggle",
+          "path": "/partner/store/toggle",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "Store"
+          ],
+          "summary": "Toggle store open/close",
+          "description": "Toggle store open/close status",
+          "xActionId": "toggle_store_status",
+          "xEntityCode": "SRV-DSH-01",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.partner_dashboard"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "APP-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "SRV-DSH-01",
+      "item": "POST /partner/portal/orders/{order_id}/accept",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_orders_accept",
+          "path": "/partner/portal/orders/{order_id}/accept",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "DSH Orders"
+          ],
+          "summary": "Accept order",
+          "description": "Accept order for fulfillment",
+          "xActionId": "accept_order",
+          "xEntityCode": "SRV-DSH-01",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "WEB-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "SRV-DSH-01",
+      "item": "POST /partner/portal/orders/{order_id}/reject",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_orders_reject",
+          "path": "/partner/portal/orders/{order_id}/reject",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "DSH Orders"
+          ],
+          "summary": "Reject order",
+          "description": "Reject order with reason",
+          "xActionId": "reject_order",
+          "xEntityCode": "SRV-DSH-01",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "WEB-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "SRV-DSH-01",
+      "item": "POST /partner/portal/orders/{order_id}/ready",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_orders_ready",
+          "path": "/partner/portal/orders/{order_id}/ready",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "DSH Orders"
+          ],
+          "summary": "Mark order as ready",
+          "description": "Mark order as ready for pickup/delivery",
+          "xActionId": "mark_order_ready",
+          "xEntityCode": "SRV-DSH-01",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "WEB-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "SRV-DSH-01",
+      "item": "POST /partner/portal/orders/{order_id}/handoff",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_orders_handoff",
+          "path": "/partner/portal/orders/{order_id}/handoff",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "DSH Orders"
+          ],
+          "summary": "Handoff order to platform",
+          "description": "Handoff order to platform captain for delivery",
+          "xActionId": "handoff_order",
+          "xEntityCode": "SRV-DSH-01",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "WEB-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "SRV-DSH-01",
+      "item": "POST /partner/portal/store/toggle",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_store_toggle_post",
+          "path": "/partner/portal/store/toggle",
+          "method": "POST",
+          "service": "SRV-DSH-01",
+          "tags": [
+            "Store"
+          ],
+          "summary": "Toggle store open/close",
+          "description": "Toggle store open/close status",
+          "xActionId": "toggle_store_status",
+          "xEntityCode": "SRV-DSH-01",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "WEB-PARTNER"
+        ]
+      }
+    }
+  ],
+  "duplications": [],
+  "contradictions": []
+}

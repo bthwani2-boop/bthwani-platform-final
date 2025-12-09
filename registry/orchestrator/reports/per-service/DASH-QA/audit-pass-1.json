@@ -1,0 +1,361 @@
+{
+  "service": "DASH-QA",
+  "pass": 1,
+  "timestamp": "2025-12-09T13:05:41.466Z",
+  "statistics": {
+    "operations": 10,
+    "endpoints": 0,
+    "frontendCalls": 0,
+    "gaps": 10,
+    "duplications": 0,
+    "contradictions": 0
+  },
+  "operations": [
+    {
+      "operationId": "qa_policies_update",
+      "path": "/dash/qa/policies",
+      "method": "PATCH",
+      "service": "DASH-QA",
+      "tags": [
+        "DASH-QA"
+      ],
+      "description": "Updates QA policy thresholds and rules used by automation.",
+      "xActionId": "qa_policies_update",
+      "xEntityCode": "DASH-QA",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "qa_runs_list",
+      "path": "/dash/qa/runs",
+      "method": "GET",
+      "service": "DASH-QA",
+      "tags": [
+        "DASH-QA"
+      ],
+      "description": "Lists recent QA runs with pagination for audit and review.",
+      "xActionId": "qa_runs_list",
+      "xEntityCode": "DASH-QA",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "qa_runs_create",
+      "path": "/dash/qa/runs",
+      "method": "POST",
+      "service": "DASH-QA",
+      "tags": [
+        "DASH-QA"
+      ],
+      "description": "Creates a new QA run to evaluate service quality scenarios.",
+      "xActionId": "qa_runs_create",
+      "xEntityCode": "DASH-QA",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "qa_runs_history",
+      "path": "/dash/qa/runs/history",
+      "method": "GET",
+      "service": "DASH-QA",
+      "tags": [
+        "DASH-QA"
+      ],
+      "description": "Retrieves historical QA runs including archived evaluations.",
+      "xActionId": "qa_runs_history",
+      "xEntityCode": "DASH-QA",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "qa_runs_get",
+      "path": "/dash/qa/runs/{run_id}",
+      "method": "GET",
+      "service": "DASH-QA",
+      "tags": [
+        "DASH-QA"
+      ],
+      "description": "Fetches the details and results for the specified QA run.",
+      "xActionId": "qa_runs_get",
+      "xEntityCode": "DASH-QA",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "qa_runs_approve",
+      "path": "/dash/qa/runs/{run_id}/approve",
+      "method": "POST",
+      "service": "DASH-QA",
+      "tags": [
+        "DASH-QA"
+      ],
+      "description": "Approves a QA run after managerial review.",
+      "xActionId": "qa_runs_approve",
+      "xEntityCode": "DASH-QA",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "qa_runs_execute",
+      "path": "/dash/qa/runs/{run_id}/execute",
+      "method": "POST",
+      "service": "DASH-QA",
+      "tags": [
+        "DASH-QA"
+      ],
+      "description": "Triggers execution of QA test cases for the specified run.",
+      "xActionId": "qa_runs_execute",
+      "xEntityCode": "DASH-QA",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "qa_runs_reject",
+      "path": "/dash/qa/runs/{run_id}/reject",
+      "method": "POST",
+      "service": "DASH-QA",
+      "tags": [
+        "DASH-QA"
+      ],
+      "description": "Rejects a QA run and captures the rejection rationale.",
+      "xActionId": "qa_runs_reject",
+      "xEntityCode": "DASH-QA",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "qa_runs_report_download",
+      "path": "/dash/qa/runs/{run_id}/report",
+      "method": "GET",
+      "service": "DASH-QA",
+      "tags": [
+        "DASH-QA"
+      ],
+      "description": "Provides the downloadable QA report artifact for the run.",
+      "xActionId": "qa_runs_report_download",
+      "xEntityCode": "DASH-QA",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "qa_ci_webhook_receive",
+      "path": "/dash/qa/webhooks/ci",
+      "method": "POST",
+      "service": "DASH-QA",
+      "tags": [
+        "DASH-QA"
+      ],
+      "description": "Receives QA execution results from CI pipelines with security controls.",
+      "xActionId": "qa_ci_webhook_receive",
+      "xEntityCode": "DASH-QA",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    }
+  ],
+  "endpoints": [],
+  "frontendCalls": [],
+  "gaps": [
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-QA",
+      "item": "PATCH /dash/qa/policies",
+      "details": {
+        "operation": {
+          "operationId": "qa_policies_update",
+          "path": "/dash/qa/policies",
+          "method": "PATCH",
+          "service": "DASH-QA",
+          "tags": [
+            "DASH-QA"
+          ],
+          "description": "Updates QA policy thresholds and rules used by automation.",
+          "xActionId": "qa_policies_update",
+          "xEntityCode": "DASH-QA",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "qa_policies_update"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-QA",
+      "item": "GET /dash/qa/runs",
+      "details": {
+        "operation": {
+          "operationId": "qa_runs_list",
+          "path": "/dash/qa/runs",
+          "method": "GET",
+          "service": "DASH-QA",
+          "tags": [
+            "DASH-QA"
+          ],
+          "description": "Lists recent QA runs with pagination for audit and review.",
+          "xActionId": "qa_runs_list",
+          "xEntityCode": "DASH-QA",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "qa_runs_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-QA",
+      "item": "POST /dash/qa/runs",
+      "details": {
+        "operation": {
+          "operationId": "qa_runs_create",
+          "path": "/dash/qa/runs",
+          "method": "POST",
+          "service": "DASH-QA",
+          "tags": [
+            "DASH-QA"
+          ],
+          "description": "Creates a new QA run to evaluate service quality scenarios.",
+          "xActionId": "qa_runs_create",
+          "xEntityCode": "DASH-QA",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "qa_runs_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-QA",
+      "item": "GET /dash/qa/runs/history",
+      "details": {
+        "operation": {
+          "operationId": "qa_runs_history",
+          "path": "/dash/qa/runs/history",
+          "method": "GET",
+          "service": "DASH-QA",
+          "tags": [
+            "DASH-QA"
+          ],
+          "description": "Retrieves historical QA runs including archived evaluations.",
+          "xActionId": "qa_runs_history",
+          "xEntityCode": "DASH-QA",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "qa_runs_history"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-QA",
+      "item": "GET /dash/qa/runs/{run_id}",
+      "details": {
+        "operation": {
+          "operationId": "qa_runs_get",
+          "path": "/dash/qa/runs/{run_id}",
+          "method": "GET",
+          "service": "DASH-QA",
+          "tags": [
+            "DASH-QA"
+          ],
+          "description": "Fetches the details and results for the specified QA run.",
+          "xActionId": "qa_runs_get",
+          "xEntityCode": "DASH-QA",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "qa_runs_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-QA",
+      "item": "POST /dash/qa/runs/{run_id}/approve",
+      "details": {
+        "operation": {
+          "operationId": "qa_runs_approve",
+          "path": "/dash/qa/runs/{run_id}/approve",
+          "method": "POST",
+          "service": "DASH-QA",
+          "tags": [
+            "DASH-QA"
+          ],
+          "description": "Approves a QA run after managerial review.",
+          "xActionId": "qa_runs_approve",
+          "xEntityCode": "DASH-QA",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "qa_runs_approve"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-QA",
+      "item": "POST /dash/qa/runs/{run_id}/execute",
+      "details": {
+        "operation": {
+          "operationId": "qa_runs_execute",
+          "path": "/dash/qa/runs/{run_id}/execute",
+          "method": "POST",
+          "service": "DASH-QA",
+          "tags": [
+            "DASH-QA"
+          ],
+          "description": "Triggers execution of QA test cases for the specified run.",
+          "xActionId": "qa_runs_execute",
+          "xEntityCode": "DASH-QA",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "qa_runs_execute"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-QA",
+      "item": "POST /dash/qa/runs/{run_id}/reject",
+      "details": {
+        "operation": {
+          "operationId": "qa_runs_reject",
+          "path": "/dash/qa/runs/{run_id}/reject",
+          "method": "POST",
+          "service": "DASH-QA",
+          "tags": [
+            "DASH-QA"
+          ],
+          "description": "Rejects a QA run and captures the rejection rationale.",
+          "xActionId": "qa_runs_reject",
+          "xEntityCode": "DASH-QA",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "qa_runs_reject"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-QA",
+      "item": "GET /dash/qa/runs/{run_id}/report",
+      "details": {
+        "operation": {
+          "operationId": "qa_runs_report_download",
+          "path": "/dash/qa/runs/{run_id}/report",
+          "method": "GET",
+          "service": "DASH-QA",
+          "tags": [
+            "DASH-QA"
+          ],
+          "description": "Provides the downloadable QA report artifact for the run.",
+          "xActionId": "qa_runs_report_download",
+          "xEntityCode": "DASH-QA",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "qa_runs_report_download"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-QA",
+      "item": "POST /dash/qa/webhooks/ci",
+      "details": {
+        "operation": {
+          "operationId": "qa_ci_webhook_receive",
+          "path": "/dash/qa/webhooks/ci",
+          "method": "POST",
+          "service": "DASH-QA",
+          "tags": [
+            "DASH-QA"
+          ],
+          "description": "Receives QA execution results from CI pipelines with security controls.",
+          "xActionId": "qa_ci_webhook_receive",
+          "xEntityCode": "DASH-QA",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "qa_ci_webhook_receive"
+      }
+    }
+  ],
+  "duplications": [],
+  "contradictions": []
+}

@@ -1,0 +1,1824 @@
+{
+  "service": "KNZ",
+  "pass": 2,
+  "timestamp": "2025-12-09T13:03:57.140Z",
+  "statistics": {
+    "operations": 52,
+    "endpoints": 0,
+    "frontendCalls": 0,
+    "gaps": 52,
+    "duplications": 2,
+    "contradictions": 0
+  },
+  "operations": [
+    {
+      "operationId": "knz_get_home_feed",
+      "path": "/knz/home-feed",
+      "method": "GET",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Public Browse"
+      ],
+      "summary": "Get home feed (categories and featured listings)",
+      "description": "Returns categories and featured/recent listings for marketplace home page.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: low\nSurface: app-user:knz/home, web-app:knz/home\nGuard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_search_listings",
+      "path": "/knz/search",
+      "method": "GET",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Public Browse"
+      ],
+      "summary": "Search listings",
+      "description": "Search and filter marketplace listings.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: low\nSurface: app-user:knz/search, web-app:knz/search\nGuard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_get_categories",
+      "path": "/knz/categories",
+      "method": "GET",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Public Browse"
+      ],
+      "summary": "List categories",
+      "description": "Get list of active categories.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: low\nSurface: app-user:knz/categories, web-app:knz/categories\nGuard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_toggle_favorite",
+      "path": "/knz/listings/{listing_id}",
+      "method": "POST",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Public Listings"
+      ],
+      "summary": "Toggle favorite (alternative path)",
+      "description": "Add or remove a listing from user favorites (alternative path).\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:knz/listing-details, web-app:knz/listing-details\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_get_listing",
+      "path": "/knz/listings/{listing_id}",
+      "method": "GET",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Public Listings"
+      ],
+      "summary": "Get listing by ID",
+      "description": "Retrieve a single listing by ID.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: low\nSurface: app-user:knz/listing-details, web-app:knz/listing-details\nGuard Tags: G-TRACE=1.0\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_listing_update",
+      "path": "/knz/listings/{listing_id}",
+      "method": "PATCH",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Public Listings"
+      ],
+      "summary": "Update listing",
+      "description": "Update a marketplace listing.\n\nService Scope: KNZ\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:knz/listing-update\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_listing_delete",
+      "path": "/knz/listings/{listing_id}",
+      "method": "DELETE",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Public Listings"
+      ],
+      "summary": "Delete listing",
+      "description": "Delete a marketplace listing.\n\nService Scope: KNZ\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:knz/listing-delete\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_toggle_favorite",
+      "path": "/knz/listings/{listing_id}/favorite",
+      "method": "POST",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Public Listings"
+      ],
+      "summary": "Toggle favorite for a listing",
+      "description": "Add or remove a listing from user favorites.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:knz/listing-details, web-app:knz/listing-details\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_get_favorites",
+      "path": "/knz/listings/favorites",
+      "method": "GET",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Public Listings"
+      ],
+      "summary": "List user favorites",
+      "description": "Get list of user's favorite listings.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:knz/favorites, web-app:knz/favorites\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_create_order",
+      "path": "/knz/orders",
+      "method": "POST",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Public Orders"
+      ],
+      "summary": "Create a new KNZ order",
+      "description": "Create a new order for a marketplace listing. Requires Idempotency-Key header.\n\nService Scope: KNZ+WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-user:knz/listing-details, web-app:knz/listing-details\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_list_orders",
+      "path": "/knz/orders",
+      "method": "GET",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Public Orders"
+      ],
+      "summary": "List orders",
+      "description": "Get list of user orders (as buyer or seller).\n\nService Scope: KNZ\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:knz/orders, web-app:knz/orders\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_fund_escrow",
+      "path": "/knz/orders/{id}",
+      "method": "POST",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Public Orders"
+      ],
+      "summary": "Fund escrow (alternative path)",
+      "description": "Fund escrow for marketplace order (alternative path).\n\nService Scope: KNZ+WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-user:knz/order-details, web-app:knz/order-details\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_get_order",
+      "path": "/knz/orders/{id}",
+      "method": "GET",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Public Orders"
+      ],
+      "summary": "Get order by ID",
+      "description": "Retrieve a single order by ID.\n\nService Scope: KNZ\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:knz/order-details, web-app:knz/order-details\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_fund_escrow",
+      "path": "/knz/orders/{id}/pay",
+      "method": "POST",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Public Orders"
+      ],
+      "summary": "Fund escrow for an order",
+      "description": "Create escrow hold for order payment. Requires Idempotency-Key header.\n\nService Scope: KNZ+WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-user:knz/order-details, web-app:knz/order-details\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_dispatch_dls",
+      "path": "/knz/orders/{id}/dispatch-dls",
+      "method": "POST",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Public Orders"
+      ],
+      "summary": "Dispatch order to DLS for delivery",
+      "description": "Create DLS delivery job for order. Requires Idempotency-Key header.\n\nService Scope: KNZ+DSH\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:knz/order-details, web-app:knz/order-details\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_cancel_order",
+      "path": "/knz/orders/{id}/cancel",
+      "method": "POST",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Public Orders"
+      ],
+      "summary": "Cancel an order",
+      "description": "Cancel an order (buyer only).\n\nService Scope: KNZ+WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-user:knz/order-details, web-app:knz/order-details\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_list_chat_messages",
+      "path": "/knz/listings/{listing_id}/chat/messages",
+      "method": "GET",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Public Chat"
+      ],
+      "summary": "List chat messages for a listing",
+      "description": "Get chat messages between buyer and seller for a listing.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-user:knz/listing-chat, web-app:knz/listing-chat\nGuard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_send_chat_message",
+      "path": "/knz/listings/{listing_id}/chat/messages",
+      "method": "POST",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Public Chat"
+      ],
+      "summary": "Send a chat message",
+      "description": "Send a message in listing chat thread.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-user:knz/listing-chat, web-app:knz/listing-chat\nGuard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_mark_messages_read",
+      "path": "/knz/listings/{listing_id}/chat/messages/read",
+      "method": "PUT",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Public Chat"
+      ],
+      "summary": "Mark messages as read",
+      "description": "Mark chat messages as read.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:knz/listing-chat, web-app:knz/listing-chat\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_create_abuse_report",
+      "path": "/knz/reports",
+      "method": "POST",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Public Reporting"
+      ],
+      "summary": "Report abuse for a listing",
+      "description": "Create an abuse report for a listing.\n\nService Scope: KNZ+MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-user:knz/listing-details, web-app:knz/listing-details\nGuard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_admin_create_category",
+      "path": "/knz/admin/categories",
+      "method": "POST",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Categories Admin"
+      ],
+      "summary": "Create a new category",
+      "description": "Create a new marketplace category. Requires Step-Up authentication.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: low\nSurface: dash-admin:knz/categories\nGuard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_admin_list_categories",
+      "path": "/knz/admin/categories",
+      "method": "GET",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Categories Admin"
+      ],
+      "summary": "List categories",
+      "description": "Get list of categories with filtering.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: low\nSurface: dash-admin:knz/categories\nGuard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_admin_get_category",
+      "path": "/knz/admin/categories/{category_id}",
+      "method": "GET",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Categories Admin"
+      ],
+      "summary": "Get category by ID",
+      "description": "Retrieve a single category by ID.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: low\nSurface: dash-admin:knz/categories\nGuard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_admin_update_category",
+      "path": "/knz/admin/categories/{category_id}",
+      "method": "PUT",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Categories Admin"
+      ],
+      "summary": "Update a category",
+      "description": "Update an existing category. Requires Step-Up authentication.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: low\nSurface: dash-admin:knz/categories\nGuard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_admin_enable_category",
+      "path": "/knz/admin/categories/{category_id}/enable",
+      "method": "POST",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Categories Admin"
+      ],
+      "summary": "Enable a category",
+      "description": "Enable a category. Requires Step-Up authentication.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: low\nSurface: dash-admin:knz/categories\nGuard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_admin_disable_category",
+      "path": "/knz/admin/categories/{category_id}/disable",
+      "method": "POST",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Categories Admin"
+      ],
+      "summary": "Disable a category",
+      "description": "Disable a category. Requires Step-Up authentication.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: low\nSurface: dash-admin:knz/categories\nGuard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_admin_create_fee_profile",
+      "path": "/knz/admin/fees",
+      "method": "POST",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Fees Admin"
+      ],
+      "summary": "Create a new fee profile",
+      "description": "Create a new fee profile. Requires Step-Up authentication.\n\nService Scope: KNZ\nFinance Impact: high\nPrivacy Impact: medium\nSurface: dash-admin:knz/fees\nGuard Tags: G-LEDGER-INVARIANTS, G-STEPUP-GUARD, G-TRACE=1.0, G-BAR-RBAC/ABAC\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_admin_list_fee_profiles",
+      "path": "/knz/admin/fees",
+      "method": "GET",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Fees Admin"
+      ],
+      "summary": "List fee profiles",
+      "description": "Get list of fee profiles with filtering.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: medium\nSurface: dash-admin:knz/fees\nGuard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_admin_get_fee_profile",
+      "path": "/knz/admin/fees/{id}",
+      "method": "GET",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Fees Admin"
+      ],
+      "summary": "Get fee profile by ID",
+      "description": "Retrieve a single fee profile by ID.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: medium\nSurface: dash-admin:knz/fees\nGuard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_admin_update_fee_profile",
+      "path": "/knz/admin/fees/{id}",
+      "method": "PUT",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Fees Admin"
+      ],
+      "summary": "Update a fee profile",
+      "description": "Update an existing fee profile. Requires Step-Up authentication.\n\nService Scope: KNZ\nFinance Impact: high\nPrivacy Impact: medium\nSurface: dash-admin:knz/fees\nGuard Tags: G-LEDGER-INVARIANTS, G-STEPUP-GUARD, G-TRACE=1.0, G-BAR-RBAC/ABAC\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_admin_find_fee_profiles_by_scope",
+      "path": "/knz/admin/fees/scope/{scope}",
+      "method": "GET",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Fees Admin"
+      ],
+      "summary": "Find fee profiles by scope",
+      "description": "Find fee profiles matching a specific scope.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: medium\nSurface: dash-admin:knz/fees\nGuard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_admin_list_abuse_reports",
+      "path": "/knz/admin/abuse/reports",
+      "method": "GET",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Abuse Moderation"
+      ],
+      "summary": "List abuse reports",
+      "description": "Get list of abuse reports with filtering.\n\nService Scope: KNZ+MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-ops:knz/abuse-reports\nGuard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_admin_get_abuse_report",
+      "path": "/knz/admin/abuse/reports/{id}",
+      "method": "GET",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Abuse Moderation"
+      ],
+      "summary": "Get abuse report by ID",
+      "description": "Retrieve a single abuse report by ID.\n\nService Scope: KNZ+MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-ops:knz/abuse-reports\nGuard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_admin_resolve_abuse_report",
+      "path": "/knz/admin/abuse/reports/{id}/resolve",
+      "method": "PUT",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Abuse Moderation"
+      ],
+      "summary": "Resolve an abuse report",
+      "description": "Resolve an abuse report with action (dismiss, resolve, escalate).\n\nService Scope: KNZ+MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-ops:knz/abuse-reports\nGuard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_admin_moderate_listing",
+      "path": "/knz/admin/abuse/listings/{id}/moderate",
+      "method": "POST",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Abuse Moderation"
+      ],
+      "summary": "Moderate a listing",
+      "description": "Apply moderation action to a listing (warn, hide, soft_block, hard_block, escalate).\n\nService Scope: KNZ+MRF\nFinance Impact: medium\nPrivacy Impact: high\nSurface: dash-ops:knz/listings\nGuard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_reporting_list_listings",
+      "path": "/knz/reporting/listings",
+      "method": "GET",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Reporting"
+      ],
+      "summary": "List listings with filtering",
+      "description": "Get list of listings for reporting/analytics.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: medium\nSurface: dash-bi:knz/listings\nGuard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_reporting_get_listing",
+      "path": "/knz/reporting/listings/{id}",
+      "method": "GET",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Reporting"
+      ],
+      "summary": "Get listing by ID",
+      "description": "Retrieve a single listing by ID for reporting.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: medium\nSurface: dash-bi:knz/listings\nGuard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_reporting_list_orders",
+      "path": "/knz/reporting/orders",
+      "method": "GET",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Reporting"
+      ],
+      "summary": "List orders with filtering",
+      "description": "Get list of orders for reporting/analytics.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: medium\nSurface: dash-bi:knz/orders\nGuard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_reporting_get_order",
+      "path": "/knz/reporting/orders/{id}",
+      "method": "GET",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Reporting"
+      ],
+      "summary": "Get order by ID",
+      "description": "Retrieve a single order by ID for reporting.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: medium\nSurface: dash-bi:knz/orders\nGuard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_reporting_list_abuse_reports",
+      "path": "/knz/reporting/abuse-reports",
+      "method": "GET",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Reporting"
+      ],
+      "summary": "List abuse reports with filtering",
+      "description": "Get list of abuse reports for reporting/analytics.\n\nService Scope: KNZ+MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-bi:knz/abuse-reports\nGuard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_reporting_get_abuse_report",
+      "path": "/knz/reporting/abuse-reports/{id}",
+      "method": "GET",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Reporting"
+      ],
+      "summary": "Get abuse report by ID",
+      "description": "Retrieve a single abuse report by ID for reporting.\n\nService Scope: KNZ+MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-bi:knz/abuse-reports\nGuard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_reporting_get_metrics",
+      "path": "/knz/reporting/metrics",
+      "method": "GET",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Reporting"
+      ],
+      "summary": "Get KNZ metrics and KPIs",
+      "description": "Get marketplace metrics and KPIs.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: medium\nSurface: dash-bi:knz/metrics\nGuard Tags: G-TRACE=1.0, G-BAR-A11Y, G-BAR-PERF<=150ms\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_export_data",
+      "path": "/knz/export",
+      "method": "POST",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Export"
+      ],
+      "summary": "Export KNZ data (masked)",
+      "description": "Export listings, orders, abuse reports, or metrics. All exports are masked (G-PRIVACY-EXPORT guard enforced).\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-admin:knz/export\nGuard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_ssot_get_decisions",
+      "path": "/knz/admin/ssot/decisions",
+      "method": "GET",
+      "service": "KNZ",
+      "tags": [
+        "KNZ SSOT Bridge"
+      ],
+      "summary": "Get KNZ-related SSOT decisions",
+      "description": "Get SSOT decisions related to KNZ service.\n\nService Scope: KNZ+SSOT\nFinance Impact: none\nPrivacy Impact: medium\nSurface: dash-ssot:knz/decisions\nGuard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_ssot_get_parity",
+      "path": "/knz/admin/ssot/parity/{artifact_type}/{artifact_id}",
+      "method": "GET",
+      "service": "KNZ",
+      "tags": [
+        "KNZ SSOT Bridge"
+      ],
+      "summary": "Get parity/trace/gaps for KNZ artifacts",
+      "description": "Get parity, traceability, and gap information for KNZ artifacts.\n\nService Scope: KNZ+SSOT\nFinance Impact: none\nPrivacy Impact: medium\nSurface: dash-ssot:knz/parity\nGuard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_ssot_get_guard_statuses",
+      "path": "/knz/admin/ssot/guards",
+      "method": "GET",
+      "service": "KNZ",
+      "tags": [
+        "KNZ SSOT Bridge"
+      ],
+      "summary": "Get guard statuses for KNZ",
+      "description": "Get status of all guards for KNZ service.\n\nService Scope: KNZ+SSOT\nFinance Impact: none\nPrivacy Impact: medium\nSurface: dash-ssot:knz/guards\nGuard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_ssot_approve_decision",
+      "path": "/knz/admin/ssot/decisions/{id}/approve",
+      "method": "POST",
+      "service": "KNZ",
+      "tags": [
+        "KNZ SSOT Bridge"
+      ],
+      "summary": "Approve an SSOT decision",
+      "description": "Approve an SSOT decision. Requires Step-Up authentication.\n\nService Scope: KNZ+SSOT\nFinance Impact: none\nPrivacy Impact: medium\nSurface: dash-ssot:knz/decisions\nGuard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_listing_create",
+      "path": "/knz/listings",
+      "method": "POST",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Public Listings"
+      ],
+      "summary": "Create listing",
+      "description": "Create a new marketplace listing.\n\nService Scope: KNZ\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:knz/create-listing\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_listing_reviews_list",
+      "path": "/knz/listings/{listing_id}/reviews",
+      "method": "GET",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Public Listings"
+      ],
+      "summary": "List listing reviews",
+      "description": "Get reviews for a marketplace listing.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: low\nSurface: app-user:knz/listing-reviews\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_listing_review_create",
+      "path": "/knz/listings/{listing_id}/reviews",
+      "method": "POST",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Public Listings"
+      ],
+      "summary": "Create listing review",
+      "description": "Create a review for a marketplace listing.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:knz/listing-review-create\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_order_payment_status",
+      "path": "/knz/orders/{id}/payment",
+      "method": "GET",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Public Orders"
+      ],
+      "summary": "Get order payment status",
+      "description": "Get payment status for an order.\n\nService Scope: KNZ\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:knz/order-payment-status\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    },
+    {
+      "operationId": "knz_order_receipt_get",
+      "path": "/knz/orders/{id}/receipt",
+      "method": "GET",
+      "service": "KNZ",
+      "tags": [
+        "KNZ Public Orders"
+      ],
+      "summary": "Get order receipt",
+      "description": "Get receipt for an order.\n\nService Scope: KNZ\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:knz/order-receipt\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "KNZ",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+    }
+  ],
+  "endpoints": [],
+  "frontendCalls": [],
+  "gaps": [
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "GET /knz/home-feed",
+      "details": {
+        "operation": {
+          "operationId": "knz_get_home_feed",
+          "path": "/knz/home-feed",
+          "method": "GET",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Public Browse"
+          ],
+          "summary": "Get home feed (categories and featured listings)",
+          "description": "Returns categories and featured/recent listings for marketplace home page.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: low\nSurface: app-user:knz/home, web-app:knz/home\nGuard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_get_home_feed"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "GET /knz/search",
+      "details": {
+        "operation": {
+          "operationId": "knz_search_listings",
+          "path": "/knz/search",
+          "method": "GET",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Public Browse"
+          ],
+          "summary": "Search listings",
+          "description": "Search and filter marketplace listings.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: low\nSurface: app-user:knz/search, web-app:knz/search\nGuard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_search_listings"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "GET /knz/categories",
+      "details": {
+        "operation": {
+          "operationId": "knz_get_categories",
+          "path": "/knz/categories",
+          "method": "GET",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Public Browse"
+          ],
+          "summary": "List categories",
+          "description": "Get list of active categories.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: low\nSurface: app-user:knz/categories, web-app:knz/categories\nGuard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_get_categories"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "POST /knz/listings/{listing_id}",
+      "details": {
+        "operation": {
+          "operationId": "knz_toggle_favorite",
+          "path": "/knz/listings/{listing_id}",
+          "method": "POST",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Public Listings"
+          ],
+          "summary": "Toggle favorite (alternative path)",
+          "description": "Add or remove a listing from user favorites (alternative path).\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:knz/listing-details, web-app:knz/listing-details\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_toggle_favorite"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "GET /knz/listings/{listing_id}",
+      "details": {
+        "operation": {
+          "operationId": "knz_get_listing",
+          "path": "/knz/listings/{listing_id}",
+          "method": "GET",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Public Listings"
+          ],
+          "summary": "Get listing by ID",
+          "description": "Retrieve a single listing by ID.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: low\nSurface: app-user:knz/listing-details, web-app:knz/listing-details\nGuard Tags: G-TRACE=1.0\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_get_listing"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "PATCH /knz/listings/{listing_id}",
+      "details": {
+        "operation": {
+          "operationId": "knz_listing_update",
+          "path": "/knz/listings/{listing_id}",
+          "method": "PATCH",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Public Listings"
+          ],
+          "summary": "Update listing",
+          "description": "Update a marketplace listing.\n\nService Scope: KNZ\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:knz/listing-update\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_listing_update"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "DELETE /knz/listings/{listing_id}",
+      "details": {
+        "operation": {
+          "operationId": "knz_listing_delete",
+          "path": "/knz/listings/{listing_id}",
+          "method": "DELETE",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Public Listings"
+          ],
+          "summary": "Delete listing",
+          "description": "Delete a marketplace listing.\n\nService Scope: KNZ\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:knz/listing-delete\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_listing_delete"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "POST /knz/listings/{listing_id}/favorite",
+      "details": {
+        "operation": {
+          "operationId": "knz_toggle_favorite",
+          "path": "/knz/listings/{listing_id}/favorite",
+          "method": "POST",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Public Listings"
+          ],
+          "summary": "Toggle favorite for a listing",
+          "description": "Add or remove a listing from user favorites.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:knz/listing-details, web-app:knz/listing-details\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_toggle_favorite"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "GET /knz/listings/favorites",
+      "details": {
+        "operation": {
+          "operationId": "knz_get_favorites",
+          "path": "/knz/listings/favorites",
+          "method": "GET",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Public Listings"
+          ],
+          "summary": "List user favorites",
+          "description": "Get list of user's favorite listings.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:knz/favorites, web-app:knz/favorites\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_get_favorites"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "POST /knz/orders",
+      "details": {
+        "operation": {
+          "operationId": "knz_create_order",
+          "path": "/knz/orders",
+          "method": "POST",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Public Orders"
+          ],
+          "summary": "Create a new KNZ order",
+          "description": "Create a new order for a marketplace listing. Requires Idempotency-Key header.\n\nService Scope: KNZ+WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-user:knz/listing-details, web-app:knz/listing-details\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_create_order"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "GET /knz/orders",
+      "details": {
+        "operation": {
+          "operationId": "knz_list_orders",
+          "path": "/knz/orders",
+          "method": "GET",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Public Orders"
+          ],
+          "summary": "List orders",
+          "description": "Get list of user orders (as buyer or seller).\n\nService Scope: KNZ\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:knz/orders, web-app:knz/orders\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_list_orders"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "POST /knz/orders/{id}",
+      "details": {
+        "operation": {
+          "operationId": "knz_fund_escrow",
+          "path": "/knz/orders/{id}",
+          "method": "POST",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Public Orders"
+          ],
+          "summary": "Fund escrow (alternative path)",
+          "description": "Fund escrow for marketplace order (alternative path).\n\nService Scope: KNZ+WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-user:knz/order-details, web-app:knz/order-details\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_fund_escrow"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "GET /knz/orders/{id}",
+      "details": {
+        "operation": {
+          "operationId": "knz_get_order",
+          "path": "/knz/orders/{id}",
+          "method": "GET",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Public Orders"
+          ],
+          "summary": "Get order by ID",
+          "description": "Retrieve a single order by ID.\n\nService Scope: KNZ\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:knz/order-details, web-app:knz/order-details\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_get_order"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "POST /knz/orders/{id}/pay",
+      "details": {
+        "operation": {
+          "operationId": "knz_fund_escrow",
+          "path": "/knz/orders/{id}/pay",
+          "method": "POST",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Public Orders"
+          ],
+          "summary": "Fund escrow for an order",
+          "description": "Create escrow hold for order payment. Requires Idempotency-Key header.\n\nService Scope: KNZ+WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-user:knz/order-details, web-app:knz/order-details\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_fund_escrow"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "POST /knz/orders/{id}/dispatch-dls",
+      "details": {
+        "operation": {
+          "operationId": "knz_dispatch_dls",
+          "path": "/knz/orders/{id}/dispatch-dls",
+          "method": "POST",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Public Orders"
+          ],
+          "summary": "Dispatch order to DLS for delivery",
+          "description": "Create DLS delivery job for order. Requires Idempotency-Key header.\n\nService Scope: KNZ+DSH\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:knz/order-details, web-app:knz/order-details\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_dispatch_dls"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "POST /knz/orders/{id}/cancel",
+      "details": {
+        "operation": {
+          "operationId": "knz_cancel_order",
+          "path": "/knz/orders/{id}/cancel",
+          "method": "POST",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Public Orders"
+          ],
+          "summary": "Cancel an order",
+          "description": "Cancel an order (buyer only).\n\nService Scope: KNZ+WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-user:knz/order-details, web-app:knz/order-details\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_cancel_order"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "GET /knz/listings/{listing_id}/chat/messages",
+      "details": {
+        "operation": {
+          "operationId": "knz_list_chat_messages",
+          "path": "/knz/listings/{listing_id}/chat/messages",
+          "method": "GET",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Public Chat"
+          ],
+          "summary": "List chat messages for a listing",
+          "description": "Get chat messages between buyer and seller for a listing.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-user:knz/listing-chat, web-app:knz/listing-chat\nGuard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_list_chat_messages"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "POST /knz/listings/{listing_id}/chat/messages",
+      "details": {
+        "operation": {
+          "operationId": "knz_send_chat_message",
+          "path": "/knz/listings/{listing_id}/chat/messages",
+          "method": "POST",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Public Chat"
+          ],
+          "summary": "Send a chat message",
+          "description": "Send a message in listing chat thread.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-user:knz/listing-chat, web-app:knz/listing-chat\nGuard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_send_chat_message"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "PUT /knz/listings/{listing_id}/chat/messages/read",
+      "details": {
+        "operation": {
+          "operationId": "knz_mark_messages_read",
+          "path": "/knz/listings/{listing_id}/chat/messages/read",
+          "method": "PUT",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Public Chat"
+          ],
+          "summary": "Mark messages as read",
+          "description": "Mark chat messages as read.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:knz/listing-chat, web-app:knz/listing-chat\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_mark_messages_read"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "POST /knz/reports",
+      "details": {
+        "operation": {
+          "operationId": "knz_create_abuse_report",
+          "path": "/knz/reports",
+          "method": "POST",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Public Reporting"
+          ],
+          "summary": "Report abuse for a listing",
+          "description": "Create an abuse report for a listing.\n\nService Scope: KNZ+MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-user:knz/listing-details, web-app:knz/listing-details\nGuard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_create_abuse_report"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "POST /knz/admin/categories",
+      "details": {
+        "operation": {
+          "operationId": "knz_admin_create_category",
+          "path": "/knz/admin/categories",
+          "method": "POST",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Categories Admin"
+          ],
+          "summary": "Create a new category",
+          "description": "Create a new marketplace category. Requires Step-Up authentication.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: low\nSurface: dash-admin:knz/categories\nGuard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_admin_create_category"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "GET /knz/admin/categories",
+      "details": {
+        "operation": {
+          "operationId": "knz_admin_list_categories",
+          "path": "/knz/admin/categories",
+          "method": "GET",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Categories Admin"
+          ],
+          "summary": "List categories",
+          "description": "Get list of categories with filtering.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: low\nSurface: dash-admin:knz/categories\nGuard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_admin_list_categories"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "GET /knz/admin/categories/{category_id}",
+      "details": {
+        "operation": {
+          "operationId": "knz_admin_get_category",
+          "path": "/knz/admin/categories/{category_id}",
+          "method": "GET",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Categories Admin"
+          ],
+          "summary": "Get category by ID",
+          "description": "Retrieve a single category by ID.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: low\nSurface: dash-admin:knz/categories\nGuard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_admin_get_category"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "PUT /knz/admin/categories/{category_id}",
+      "details": {
+        "operation": {
+          "operationId": "knz_admin_update_category",
+          "path": "/knz/admin/categories/{category_id}",
+          "method": "PUT",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Categories Admin"
+          ],
+          "summary": "Update a category",
+          "description": "Update an existing category. Requires Step-Up authentication.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: low\nSurface: dash-admin:knz/categories\nGuard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_admin_update_category"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "POST /knz/admin/categories/{category_id}/enable",
+      "details": {
+        "operation": {
+          "operationId": "knz_admin_enable_category",
+          "path": "/knz/admin/categories/{category_id}/enable",
+          "method": "POST",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Categories Admin"
+          ],
+          "summary": "Enable a category",
+          "description": "Enable a category. Requires Step-Up authentication.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: low\nSurface: dash-admin:knz/categories\nGuard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_admin_enable_category"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "POST /knz/admin/categories/{category_id}/disable",
+      "details": {
+        "operation": {
+          "operationId": "knz_admin_disable_category",
+          "path": "/knz/admin/categories/{category_id}/disable",
+          "method": "POST",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Categories Admin"
+          ],
+          "summary": "Disable a category",
+          "description": "Disable a category. Requires Step-Up authentication.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: low\nSurface: dash-admin:knz/categories\nGuard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_admin_disable_category"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "POST /knz/admin/fees",
+      "details": {
+        "operation": {
+          "operationId": "knz_admin_create_fee_profile",
+          "path": "/knz/admin/fees",
+          "method": "POST",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Fees Admin"
+          ],
+          "summary": "Create a new fee profile",
+          "description": "Create a new fee profile. Requires Step-Up authentication.\n\nService Scope: KNZ\nFinance Impact: high\nPrivacy Impact: medium\nSurface: dash-admin:knz/fees\nGuard Tags: G-LEDGER-INVARIANTS, G-STEPUP-GUARD, G-TRACE=1.0, G-BAR-RBAC/ABAC\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_admin_create_fee_profile"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "GET /knz/admin/fees",
+      "details": {
+        "operation": {
+          "operationId": "knz_admin_list_fee_profiles",
+          "path": "/knz/admin/fees",
+          "method": "GET",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Fees Admin"
+          ],
+          "summary": "List fee profiles",
+          "description": "Get list of fee profiles with filtering.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: medium\nSurface: dash-admin:knz/fees\nGuard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_admin_list_fee_profiles"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "GET /knz/admin/fees/{id}",
+      "details": {
+        "operation": {
+          "operationId": "knz_admin_get_fee_profile",
+          "path": "/knz/admin/fees/{id}",
+          "method": "GET",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Fees Admin"
+          ],
+          "summary": "Get fee profile by ID",
+          "description": "Retrieve a single fee profile by ID.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: medium\nSurface: dash-admin:knz/fees\nGuard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_admin_get_fee_profile"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "PUT /knz/admin/fees/{id}",
+      "details": {
+        "operation": {
+          "operationId": "knz_admin_update_fee_profile",
+          "path": "/knz/admin/fees/{id}",
+          "method": "PUT",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Fees Admin"
+          ],
+          "summary": "Update a fee profile",
+          "description": "Update an existing fee profile. Requires Step-Up authentication.\n\nService Scope: KNZ\nFinance Impact: high\nPrivacy Impact: medium\nSurface: dash-admin:knz/fees\nGuard Tags: G-LEDGER-INVARIANTS, G-STEPUP-GUARD, G-TRACE=1.0, G-BAR-RBAC/ABAC\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_admin_update_fee_profile"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "GET /knz/admin/fees/scope/{scope}",
+      "details": {
+        "operation": {
+          "operationId": "knz_admin_find_fee_profiles_by_scope",
+          "path": "/knz/admin/fees/scope/{scope}",
+          "method": "GET",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Fees Admin"
+          ],
+          "summary": "Find fee profiles by scope",
+          "description": "Find fee profiles matching a specific scope.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: medium\nSurface: dash-admin:knz/fees\nGuard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_admin_find_fee_profiles_by_scope"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "GET /knz/admin/abuse/reports",
+      "details": {
+        "operation": {
+          "operationId": "knz_admin_list_abuse_reports",
+          "path": "/knz/admin/abuse/reports",
+          "method": "GET",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Abuse Moderation"
+          ],
+          "summary": "List abuse reports",
+          "description": "Get list of abuse reports with filtering.\n\nService Scope: KNZ+MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-ops:knz/abuse-reports\nGuard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_admin_list_abuse_reports"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "GET /knz/admin/abuse/reports/{id}",
+      "details": {
+        "operation": {
+          "operationId": "knz_admin_get_abuse_report",
+          "path": "/knz/admin/abuse/reports/{id}",
+          "method": "GET",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Abuse Moderation"
+          ],
+          "summary": "Get abuse report by ID",
+          "description": "Retrieve a single abuse report by ID.\n\nService Scope: KNZ+MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-ops:knz/abuse-reports\nGuard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_admin_get_abuse_report"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "PUT /knz/admin/abuse/reports/{id}/resolve",
+      "details": {
+        "operation": {
+          "operationId": "knz_admin_resolve_abuse_report",
+          "path": "/knz/admin/abuse/reports/{id}/resolve",
+          "method": "PUT",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Abuse Moderation"
+          ],
+          "summary": "Resolve an abuse report",
+          "description": "Resolve an abuse report with action (dismiss, resolve, escalate).\n\nService Scope: KNZ+MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-ops:knz/abuse-reports\nGuard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_admin_resolve_abuse_report"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "POST /knz/admin/abuse/listings/{id}/moderate",
+      "details": {
+        "operation": {
+          "operationId": "knz_admin_moderate_listing",
+          "path": "/knz/admin/abuse/listings/{id}/moderate",
+          "method": "POST",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Abuse Moderation"
+          ],
+          "summary": "Moderate a listing",
+          "description": "Apply moderation action to a listing (warn, hide, soft_block, hard_block, escalate).\n\nService Scope: KNZ+MRF\nFinance Impact: medium\nPrivacy Impact: high\nSurface: dash-ops:knz/listings\nGuard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_admin_moderate_listing"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "GET /knz/reporting/listings",
+      "details": {
+        "operation": {
+          "operationId": "knz_reporting_list_listings",
+          "path": "/knz/reporting/listings",
+          "method": "GET",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Reporting"
+          ],
+          "summary": "List listings with filtering",
+          "description": "Get list of listings for reporting/analytics.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: medium\nSurface: dash-bi:knz/listings\nGuard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_reporting_list_listings"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "GET /knz/reporting/listings/{id}",
+      "details": {
+        "operation": {
+          "operationId": "knz_reporting_get_listing",
+          "path": "/knz/reporting/listings/{id}",
+          "method": "GET",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Reporting"
+          ],
+          "summary": "Get listing by ID",
+          "description": "Retrieve a single listing by ID for reporting.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: medium\nSurface: dash-bi:knz/listings\nGuard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_reporting_get_listing"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "GET /knz/reporting/orders",
+      "details": {
+        "operation": {
+          "operationId": "knz_reporting_list_orders",
+          "path": "/knz/reporting/orders",
+          "method": "GET",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Reporting"
+          ],
+          "summary": "List orders with filtering",
+          "description": "Get list of orders for reporting/analytics.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: medium\nSurface: dash-bi:knz/orders\nGuard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_reporting_list_orders"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "GET /knz/reporting/orders/{id}",
+      "details": {
+        "operation": {
+          "operationId": "knz_reporting_get_order",
+          "path": "/knz/reporting/orders/{id}",
+          "method": "GET",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Reporting"
+          ],
+          "summary": "Get order by ID",
+          "description": "Retrieve a single order by ID for reporting.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: medium\nSurface: dash-bi:knz/orders\nGuard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_reporting_get_order"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "GET /knz/reporting/abuse-reports",
+      "details": {
+        "operation": {
+          "operationId": "knz_reporting_list_abuse_reports",
+          "path": "/knz/reporting/abuse-reports",
+          "method": "GET",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Reporting"
+          ],
+          "summary": "List abuse reports with filtering",
+          "description": "Get list of abuse reports for reporting/analytics.\n\nService Scope: KNZ+MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-bi:knz/abuse-reports\nGuard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_reporting_list_abuse_reports"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "GET /knz/reporting/abuse-reports/{id}",
+      "details": {
+        "operation": {
+          "operationId": "knz_reporting_get_abuse_report",
+          "path": "/knz/reporting/abuse-reports/{id}",
+          "method": "GET",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Reporting"
+          ],
+          "summary": "Get abuse report by ID",
+          "description": "Retrieve a single abuse report by ID for reporting.\n\nService Scope: KNZ+MRF\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-bi:knz/abuse-reports\nGuard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_reporting_get_abuse_report"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "GET /knz/reporting/metrics",
+      "details": {
+        "operation": {
+          "operationId": "knz_reporting_get_metrics",
+          "path": "/knz/reporting/metrics",
+          "method": "GET",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Reporting"
+          ],
+          "summary": "Get KNZ metrics and KPIs",
+          "description": "Get marketplace metrics and KPIs.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: medium\nSurface: dash-bi:knz/metrics\nGuard Tags: G-TRACE=1.0, G-BAR-A11Y, G-BAR-PERF<=150ms\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_reporting_get_metrics"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "POST /knz/export",
+      "details": {
+        "operation": {
+          "operationId": "knz_export_data",
+          "path": "/knz/export",
+          "method": "POST",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Export"
+          ],
+          "summary": "Export KNZ data (masked)",
+          "description": "Export listings, orders, abuse reports, or metrics. All exports are masked (G-PRIVACY-EXPORT guard enforced).\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-admin:knz/export\nGuard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_export_data"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "GET /knz/admin/ssot/decisions",
+      "details": {
+        "operation": {
+          "operationId": "knz_ssot_get_decisions",
+          "path": "/knz/admin/ssot/decisions",
+          "method": "GET",
+          "service": "KNZ",
+          "tags": [
+            "KNZ SSOT Bridge"
+          ],
+          "summary": "Get KNZ-related SSOT decisions",
+          "description": "Get SSOT decisions related to KNZ service.\n\nService Scope: KNZ+SSOT\nFinance Impact: none\nPrivacy Impact: medium\nSurface: dash-ssot:knz/decisions\nGuard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_ssot_get_decisions"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "GET /knz/admin/ssot/parity/{artifact_type}/{artifact_id}",
+      "details": {
+        "operation": {
+          "operationId": "knz_ssot_get_parity",
+          "path": "/knz/admin/ssot/parity/{artifact_type}/{artifact_id}",
+          "method": "GET",
+          "service": "KNZ",
+          "tags": [
+            "KNZ SSOT Bridge"
+          ],
+          "summary": "Get parity/trace/gaps for KNZ artifacts",
+          "description": "Get parity, traceability, and gap information for KNZ artifacts.\n\nService Scope: KNZ+SSOT\nFinance Impact: none\nPrivacy Impact: medium\nSurface: dash-ssot:knz/parity\nGuard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_ssot_get_parity"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "GET /knz/admin/ssot/guards",
+      "details": {
+        "operation": {
+          "operationId": "knz_ssot_get_guard_statuses",
+          "path": "/knz/admin/ssot/guards",
+          "method": "GET",
+          "service": "KNZ",
+          "tags": [
+            "KNZ SSOT Bridge"
+          ],
+          "summary": "Get guard statuses for KNZ",
+          "description": "Get status of all guards for KNZ service.\n\nService Scope: KNZ+SSOT\nFinance Impact: none\nPrivacy Impact: medium\nSurface: dash-ssot:knz/guards\nGuard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_ssot_get_guard_statuses"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "POST /knz/admin/ssot/decisions/{id}/approve",
+      "details": {
+        "operation": {
+          "operationId": "knz_ssot_approve_decision",
+          "path": "/knz/admin/ssot/decisions/{id}/approve",
+          "method": "POST",
+          "service": "KNZ",
+          "tags": [
+            "KNZ SSOT Bridge"
+          ],
+          "summary": "Approve an SSOT decision",
+          "description": "Approve an SSOT decision. Requires Step-Up authentication.\n\nService Scope: KNZ+SSOT\nFinance Impact: none\nPrivacy Impact: medium\nSurface: dash-ssot:knz/decisions\nGuard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_ssot_approve_decision"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "POST /knz/listings",
+      "details": {
+        "operation": {
+          "operationId": "knz_listing_create",
+          "path": "/knz/listings",
+          "method": "POST",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Public Listings"
+          ],
+          "summary": "Create listing",
+          "description": "Create a new marketplace listing.\n\nService Scope: KNZ\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:knz/create-listing\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_listing_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "GET /knz/listings/{listing_id}/reviews",
+      "details": {
+        "operation": {
+          "operationId": "knz_listing_reviews_list",
+          "path": "/knz/listings/{listing_id}/reviews",
+          "method": "GET",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Public Listings"
+          ],
+          "summary": "List listing reviews",
+          "description": "Get reviews for a marketplace listing.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: low\nSurface: app-user:knz/listing-reviews\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_listing_reviews_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "POST /knz/listings/{listing_id}/reviews",
+      "details": {
+        "operation": {
+          "operationId": "knz_listing_review_create",
+          "path": "/knz/listings/{listing_id}/reviews",
+          "method": "POST",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Public Listings"
+          ],
+          "summary": "Create listing review",
+          "description": "Create a review for a marketplace listing.\n\nService Scope: KNZ\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:knz/listing-review-create\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_listing_review_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "GET /knz/orders/{id}/payment",
+      "details": {
+        "operation": {
+          "operationId": "knz_order_payment_status",
+          "path": "/knz/orders/{id}/payment",
+          "method": "GET",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Public Orders"
+          ],
+          "summary": "Get order payment status",
+          "description": "Get payment status for an order.\n\nService Scope: KNZ\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:knz/order-payment-status\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_order_payment_status"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "KNZ",
+      "item": "GET /knz/orders/{id}/receipt",
+      "details": {
+        "operation": {
+          "operationId": "knz_order_receipt_get",
+          "path": "/knz/orders/{id}/receipt",
+          "method": "GET",
+          "service": "KNZ",
+          "tags": [
+            "KNZ Public Orders"
+          ],
+          "summary": "Get order receipt",
+          "description": "Get receipt for an order.\n\nService Scope: KNZ\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:knz/order-receipt\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "KNZ",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        "operationId": "knz_order_receipt_get"
+      }
+    }
+  ],
+  "duplications": [
+    {
+      "type": "operationId",
+      "items": [
+        "knz_toggle_favorite"
+      ],
+      "locations": [
+        {
+          "service": "KNZ",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        {
+          "service": "KNZ",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "knz_fund_escrow"
+      ],
+      "locations": [
+        {
+          "service": "KNZ",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        },
+        {
+          "service": "KNZ",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\knz.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    }
+  ],
+  "contradictions": []
+}

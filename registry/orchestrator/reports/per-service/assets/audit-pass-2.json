@@ -1,0 +1,693 @@
+{
+  "service": "ASSETS",
+  "pass": 2,
+  "timestamp": "2025-12-09T13:03:57.094Z",
+  "statistics": {
+    "operations": 16,
+    "endpoints": 0,
+    "frontendCalls": 0,
+    "gaps": 16,
+    "duplications": 4,
+    "contradictions": 2
+  },
+  "operations": [
+    {
+      "operationId": "assets_create_asset",
+      "path": "/assets/assets",
+      "method": "POST",
+      "service": "ASSETS",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "Create asset",
+      "description": "Create a new fixed asset",
+      "xActionId": "create_asset",
+      "xEntityCode": "ASSETS",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\assets.openapi.yaml"
+    },
+    {
+      "operationId": "assets_list_assets",
+      "path": "/assets/assets",
+      "method": "GET",
+      "service": "ASSETS",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "List assets",
+      "description": "List all fixed assets with pagination",
+      "xEntityCode": "ASSETS",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\assets.openapi.yaml"
+    },
+    {
+      "operationId": "assets_search_assets",
+      "path": "/assets/assets/search",
+      "method": "GET",
+      "service": "ASSETS",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "Search assets",
+      "description": "Search assets with filters (category, status, date range)",
+      "xEntityCode": "ASSETS",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\assets.openapi.yaml"
+    },
+    {
+      "operationId": "assets_get_asset",
+      "path": "/assets/assets/{id}",
+      "method": "GET",
+      "service": "ASSETS",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "Get asset by ID",
+      "description": "Get asset details by ID",
+      "xEntityCode": "ASSETS",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\assets.openapi.yaml"
+    },
+    {
+      "operationId": "assets_update_asset",
+      "path": "/assets/assets/{id}",
+      "method": "PATCH",
+      "service": "ASSETS",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "Update asset",
+      "description": "Update asset fields",
+      "xActionId": "update_asset",
+      "xEntityCode": "ASSETS",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\assets.openapi.yaml"
+    },
+    {
+      "operationId": "assets_archive_asset",
+      "path": "/assets/assets/{id}/archive",
+      "method": "DELETE",
+      "service": "ASSETS",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "Archive asset",
+      "description": "Archive (soft delete) an asset",
+      "xActionId": "archive_asset",
+      "xEntityCode": "ASSETS",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\assets.openapi.yaml"
+    },
+    {
+      "operationId": "assets_dispose_asset",
+      "path": "/assets/assets/{id}/dispose",
+      "method": "DELETE",
+      "service": "ASSETS",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "Dispose asset",
+      "description": "Dispose an asset (mark as disposed)",
+      "xActionId": "dispose_asset",
+      "xEntityCode": "ASSETS",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\assets.openapi.yaml"
+    },
+    {
+      "operationId": "assets_assign_asset",
+      "path": "/assets/assignments",
+      "method": "POST",
+      "service": "ASSETS",
+      "tags": [
+        "DASH-FIN",
+        "DASH-HR"
+      ],
+      "summary": "Assign asset",
+      "description": "Assign an asset to an employee or department",
+      "xActionId": "assign_asset",
+      "xEntityCode": "ASSETS",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\assets.openapi.yaml"
+    },
+    {
+      "operationId": "assets_list_assignments",
+      "path": "/assets/assignments",
+      "method": "GET",
+      "service": "ASSETS",
+      "tags": [
+        "DASH-FIN",
+        "DASH-HR"
+      ],
+      "summary": "List assignments",
+      "description": "List asset assignments with filters",
+      "xEntityCode": "ASSETS",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\assets.openapi.yaml"
+    },
+    {
+      "operationId": "assets_get_assignment",
+      "path": "/assets/assignments/{id}",
+      "method": "GET",
+      "service": "ASSETS",
+      "tags": [
+        "DASH-FIN",
+        "DASH-HR"
+      ],
+      "summary": "Get assignment by ID",
+      "description": "Get assignment details by ID",
+      "xEntityCode": "ASSETS",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\assets.openapi.yaml"
+    },
+    {
+      "operationId": "assets_update_assignment",
+      "path": "/assets/assignments/{id}",
+      "method": "PATCH",
+      "service": "ASSETS",
+      "tags": [
+        "DASH-FIN",
+        "DASH-HR"
+      ],
+      "summary": "Update assignment",
+      "description": "Update assignment fields",
+      "xActionId": "update_assignment",
+      "xEntityCode": "ASSETS",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\assets.openapi.yaml"
+    },
+    {
+      "operationId": "assets_return_asset",
+      "path": "/assets/assignments/{id}/return",
+      "method": "DELETE",
+      "service": "ASSETS",
+      "tags": [
+        "DASH-FIN",
+        "DASH-HR"
+      ],
+      "summary": "Return asset (unassign)",
+      "description": "Return an asset (unassign from employee/department)",
+      "xActionId": "return_asset",
+      "xEntityCode": "ASSETS",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\assets.openapi.yaml"
+    },
+    {
+      "operationId": "assets_get_assignment_history",
+      "path": "/assets/assignments/assets/{asset_id}/history",
+      "method": "GET",
+      "service": "ASSETS",
+      "tags": [
+        "DASH-FIN",
+        "DASH-HR"
+      ],
+      "summary": "Get assignment history for asset",
+      "description": "Get all assignment history for an asset",
+      "xEntityCode": "ASSETS",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\assets.openapi.yaml"
+    },
+    {
+      "operationId": "assets_calculate_depreciation",
+      "path": "/assets/depreciation/calculate",
+      "method": "POST",
+      "service": "ASSETS",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "Calculate depreciation",
+      "description": "Calculate depreciation for an asset and period",
+      "xActionId": "calculate_depreciation",
+      "xEntityCode": "ASSETS",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\assets.openapi.yaml"
+    },
+    {
+      "operationId": "assets_health_check",
+      "path": "/health",
+      "method": "GET",
+      "service": "ASSETS",
+      "tags": [
+        "SYSTEM"
+      ],
+      "summary": "Health check (liveness)",
+      "description": "Service health probe",
+      "xEntityCode": "ASSETS",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\assets.openapi.yaml"
+    },
+    {
+      "operationId": "assets_health_ready",
+      "path": "/health/ready",
+      "method": "GET",
+      "service": "ASSETS",
+      "tags": [
+        "SYSTEM"
+      ],
+      "summary": "Readiness check",
+      "description": "Service readiness probe",
+      "xEntityCode": "ASSETS",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\assets.openapi.yaml"
+    }
+  ],
+  "endpoints": [],
+  "frontendCalls": [],
+  "gaps": [
+    {
+      "type": "missing_in_backend",
+      "service": "ASSETS",
+      "item": "POST /assets/assets",
+      "details": {
+        "operation": {
+          "operationId": "assets_create_asset",
+          "path": "/assets/assets",
+          "method": "POST",
+          "service": "ASSETS",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "Create asset",
+          "description": "Create a new fixed asset",
+          "xActionId": "create_asset",
+          "xEntityCode": "ASSETS",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\assets.openapi.yaml"
+        },
+        "operationId": "assets_create_asset"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "ASSETS",
+      "item": "GET /assets/assets",
+      "details": {
+        "operation": {
+          "operationId": "assets_list_assets",
+          "path": "/assets/assets",
+          "method": "GET",
+          "service": "ASSETS",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "List assets",
+          "description": "List all fixed assets with pagination",
+          "xEntityCode": "ASSETS",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\assets.openapi.yaml"
+        },
+        "operationId": "assets_list_assets"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "ASSETS",
+      "item": "GET /assets/assets/search",
+      "details": {
+        "operation": {
+          "operationId": "assets_search_assets",
+          "path": "/assets/assets/search",
+          "method": "GET",
+          "service": "ASSETS",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "Search assets",
+          "description": "Search assets with filters (category, status, date range)",
+          "xEntityCode": "ASSETS",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\assets.openapi.yaml"
+        },
+        "operationId": "assets_search_assets"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "ASSETS",
+      "item": "GET /assets/assets/{id}",
+      "details": {
+        "operation": {
+          "operationId": "assets_get_asset",
+          "path": "/assets/assets/{id}",
+          "method": "GET",
+          "service": "ASSETS",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "Get asset by ID",
+          "description": "Get asset details by ID",
+          "xEntityCode": "ASSETS",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\assets.openapi.yaml"
+        },
+        "operationId": "assets_get_asset"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "ASSETS",
+      "item": "PATCH /assets/assets/{id}",
+      "details": {
+        "operation": {
+          "operationId": "assets_update_asset",
+          "path": "/assets/assets/{id}",
+          "method": "PATCH",
+          "service": "ASSETS",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "Update asset",
+          "description": "Update asset fields",
+          "xActionId": "update_asset",
+          "xEntityCode": "ASSETS",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\assets.openapi.yaml"
+        },
+        "operationId": "assets_update_asset"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "ASSETS",
+      "item": "DELETE /assets/assets/{id}/archive",
+      "details": {
+        "operation": {
+          "operationId": "assets_archive_asset",
+          "path": "/assets/assets/{id}/archive",
+          "method": "DELETE",
+          "service": "ASSETS",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "Archive asset",
+          "description": "Archive (soft delete) an asset",
+          "xActionId": "archive_asset",
+          "xEntityCode": "ASSETS",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\assets.openapi.yaml"
+        },
+        "operationId": "assets_archive_asset"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "ASSETS",
+      "item": "DELETE /assets/assets/{id}/dispose",
+      "details": {
+        "operation": {
+          "operationId": "assets_dispose_asset",
+          "path": "/assets/assets/{id}/dispose",
+          "method": "DELETE",
+          "service": "ASSETS",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "Dispose asset",
+          "description": "Dispose an asset (mark as disposed)",
+          "xActionId": "dispose_asset",
+          "xEntityCode": "ASSETS",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\assets.openapi.yaml"
+        },
+        "operationId": "assets_dispose_asset"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "ASSETS",
+      "item": "POST /assets/assignments",
+      "details": {
+        "operation": {
+          "operationId": "assets_assign_asset",
+          "path": "/assets/assignments",
+          "method": "POST",
+          "service": "ASSETS",
+          "tags": [
+            "DASH-FIN",
+            "DASH-HR"
+          ],
+          "summary": "Assign asset",
+          "description": "Assign an asset to an employee or department",
+          "xActionId": "assign_asset",
+          "xEntityCode": "ASSETS",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\assets.openapi.yaml"
+        },
+        "operationId": "assets_assign_asset"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "ASSETS",
+      "item": "GET /assets/assignments",
+      "details": {
+        "operation": {
+          "operationId": "assets_list_assignments",
+          "path": "/assets/assignments",
+          "method": "GET",
+          "service": "ASSETS",
+          "tags": [
+            "DASH-FIN",
+            "DASH-HR"
+          ],
+          "summary": "List assignments",
+          "description": "List asset assignments with filters",
+          "xEntityCode": "ASSETS",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\assets.openapi.yaml"
+        },
+        "operationId": "assets_list_assignments"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "ASSETS",
+      "item": "GET /assets/assignments/{id}",
+      "details": {
+        "operation": {
+          "operationId": "assets_get_assignment",
+          "path": "/assets/assignments/{id}",
+          "method": "GET",
+          "service": "ASSETS",
+          "tags": [
+            "DASH-FIN",
+            "DASH-HR"
+          ],
+          "summary": "Get assignment by ID",
+          "description": "Get assignment details by ID",
+          "xEntityCode": "ASSETS",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\assets.openapi.yaml"
+        },
+        "operationId": "assets_get_assignment"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "ASSETS",
+      "item": "PATCH /assets/assignments/{id}",
+      "details": {
+        "operation": {
+          "operationId": "assets_update_assignment",
+          "path": "/assets/assignments/{id}",
+          "method": "PATCH",
+          "service": "ASSETS",
+          "tags": [
+            "DASH-FIN",
+            "DASH-HR"
+          ],
+          "summary": "Update assignment",
+          "description": "Update assignment fields",
+          "xActionId": "update_assignment",
+          "xEntityCode": "ASSETS",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\assets.openapi.yaml"
+        },
+        "operationId": "assets_update_assignment"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "ASSETS",
+      "item": "DELETE /assets/assignments/{id}/return",
+      "details": {
+        "operation": {
+          "operationId": "assets_return_asset",
+          "path": "/assets/assignments/{id}/return",
+          "method": "DELETE",
+          "service": "ASSETS",
+          "tags": [
+            "DASH-FIN",
+            "DASH-HR"
+          ],
+          "summary": "Return asset (unassign)",
+          "description": "Return an asset (unassign from employee/department)",
+          "xActionId": "return_asset",
+          "xEntityCode": "ASSETS",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\assets.openapi.yaml"
+        },
+        "operationId": "assets_return_asset"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "ASSETS",
+      "item": "GET /assets/assignments/assets/{asset_id}/history",
+      "details": {
+        "operation": {
+          "operationId": "assets_get_assignment_history",
+          "path": "/assets/assignments/assets/{asset_id}/history",
+          "method": "GET",
+          "service": "ASSETS",
+          "tags": [
+            "DASH-FIN",
+            "DASH-HR"
+          ],
+          "summary": "Get assignment history for asset",
+          "description": "Get all assignment history for an asset",
+          "xEntityCode": "ASSETS",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\assets.openapi.yaml"
+        },
+        "operationId": "assets_get_assignment_history"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "ASSETS",
+      "item": "POST /assets/depreciation/calculate",
+      "details": {
+        "operation": {
+          "operationId": "assets_calculate_depreciation",
+          "path": "/assets/depreciation/calculate",
+          "method": "POST",
+          "service": "ASSETS",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "Calculate depreciation",
+          "description": "Calculate depreciation for an asset and period",
+          "xActionId": "calculate_depreciation",
+          "xEntityCode": "ASSETS",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\assets.openapi.yaml"
+        },
+        "operationId": "assets_calculate_depreciation"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "ASSETS",
+      "item": "GET /health",
+      "details": {
+        "operation": {
+          "operationId": "assets_health_check",
+          "path": "/health",
+          "method": "GET",
+          "service": "ASSETS",
+          "tags": [
+            "SYSTEM"
+          ],
+          "summary": "Health check (liveness)",
+          "description": "Service health probe",
+          "xEntityCode": "ASSETS",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\assets.openapi.yaml"
+        },
+        "operationId": "assets_health_check"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "ASSETS",
+      "item": "GET /health/ready",
+      "details": {
+        "operation": {
+          "operationId": "assets_health_ready",
+          "path": "/health/ready",
+          "method": "GET",
+          "service": "ASSETS",
+          "tags": [
+            "SYSTEM"
+          ],
+          "summary": "Readiness check",
+          "description": "Service readiness probe",
+          "xEntityCode": "ASSETS",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\assets.openapi.yaml"
+        },
+        "operationId": "assets_health_ready"
+      }
+    }
+  ],
+  "duplications": [
+    {
+      "type": "operationId",
+      "items": [
+        "assets_create_asset"
+      ],
+      "locations": [
+        {
+          "service": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        {
+          "service": "ASSETS",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\assets.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "assets_list_assets"
+      ],
+      "locations": [
+        {
+          "service": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        {
+          "service": "ASSETS",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\assets.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "assets_get_asset"
+      ],
+      "locations": [
+        {
+          "service": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        {
+          "service": "ASSETS",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\assets.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "assets_calculate_depreciation"
+      ],
+      "locations": [
+        {
+          "service": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        {
+          "service": "ASSETS",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\assets.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    }
+  ],
+  "contradictions": [
+    {
+      "type": "naming",
+      "item": "/health:GET",
+      "conflicts": [
+        {
+          "source": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\assets.openapi.yaml",
+          "value": "assets_health_check"
+        },
+        {
+          "source": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\controlplane.openapi.yaml",
+          "value": "controlplane_health_check"
+        }
+      ],
+      "service": "ASSETS"
+    },
+    {
+      "type": "naming",
+      "item": "/health/ready:GET",
+      "conflicts": [
+        {
+          "source": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\assets.openapi.yaml",
+          "value": "assets_health_ready"
+        },
+        {
+          "source": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\controlplane.openapi.yaml",
+          "value": "controlplane_health_ready"
+        }
+      ],
+      "service": "ASSETS"
+    }
+  ]
+}

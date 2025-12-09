@@ -1,0 +1,315 @@
+{
+  "service": "SRV-WLT-01",
+  "pass": 1,
+  "timestamp": "2025-12-09T13:05:41.415Z",
+  "statistics": {
+    "operations": 4,
+    "endpoints": 0,
+    "frontendCalls": 0,
+    "gaps": 8,
+    "duplications": 0,
+    "contradictions": 0
+  },
+  "operations": [
+    {
+      "operationId": "partner_wallet_exports",
+      "path": "/partner/wallet/exports",
+      "method": "POST",
+      "service": "SRV-WLT-01",
+      "tags": [
+        "Finance"
+      ],
+      "summary": "Export finance report",
+      "description": "Export finance report as CSV or PDF.\n\nOptions:\n- Time period selection\n- Detail level (per transaction or daily/weekly summary)\n- Include/exclude CoA codes\n- Format (CSV or PDF)\n\nReports are ready for accountant use and include CoA mapping for internal accounting systems.\n",
+      "xActionId": "request_finance_export",
+      "xEntityCode": "SRV-WLT-01",
+      "xSurface": [
+        "APP-PARTNER"
+      ],
+      "xScreen": [
+        "screen.finance_export"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_subscriptions_checkout",
+      "path": "/partner/subscriptions/checkout",
+      "method": "POST",
+      "service": "SRV-WLT-01",
+      "tags": [
+        "Subscriptions"
+      ],
+      "summary": "Checkout subscription",
+      "description": "Request subscription upgrade/downgrade.\n\nPayment methods:\n- Deduct from next settlement (if available)\n- Deduct directly from wallet balance (if sufficient)\n\nSubscription fees appear as ledger entries in finance views.\n",
+      "xActionId": "confirm_subscription_payment",
+      "xEntityCode": "SRV-WLT-01",
+      "xSurface": [
+        "APP-PARTNER"
+      ],
+      "xScreen": [
+        "screen.subscription_checkout"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_portal_finance_exports_post",
+      "path": "/partner/portal/finance/exports",
+      "method": "POST",
+      "service": "SRV-WLT-01",
+      "tags": [
+        "Finance"
+      ],
+      "summary": "Export finance report",
+      "description": "Export finance report as CSV or PDF",
+      "xActionId": "request_finance_export",
+      "xEntityCode": "SRV-WLT-01",
+      "xSurface": [
+        "WEB-PARTNER"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_portal_subscriptions_checkout_post",
+      "path": "/partner/portal/subscriptions/checkout",
+      "method": "POST",
+      "service": "SRV-WLT-01",
+      "tags": [
+        "Subscriptions"
+      ],
+      "summary": "Checkout subscription",
+      "description": "Request subscription upgrade/downgrade",
+      "xActionId": "confirm_subscription_payment",
+      "xEntityCode": "SRV-WLT-01",
+      "xSurface": [
+        "WEB-PARTNER"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    }
+  ],
+  "endpoints": [],
+  "frontendCalls": [],
+  "gaps": [
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-WLT-01",
+      "item": "POST /partner/wallet/exports",
+      "details": {
+        "operation": {
+          "operationId": "partner_wallet_exports",
+          "path": "/partner/wallet/exports",
+          "method": "POST",
+          "service": "SRV-WLT-01",
+          "tags": [
+            "Finance"
+          ],
+          "summary": "Export finance report",
+          "description": "Export finance report as CSV or PDF.\n\nOptions:\n- Time period selection\n- Detail level (per transaction or daily/weekly summary)\n- Include/exclude CoA codes\n- Format (CSV or PDF)\n\nReports are ready for accountant use and include CoA mapping for internal accounting systems.\n",
+          "xActionId": "request_finance_export",
+          "xEntityCode": "SRV-WLT-01",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.finance_export"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_wallet_exports"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-WLT-01",
+      "item": "POST /partner/subscriptions/checkout",
+      "details": {
+        "operation": {
+          "operationId": "partner_subscriptions_checkout",
+          "path": "/partner/subscriptions/checkout",
+          "method": "POST",
+          "service": "SRV-WLT-01",
+          "tags": [
+            "Subscriptions"
+          ],
+          "summary": "Checkout subscription",
+          "description": "Request subscription upgrade/downgrade.\n\nPayment methods:\n- Deduct from next settlement (if available)\n- Deduct directly from wallet balance (if sufficient)\n\nSubscription fees appear as ledger entries in finance views.\n",
+          "xActionId": "confirm_subscription_payment",
+          "xEntityCode": "SRV-WLT-01",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.subscription_checkout"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_subscriptions_checkout"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-WLT-01",
+      "item": "POST /partner/portal/finance/exports",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_finance_exports_post",
+          "path": "/partner/portal/finance/exports",
+          "method": "POST",
+          "service": "SRV-WLT-01",
+          "tags": [
+            "Finance"
+          ],
+          "summary": "Export finance report",
+          "description": "Export finance report as CSV or PDF",
+          "xActionId": "request_finance_export",
+          "xEntityCode": "SRV-WLT-01",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_portal_finance_exports_post"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "SRV-WLT-01",
+      "item": "POST /partner/portal/subscriptions/checkout",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_subscriptions_checkout_post",
+          "path": "/partner/portal/subscriptions/checkout",
+          "method": "POST",
+          "service": "SRV-WLT-01",
+          "tags": [
+            "Subscriptions"
+          ],
+          "summary": "Checkout subscription",
+          "description": "Request subscription upgrade/downgrade",
+          "xActionId": "confirm_subscription_payment",
+          "xEntityCode": "SRV-WLT-01",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_portal_subscriptions_checkout_post"
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "SRV-WLT-01",
+      "item": "POST /partner/wallet/exports",
+      "details": {
+        "operation": {
+          "operationId": "partner_wallet_exports",
+          "path": "/partner/wallet/exports",
+          "method": "POST",
+          "service": "SRV-WLT-01",
+          "tags": [
+            "Finance"
+          ],
+          "summary": "Export finance report",
+          "description": "Export finance report as CSV or PDF.\n\nOptions:\n- Time period selection\n- Detail level (per transaction or daily/weekly summary)\n- Include/exclude CoA codes\n- Format (CSV or PDF)\n\nReports are ready for accountant use and include CoA mapping for internal accounting systems.\n",
+          "xActionId": "request_finance_export",
+          "xEntityCode": "SRV-WLT-01",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.finance_export"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "APP-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "SRV-WLT-01",
+      "item": "POST /partner/subscriptions/checkout",
+      "details": {
+        "operation": {
+          "operationId": "partner_subscriptions_checkout",
+          "path": "/partner/subscriptions/checkout",
+          "method": "POST",
+          "service": "SRV-WLT-01",
+          "tags": [
+            "Subscriptions"
+          ],
+          "summary": "Checkout subscription",
+          "description": "Request subscription upgrade/downgrade.\n\nPayment methods:\n- Deduct from next settlement (if available)\n- Deduct directly from wallet balance (if sufficient)\n\nSubscription fees appear as ledger entries in finance views.\n",
+          "xActionId": "confirm_subscription_payment",
+          "xEntityCode": "SRV-WLT-01",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.subscription_checkout"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "APP-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "SRV-WLT-01",
+      "item": "POST /partner/portal/finance/exports",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_finance_exports_post",
+          "path": "/partner/portal/finance/exports",
+          "method": "POST",
+          "service": "SRV-WLT-01",
+          "tags": [
+            "Finance"
+          ],
+          "summary": "Export finance report",
+          "description": "Export finance report as CSV or PDF",
+          "xActionId": "request_finance_export",
+          "xEntityCode": "SRV-WLT-01",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "WEB-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "SRV-WLT-01",
+      "item": "POST /partner/portal/subscriptions/checkout",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_subscriptions_checkout_post",
+          "path": "/partner/portal/subscriptions/checkout",
+          "method": "POST",
+          "service": "SRV-WLT-01",
+          "tags": [
+            "Subscriptions"
+          ],
+          "summary": "Checkout subscription",
+          "description": "Request subscription upgrade/downgrade",
+          "xActionId": "confirm_subscription_payment",
+          "xEntityCode": "SRV-WLT-01",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "WEB-PARTNER"
+        ]
+      }
+    }
+  ],
+  "duplications": [],
+  "contradictions": []
+}

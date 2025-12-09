@@ -1,0 +1,218 @@
+{
+  "surface": "app-field",
+  "pass": 2,
+  "timestamp": "2025-12-09T13:03:57.188Z",
+  "statistics": {
+    "frontendCalls": 0,
+    "traceabilityEntries": 2,
+    "screenCatalogEntries": 16,
+    "gaps": 2
+  },
+  "frontendCalls": [],
+  "traceability": [
+    {
+      "surface": "app-field",
+      "screenId": "meta",
+      "endpoints": [],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\TRACEABILITY\\apps\\app-field-TRACEABILITY.json"
+    },
+    {
+      "surface": "app-field",
+      "screenId": "traceability_map",
+      "endpoints": [],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\TRACEABILITY\\apps\\app-field-TRACEABILITY.json"
+    }
+  ],
+  "screens": [
+    {
+      "screenId": "field.partner.intake",
+      "screenName": "",
+      "surface": "app-field",
+      "operationId": "field_partner_intake_start",
+      "endpoints": [
+        "POST /field/partners/leads"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-field\\SCREENS_CATALOG.csv"
+    },
+    {
+      "screenId": "field.partner.identity",
+      "screenName": "",
+      "surface": "app-field",
+      "operationId": "field_partner_identity_submit",
+      "endpoints": [
+        "POST /field/partners/{partner_id}/identity"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-field\\SCREENS_CATALOG.csv"
+    },
+    {
+      "screenId": "field.partner.documents",
+      "screenName": "",
+      "surface": "app-field",
+      "operationId": "field_partner_doc_upload",
+      "endpoints": [
+        "POST /field/partners/{partner_id}/documents"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-field\\SCREENS_CATALOG.csv"
+    },
+    {
+      "screenId": "field.partner.store",
+      "screenName": "",
+      "surface": "app-field",
+      "operationId": "field_store_create",
+      "endpoints": [
+        "POST /field/partners/{partner_id}/stores"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-field\\SCREENS_CATALOG.csv"
+    },
+    {
+      "screenId": "field.partner.store",
+      "screenName": "",
+      "surface": "app-field",
+      "operationId": "field_store_update",
+      "endpoints": [
+        "PATCH /field/partners/stores/{store_id}"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-field\\SCREENS_CATALOG.csv"
+    },
+    {
+      "screenId": "field.partner.zones",
+      "screenName": "",
+      "surface": "app-field",
+      "operationId": "field_store_zones_set",
+      "endpoints": [
+        "PUT /field/partners/stores/{store_id}/zones"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-field\\SCREENS_CATALOG.csv"
+    },
+    {
+      "screenId": "field.partner.delivery_modes",
+      "screenName": "",
+      "surface": "app-field",
+      "operationId": "field_store_modes_set",
+      "endpoints": [
+        "PUT /field/partners/stores/{store_id}/delivery-modes"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-field\\SCREENS_CATALOG.csv"
+    },
+    {
+      "screenId": "field.partner.pricing",
+      "screenName": "",
+      "surface": "app-field",
+      "operationId": "field_store_commission_set",
+      "endpoints": [
+        "PUT /field/partners/stores/{store_id}/commission"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-field\\SCREENS_CATALOG.csv"
+    },
+    {
+      "screenId": "field.partner.bank",
+      "screenName": "",
+      "surface": "app-field",
+      "operationId": "field_partner_bank_set",
+      "endpoints": [
+        "PUT /field/partners/{partner_id}/bank"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-field\\SCREENS_CATALOG.csv"
+    },
+    {
+      "screenId": "field.partner.users",
+      "screenName": "",
+      "surface": "app-field",
+      "operationId": "field_partner_manager_invite",
+      "endpoints": [
+        "POST /field/partners/{partner_id}/users/invite"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-field\\SCREENS_CATALOG.csv"
+    },
+    {
+      "screenId": "field.partner.review",
+      "screenName": "",
+      "surface": "app-field",
+      "operationId": "field_partner_submit_review",
+      "endpoints": [
+        "POST /field/partners/{partner_id}/submit-review"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-field\\SCREENS_CATALOG.csv"
+    },
+    {
+      "screenId": "field.partner.queue",
+      "screenName": "",
+      "surface": "app-field",
+      "operationId": "field_partner_pending_list",
+      "endpoints": [
+        "GET /field/partners/pending"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-field\\SCREENS_CATALOG.csv"
+    },
+    {
+      "screenId": "field.partner.details",
+      "screenName": "",
+      "surface": "app-field",
+      "operationId": "field_partner_get",
+      "endpoints": [
+        "GET /field/partners/{partner_id}"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-field\\SCREENS_CATALOG.csv"
+    },
+    {
+      "screenId": "field.partner.store.details",
+      "screenName": "",
+      "surface": "app-field",
+      "operationId": "field_store_get",
+      "endpoints": [
+        "GET /field/partners/stores/{store_id}"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-field\\SCREENS_CATALOG.csv"
+    },
+    {
+      "screenId": "field.partner.decision",
+      "screenName": "",
+      "surface": "app-field",
+      "operationId": "field_partner_approve",
+      "endpoints": [
+        "POST /field/partners/{partner_id}/approve"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-field\\SCREENS_CATALOG.csv"
+    },
+    {
+      "screenId": "field.partner.decision",
+      "screenName": "",
+      "surface": "app-field",
+      "operationId": "field_partner_reject",
+      "endpoints": [
+        "POST /field/partners/{partner_id}/reject"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-field\\SCREENS_CATALOG.csv"
+    }
+  ],
+  "gaps": [
+    {
+      "type": "missing_in_screens_catalog",
+      "surface": "app-field",
+      "item": "meta",
+      "details": {
+        "trace": {
+          "surface": "app-field",
+          "screenId": "meta",
+          "endpoints": [],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\TRACEABILITY\\apps\\app-field-TRACEABILITY.json"
+        },
+        "endpoints": []
+      }
+    },
+    {
+      "type": "missing_in_screens_catalog",
+      "surface": "app-field",
+      "item": "traceability_map",
+      "details": {
+        "trace": {
+          "surface": "app-field",
+          "screenId": "traceability_map",
+          "endpoints": [],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\TRACEABILITY\\apps\\app-field-TRACEABILITY.json"
+        },
+        "endpoints": []
+      }
+    }
+  ]
+}

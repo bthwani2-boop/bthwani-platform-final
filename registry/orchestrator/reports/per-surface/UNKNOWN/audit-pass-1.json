@@ -1,0 +1,3285 @@
+{
+  "surface": "UNKNOWN",
+  "pass": 1,
+  "timestamp": "2025-12-09T13:05:41.505Z",
+  "statistics": {
+    "frontendCalls": 124,
+    "traceabilityEntries": 0,
+    "screenCatalogEntries": 0,
+    "gaps": 124
+  },
+  "frontendCalls": [
+    {
+      "endpoint": "${API_ENDPOINTS.ARB.BOOKING_DETAILS(bookingId)}/confirm",
+      "method": "POST",
+      "service": "CONFIRM",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-partner\\src\\services\\arb\\arbService.ts",
+      "lineNumber": 27,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "${API_ENDPOINTS.ARB.BOOKING_DETAILS(bookingId)}/confirm",
+      "method": "POST",
+      "service": "CONFIRM",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-partner\\src\\services\\arb\\arbService.ts",
+      "lineNumber": 27,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "${API_ENDPOINTS.ARB.BOOKING_DETAILS(bookingId)}/reject",
+      "method": "POST",
+      "service": "REJECT",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-partner\\src\\services\\arb\\arbService.ts",
+      "lineNumber": 31,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "${API_ENDPOINTS.ARB.BOOKING_DETAILS(bookingId)}/reject",
+      "method": "POST",
+      "service": "REJECT",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-partner\\src\\services\\arb\\arbService.ts",
+      "lineNumber": 31,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "window",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\components\\common\\FAB.tsx",
+      "lineNumber": 122,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "window",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\components\\common\\Toast.tsx",
+      "lineNumber": 4,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "window",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\screens\\onboarding\\OnboardingScreen.tsx",
+      "lineNumber": 16,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "${API_ENDPOINTS.AMN.TRIP_DETAILS(tripId)}/cancel",
+      "method": "POST",
+      "service": "CANCEL",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\services\\amn\\amnService.ts",
+      "lineNumber": 35,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "${API_ENDPOINTS.AMN.TRIP_DETAILS(tripId)}/cancel",
+      "method": "POST",
+      "service": "CANCEL",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\services\\amn\\amnService.ts",
+      "lineNumber": 35,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "${API_ENDPOINTS.ARB.OFFERS}/${offerId}",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\services\\arb\\arbService.ts",
+      "lineNumber": 23,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "${API_ENDPOINTS.ARB.OFFERS}/${offerId}",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\services\\arb\\arbService.ts",
+      "lineNumber": 23,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "${API_ENDPOINTS.ESF.REQUESTS}/${requestId}/cancel",
+      "method": "POST",
+      "service": "CANCEL",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\services\\esf\\esfService.ts",
+      "lineNumber": 24,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "${API_ENDPOINTS.ESF.REQUESTS}/${requestId}/cancel",
+      "method": "POST",
+      "service": "CANCEL",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\services\\esf\\esfService.ts",
+      "lineNumber": 24,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "${API_ENDPOINTS.KNZ.ORDERS}/${orderId}",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\services\\knz\\knzService.ts",
+      "lineNumber": 95,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "${API_ENDPOINTS.KNZ.ORDERS}/${orderId}",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\services\\knz\\knzService.ts",
+      "lineNumber": 95,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "${API_ENDPOINTS.KNZ.CHAT_THREAD(threadId)}/read",
+      "method": "POST",
+      "service": "READ",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\services\\knz\\knzService.ts",
+      "lineNumber": 128,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "${API_ENDPOINTS.KNZ.CHAT_THREAD(threadId)}/read",
+      "method": "POST",
+      "service": "READ",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\services\\knz\\knzService.ts",
+      "lineNumber": 128,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "${API_ENDPOINTS.KNZ.FAVORITES}/${listingId}",
+      "method": "DELETE",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\services\\knz\\knzService.ts",
+      "lineNumber": 141,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "${API_ENDPOINTS.KNZ.FAVORITES}/${listingId}",
+      "method": "DELETE",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\services\\knz\\knzService.ts",
+      "lineNumber": 141,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "${API_ENDPOINTS.WLT.PAYMENT_METHODS}/${methodId}",
+      "method": "DELETE",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\services\\wlt\\wltService.ts",
+      "lineNumber": 48,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "${API_ENDPOINTS.WLT.PAYMENT_METHODS}/${methodId}",
+      "method": "DELETE",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\services\\wlt\\wltService.ts",
+      "lineNumber": 48,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "${BACKEND_API_URL}/api/auth/login",
+      "method": "${BACKEND_API_URL}/API/AUTH/LOGIN",
+      "service": "AUTH",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\auth\\login\\route.ts",
+      "lineNumber": 52,
+      "hookOrFunction": "response",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "authorization",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\auth\\logout\\route.ts",
+      "lineNumber": 13,
+      "hookOrFunction": "authHeader",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "token",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\auth\\logout\\route.ts",
+      "lineNumber": 14,
+      "hookOrFunction": "cookieToken",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "${BACKEND_API_URL}/api/auth/logout",
+      "method": "${BACKEND_API_URL}/API/AUTH/LOGOUT",
+      "service": "AUTH",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\auth\\logout\\route.ts",
+      "lineNumber": 19,
+      "isServerSide": true
+    },
+    {
+      "endpoint": "token",
+      "method": "DELETE",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\auth\\logout\\route.ts",
+      "lineNumber": 33,
+      "isServerSide": true
+    },
+    {
+      "endpoint": "token",
+      "method": "DELETE",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\auth\\logout\\route.ts",
+      "lineNumber": 41,
+      "isServerSide": true
+    },
+    {
+      "endpoint": "authorization",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\auth\\me\\route.ts",
+      "lineNumber": 13,
+      "hookOrFunction": "authHeader",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "token",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\auth\\me\\route.ts",
+      "lineNumber": 14,
+      "hookOrFunction": "cookieToken",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "auth-token",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\auth\\me\\route.ts",
+      "lineNumber": 14,
+      "hookOrFunction": "cookieToken",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "${BACKEND_API_URL}/api/auth/me",
+      "method": "${BACKEND_API_URL}/API/AUTH/ME",
+      "service": "AUTH",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\auth\\me\\route.ts",
+      "lineNumber": 42,
+      "hookOrFunction": "response",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "token",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\auth\\me\\route.ts",
+      "lineNumber": 64,
+      "hookOrFunction": "cookieToken",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "auth-token",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\auth\\me\\route.ts",
+      "lineNumber": 64,
+      "hookOrFunction": "cookieToken",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "refresh_token",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\auth\\refresh\\route.ts",
+      "lineNumber": 14,
+      "hookOrFunction": "cookieRefreshToken",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "${BACKEND_API_URL}/api/auth/refresh",
+      "method": "${BACKEND_API_URL}/API/AUTH/REFRESH",
+      "service": "AUTH",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\auth\\refresh\\route.ts",
+      "lineNumber": 25,
+      "hookOrFunction": "response",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "authorization",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\dashboards\\route.ts",
+      "lineNumber": 14,
+      "hookOrFunction": "authHeader",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "token",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\dashboards\\route.ts",
+      "lineNumber": 15,
+      "hookOrFunction": "cookieToken",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "${BACKEND_API_URL}/api/dashboards",
+      "method": "${BACKEND_API_URL}/API/DASHBOARDS",
+      "service": "DASHBOARDS",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\dashboards\\route.ts",
+      "lineNumber": 20,
+      "hookOrFunction": "response",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "authorization",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\dashboards\\stats\\route.ts",
+      "lineNumber": 14,
+      "hookOrFunction": "authHeader",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "token",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\dashboards\\stats\\route.ts",
+      "lineNumber": 15,
+      "hookOrFunction": "cookieToken",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "${BACKEND_API_URL}/api/dashboards/stats",
+      "method": "${BACKEND_API_URL}/API/DASHBOARDS/STATS",
+      "service": "DASHBOARDS",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\dashboards\\stats\\route.ts",
+      "lineNumber": 20,
+      "hookOrFunction": "response",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "authorization",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\dashboards\\[hubId]\\route.ts",
+      "lineNumber": 26,
+      "hookOrFunction": "authHeader",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "token",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\dashboards\\[hubId]\\route.ts",
+      "lineNumber": 27,
+      "hookOrFunction": "cookieToken",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "${BACKEND_API_URL}/api/dashboards/${hubId}",
+      "method": "${BACKEND_API_URL}/API/DASHBOARDS/${HUBID}",
+      "service": "DASHBOARDS",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\dashboards\\[hubId]\\route.ts",
+      "lineNumber": 32,
+      "hookOrFunction": "response",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "authorization",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\rbac\\bar\\[barId]\\action\\[actionId]\\route.ts",
+      "lineNumber": 27,
+      "hookOrFunction": "authHeader",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "token",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\rbac\\bar\\[barId]\\action\\[actionId]\\route.ts",
+      "lineNumber": 28,
+      "hookOrFunction": "cookieToken",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "${BACKEND_API_URL}/api/rbac/bar/${barId}/action/${actionId}",
+      "method": "${BACKEND_API_URL}/API/RBAC/BAR/${BARID}/ACTION/${ACTIONID}",
+      "service": "RBAC",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\rbac\\bar\\[barId]\\action\\[actionId]\\route.ts",
+      "lineNumber": 32,
+      "hookOrFunction": "response",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "authorization",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\rbac\\bar\\[barId]\\route.ts",
+      "lineNumber": 27,
+      "hookOrFunction": "authHeader",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "token",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\rbac\\bar\\[barId]\\route.ts",
+      "lineNumber": 28,
+      "hookOrFunction": "cookieToken",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "${BACKEND_API_URL}/api/rbac/bar/${barId}",
+      "method": "${BACKEND_API_URL}/API/RBAC/BAR/${BARID}",
+      "service": "RBAC",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\rbac\\bar\\[barId]\\route.ts",
+      "lineNumber": 32,
+      "hookOrFunction": "response",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "authorization",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\rbac\\check\\route.ts",
+      "lineNumber": 23,
+      "hookOrFunction": "authHeader",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "token",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\rbac\\check\\route.ts",
+      "lineNumber": 24,
+      "hookOrFunction": "cookieToken",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "${BACKEND_API_URL}/api/rbac/check",
+      "method": "${BACKEND_API_URL}/API/RBAC/CHECK",
+      "service": "RBAC",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\rbac\\check\\route.ts",
+      "lineNumber": 28,
+      "hookOrFunction": "response",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "authorization",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\user\\pinned-dashboards\\route.ts",
+      "lineNumber": 14,
+      "hookOrFunction": "authHeader",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "token",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\user\\pinned-dashboards\\route.ts",
+      "lineNumber": 15,
+      "hookOrFunction": "cookieToken",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "${BACKEND_API_URL}/api/user/pinned-dashboards",
+      "method": "${BACKEND_API_URL}/API/USER/PINNED-DASHBOARDS",
+      "service": "USER",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\user\\pinned-dashboards\\route.ts",
+      "lineNumber": 24,
+      "hookOrFunction": "response",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "authorization",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\user\\pinned-dashboards\\route.ts",
+      "lineNumber": 59,
+      "hookOrFunction": "authHeader",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "token",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\user\\pinned-dashboards\\route.ts",
+      "lineNumber": 60,
+      "hookOrFunction": "cookieToken",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "${BACKEND_API_URL}/api/user/pinned-dashboards",
+      "method": "${BACKEND_API_URL}/API/USER/PINNED-DASHBOARDS",
+      "service": "USER",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\user\\pinned-dashboards\\route.ts",
+      "lineNumber": 72,
+      "hookOrFunction": "response",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "authorization",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\user\\preferences\\route.ts",
+      "lineNumber": 14,
+      "hookOrFunction": "authHeader",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "token",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\user\\preferences\\route.ts",
+      "lineNumber": 15,
+      "hookOrFunction": "cookieToken",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "${BACKEND_API_URL}/api/user/preferences",
+      "method": "${BACKEND_API_URL}/API/USER/PREFERENCES",
+      "service": "USER",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\user\\preferences\\route.ts",
+      "lineNumber": 26,
+      "hookOrFunction": "response",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "authorization",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\user\\preferences\\route.ts",
+      "lineNumber": 62,
+      "hookOrFunction": "authHeader",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "token",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\user\\preferences\\route.ts",
+      "lineNumber": 63,
+      "hookOrFunction": "cookieToken",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "${BACKEND_API_URL}/api/user/preferences",
+      "method": "${BACKEND_API_URL}/API/USER/PREFERENCES",
+      "service": "USER",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\user\\preferences\\route.ts",
+      "lineNumber": 74,
+      "hookOrFunction": "response",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "redirect",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\[locale]\\login\\page.tsx",
+      "lineNumber": 12,
+      "hookOrFunction": "redirect",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "/api/auth/login",
+      "method": "/API/AUTH/LOGIN",
+      "service": "AUTH",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\[locale]\\login\\page.tsx",
+      "lineNumber": 25,
+      "hookOrFunction": "response",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "/api/gov/overview",
+      "method": "/API/GOV/OVERVIEW",
+      "service": "GOV",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\hooks\\useGovPlatform.ts",
+      "lineNumber": 122,
+      "hookOrFunction": "response",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "/api/gov/services",
+      "method": "/API/GOV/SERVICES",
+      "service": "GOV",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\hooks\\useGovPlatform.ts",
+      "lineNumber": 151,
+      "hookOrFunction": "response",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "/api/gov/services/${serviceCode}",
+      "method": "/API/GOV/SERVICES/${SERVICECODE}",
+      "service": "GOV",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\hooks\\useGovPlatform.ts",
+      "lineNumber": 167,
+      "hookOrFunction": "response",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "/api/gov/users",
+      "method": "/API/GOV/USERS",
+      "service": "GOV",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\hooks\\useGovPlatform.ts",
+      "lineNumber": 201,
+      "hookOrFunction": "response",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "/api/gov/users/${userId}",
+      "method": "/API/GOV/USERS/${USERID}",
+      "service": "GOV",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\hooks\\useGovPlatform.ts",
+      "lineNumber": 217,
+      "hookOrFunction": "response",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "/api/gov/access/roles",
+      "method": "/API/GOV/ACCESS/ROLES",
+      "service": "GOV",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\hooks\\useGovPlatform.ts",
+      "lineNumber": 251,
+      "hookOrFunction": "response",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "/api/gov/access/roles/${roleId}",
+      "method": "/API/GOV/ACCESS/ROLES/${ROLEID}",
+      "service": "GOV",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\hooks\\useGovPlatform.ts",
+      "lineNumber": 267,
+      "hookOrFunction": "response",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "/api/gov/ssot/decisions",
+      "method": "/API/GOV/SSOT/DECISIONS",
+      "service": "GOV",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\hooks\\useGovPlatform.ts",
+      "lineNumber": 301,
+      "hookOrFunction": "response",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "/api/gov/ssot/decisions",
+      "method": "/API/GOV/SSOT/DECISIONS",
+      "service": "GOV",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\hooks\\useGovPlatform.ts",
+      "lineNumber": 322,
+      "hookOrFunction": "response",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "/api/gov/ssot/decisions/${decisionId}",
+      "method": "/API/GOV/SSOT/DECISIONS/${DECISIONID}",
+      "service": "GOV",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\hooks\\useGovPlatform.ts",
+      "lineNumber": 340,
+      "hookOrFunction": "response",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "/api/gov/runtime/vars",
+      "method": "/API/GOV/RUNTIME/VARS",
+      "service": "GOV",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\hooks\\useGovPlatform.ts",
+      "lineNumber": 374,
+      "hookOrFunction": "response",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "/api/gov/runtime/vars/${varKey}",
+      "method": "/API/GOV/RUNTIME/VARS/${VARKEY}",
+      "service": "GOV",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\hooks\\useGovPlatform.ts",
+      "lineNumber": 390,
+      "hookOrFunction": "response",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "/api/gov/security/integrations",
+      "method": "/API/GOV/SECURITY/INTEGRATIONS",
+      "service": "GOV",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\hooks\\useGovPlatform.ts",
+      "lineNumber": 424,
+      "hookOrFunction": "response",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "/api/gov/security/integrations/${integrationType}",
+      "method": "/API/GOV/SECURITY/INTEGRATIONS/${INTEGRATIONTYPE}",
+      "service": "GOV",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\hooks\\useGovPlatform.ts",
+      "lineNumber": 440,
+      "hookOrFunction": "response",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "/api/gov/audit/logs",
+      "method": "/API/GOV/AUDIT/LOGS",
+      "service": "GOV",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\hooks\\useGovPlatform.ts",
+      "lineNumber": 474,
+      "hookOrFunction": "response",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "/api/gov/audit/logs/search?${queryParams}",
+      "method": "/API/GOV/AUDIT/LOGS/SEARCH?${QUERYPARAMS}",
+      "service": "GOV",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\hooks\\useGovPlatform.ts",
+      "lineNumber": 502,
+      "hookOrFunction": "response",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "/api/gov/platform/settings",
+      "method": "/API/GOV/PLATFORM/SETTINGS",
+      "service": "GOV",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\hooks\\useGovPlatform.ts",
+      "lineNumber": 527,
+      "hookOrFunction": "response",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "/api/gov/platform/settings/${settingKey}",
+      "method": "/API/GOV/PLATFORM/SETTINGS/${SETTINGKEY}",
+      "service": "GOV",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\hooks\\useGovPlatform.ts",
+      "lineNumber": 543,
+      "hookOrFunction": "response",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "content-type",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\lib\\api-client.ts",
+      "lineNumber": 93,
+      "hookOrFunction": "contentType",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "auth-token",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\middleware.ts",
+      "lineNumber": 34,
+      "hookOrFunction": "token",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "token",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\middleware.ts",
+      "lineNumber": 34,
+      "hookOrFunction": "token",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "/auth/login",
+      "method": "POST",
+      "service": "AUTH",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\app\\[locale]\\login\\page.tsx",
+      "lineNumber": 28,
+      "hookOrFunction": "response",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "/auth/login",
+      "method": "POST",
+      "service": "AUTH",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\app\\[locale]\\login\\page.tsx",
+      "lineNumber": 28,
+      "hookOrFunction": "response",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "returnUrl",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\app\\[locale]\\login\\page.tsx",
+      "lineNumber": 35,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "/auth/verify",
+      "method": "POST",
+      "service": "AUTH",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\app\\[locale]\\verify\\page.tsx",
+      "lineNumber": 44,
+      "hookOrFunction": "response",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "/auth/verify",
+      "method": "POST",
+      "service": "AUTH",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\app\\[locale]\\verify\\page.tsx",
+      "lineNumber": 44,
+      "hookOrFunction": "response",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "phone",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\app\\[locale]\\verify\\page.tsx",
+      "lineNumber": 45,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "q",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\components\\Search\\AdvancedSearch.tsx",
+      "lineNumber": 38,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "category",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\components\\Search\\AdvancedSearch.tsx",
+      "lineNumber": 39,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "location",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\components\\Search\\AdvancedSearch.tsx",
+      "lineNumber": 40,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "minPrice",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\components\\Search\\AdvancedSearch.tsx",
+      "lineNumber": 42,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "maxPrice",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\components\\Search\\AdvancedSearch.tsx",
+      "lineNumber": 43,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "rating",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\components\\Search\\AdvancedSearch.tsx",
+      "lineNumber": 45,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "sort",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\components\\Search\\AdvancedSearch.tsx",
+      "lineNumber": 46,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "availability",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\components\\Search\\AdvancedSearch.tsx",
+      "lineNumber": 47,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "/auth/login",
+      "method": "POST",
+      "service": "AUTH",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\services\\authService.ts",
+      "lineNumber": 32,
+      "hookOrFunction": "response",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "/auth/login",
+      "method": "POST",
+      "service": "AUTH",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\services\\authService.ts",
+      "lineNumber": 32,
+      "hookOrFunction": "response",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "/auth/verify",
+      "method": "POST",
+      "service": "AUTH",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\services\\authService.ts",
+      "lineNumber": 40,
+      "hookOrFunction": "response",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "/auth/verify",
+      "method": "POST",
+      "service": "AUTH",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\services\\authService.ts",
+      "lineNumber": 40,
+      "hookOrFunction": "response",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "/auth/refresh",
+      "method": "POST",
+      "service": "AUTH",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\services\\authService.ts",
+      "lineNumber": 48,
+      "hookOrFunction": "response",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "/auth/refresh",
+      "method": "POST",
+      "service": "AUTH",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\services\\authService.ts",
+      "lineNumber": 48,
+      "hookOrFunction": "response",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "/auth/logout",
+      "method": "POST",
+      "service": "AUTH",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\services\\authService.ts",
+      "lineNumber": 56,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "/auth/logout",
+      "method": "POST",
+      "service": "AUTH",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\services\\authService.ts",
+      "lineNumber": 56,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "/auth/me",
+      "method": "GET",
+      "service": "AUTH",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\services\\authService.ts",
+      "lineNumber": 63,
+      "hookOrFunction": "response",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "/auth/me",
+      "method": "GET",
+      "service": "AUTH",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\services\\authService.ts",
+      "lineNumber": 63,
+      "hookOrFunction": "response",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "/dls/orders",
+      "method": "GET",
+      "service": "DLS",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\services\\dshService.ts",
+      "lineNumber": 16,
+      "hookOrFunction": "response",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "/dls/orders",
+      "method": "GET",
+      "service": "DLS",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\services\\dshService.ts",
+      "lineNumber": 16,
+      "hookOrFunction": "response",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "/dls/orders/${orderId}",
+      "method": "GET",
+      "service": "DLS",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\services\\dshService.ts",
+      "lineNumber": 24,
+      "hookOrFunction": "response",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "/dls/orders/${orderId}",
+      "method": "GET",
+      "service": "DLS",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\services\\dshService.ts",
+      "lineNumber": 24,
+      "hookOrFunction": "response",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "/dls/orders",
+      "method": "POST",
+      "service": "DLS",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\services\\dshService.ts",
+      "lineNumber": 40,
+      "hookOrFunction": "response",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "/dls/orders",
+      "method": "POST",
+      "service": "DLS",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\services\\dshService.ts",
+      "lineNumber": 40,
+      "hookOrFunction": "response",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "/dls/quotes",
+      "method": "POST",
+      "service": "DLS",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\services\\dshService.ts",
+      "lineNumber": 59,
+      "hookOrFunction": "response",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "/dls/quotes",
+      "method": "POST",
+      "service": "DLS",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\services\\dshService.ts",
+      "lineNumber": 59,
+      "hookOrFunction": "response",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "name",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\website\\src\\app\\[locale]\\join\\captain\\page.tsx",
+      "lineNumber": 28,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "email",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\website\\src\\app\\[locale]\\join\\captain\\page.tsx",
+      "lineNumber": 29,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "phone",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\website\\src\\app\\[locale]\\join\\captain\\page.tsx",
+      "lineNumber": 30,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "message",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\website\\src\\app\\[locale]\\join\\captain\\page.tsx",
+      "lineNumber": 31,
+      "isServerSide": false
+    }
+  ],
+  "traceability": [],
+  "screens": [],
+  "gaps": [
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "${API_ENDPOINTS.ARB.BOOKING_DETAILS(bookingId)}/confirm",
+      "details": {
+        "call": {
+          "endpoint": "${API_ENDPOINTS.ARB.BOOKING_DETAILS(bookingId)}/confirm",
+          "method": "POST",
+          "service": "CONFIRM",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-partner\\src\\services\\arb\\arbService.ts",
+          "lineNumber": 27,
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "${API_ENDPOINTS.ARB.BOOKING_DETAILS(bookingId)}/confirm",
+      "details": {
+        "call": {
+          "endpoint": "${API_ENDPOINTS.ARB.BOOKING_DETAILS(bookingId)}/confirm",
+          "method": "POST",
+          "service": "CONFIRM",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-partner\\src\\services\\arb\\arbService.ts",
+          "lineNumber": 27,
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "${API_ENDPOINTS.ARB.BOOKING_DETAILS(bookingId)}/reject",
+      "details": {
+        "call": {
+          "endpoint": "${API_ENDPOINTS.ARB.BOOKING_DETAILS(bookingId)}/reject",
+          "method": "POST",
+          "service": "REJECT",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-partner\\src\\services\\arb\\arbService.ts",
+          "lineNumber": 31,
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "${API_ENDPOINTS.ARB.BOOKING_DETAILS(bookingId)}/reject",
+      "details": {
+        "call": {
+          "endpoint": "${API_ENDPOINTS.ARB.BOOKING_DETAILS(bookingId)}/reject",
+          "method": "POST",
+          "service": "REJECT",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-partner\\src\\services\\arb\\arbService.ts",
+          "lineNumber": 31,
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "window",
+      "details": {
+        "call": {
+          "endpoint": "window",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\components\\common\\FAB.tsx",
+          "lineNumber": 122,
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "window",
+      "details": {
+        "call": {
+          "endpoint": "window",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\components\\common\\Toast.tsx",
+          "lineNumber": 4,
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "window",
+      "details": {
+        "call": {
+          "endpoint": "window",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\screens\\onboarding\\OnboardingScreen.tsx",
+          "lineNumber": 16,
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "${API_ENDPOINTS.AMN.TRIP_DETAILS(tripId)}/cancel",
+      "details": {
+        "call": {
+          "endpoint": "${API_ENDPOINTS.AMN.TRIP_DETAILS(tripId)}/cancel",
+          "method": "POST",
+          "service": "CANCEL",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\services\\amn\\amnService.ts",
+          "lineNumber": 35,
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "${API_ENDPOINTS.AMN.TRIP_DETAILS(tripId)}/cancel",
+      "details": {
+        "call": {
+          "endpoint": "${API_ENDPOINTS.AMN.TRIP_DETAILS(tripId)}/cancel",
+          "method": "POST",
+          "service": "CANCEL",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\services\\amn\\amnService.ts",
+          "lineNumber": 35,
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "${API_ENDPOINTS.ARB.OFFERS}/${offerId}",
+      "details": {
+        "call": {
+          "endpoint": "${API_ENDPOINTS.ARB.OFFERS}/${offerId}",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\services\\arb\\arbService.ts",
+          "lineNumber": 23,
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "${API_ENDPOINTS.ARB.OFFERS}/${offerId}",
+      "details": {
+        "call": {
+          "endpoint": "${API_ENDPOINTS.ARB.OFFERS}/${offerId}",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\services\\arb\\arbService.ts",
+          "lineNumber": 23,
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "${API_ENDPOINTS.ESF.REQUESTS}/${requestId}/cancel",
+      "details": {
+        "call": {
+          "endpoint": "${API_ENDPOINTS.ESF.REQUESTS}/${requestId}/cancel",
+          "method": "POST",
+          "service": "CANCEL",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\services\\esf\\esfService.ts",
+          "lineNumber": 24,
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "${API_ENDPOINTS.ESF.REQUESTS}/${requestId}/cancel",
+      "details": {
+        "call": {
+          "endpoint": "${API_ENDPOINTS.ESF.REQUESTS}/${requestId}/cancel",
+          "method": "POST",
+          "service": "CANCEL",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\services\\esf\\esfService.ts",
+          "lineNumber": 24,
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "${API_ENDPOINTS.KNZ.ORDERS}/${orderId}",
+      "details": {
+        "call": {
+          "endpoint": "${API_ENDPOINTS.KNZ.ORDERS}/${orderId}",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\services\\knz\\knzService.ts",
+          "lineNumber": 95,
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "${API_ENDPOINTS.KNZ.ORDERS}/${orderId}",
+      "details": {
+        "call": {
+          "endpoint": "${API_ENDPOINTS.KNZ.ORDERS}/${orderId}",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\services\\knz\\knzService.ts",
+          "lineNumber": 95,
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "${API_ENDPOINTS.KNZ.CHAT_THREAD(threadId)}/read",
+      "details": {
+        "call": {
+          "endpoint": "${API_ENDPOINTS.KNZ.CHAT_THREAD(threadId)}/read",
+          "method": "POST",
+          "service": "READ",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\services\\knz\\knzService.ts",
+          "lineNumber": 128,
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "${API_ENDPOINTS.KNZ.CHAT_THREAD(threadId)}/read",
+      "details": {
+        "call": {
+          "endpoint": "${API_ENDPOINTS.KNZ.CHAT_THREAD(threadId)}/read",
+          "method": "POST",
+          "service": "READ",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\services\\knz\\knzService.ts",
+          "lineNumber": 128,
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "${API_ENDPOINTS.KNZ.FAVORITES}/${listingId}",
+      "details": {
+        "call": {
+          "endpoint": "${API_ENDPOINTS.KNZ.FAVORITES}/${listingId}",
+          "method": "DELETE",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\services\\knz\\knzService.ts",
+          "lineNumber": 141,
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "${API_ENDPOINTS.KNZ.FAVORITES}/${listingId}",
+      "details": {
+        "call": {
+          "endpoint": "${API_ENDPOINTS.KNZ.FAVORITES}/${listingId}",
+          "method": "DELETE",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\services\\knz\\knzService.ts",
+          "lineNumber": 141,
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "${API_ENDPOINTS.WLT.PAYMENT_METHODS}/${methodId}",
+      "details": {
+        "call": {
+          "endpoint": "${API_ENDPOINTS.WLT.PAYMENT_METHODS}/${methodId}",
+          "method": "DELETE",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\services\\wlt\\wltService.ts",
+          "lineNumber": 48,
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "${API_ENDPOINTS.WLT.PAYMENT_METHODS}/${methodId}",
+      "details": {
+        "call": {
+          "endpoint": "${API_ENDPOINTS.WLT.PAYMENT_METHODS}/${methodId}",
+          "method": "DELETE",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\services\\wlt\\wltService.ts",
+          "lineNumber": 48,
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "${BACKEND_API_URL}/api/auth/login",
+      "details": {
+        "call": {
+          "endpoint": "${BACKEND_API_URL}/api/auth/login",
+          "method": "${BACKEND_API_URL}/API/AUTH/LOGIN",
+          "service": "AUTH",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\auth\\login\\route.ts",
+          "lineNumber": 52,
+          "hookOrFunction": "response",
+          "isServerSide": true
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "authorization",
+      "details": {
+        "call": {
+          "endpoint": "authorization",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\auth\\logout\\route.ts",
+          "lineNumber": 13,
+          "hookOrFunction": "authHeader",
+          "isServerSide": true
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "token",
+      "details": {
+        "call": {
+          "endpoint": "token",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\auth\\logout\\route.ts",
+          "lineNumber": 14,
+          "hookOrFunction": "cookieToken",
+          "isServerSide": true
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "${BACKEND_API_URL}/api/auth/logout",
+      "details": {
+        "call": {
+          "endpoint": "${BACKEND_API_URL}/api/auth/logout",
+          "method": "${BACKEND_API_URL}/API/AUTH/LOGOUT",
+          "service": "AUTH",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\auth\\logout\\route.ts",
+          "lineNumber": 19,
+          "isServerSide": true
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "token",
+      "details": {
+        "call": {
+          "endpoint": "token",
+          "method": "DELETE",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\auth\\logout\\route.ts",
+          "lineNumber": 33,
+          "isServerSide": true
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "token",
+      "details": {
+        "call": {
+          "endpoint": "token",
+          "method": "DELETE",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\auth\\logout\\route.ts",
+          "lineNumber": 41,
+          "isServerSide": true
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "authorization",
+      "details": {
+        "call": {
+          "endpoint": "authorization",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\auth\\me\\route.ts",
+          "lineNumber": 13,
+          "hookOrFunction": "authHeader",
+          "isServerSide": true
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "token",
+      "details": {
+        "call": {
+          "endpoint": "token",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\auth\\me\\route.ts",
+          "lineNumber": 14,
+          "hookOrFunction": "cookieToken",
+          "isServerSide": true
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "auth-token",
+      "details": {
+        "call": {
+          "endpoint": "auth-token",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\auth\\me\\route.ts",
+          "lineNumber": 14,
+          "hookOrFunction": "cookieToken",
+          "isServerSide": true
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "${BACKEND_API_URL}/api/auth/me",
+      "details": {
+        "call": {
+          "endpoint": "${BACKEND_API_URL}/api/auth/me",
+          "method": "${BACKEND_API_URL}/API/AUTH/ME",
+          "service": "AUTH",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\auth\\me\\route.ts",
+          "lineNumber": 42,
+          "hookOrFunction": "response",
+          "isServerSide": true
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "token",
+      "details": {
+        "call": {
+          "endpoint": "token",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\auth\\me\\route.ts",
+          "lineNumber": 64,
+          "hookOrFunction": "cookieToken",
+          "isServerSide": true
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "auth-token",
+      "details": {
+        "call": {
+          "endpoint": "auth-token",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\auth\\me\\route.ts",
+          "lineNumber": 64,
+          "hookOrFunction": "cookieToken",
+          "isServerSide": true
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "refresh_token",
+      "details": {
+        "call": {
+          "endpoint": "refresh_token",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\auth\\refresh\\route.ts",
+          "lineNumber": 14,
+          "hookOrFunction": "cookieRefreshToken",
+          "isServerSide": true
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "${BACKEND_API_URL}/api/auth/refresh",
+      "details": {
+        "call": {
+          "endpoint": "${BACKEND_API_URL}/api/auth/refresh",
+          "method": "${BACKEND_API_URL}/API/AUTH/REFRESH",
+          "service": "AUTH",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\auth\\refresh\\route.ts",
+          "lineNumber": 25,
+          "hookOrFunction": "response",
+          "isServerSide": true
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "authorization",
+      "details": {
+        "call": {
+          "endpoint": "authorization",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\dashboards\\route.ts",
+          "lineNumber": 14,
+          "hookOrFunction": "authHeader",
+          "isServerSide": true
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "token",
+      "details": {
+        "call": {
+          "endpoint": "token",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\dashboards\\route.ts",
+          "lineNumber": 15,
+          "hookOrFunction": "cookieToken",
+          "isServerSide": true
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "${BACKEND_API_URL}/api/dashboards",
+      "details": {
+        "call": {
+          "endpoint": "${BACKEND_API_URL}/api/dashboards",
+          "method": "${BACKEND_API_URL}/API/DASHBOARDS",
+          "service": "DASHBOARDS",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\dashboards\\route.ts",
+          "lineNumber": 20,
+          "hookOrFunction": "response",
+          "isServerSide": true
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "authorization",
+      "details": {
+        "call": {
+          "endpoint": "authorization",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\dashboards\\stats\\route.ts",
+          "lineNumber": 14,
+          "hookOrFunction": "authHeader",
+          "isServerSide": true
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "token",
+      "details": {
+        "call": {
+          "endpoint": "token",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\dashboards\\stats\\route.ts",
+          "lineNumber": 15,
+          "hookOrFunction": "cookieToken",
+          "isServerSide": true
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "${BACKEND_API_URL}/api/dashboards/stats",
+      "details": {
+        "call": {
+          "endpoint": "${BACKEND_API_URL}/api/dashboards/stats",
+          "method": "${BACKEND_API_URL}/API/DASHBOARDS/STATS",
+          "service": "DASHBOARDS",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\dashboards\\stats\\route.ts",
+          "lineNumber": 20,
+          "hookOrFunction": "response",
+          "isServerSide": true
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "authorization",
+      "details": {
+        "call": {
+          "endpoint": "authorization",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\dashboards\\[hubId]\\route.ts",
+          "lineNumber": 26,
+          "hookOrFunction": "authHeader",
+          "isServerSide": true
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "token",
+      "details": {
+        "call": {
+          "endpoint": "token",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\dashboards\\[hubId]\\route.ts",
+          "lineNumber": 27,
+          "hookOrFunction": "cookieToken",
+          "isServerSide": true
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "${BACKEND_API_URL}/api/dashboards/${hubId}",
+      "details": {
+        "call": {
+          "endpoint": "${BACKEND_API_URL}/api/dashboards/${hubId}",
+          "method": "${BACKEND_API_URL}/API/DASHBOARDS/${HUBID}",
+          "service": "DASHBOARDS",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\dashboards\\[hubId]\\route.ts",
+          "lineNumber": 32,
+          "hookOrFunction": "response",
+          "isServerSide": true
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "authorization",
+      "details": {
+        "call": {
+          "endpoint": "authorization",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\rbac\\bar\\[barId]\\action\\[actionId]\\route.ts",
+          "lineNumber": 27,
+          "hookOrFunction": "authHeader",
+          "isServerSide": true
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "token",
+      "details": {
+        "call": {
+          "endpoint": "token",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\rbac\\bar\\[barId]\\action\\[actionId]\\route.ts",
+          "lineNumber": 28,
+          "hookOrFunction": "cookieToken",
+          "isServerSide": true
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "${BACKEND_API_URL}/api/rbac/bar/${barId}/action/${actionId}",
+      "details": {
+        "call": {
+          "endpoint": "${BACKEND_API_URL}/api/rbac/bar/${barId}/action/${actionId}",
+          "method": "${BACKEND_API_URL}/API/RBAC/BAR/${BARID}/ACTION/${ACTIONID}",
+          "service": "RBAC",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\rbac\\bar\\[barId]\\action\\[actionId]\\route.ts",
+          "lineNumber": 32,
+          "hookOrFunction": "response",
+          "isServerSide": true
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "authorization",
+      "details": {
+        "call": {
+          "endpoint": "authorization",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\rbac\\bar\\[barId]\\route.ts",
+          "lineNumber": 27,
+          "hookOrFunction": "authHeader",
+          "isServerSide": true
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "token",
+      "details": {
+        "call": {
+          "endpoint": "token",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\rbac\\bar\\[barId]\\route.ts",
+          "lineNumber": 28,
+          "hookOrFunction": "cookieToken",
+          "isServerSide": true
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "${BACKEND_API_URL}/api/rbac/bar/${barId}",
+      "details": {
+        "call": {
+          "endpoint": "${BACKEND_API_URL}/api/rbac/bar/${barId}",
+          "method": "${BACKEND_API_URL}/API/RBAC/BAR/${BARID}",
+          "service": "RBAC",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\rbac\\bar\\[barId]\\route.ts",
+          "lineNumber": 32,
+          "hookOrFunction": "response",
+          "isServerSide": true
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "authorization",
+      "details": {
+        "call": {
+          "endpoint": "authorization",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\rbac\\check\\route.ts",
+          "lineNumber": 23,
+          "hookOrFunction": "authHeader",
+          "isServerSide": true
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "token",
+      "details": {
+        "call": {
+          "endpoint": "token",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\rbac\\check\\route.ts",
+          "lineNumber": 24,
+          "hookOrFunction": "cookieToken",
+          "isServerSide": true
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "${BACKEND_API_URL}/api/rbac/check",
+      "details": {
+        "call": {
+          "endpoint": "${BACKEND_API_URL}/api/rbac/check",
+          "method": "${BACKEND_API_URL}/API/RBAC/CHECK",
+          "service": "RBAC",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\rbac\\check\\route.ts",
+          "lineNumber": 28,
+          "hookOrFunction": "response",
+          "isServerSide": true
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "authorization",
+      "details": {
+        "call": {
+          "endpoint": "authorization",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\user\\pinned-dashboards\\route.ts",
+          "lineNumber": 14,
+          "hookOrFunction": "authHeader",
+          "isServerSide": true
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "token",
+      "details": {
+        "call": {
+          "endpoint": "token",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\user\\pinned-dashboards\\route.ts",
+          "lineNumber": 15,
+          "hookOrFunction": "cookieToken",
+          "isServerSide": true
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "${BACKEND_API_URL}/api/user/pinned-dashboards",
+      "details": {
+        "call": {
+          "endpoint": "${BACKEND_API_URL}/api/user/pinned-dashboards",
+          "method": "${BACKEND_API_URL}/API/USER/PINNED-DASHBOARDS",
+          "service": "USER",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\user\\pinned-dashboards\\route.ts",
+          "lineNumber": 24,
+          "hookOrFunction": "response",
+          "isServerSide": true
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "authorization",
+      "details": {
+        "call": {
+          "endpoint": "authorization",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\user\\pinned-dashboards\\route.ts",
+          "lineNumber": 59,
+          "hookOrFunction": "authHeader",
+          "isServerSide": true
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "token",
+      "details": {
+        "call": {
+          "endpoint": "token",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\user\\pinned-dashboards\\route.ts",
+          "lineNumber": 60,
+          "hookOrFunction": "cookieToken",
+          "isServerSide": true
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "${BACKEND_API_URL}/api/user/pinned-dashboards",
+      "details": {
+        "call": {
+          "endpoint": "${BACKEND_API_URL}/api/user/pinned-dashboards",
+          "method": "${BACKEND_API_URL}/API/USER/PINNED-DASHBOARDS",
+          "service": "USER",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\user\\pinned-dashboards\\route.ts",
+          "lineNumber": 72,
+          "hookOrFunction": "response",
+          "isServerSide": true
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "authorization",
+      "details": {
+        "call": {
+          "endpoint": "authorization",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\user\\preferences\\route.ts",
+          "lineNumber": 14,
+          "hookOrFunction": "authHeader",
+          "isServerSide": true
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "token",
+      "details": {
+        "call": {
+          "endpoint": "token",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\user\\preferences\\route.ts",
+          "lineNumber": 15,
+          "hookOrFunction": "cookieToken",
+          "isServerSide": true
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "${BACKEND_API_URL}/api/user/preferences",
+      "details": {
+        "call": {
+          "endpoint": "${BACKEND_API_URL}/api/user/preferences",
+          "method": "${BACKEND_API_URL}/API/USER/PREFERENCES",
+          "service": "USER",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\user\\preferences\\route.ts",
+          "lineNumber": 26,
+          "hookOrFunction": "response",
+          "isServerSide": true
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "authorization",
+      "details": {
+        "call": {
+          "endpoint": "authorization",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\user\\preferences\\route.ts",
+          "lineNumber": 62,
+          "hookOrFunction": "authHeader",
+          "isServerSide": true
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "token",
+      "details": {
+        "call": {
+          "endpoint": "token",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\user\\preferences\\route.ts",
+          "lineNumber": 63,
+          "hookOrFunction": "cookieToken",
+          "isServerSide": true
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "${BACKEND_API_URL}/api/user/preferences",
+      "details": {
+        "call": {
+          "endpoint": "${BACKEND_API_URL}/api/user/preferences",
+          "method": "${BACKEND_API_URL}/API/USER/PREFERENCES",
+          "service": "USER",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\user\\preferences\\route.ts",
+          "lineNumber": 74,
+          "hookOrFunction": "response",
+          "isServerSide": true
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "redirect",
+      "details": {
+        "call": {
+          "endpoint": "redirect",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\[locale]\\login\\page.tsx",
+          "lineNumber": 12,
+          "hookOrFunction": "redirect",
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "/api/auth/login",
+      "details": {
+        "call": {
+          "endpoint": "/api/auth/login",
+          "method": "/API/AUTH/LOGIN",
+          "service": "AUTH",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\[locale]\\login\\page.tsx",
+          "lineNumber": 25,
+          "hookOrFunction": "response",
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "/api/gov/overview",
+      "details": {
+        "call": {
+          "endpoint": "/api/gov/overview",
+          "method": "/API/GOV/OVERVIEW",
+          "service": "GOV",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\hooks\\useGovPlatform.ts",
+          "lineNumber": 122,
+          "hookOrFunction": "response",
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "/api/gov/services",
+      "details": {
+        "call": {
+          "endpoint": "/api/gov/services",
+          "method": "/API/GOV/SERVICES",
+          "service": "GOV",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\hooks\\useGovPlatform.ts",
+          "lineNumber": 151,
+          "hookOrFunction": "response",
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "/api/gov/services/${serviceCode}",
+      "details": {
+        "call": {
+          "endpoint": "/api/gov/services/${serviceCode}",
+          "method": "/API/GOV/SERVICES/${SERVICECODE}",
+          "service": "GOV",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\hooks\\useGovPlatform.ts",
+          "lineNumber": 167,
+          "hookOrFunction": "response",
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "/api/gov/users",
+      "details": {
+        "call": {
+          "endpoint": "/api/gov/users",
+          "method": "/API/GOV/USERS",
+          "service": "GOV",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\hooks\\useGovPlatform.ts",
+          "lineNumber": 201,
+          "hookOrFunction": "response",
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "/api/gov/users/${userId}",
+      "details": {
+        "call": {
+          "endpoint": "/api/gov/users/${userId}",
+          "method": "/API/GOV/USERS/${USERID}",
+          "service": "GOV",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\hooks\\useGovPlatform.ts",
+          "lineNumber": 217,
+          "hookOrFunction": "response",
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "/api/gov/access/roles",
+      "details": {
+        "call": {
+          "endpoint": "/api/gov/access/roles",
+          "method": "/API/GOV/ACCESS/ROLES",
+          "service": "GOV",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\hooks\\useGovPlatform.ts",
+          "lineNumber": 251,
+          "hookOrFunction": "response",
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "/api/gov/access/roles/${roleId}",
+      "details": {
+        "call": {
+          "endpoint": "/api/gov/access/roles/${roleId}",
+          "method": "/API/GOV/ACCESS/ROLES/${ROLEID}",
+          "service": "GOV",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\hooks\\useGovPlatform.ts",
+          "lineNumber": 267,
+          "hookOrFunction": "response",
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "/api/gov/ssot/decisions",
+      "details": {
+        "call": {
+          "endpoint": "/api/gov/ssot/decisions",
+          "method": "/API/GOV/SSOT/DECISIONS",
+          "service": "GOV",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\hooks\\useGovPlatform.ts",
+          "lineNumber": 301,
+          "hookOrFunction": "response",
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "/api/gov/ssot/decisions",
+      "details": {
+        "call": {
+          "endpoint": "/api/gov/ssot/decisions",
+          "method": "/API/GOV/SSOT/DECISIONS",
+          "service": "GOV",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\hooks\\useGovPlatform.ts",
+          "lineNumber": 322,
+          "hookOrFunction": "response",
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "/api/gov/ssot/decisions/${decisionId}",
+      "details": {
+        "call": {
+          "endpoint": "/api/gov/ssot/decisions/${decisionId}",
+          "method": "/API/GOV/SSOT/DECISIONS/${DECISIONID}",
+          "service": "GOV",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\hooks\\useGovPlatform.ts",
+          "lineNumber": 340,
+          "hookOrFunction": "response",
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "/api/gov/runtime/vars",
+      "details": {
+        "call": {
+          "endpoint": "/api/gov/runtime/vars",
+          "method": "/API/GOV/RUNTIME/VARS",
+          "service": "GOV",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\hooks\\useGovPlatform.ts",
+          "lineNumber": 374,
+          "hookOrFunction": "response",
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "/api/gov/runtime/vars/${varKey}",
+      "details": {
+        "call": {
+          "endpoint": "/api/gov/runtime/vars/${varKey}",
+          "method": "/API/GOV/RUNTIME/VARS/${VARKEY}",
+          "service": "GOV",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\hooks\\useGovPlatform.ts",
+          "lineNumber": 390,
+          "hookOrFunction": "response",
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "/api/gov/security/integrations",
+      "details": {
+        "call": {
+          "endpoint": "/api/gov/security/integrations",
+          "method": "/API/GOV/SECURITY/INTEGRATIONS",
+          "service": "GOV",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\hooks\\useGovPlatform.ts",
+          "lineNumber": 424,
+          "hookOrFunction": "response",
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "/api/gov/security/integrations/${integrationType}",
+      "details": {
+        "call": {
+          "endpoint": "/api/gov/security/integrations/${integrationType}",
+          "method": "/API/GOV/SECURITY/INTEGRATIONS/${INTEGRATIONTYPE}",
+          "service": "GOV",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\hooks\\useGovPlatform.ts",
+          "lineNumber": 440,
+          "hookOrFunction": "response",
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "/api/gov/audit/logs",
+      "details": {
+        "call": {
+          "endpoint": "/api/gov/audit/logs",
+          "method": "/API/GOV/AUDIT/LOGS",
+          "service": "GOV",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\hooks\\useGovPlatform.ts",
+          "lineNumber": 474,
+          "hookOrFunction": "response",
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "/api/gov/audit/logs/search?${queryParams}",
+      "details": {
+        "call": {
+          "endpoint": "/api/gov/audit/logs/search?${queryParams}",
+          "method": "/API/GOV/AUDIT/LOGS/SEARCH?${QUERYPARAMS}",
+          "service": "GOV",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\hooks\\useGovPlatform.ts",
+          "lineNumber": 502,
+          "hookOrFunction": "response",
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "/api/gov/platform/settings",
+      "details": {
+        "call": {
+          "endpoint": "/api/gov/platform/settings",
+          "method": "/API/GOV/PLATFORM/SETTINGS",
+          "service": "GOV",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\hooks\\useGovPlatform.ts",
+          "lineNumber": 527,
+          "hookOrFunction": "response",
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "/api/gov/platform/settings/${settingKey}",
+      "details": {
+        "call": {
+          "endpoint": "/api/gov/platform/settings/${settingKey}",
+          "method": "/API/GOV/PLATFORM/SETTINGS/${SETTINGKEY}",
+          "service": "GOV",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\hooks\\useGovPlatform.ts",
+          "lineNumber": 543,
+          "hookOrFunction": "response",
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "content-type",
+      "details": {
+        "call": {
+          "endpoint": "content-type",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\lib\\api-client.ts",
+          "lineNumber": 93,
+          "hookOrFunction": "contentType",
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "auth-token",
+      "details": {
+        "call": {
+          "endpoint": "auth-token",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\middleware.ts",
+          "lineNumber": 34,
+          "hookOrFunction": "token",
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "token",
+      "details": {
+        "call": {
+          "endpoint": "token",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\middleware.ts",
+          "lineNumber": 34,
+          "hookOrFunction": "token",
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "/auth/login",
+      "details": {
+        "call": {
+          "endpoint": "/auth/login",
+          "method": "POST",
+          "service": "AUTH",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\app\\[locale]\\login\\page.tsx",
+          "lineNumber": 28,
+          "hookOrFunction": "response",
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "/auth/login",
+      "details": {
+        "call": {
+          "endpoint": "/auth/login",
+          "method": "POST",
+          "service": "AUTH",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\app\\[locale]\\login\\page.tsx",
+          "lineNumber": 28,
+          "hookOrFunction": "response",
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "returnUrl",
+      "details": {
+        "call": {
+          "endpoint": "returnUrl",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\app\\[locale]\\login\\page.tsx",
+          "lineNumber": 35,
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "/auth/verify",
+      "details": {
+        "call": {
+          "endpoint": "/auth/verify",
+          "method": "POST",
+          "service": "AUTH",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\app\\[locale]\\verify\\page.tsx",
+          "lineNumber": 44,
+          "hookOrFunction": "response",
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "/auth/verify",
+      "details": {
+        "call": {
+          "endpoint": "/auth/verify",
+          "method": "POST",
+          "service": "AUTH",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\app\\[locale]\\verify\\page.tsx",
+          "lineNumber": 44,
+          "hookOrFunction": "response",
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "phone",
+      "details": {
+        "call": {
+          "endpoint": "phone",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\app\\[locale]\\verify\\page.tsx",
+          "lineNumber": 45,
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "q",
+      "details": {
+        "call": {
+          "endpoint": "q",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\components\\Search\\AdvancedSearch.tsx",
+          "lineNumber": 38,
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "category",
+      "details": {
+        "call": {
+          "endpoint": "category",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\components\\Search\\AdvancedSearch.tsx",
+          "lineNumber": 39,
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "location",
+      "details": {
+        "call": {
+          "endpoint": "location",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\components\\Search\\AdvancedSearch.tsx",
+          "lineNumber": 40,
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "minPrice",
+      "details": {
+        "call": {
+          "endpoint": "minPrice",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\components\\Search\\AdvancedSearch.tsx",
+          "lineNumber": 42,
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "maxPrice",
+      "details": {
+        "call": {
+          "endpoint": "maxPrice",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\components\\Search\\AdvancedSearch.tsx",
+          "lineNumber": 43,
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "rating",
+      "details": {
+        "call": {
+          "endpoint": "rating",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\components\\Search\\AdvancedSearch.tsx",
+          "lineNumber": 45,
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "sort",
+      "details": {
+        "call": {
+          "endpoint": "sort",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\components\\Search\\AdvancedSearch.tsx",
+          "lineNumber": 46,
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "availability",
+      "details": {
+        "call": {
+          "endpoint": "availability",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\components\\Search\\AdvancedSearch.tsx",
+          "lineNumber": 47,
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "/auth/login",
+      "details": {
+        "call": {
+          "endpoint": "/auth/login",
+          "method": "POST",
+          "service": "AUTH",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\services\\authService.ts",
+          "lineNumber": 32,
+          "hookOrFunction": "response",
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "/auth/login",
+      "details": {
+        "call": {
+          "endpoint": "/auth/login",
+          "method": "POST",
+          "service": "AUTH",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\services\\authService.ts",
+          "lineNumber": 32,
+          "hookOrFunction": "response",
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "/auth/verify",
+      "details": {
+        "call": {
+          "endpoint": "/auth/verify",
+          "method": "POST",
+          "service": "AUTH",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\services\\authService.ts",
+          "lineNumber": 40,
+          "hookOrFunction": "response",
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "/auth/verify",
+      "details": {
+        "call": {
+          "endpoint": "/auth/verify",
+          "method": "POST",
+          "service": "AUTH",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\services\\authService.ts",
+          "lineNumber": 40,
+          "hookOrFunction": "response",
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "/auth/refresh",
+      "details": {
+        "call": {
+          "endpoint": "/auth/refresh",
+          "method": "POST",
+          "service": "AUTH",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\services\\authService.ts",
+          "lineNumber": 48,
+          "hookOrFunction": "response",
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "/auth/refresh",
+      "details": {
+        "call": {
+          "endpoint": "/auth/refresh",
+          "method": "POST",
+          "service": "AUTH",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\services\\authService.ts",
+          "lineNumber": 48,
+          "hookOrFunction": "response",
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "/auth/logout",
+      "details": {
+        "call": {
+          "endpoint": "/auth/logout",
+          "method": "POST",
+          "service": "AUTH",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\services\\authService.ts",
+          "lineNumber": 56,
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "/auth/logout",
+      "details": {
+        "call": {
+          "endpoint": "/auth/logout",
+          "method": "POST",
+          "service": "AUTH",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\services\\authService.ts",
+          "lineNumber": 56,
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "/auth/me",
+      "details": {
+        "call": {
+          "endpoint": "/auth/me",
+          "method": "GET",
+          "service": "AUTH",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\services\\authService.ts",
+          "lineNumber": 63,
+          "hookOrFunction": "response",
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "/auth/me",
+      "details": {
+        "call": {
+          "endpoint": "/auth/me",
+          "method": "GET",
+          "service": "AUTH",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\services\\authService.ts",
+          "lineNumber": 63,
+          "hookOrFunction": "response",
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "/dls/orders",
+      "details": {
+        "call": {
+          "endpoint": "/dls/orders",
+          "method": "GET",
+          "service": "DLS",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\services\\dshService.ts",
+          "lineNumber": 16,
+          "hookOrFunction": "response",
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "/dls/orders",
+      "details": {
+        "call": {
+          "endpoint": "/dls/orders",
+          "method": "GET",
+          "service": "DLS",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\services\\dshService.ts",
+          "lineNumber": 16,
+          "hookOrFunction": "response",
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "/dls/orders/${orderId}",
+      "details": {
+        "call": {
+          "endpoint": "/dls/orders/${orderId}",
+          "method": "GET",
+          "service": "DLS",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\services\\dshService.ts",
+          "lineNumber": 24,
+          "hookOrFunction": "response",
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "/dls/orders/${orderId}",
+      "details": {
+        "call": {
+          "endpoint": "/dls/orders/${orderId}",
+          "method": "GET",
+          "service": "DLS",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\services\\dshService.ts",
+          "lineNumber": 24,
+          "hookOrFunction": "response",
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "/dls/orders",
+      "details": {
+        "call": {
+          "endpoint": "/dls/orders",
+          "method": "POST",
+          "service": "DLS",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\services\\dshService.ts",
+          "lineNumber": 40,
+          "hookOrFunction": "response",
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "/dls/orders",
+      "details": {
+        "call": {
+          "endpoint": "/dls/orders",
+          "method": "POST",
+          "service": "DLS",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\services\\dshService.ts",
+          "lineNumber": 40,
+          "hookOrFunction": "response",
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "/dls/quotes",
+      "details": {
+        "call": {
+          "endpoint": "/dls/quotes",
+          "method": "POST",
+          "service": "DLS",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\services\\dshService.ts",
+          "lineNumber": 59,
+          "hookOrFunction": "response",
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "/dls/quotes",
+      "details": {
+        "call": {
+          "endpoint": "/dls/quotes",
+          "method": "POST",
+          "service": "DLS",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\services\\dshService.ts",
+          "lineNumber": 59,
+          "hookOrFunction": "response",
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "name",
+      "details": {
+        "call": {
+          "endpoint": "name",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\website\\src\\app\\[locale]\\join\\captain\\page.tsx",
+          "lineNumber": 28,
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "email",
+      "details": {
+        "call": {
+          "endpoint": "email",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\website\\src\\app\\[locale]\\join\\captain\\page.tsx",
+          "lineNumber": 29,
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "phone",
+      "details": {
+        "call": {
+          "endpoint": "phone",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\website\\src\\app\\[locale]\\join\\captain\\page.tsx",
+          "lineNumber": 30,
+          "isServerSide": false
+        }
+      }
+    },
+    {
+      "type": "missing_in_traceability",
+      "surface": "UNKNOWN",
+      "item": "message",
+      "details": {
+        "call": {
+          "endpoint": "message",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "surface": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\website\\src\\app\\[locale]\\join\\captain\\page.tsx",
+          "lineNumber": 31,
+          "isServerSide": false
+        }
+      }
+    }
+  ]
+}

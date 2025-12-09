@@ -1,0 +1,2181 @@
+{
+  "service": "HR",
+  "pass": 2,
+  "timestamp": "2025-12-09T13:03:57.128Z",
+  "statistics": {
+    "operations": 50,
+    "endpoints": 0,
+    "frontendCalls": 0,
+    "gaps": 50,
+    "duplications": 23,
+    "contradictions": 0
+  },
+  "operations": [
+    {
+      "operationId": "hr_create_employee",
+      "path": "/api/hr/employees",
+      "method": "POST",
+      "service": "HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "Create employee",
+      "description": "Create a new employee record",
+      "xActionId": "create_employee",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_list_employees",
+      "path": "/api/hr/employees",
+      "method": "GET",
+      "service": "HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "List employees",
+      "description": "List all employees",
+      "xActionId": "list_employees",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_get_employee",
+      "path": "/api/hr/employees/{id}",
+      "method": "GET",
+      "service": "HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "Get employee by ID",
+      "description": "Get employee details by ID",
+      "xActionId": "get_employee",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_record_attendance",
+      "path": "/api/hr/attendance/record",
+      "method": "POST",
+      "service": "HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "Record attendance",
+      "description": "Record employee attendance",
+      "xActionId": "record_attendance",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_get_attendance_summary",
+      "path": "/api/hr/attendance/summary/{employeeId}",
+      "method": "GET",
+      "service": "HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "Get attendance summary",
+      "description": "Get attendance summary for employee",
+      "xActionId": "get_attendance_summary",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_create_leave_request",
+      "path": "/api/hr/leaves/request",
+      "method": "POST",
+      "service": "HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "Create leave request",
+      "description": "Create a new leave request",
+      "xActionId": "create_leave_request",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_approve_leave_request",
+      "path": "/api/hr/leaves/request/{id}/approve",
+      "method": "POST",
+      "service": "HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "Approve leave request",
+      "description": "Approve a leave request",
+      "xActionId": "approve_leave_request",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_calculate_payroll",
+      "path": "/api/hr/payroll/calculate",
+      "method": "POST",
+      "service": "HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "Calculate payroll",
+      "description": "Calculate payroll for employees",
+      "xActionId": "calculate_payroll",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_approve_payroll",
+      "path": "/api/hr/payroll/{id}/approve",
+      "method": "POST",
+      "service": "HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "Approve payroll",
+      "description": "Approve a payroll run",
+      "xActionId": "approve_payroll",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_lock_payroll",
+      "path": "/api/hr/payroll/{id}/lock",
+      "method": "POST",
+      "service": "HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "Lock payroll",
+      "description": "Lock a payroll run",
+      "xActionId": "lock_payroll",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_attendance_adjust",
+      "path": "/api/hr/attendance/{employee_id}/adjust",
+      "method": "POST",
+      "service": "HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "Adjust attendance record",
+      "description": "Adjust attendance record with audit",
+      "xActionId": "adjust_attendance",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_attendance_range_get",
+      "path": "/api/hr/attendance",
+      "method": "GET",
+      "service": "HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "Get attendance range",
+      "description": "Attendance window summary",
+      "xActionId": "load_attendance",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_benefits_list",
+      "path": "/api/hr/benefits",
+      "method": "GET",
+      "service": "HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "List benefits",
+      "description": "List all benefits",
+      "xActionId": "list_benefits",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_benefit_update",
+      "path": "/api/hr/benefits/{benefit_id}",
+      "method": "PATCH",
+      "service": "HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "Update benefit",
+      "description": "Update a benefit",
+      "xActionId": "update_benefit",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_contracts_list",
+      "path": "/api/hr/contracts",
+      "method": "GET",
+      "service": "HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "List contracts",
+      "description": "List all employment contracts",
+      "xActionId": "list_contracts",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_contract_create",
+      "path": "/api/hr/contracts",
+      "method": "POST",
+      "service": "HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "Create contract",
+      "description": "Create a new employment contract",
+      "xActionId": "create_contract",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_contract_update",
+      "path": "/api/hr/contracts/{contract_id}",
+      "method": "PATCH",
+      "service": "HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "Update contract",
+      "description": "Update an employment contract",
+      "xActionId": "update_contract",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_holidays_list",
+      "path": "/api/hr/holidays",
+      "method": "GET",
+      "service": "HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "List holidays",
+      "description": "List holidays calendar",
+      "xActionId": "list_holidays",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_holiday_create",
+      "path": "/api/hr/holidays",
+      "method": "POST",
+      "service": "HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "Create holiday",
+      "description": "Create a new holiday",
+      "xActionId": "create_holiday",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_leaves_list",
+      "path": "/api/hr/leaves",
+      "method": "GET",
+      "service": "HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "List leave requests",
+      "description": "List all leave requests",
+      "xActionId": "list_leaves",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_leave_create",
+      "path": "/api/hr/leaves",
+      "method": "POST",
+      "service": "HR",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Create leave request",
+      "description": "Create a new leave request.\n\nService Scope: HR\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:hr-leaves\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_leave_reject",
+      "path": "/api/hr/leaves/{leave_id}/reject",
+      "method": "POST",
+      "service": "HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "Reject leave request",
+      "description": "Reject a leave request",
+      "xActionId": "reject_leave",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_payroll_build",
+      "path": "/api/hr/payroll/build",
+      "method": "POST",
+      "service": "HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "Build payroll",
+      "description": "Build payroll draft for a period",
+      "xActionId": "build_payroll",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_payroll_runs_list",
+      "path": "/api/hr/payroll/runs",
+      "method": "GET",
+      "service": "HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "List payroll runs",
+      "description": "List all payroll runs",
+      "xActionId": "list_runs",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_payroll_export",
+      "path": "/api/hr/payroll/runs/{run_id}/export",
+      "method": "POST",
+      "service": "HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "Export payroll",
+      "description": "Export masked payroll for bank file",
+      "xActionId": "export_payroll",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_payroll_payouts_queue",
+      "path": "/api/hr/payroll/runs/{run_id}/payouts/queue",
+      "method": "POST",
+      "service": "HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "Queue payroll payouts",
+      "description": "Queue bank payouts batch with dual-sign policy",
+      "xActionId": "queue_payouts",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_payroll_status_webhook",
+      "path": "/api/hr/inbound/payroll-status",
+      "method": "POST",
+      "service": "HR",
+      "tags": [
+        "SYSTEM"
+      ],
+      "summary": "Payroll status webhook",
+      "description": "Inbound payroll processing status webhook",
+      "xActionId": "payroll_status_webhook",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_shifts_list",
+      "path": "/api/hr/shifts",
+      "method": "GET",
+      "service": "HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "List shifts",
+      "description": "List all shifts",
+      "xActionId": "list_shifts",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_shift_assign",
+      "path": "/api/hr/shifts/{shift_id}/assign",
+      "method": "POST",
+      "service": "HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "Assign shift",
+      "description": "Assign shift to employee",
+      "xActionId": "assign_shift",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_timesheets_list",
+      "path": "/api/hr/timesheets",
+      "method": "GET",
+      "service": "HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "List timesheets",
+      "description": "List all timesheets",
+      "xActionId": "list_timesheets",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_timesheet_approve",
+      "path": "/api/hr/timesheets/{timesheet_id}/approve",
+      "method": "POST",
+      "service": "HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "Approve timesheet",
+      "description": "Approve a timesheet",
+      "xActionId": "approve_timesheet",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_metrics_get",
+      "path": "/api/hr/metrics",
+      "method": "GET",
+      "service": "HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "Get HR metrics",
+      "description": "Load HR KPIs summary",
+      "xActionId": "load_metrics",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_incentives_configure",
+      "path": "/api/hr/incentives/configure",
+      "method": "POST",
+      "service": "HR",
+      "tags": [
+        "DASH-HR"
+      ],
+      "summary": "Configure incentives",
+      "description": "Configure incentive pool and rules",
+      "xActionId": "configure_incentives",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_leave_requests",
+      "path": "/api/hr/leaves/requests",
+      "method": "GET",
+      "service": "HR",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "List leave requests",
+      "description": "List leave requests for the authenticated user.\n\nService Scope: HR\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:hr-leaves\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_leave_create",
+      "path": "/api/hr/leaves/requests",
+      "method": "POST",
+      "service": "HR",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Create leave request",
+      "description": "Create a new leave request.\n\nService Scope: HR\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:hr-leaves\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_leave_status",
+      "path": "/api/hr/leaves/requests/{request_id}",
+      "method": "GET",
+      "service": "HR",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get leave request status",
+      "description": "Get detailed status of a specific leave request.\n\nService Scope: HR\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:hr-leaves\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_attendance_get",
+      "path": "/api/hr/attendance/{employee_id}",
+      "method": "GET",
+      "service": "HR",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get employee attendance",
+      "description": "Get attendance records for a specific employee.\n\nService Scope: HR\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:hr-attendance\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_performance_summary",
+      "path": "/api/hr/performance/user",
+      "method": "GET",
+      "service": "HR",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get user performance summary",
+      "description": "Get performance summary for the authenticated user.\n\nService Scope: HR\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:hr-performance\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_performance_goals",
+      "path": "/api/hr/performance/goals",
+      "method": "GET",
+      "service": "HR",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get performance goals",
+      "description": "Get performance goals for the authenticated user.\n\nService Scope: HR\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:hr-performance\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_performance_feedback",
+      "path": "/api/hr/performance/feedback",
+      "method": "POST",
+      "service": "HR",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Submit performance feedback",
+      "description": "Submit performance feedback.\n\nService Scope: HR\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:hr-performance\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_health_check",
+      "path": "/api/hr/health/user",
+      "method": "GET",
+      "service": "HR",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get user health status",
+      "description": "Get health and wellness status for the authenticated user.\n\nService Scope: HR\nFinance Impact: low\nPrivacy Impact: high\nSurface: app-user:hr-health\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_health_update",
+      "path": "/api/hr/health/user",
+      "method": "POST",
+      "service": "HR",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Update health information",
+      "description": "Update health and wellness information.\n\nService Scope: HR\nFinance Impact: low\nPrivacy Impact: high\nSurface: app-user:hr-health\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_jobs_list",
+      "path": "/api/hr/jobs",
+      "method": "GET",
+      "service": "HR",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "List available jobs",
+      "description": "List job opportunities available to employees.\n\nService Scope: HR\nFinance Impact: low\nPrivacy Impact: low\nSurface: app-user:hr-jobs\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_job_apply",
+      "path": "/api/hr/jobs/{job_id}/apply",
+      "method": "POST",
+      "service": "HR",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Apply for job",
+      "description": "Apply for a job position.\n\nService Scope: HR\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:hr-jobs\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_application_status",
+      "path": "/api/hr/applications/{application_id}",
+      "method": "GET",
+      "service": "HR",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get job application status",
+      "description": "Get status of a job application.\n\nService Scope: HR\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:hr-jobs\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_payroll_slips",
+      "path": "/api/hr/payroll/slips",
+      "method": "GET",
+      "service": "HR",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get payroll slips",
+      "description": "Get payroll slips for the authenticated user.\n\nService Scope: HR\nFinance Impact: medium\nPrivacy Impact: high\nSurface: app-user:hr-payroll\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_leave_create",
+      "path": "/api/hr/leaves/submit",
+      "method": "POST",
+      "service": "HR",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Create leave request (alternative)",
+      "description": "Create a new leave request (alternative endpoint).\n\nService Scope: HR\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:hr-leaves\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_leave_cancel",
+      "path": "/api/hr/leaves/{leave_id}/cancel",
+      "method": "POST",
+      "service": "HR",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Cancel leave request",
+      "description": "Cancel a pending leave request.\n\nService Scope: HR\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:hr-leaves\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_attendance_checkin",
+      "path": "/api/hr/attendance/checkin",
+      "method": "POST",
+      "service": "HR",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Check in attendance",
+      "description": "Record check-in for attendance.\n\nService Scope: HR\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:hr-attendance\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    },
+    {
+      "operationId": "hr_attendance_checkout",
+      "path": "/api/hr/attendance/checkout",
+      "method": "POST",
+      "service": "HR",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Check out attendance",
+      "description": "Record check-out for attendance.\n\nService Scope: HR\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:hr-attendance\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "HR",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+    }
+  ],
+  "endpoints": [],
+  "frontendCalls": [],
+  "gaps": [
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "POST /api/hr/employees",
+      "details": {
+        "operation": {
+          "operationId": "hr_create_employee",
+          "path": "/api/hr/employees",
+          "method": "POST",
+          "service": "HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "Create employee",
+          "description": "Create a new employee record",
+          "xActionId": "create_employee",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_create_employee"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "GET /api/hr/employees",
+      "details": {
+        "operation": {
+          "operationId": "hr_list_employees",
+          "path": "/api/hr/employees",
+          "method": "GET",
+          "service": "HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "List employees",
+          "description": "List all employees",
+          "xActionId": "list_employees",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_list_employees"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "GET /api/hr/employees/{id}",
+      "details": {
+        "operation": {
+          "operationId": "hr_get_employee",
+          "path": "/api/hr/employees/{id}",
+          "method": "GET",
+          "service": "HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "Get employee by ID",
+          "description": "Get employee details by ID",
+          "xActionId": "get_employee",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_get_employee"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "POST /api/hr/attendance/record",
+      "details": {
+        "operation": {
+          "operationId": "hr_record_attendance",
+          "path": "/api/hr/attendance/record",
+          "method": "POST",
+          "service": "HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "Record attendance",
+          "description": "Record employee attendance",
+          "xActionId": "record_attendance",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_record_attendance"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "GET /api/hr/attendance/summary/{employeeId}",
+      "details": {
+        "operation": {
+          "operationId": "hr_get_attendance_summary",
+          "path": "/api/hr/attendance/summary/{employeeId}",
+          "method": "GET",
+          "service": "HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "Get attendance summary",
+          "description": "Get attendance summary for employee",
+          "xActionId": "get_attendance_summary",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_get_attendance_summary"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "POST /api/hr/leaves/request",
+      "details": {
+        "operation": {
+          "operationId": "hr_create_leave_request",
+          "path": "/api/hr/leaves/request",
+          "method": "POST",
+          "service": "HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "Create leave request",
+          "description": "Create a new leave request",
+          "xActionId": "create_leave_request",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_create_leave_request"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "POST /api/hr/leaves/request/{id}/approve",
+      "details": {
+        "operation": {
+          "operationId": "hr_approve_leave_request",
+          "path": "/api/hr/leaves/request/{id}/approve",
+          "method": "POST",
+          "service": "HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "Approve leave request",
+          "description": "Approve a leave request",
+          "xActionId": "approve_leave_request",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_approve_leave_request"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "POST /api/hr/payroll/calculate",
+      "details": {
+        "operation": {
+          "operationId": "hr_calculate_payroll",
+          "path": "/api/hr/payroll/calculate",
+          "method": "POST",
+          "service": "HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "Calculate payroll",
+          "description": "Calculate payroll for employees",
+          "xActionId": "calculate_payroll",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_calculate_payroll"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "POST /api/hr/payroll/{id}/approve",
+      "details": {
+        "operation": {
+          "operationId": "hr_approve_payroll",
+          "path": "/api/hr/payroll/{id}/approve",
+          "method": "POST",
+          "service": "HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "Approve payroll",
+          "description": "Approve a payroll run",
+          "xActionId": "approve_payroll",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_approve_payroll"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "POST /api/hr/payroll/{id}/lock",
+      "details": {
+        "operation": {
+          "operationId": "hr_lock_payroll",
+          "path": "/api/hr/payroll/{id}/lock",
+          "method": "POST",
+          "service": "HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "Lock payroll",
+          "description": "Lock a payroll run",
+          "xActionId": "lock_payroll",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_lock_payroll"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "POST /api/hr/attendance/{employee_id}/adjust",
+      "details": {
+        "operation": {
+          "operationId": "hr_attendance_adjust",
+          "path": "/api/hr/attendance/{employee_id}/adjust",
+          "method": "POST",
+          "service": "HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "Adjust attendance record",
+          "description": "Adjust attendance record with audit",
+          "xActionId": "adjust_attendance",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_attendance_adjust"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "GET /api/hr/attendance",
+      "details": {
+        "operation": {
+          "operationId": "hr_attendance_range_get",
+          "path": "/api/hr/attendance",
+          "method": "GET",
+          "service": "HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "Get attendance range",
+          "description": "Attendance window summary",
+          "xActionId": "load_attendance",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_attendance_range_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "GET /api/hr/benefits",
+      "details": {
+        "operation": {
+          "operationId": "hr_benefits_list",
+          "path": "/api/hr/benefits",
+          "method": "GET",
+          "service": "HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "List benefits",
+          "description": "List all benefits",
+          "xActionId": "list_benefits",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_benefits_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "PATCH /api/hr/benefits/{benefit_id}",
+      "details": {
+        "operation": {
+          "operationId": "hr_benefit_update",
+          "path": "/api/hr/benefits/{benefit_id}",
+          "method": "PATCH",
+          "service": "HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "Update benefit",
+          "description": "Update a benefit",
+          "xActionId": "update_benefit",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_benefit_update"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "GET /api/hr/contracts",
+      "details": {
+        "operation": {
+          "operationId": "hr_contracts_list",
+          "path": "/api/hr/contracts",
+          "method": "GET",
+          "service": "HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "List contracts",
+          "description": "List all employment contracts",
+          "xActionId": "list_contracts",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_contracts_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "POST /api/hr/contracts",
+      "details": {
+        "operation": {
+          "operationId": "hr_contract_create",
+          "path": "/api/hr/contracts",
+          "method": "POST",
+          "service": "HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "Create contract",
+          "description": "Create a new employment contract",
+          "xActionId": "create_contract",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_contract_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "PATCH /api/hr/contracts/{contract_id}",
+      "details": {
+        "operation": {
+          "operationId": "hr_contract_update",
+          "path": "/api/hr/contracts/{contract_id}",
+          "method": "PATCH",
+          "service": "HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "Update contract",
+          "description": "Update an employment contract",
+          "xActionId": "update_contract",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_contract_update"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "GET /api/hr/holidays",
+      "details": {
+        "operation": {
+          "operationId": "hr_holidays_list",
+          "path": "/api/hr/holidays",
+          "method": "GET",
+          "service": "HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "List holidays",
+          "description": "List holidays calendar",
+          "xActionId": "list_holidays",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_holidays_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "POST /api/hr/holidays",
+      "details": {
+        "operation": {
+          "operationId": "hr_holiday_create",
+          "path": "/api/hr/holidays",
+          "method": "POST",
+          "service": "HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "Create holiday",
+          "description": "Create a new holiday",
+          "xActionId": "create_holiday",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_holiday_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "GET /api/hr/leaves",
+      "details": {
+        "operation": {
+          "operationId": "hr_leaves_list",
+          "path": "/api/hr/leaves",
+          "method": "GET",
+          "service": "HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "List leave requests",
+          "description": "List all leave requests",
+          "xActionId": "list_leaves",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_leaves_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "POST /api/hr/leaves",
+      "details": {
+        "operation": {
+          "operationId": "hr_leave_create",
+          "path": "/api/hr/leaves",
+          "method": "POST",
+          "service": "HR",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Create leave request",
+          "description": "Create a new leave request.\n\nService Scope: HR\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:hr-leaves\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_leave_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "POST /api/hr/leaves/{leave_id}/reject",
+      "details": {
+        "operation": {
+          "operationId": "hr_leave_reject",
+          "path": "/api/hr/leaves/{leave_id}/reject",
+          "method": "POST",
+          "service": "HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "Reject leave request",
+          "description": "Reject a leave request",
+          "xActionId": "reject_leave",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_leave_reject"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "POST /api/hr/payroll/build",
+      "details": {
+        "operation": {
+          "operationId": "hr_payroll_build",
+          "path": "/api/hr/payroll/build",
+          "method": "POST",
+          "service": "HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "Build payroll",
+          "description": "Build payroll draft for a period",
+          "xActionId": "build_payroll",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_payroll_build"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "GET /api/hr/payroll/runs",
+      "details": {
+        "operation": {
+          "operationId": "hr_payroll_runs_list",
+          "path": "/api/hr/payroll/runs",
+          "method": "GET",
+          "service": "HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "List payroll runs",
+          "description": "List all payroll runs",
+          "xActionId": "list_runs",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_payroll_runs_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "POST /api/hr/payroll/runs/{run_id}/export",
+      "details": {
+        "operation": {
+          "operationId": "hr_payroll_export",
+          "path": "/api/hr/payroll/runs/{run_id}/export",
+          "method": "POST",
+          "service": "HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "Export payroll",
+          "description": "Export masked payroll for bank file",
+          "xActionId": "export_payroll",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_payroll_export"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "POST /api/hr/payroll/runs/{run_id}/payouts/queue",
+      "details": {
+        "operation": {
+          "operationId": "hr_payroll_payouts_queue",
+          "path": "/api/hr/payroll/runs/{run_id}/payouts/queue",
+          "method": "POST",
+          "service": "HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "Queue payroll payouts",
+          "description": "Queue bank payouts batch with dual-sign policy",
+          "xActionId": "queue_payouts",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_payroll_payouts_queue"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "POST /api/hr/inbound/payroll-status",
+      "details": {
+        "operation": {
+          "operationId": "hr_payroll_status_webhook",
+          "path": "/api/hr/inbound/payroll-status",
+          "method": "POST",
+          "service": "HR",
+          "tags": [
+            "SYSTEM"
+          ],
+          "summary": "Payroll status webhook",
+          "description": "Inbound payroll processing status webhook",
+          "xActionId": "payroll_status_webhook",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_payroll_status_webhook"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "GET /api/hr/shifts",
+      "details": {
+        "operation": {
+          "operationId": "hr_shifts_list",
+          "path": "/api/hr/shifts",
+          "method": "GET",
+          "service": "HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "List shifts",
+          "description": "List all shifts",
+          "xActionId": "list_shifts",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_shifts_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "POST /api/hr/shifts/{shift_id}/assign",
+      "details": {
+        "operation": {
+          "operationId": "hr_shift_assign",
+          "path": "/api/hr/shifts/{shift_id}/assign",
+          "method": "POST",
+          "service": "HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "Assign shift",
+          "description": "Assign shift to employee",
+          "xActionId": "assign_shift",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_shift_assign"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "GET /api/hr/timesheets",
+      "details": {
+        "operation": {
+          "operationId": "hr_timesheets_list",
+          "path": "/api/hr/timesheets",
+          "method": "GET",
+          "service": "HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "List timesheets",
+          "description": "List all timesheets",
+          "xActionId": "list_timesheets",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_timesheets_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "POST /api/hr/timesheets/{timesheet_id}/approve",
+      "details": {
+        "operation": {
+          "operationId": "hr_timesheet_approve",
+          "path": "/api/hr/timesheets/{timesheet_id}/approve",
+          "method": "POST",
+          "service": "HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "Approve timesheet",
+          "description": "Approve a timesheet",
+          "xActionId": "approve_timesheet",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_timesheet_approve"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "GET /api/hr/metrics",
+      "details": {
+        "operation": {
+          "operationId": "hr_metrics_get",
+          "path": "/api/hr/metrics",
+          "method": "GET",
+          "service": "HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "Get HR metrics",
+          "description": "Load HR KPIs summary",
+          "xActionId": "load_metrics",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_metrics_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "POST /api/hr/incentives/configure",
+      "details": {
+        "operation": {
+          "operationId": "hr_incentives_configure",
+          "path": "/api/hr/incentives/configure",
+          "method": "POST",
+          "service": "HR",
+          "tags": [
+            "DASH-HR"
+          ],
+          "summary": "Configure incentives",
+          "description": "Configure incentive pool and rules",
+          "xActionId": "configure_incentives",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_incentives_configure"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "GET /api/hr/leaves/requests",
+      "details": {
+        "operation": {
+          "operationId": "hr_leave_requests",
+          "path": "/api/hr/leaves/requests",
+          "method": "GET",
+          "service": "HR",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "List leave requests",
+          "description": "List leave requests for the authenticated user.\n\nService Scope: HR\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:hr-leaves\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_leave_requests"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "POST /api/hr/leaves/requests",
+      "details": {
+        "operation": {
+          "operationId": "hr_leave_create",
+          "path": "/api/hr/leaves/requests",
+          "method": "POST",
+          "service": "HR",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Create leave request",
+          "description": "Create a new leave request.\n\nService Scope: HR\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:hr-leaves\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_leave_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "GET /api/hr/leaves/requests/{request_id}",
+      "details": {
+        "operation": {
+          "operationId": "hr_leave_status",
+          "path": "/api/hr/leaves/requests/{request_id}",
+          "method": "GET",
+          "service": "HR",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get leave request status",
+          "description": "Get detailed status of a specific leave request.\n\nService Scope: HR\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:hr-leaves\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_leave_status"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "GET /api/hr/attendance/{employee_id}",
+      "details": {
+        "operation": {
+          "operationId": "hr_attendance_get",
+          "path": "/api/hr/attendance/{employee_id}",
+          "method": "GET",
+          "service": "HR",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get employee attendance",
+          "description": "Get attendance records for a specific employee.\n\nService Scope: HR\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:hr-attendance\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_attendance_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "GET /api/hr/performance/user",
+      "details": {
+        "operation": {
+          "operationId": "hr_performance_summary",
+          "path": "/api/hr/performance/user",
+          "method": "GET",
+          "service": "HR",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get user performance summary",
+          "description": "Get performance summary for the authenticated user.\n\nService Scope: HR\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:hr-performance\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_performance_summary"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "GET /api/hr/performance/goals",
+      "details": {
+        "operation": {
+          "operationId": "hr_performance_goals",
+          "path": "/api/hr/performance/goals",
+          "method": "GET",
+          "service": "HR",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get performance goals",
+          "description": "Get performance goals for the authenticated user.\n\nService Scope: HR\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:hr-performance\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_performance_goals"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "POST /api/hr/performance/feedback",
+      "details": {
+        "operation": {
+          "operationId": "hr_performance_feedback",
+          "path": "/api/hr/performance/feedback",
+          "method": "POST",
+          "service": "HR",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Submit performance feedback",
+          "description": "Submit performance feedback.\n\nService Scope: HR\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:hr-performance\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_performance_feedback"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "GET /api/hr/health/user",
+      "details": {
+        "operation": {
+          "operationId": "hr_health_check",
+          "path": "/api/hr/health/user",
+          "method": "GET",
+          "service": "HR",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get user health status",
+          "description": "Get health and wellness status for the authenticated user.\n\nService Scope: HR\nFinance Impact: low\nPrivacy Impact: high\nSurface: app-user:hr-health\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_health_check"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "POST /api/hr/health/user",
+      "details": {
+        "operation": {
+          "operationId": "hr_health_update",
+          "path": "/api/hr/health/user",
+          "method": "POST",
+          "service": "HR",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Update health information",
+          "description": "Update health and wellness information.\n\nService Scope: HR\nFinance Impact: low\nPrivacy Impact: high\nSurface: app-user:hr-health\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_health_update"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "GET /api/hr/jobs",
+      "details": {
+        "operation": {
+          "operationId": "hr_jobs_list",
+          "path": "/api/hr/jobs",
+          "method": "GET",
+          "service": "HR",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "List available jobs",
+          "description": "List job opportunities available to employees.\n\nService Scope: HR\nFinance Impact: low\nPrivacy Impact: low\nSurface: app-user:hr-jobs\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_jobs_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "POST /api/hr/jobs/{job_id}/apply",
+      "details": {
+        "operation": {
+          "operationId": "hr_job_apply",
+          "path": "/api/hr/jobs/{job_id}/apply",
+          "method": "POST",
+          "service": "HR",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Apply for job",
+          "description": "Apply for a job position.\n\nService Scope: HR\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:hr-jobs\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_job_apply"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "GET /api/hr/applications/{application_id}",
+      "details": {
+        "operation": {
+          "operationId": "hr_application_status",
+          "path": "/api/hr/applications/{application_id}",
+          "method": "GET",
+          "service": "HR",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get job application status",
+          "description": "Get status of a job application.\n\nService Scope: HR\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:hr-jobs\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_application_status"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "GET /api/hr/payroll/slips",
+      "details": {
+        "operation": {
+          "operationId": "hr_payroll_slips",
+          "path": "/api/hr/payroll/slips",
+          "method": "GET",
+          "service": "HR",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get payroll slips",
+          "description": "Get payroll slips for the authenticated user.\n\nService Scope: HR\nFinance Impact: medium\nPrivacy Impact: high\nSurface: app-user:hr-payroll\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_payroll_slips"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "POST /api/hr/leaves/submit",
+      "details": {
+        "operation": {
+          "operationId": "hr_leave_create",
+          "path": "/api/hr/leaves/submit",
+          "method": "POST",
+          "service": "HR",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Create leave request (alternative)",
+          "description": "Create a new leave request (alternative endpoint).\n\nService Scope: HR\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:hr-leaves\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_leave_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "POST /api/hr/leaves/{leave_id}/cancel",
+      "details": {
+        "operation": {
+          "operationId": "hr_leave_cancel",
+          "path": "/api/hr/leaves/{leave_id}/cancel",
+          "method": "POST",
+          "service": "HR",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Cancel leave request",
+          "description": "Cancel a pending leave request.\n\nService Scope: HR\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:hr-leaves\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_leave_cancel"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "POST /api/hr/attendance/checkin",
+      "details": {
+        "operation": {
+          "operationId": "hr_attendance_checkin",
+          "path": "/api/hr/attendance/checkin",
+          "method": "POST",
+          "service": "HR",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Check in attendance",
+          "description": "Record check-in for attendance.\n\nService Scope: HR\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:hr-attendance\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_attendance_checkin"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "HR",
+      "item": "POST /api/hr/attendance/checkout",
+      "details": {
+        "operation": {
+          "operationId": "hr_attendance_checkout",
+          "path": "/api/hr/attendance/checkout",
+          "method": "POST",
+          "service": "HR",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Check out attendance",
+          "description": "Record check-out for attendance.\n\nService Scope: HR\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:hr-attendance\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "HR",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        "operationId": "hr_attendance_checkout"
+      }
+    }
+  ],
+  "duplications": [
+    {
+      "type": "operationId",
+      "items": [
+        "hr_attendance_adjust"
+      ],
+      "locations": [
+        {
+          "service": "DSH",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "hr_attendance_range_get"
+      ],
+      "locations": [
+        {
+          "service": "DSH",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "hr_benefits_list"
+      ],
+      "locations": [
+        {
+          "service": "DSH",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "hr_benefit_update"
+      ],
+      "locations": [
+        {
+          "service": "DSH",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "hr_contracts_list"
+      ],
+      "locations": [
+        {
+          "service": "DSH",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "hr_contract_create"
+      ],
+      "locations": [
+        {
+          "service": "DSH",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "hr_contract_update"
+      ],
+      "locations": [
+        {
+          "service": "DSH",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "hr_holidays_list"
+      ],
+      "locations": [
+        {
+          "service": "DSH",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "hr_holiday_create"
+      ],
+      "locations": [
+        {
+          "service": "DSH",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "hr_payroll_status_webhook"
+      ],
+      "locations": [
+        {
+          "service": "DSH",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "hr_incentives_configure"
+      ],
+      "locations": [
+        {
+          "service": "DSH",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "hr_leaves_list"
+      ],
+      "locations": [
+        {
+          "service": "DSH",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "hr_leave_reject"
+      ],
+      "locations": [
+        {
+          "service": "DSH",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "hr_metrics_get"
+      ],
+      "locations": [
+        {
+          "service": "DSH",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "hr_payroll_build"
+      ],
+      "locations": [
+        {
+          "service": "DSH",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "hr_payroll_runs_list"
+      ],
+      "locations": [
+        {
+          "service": "DSH",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "hr_payroll_export"
+      ],
+      "locations": [
+        {
+          "service": "DSH",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "hr_payroll_payouts_queue"
+      ],
+      "locations": [
+        {
+          "service": "DSH",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "hr_shifts_list"
+      ],
+      "locations": [
+        {
+          "service": "DSH",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "hr_shift_assign"
+      ],
+      "locations": [
+        {
+          "service": "DSH",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "hr_timesheets_list"
+      ],
+      "locations": [
+        {
+          "service": "DSH",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "hr_timesheet_approve"
+      ],
+      "locations": [
+        {
+          "service": "DSH",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "hr_leave_create"
+      ],
+      "locations": [
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        },
+        {
+          "service": "HR",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\hr.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    }
+  ],
+  "contradictions": []
+}

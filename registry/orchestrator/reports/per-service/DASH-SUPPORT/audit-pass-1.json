@@ -1,0 +1,361 @@
+{
+  "service": "DASH-SUPPORT",
+  "pass": 1,
+  "timestamp": "2025-12-09T13:05:41.465Z",
+  "statistics": {
+    "operations": 10,
+    "endpoints": 0,
+    "frontendCalls": 0,
+    "gaps": 10,
+    "duplications": 0,
+    "contradictions": 0
+  },
+  "operations": [
+    {
+      "operationId": "crm_support_export_masked",
+      "path": "/crm/support/export/masked",
+      "method": "POST",
+      "service": "DASH-SUPPORT",
+      "tags": [
+        "DASH-SUPPORT"
+      ],
+      "summary": "Export masked dataset only",
+      "xActionId": "export_masked",
+      "xEntityCode": "DASH-SUPPORT",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "crm_support_inbound_webhook",
+      "path": "/crm/support/inbound/events",
+      "method": "POST",
+      "service": "DASH-SUPPORT",
+      "tags": [
+        "DASH-SUPPORT"
+      ],
+      "summary": "Inbound provider webhook events",
+      "xActionId": "inbound_events",
+      "xEntityCode": "DASH-SUPPORT",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "crm_support_tickets_list",
+      "path": "/crm/support/tickets",
+      "method": "GET",
+      "service": "DASH-SUPPORT",
+      "tags": [
+        "DASH-SUPPORT"
+      ],
+      "summary": "List tickets with filters and pagination",
+      "xActionId": "search_tickets",
+      "xEntityCode": "DASH-SUPPORT",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "crm_support_ticket_get",
+      "path": "/crm/support/tickets/{ticket_id}",
+      "method": "GET",
+      "service": "DASH-SUPPORT",
+      "tags": [
+        "DASH-SUPPORT"
+      ],
+      "summary": "Get ticket details and timeline",
+      "xActionId": "load_ticket",
+      "xEntityCode": "DASH-SUPPORT",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "crm_support_ticket_assign",
+      "path": "/crm/support/tickets/{ticket_id}/assign",
+      "method": "POST",
+      "service": "DASH-SUPPORT",
+      "tags": [
+        "DASH-SUPPORT"
+      ],
+      "summary": "Assign or reassign ticket owner",
+      "xActionId": "assign_owner",
+      "xEntityCode": "DASH-SUPPORT",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "crm_support_ticket_attachment_upload",
+      "path": "/crm/support/tickets/{ticket_id}/attachments",
+      "method": "POST",
+      "service": "DASH-SUPPORT",
+      "tags": [
+        "DASH-SUPPORT"
+      ],
+      "summary": "Upload attachment with antivirus scan",
+      "xActionId": "upload_attachment",
+      "xEntityCode": "DASH-SUPPORT",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "crm_support_chat_redact",
+      "path": "/crm/support/tickets/{ticket_id}/chat/redact",
+      "method": "POST",
+      "service": "DASH-SUPPORT",
+      "tags": [
+        "DASH-SUPPORT"
+      ],
+      "summary": "Redact PII from chat transcript",
+      "xActionId": "redact_chat",
+      "xEntityCode": "DASH-SUPPORT",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "crm_support_ticket_notes_list",
+      "path": "/crm/support/tickets/{ticket_id}/notes",
+      "method": "GET",
+      "service": "DASH-SUPPORT",
+      "tags": [
+        "DASH-SUPPORT"
+      ],
+      "summary": "List ticket notes with cursor",
+      "xActionId": "list_notes",
+      "xEntityCode": "DASH-SUPPORT",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "crm_support_ticket_notes_create",
+      "path": "/crm/support/tickets/{ticket_id}/notes",
+      "method": "POST",
+      "service": "DASH-SUPPORT",
+      "tags": [
+        "DASH-SUPPORT"
+      ],
+      "summary": "Add encrypted internal note",
+      "xActionId": "add_note",
+      "xEntityCode": "DASH-SUPPORT",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    },
+    {
+      "operationId": "crm_support_ticket_status_update",
+      "path": "/crm/support/tickets/{ticket_id}/status",
+      "method": "PATCH",
+      "service": "DASH-SUPPORT",
+      "tags": [
+        "DASH-SUPPORT"
+      ],
+      "summary": "Update ticket status with Step-Up",
+      "xActionId": "update_status",
+      "xEntityCode": "DASH-SUPPORT",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+    }
+  ],
+  "endpoints": [],
+  "frontendCalls": [],
+  "gaps": [
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-SUPPORT",
+      "item": "POST /crm/support/export/masked",
+      "details": {
+        "operation": {
+          "operationId": "crm_support_export_masked",
+          "path": "/crm/support/export/masked",
+          "method": "POST",
+          "service": "DASH-SUPPORT",
+          "tags": [
+            "DASH-SUPPORT"
+          ],
+          "summary": "Export masked dataset only",
+          "xActionId": "export_masked",
+          "xEntityCode": "DASH-SUPPORT",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "crm_support_export_masked"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-SUPPORT",
+      "item": "POST /crm/support/inbound/events",
+      "details": {
+        "operation": {
+          "operationId": "crm_support_inbound_webhook",
+          "path": "/crm/support/inbound/events",
+          "method": "POST",
+          "service": "DASH-SUPPORT",
+          "tags": [
+            "DASH-SUPPORT"
+          ],
+          "summary": "Inbound provider webhook events",
+          "xActionId": "inbound_events",
+          "xEntityCode": "DASH-SUPPORT",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "crm_support_inbound_webhook"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-SUPPORT",
+      "item": "GET /crm/support/tickets",
+      "details": {
+        "operation": {
+          "operationId": "crm_support_tickets_list",
+          "path": "/crm/support/tickets",
+          "method": "GET",
+          "service": "DASH-SUPPORT",
+          "tags": [
+            "DASH-SUPPORT"
+          ],
+          "summary": "List tickets with filters and pagination",
+          "xActionId": "search_tickets",
+          "xEntityCode": "DASH-SUPPORT",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "crm_support_tickets_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-SUPPORT",
+      "item": "GET /crm/support/tickets/{ticket_id}",
+      "details": {
+        "operation": {
+          "operationId": "crm_support_ticket_get",
+          "path": "/crm/support/tickets/{ticket_id}",
+          "method": "GET",
+          "service": "DASH-SUPPORT",
+          "tags": [
+            "DASH-SUPPORT"
+          ],
+          "summary": "Get ticket details and timeline",
+          "xActionId": "load_ticket",
+          "xEntityCode": "DASH-SUPPORT",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "crm_support_ticket_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-SUPPORT",
+      "item": "POST /crm/support/tickets/{ticket_id}/assign",
+      "details": {
+        "operation": {
+          "operationId": "crm_support_ticket_assign",
+          "path": "/crm/support/tickets/{ticket_id}/assign",
+          "method": "POST",
+          "service": "DASH-SUPPORT",
+          "tags": [
+            "DASH-SUPPORT"
+          ],
+          "summary": "Assign or reassign ticket owner",
+          "xActionId": "assign_owner",
+          "xEntityCode": "DASH-SUPPORT",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "crm_support_ticket_assign"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-SUPPORT",
+      "item": "POST /crm/support/tickets/{ticket_id}/attachments",
+      "details": {
+        "operation": {
+          "operationId": "crm_support_ticket_attachment_upload",
+          "path": "/crm/support/tickets/{ticket_id}/attachments",
+          "method": "POST",
+          "service": "DASH-SUPPORT",
+          "tags": [
+            "DASH-SUPPORT"
+          ],
+          "summary": "Upload attachment with antivirus scan",
+          "xActionId": "upload_attachment",
+          "xEntityCode": "DASH-SUPPORT",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "crm_support_ticket_attachment_upload"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-SUPPORT",
+      "item": "POST /crm/support/tickets/{ticket_id}/chat/redact",
+      "details": {
+        "operation": {
+          "operationId": "crm_support_chat_redact",
+          "path": "/crm/support/tickets/{ticket_id}/chat/redact",
+          "method": "POST",
+          "service": "DASH-SUPPORT",
+          "tags": [
+            "DASH-SUPPORT"
+          ],
+          "summary": "Redact PII from chat transcript",
+          "xActionId": "redact_chat",
+          "xEntityCode": "DASH-SUPPORT",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "crm_support_chat_redact"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-SUPPORT",
+      "item": "GET /crm/support/tickets/{ticket_id}/notes",
+      "details": {
+        "operation": {
+          "operationId": "crm_support_ticket_notes_list",
+          "path": "/crm/support/tickets/{ticket_id}/notes",
+          "method": "GET",
+          "service": "DASH-SUPPORT",
+          "tags": [
+            "DASH-SUPPORT"
+          ],
+          "summary": "List ticket notes with cursor",
+          "xActionId": "list_notes",
+          "xEntityCode": "DASH-SUPPORT",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "crm_support_ticket_notes_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-SUPPORT",
+      "item": "POST /crm/support/tickets/{ticket_id}/notes",
+      "details": {
+        "operation": {
+          "operationId": "crm_support_ticket_notes_create",
+          "path": "/crm/support/tickets/{ticket_id}/notes",
+          "method": "POST",
+          "service": "DASH-SUPPORT",
+          "tags": [
+            "DASH-SUPPORT"
+          ],
+          "summary": "Add encrypted internal note",
+          "xActionId": "add_note",
+          "xEntityCode": "DASH-SUPPORT",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "crm_support_ticket_notes_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "DASH-SUPPORT",
+      "item": "PATCH /crm/support/tickets/{ticket_id}/status",
+      "details": {
+        "operation": {
+          "operationId": "crm_support_ticket_status_update",
+          "path": "/crm/support/tickets/{ticket_id}/status",
+          "method": "PATCH",
+          "service": "DASH-SUPPORT",
+          "tags": [
+            "DASH-SUPPORT"
+          ],
+          "summary": "Update ticket status with Step-Up",
+          "xActionId": "update_status",
+          "xEntityCode": "DASH-SUPPORT",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        },
+        "operationId": "crm_support_ticket_status_update"
+      }
+    }
+  ],
+  "duplications": [],
+  "contradictions": []
+}

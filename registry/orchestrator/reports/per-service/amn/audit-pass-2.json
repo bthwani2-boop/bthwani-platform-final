@@ -1,0 +1,1112 @@
+{
+  "service": "AMN",
+  "pass": 2,
+  "timestamp": "2025-12-09T13:03:57.074Z",
+  "statistics": {
+    "operations": 30,
+    "endpoints": 0,
+    "frontendCalls": 0,
+    "gaps": 30,
+    "duplications": 4,
+    "contradictions": 0
+  },
+  "operations": [
+    {
+      "operationId": "amn_quote_create",
+      "path": "/api/amn/quotes",
+      "method": "POST",
+      "service": "AMN",
+      "tags": [
+        "Passenger"
+      ],
+      "summary": "Create price quote and estimated arrival time",
+      "description": "Create a price quote for a trip between pickup and dropoff locations.\n\nService Scope: AMN\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:amn/quote, web-app:amn/quote\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "AMN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+    },
+    {
+      "operationId": "amn_trip_create",
+      "path": "/api/amn/trips",
+      "method": "POST",
+      "service": "AMN",
+      "tags": [
+        "Passenger"
+      ],
+      "summary": "Create new trip from accepted quote",
+      "description": "Create a new trip based on an accepted quote.\n\nService Scope: AMN+WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-user:amn/trip-create, web-app:amn/trip-create\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+      "xEntityCode": "AMN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+    },
+    {
+      "operationId": "amn_trips_list",
+      "path": "/api/amn/trips",
+      "method": "GET",
+      "service": "AMN",
+      "tags": [
+        "Passenger"
+      ],
+      "summary": "List passenger trips",
+      "description": "List trips for the authenticated passenger with cursor-based pagination.\n\nService Scope: AMN\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:amn/trips, web-app:amn/trips\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "AMN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+    },
+    {
+      "operationId": "amn_trip_get",
+      "path": "/api/amn/trips/{trip_id}",
+      "method": "GET",
+      "service": "AMN",
+      "tags": [
+        "Passenger"
+      ],
+      "summary": "Get trip details",
+      "description": "Get current status and details of a specific trip.\n\nService Scope: AMN\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:amn/trip-details, web-app:amn/trip-details\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "AMN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+    },
+    {
+      "operationId": "amn_trip_cancel",
+      "path": "/api/amn/trips/{trip_id}/cancel",
+      "method": "POST",
+      "service": "AMN",
+      "tags": [
+        "Passenger"
+      ],
+      "summary": "Cancel trip (passenger)",
+      "description": "Cancel a pending or in-progress trip.\n\nService Scope: AMN+WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-user:amn/trip-details, web-app:amn/trip-details\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+      "xEntityCode": "AMN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+    },
+    {
+      "operationId": "amn_trip_rate",
+      "path": "/api/amn/trips/{trip_id}/rating",
+      "method": "POST",
+      "service": "AMN",
+      "tags": [
+        "Passenger"
+      ],
+      "summary": "Rate completed trip",
+      "description": "Submit rating and feedback for a completed trip.\n\nService Scope: AMN\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:amn/trip-rating, web-app:amn/trip-rating\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "AMN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+    },
+    {
+      "operationId": "amn_trip_sos",
+      "path": "/api/amn/trips/{trip_id}/sos",
+      "method": "POST",
+      "service": "AMN",
+      "tags": [
+        "Passenger"
+      ],
+      "summary": "Create SOS event (passenger)",
+      "description": "Trigger an SOS event for an in-progress trip.\n\nService Scope: AMN+SND\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-user:amn/trip-sos, web-app:amn/trip-sos\nGuard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0\n",
+      "xEntityCode": "AMN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+    },
+    {
+      "operationId": "amn_trip_offer_create",
+      "path": "/api/amn/trips/{trip_id}/offers",
+      "method": "POST",
+      "service": "AMN",
+      "tags": [
+        "Passenger"
+      ],
+      "summary": "Create counter offer (passenger)",
+      "description": "Create a counter offer for trip pricing.\n\nService Scope: AMN\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:amn/trip-offers, web-app:amn/trip-offers\nGuard Tags: G-TRACE=1.0, G-NO-SECRETS\n",
+      "xEntityCode": "AMN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+    },
+    {
+      "operationId": "amn_trip_offer_accept",
+      "path": "/api/amn/trips/{trip_id}/offers/{offer_id}/accept",
+      "method": "POST",
+      "service": "AMN",
+      "tags": [
+        "Passenger"
+      ],
+      "summary": "Accept captain's offer (passenger)",
+      "description": "Accept a counter offer from captain.\n\nService Scope: AMN+WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-user:amn/trip-offers, web-app:amn/trip-offers\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+      "xEntityCode": "AMN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+    },
+    {
+      "operationId": "amn_places_autocomplete",
+      "path": "/api/amn/places/suggestions",
+      "method": "GET",
+      "service": "AMN",
+      "tags": [
+        "Passenger"
+      ],
+      "summary": "Autocomplete places",
+      "description": "Get place suggestions for pickup/dropoff locations.\n\nService Scope: AMN\nFinance Impact: none\nPrivacy Impact: low\nSurface: app-user:amn/places, web-app:amn/places\nGuard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms\n",
+      "xEntityCode": "AMN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+    },
+    {
+      "operationId": "amn_trip_get_assigned",
+      "path": "/api/amn/driver/trips/{trip_id}",
+      "method": "GET",
+      "service": "AMN",
+      "tags": [
+        "Captain"
+      ],
+      "summary": "Get assigned trip details (captain)",
+      "description": "Get details of assigned trip for captain.\n\nService Scope: AMN\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-captain:amn/trip-details\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "AMN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+    },
+    {
+      "operationId": "amn_trip_accept",
+      "path": "/api/amn/driver/trips/{trip_id}/accept",
+      "method": "POST",
+      "service": "AMN",
+      "tags": [
+        "Captain"
+      ],
+      "summary": "Accept assigned trip (captain)",
+      "description": "Accept an assigned trip.\n\nService Scope: AMN\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-captain:amn/trip-accept\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+      "xEntityCode": "AMN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+    },
+    {
+      "operationId": "amn_trip_update_status",
+      "path": "/api/amn/driver/trips/{trip_id}/status",
+      "method": "POST",
+      "service": "AMN",
+      "tags": [
+        "Captain"
+      ],
+      "summary": "Update trip status (captain)",
+      "description": "Update trip status (arrived, onboard, in_trip, completed).\n\nService Scope: AMN\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-captain:amn/trip-status\nGuard Tags: G-TRACE=1.0, G-NO-SECRETS\n",
+      "xEntityCode": "AMN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+    },
+    {
+      "operationId": "amn_trip_confirm_payment",
+      "path": "/api/amn/driver/trips/{trip_id}/payment-confirm",
+      "method": "POST",
+      "service": "AMN",
+      "tags": [
+        "Captain"
+      ],
+      "summary": "Confirm payment (captain)",
+      "description": "Confirm payment receipt (cash) or verify wallet payment.\n\nService Scope: AMN+WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-captain:amn/payment-confirm\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+      "xEntityCode": "AMN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+    },
+    {
+      "operationId": "amn_trip_sos_driver",
+      "path": "/api/amn/driver/trips/{trip_id}/sos",
+      "method": "POST",
+      "service": "AMN",
+      "tags": [
+        "Captain"
+      ],
+      "summary": "Create SOS event (captain)",
+      "description": "Trigger an SOS event for an in-progress trip (captain).\n\nService Scope: AMN+SND\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-captain:amn/trip-sos\nGuard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0\n",
+      "xEntityCode": "AMN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+    },
+    {
+      "operationId": "amn_trip_offer_respond",
+      "path": "/api/amn/driver/trips/{trip_id}/offers/{offer_id}/respond",
+      "method": "POST",
+      "service": "AMN",
+      "tags": [
+        "Captain"
+      ],
+      "summary": "Respond to passenger offer (captain)",
+      "description": "Accept, reject, or counter passenger's offer.\n\nService Scope: AMN+WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-captain:amn/trip-offers\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+      "xEntityCode": "AMN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+    },
+    {
+      "operationId": "amn_captain_offers_list",
+      "path": "/api/amn/captain/offers",
+      "method": "GET",
+      "service": "AMN",
+      "tags": [
+        "Captain"
+      ],
+      "summary": "List pending offers (captain)",
+      "description": "List pending trip offers for the authenticated captain.\n\nService Scope: AMN\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-captain:amn/offers\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "AMN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+    },
+    {
+      "operationId": "amn_captain_offer_accept",
+      "path": "/api/amn/captain/offers/{offer_id}/accept",
+      "method": "POST",
+      "service": "AMN",
+      "tags": [
+        "Captain"
+      ],
+      "summary": "Accept offer (captain)",
+      "description": "Accept, reject, or counter a trip offer.\n\nService Scope: AMN+WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-captain:amn/offers\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+      "xEntityCode": "AMN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+    },
+    {
+      "operationId": "amn_captain_trips_list",
+      "path": "/api/amn/captain/trips",
+      "method": "GET",
+      "service": "AMN",
+      "tags": [
+        "Captain"
+      ],
+      "summary": "List captain trips",
+      "description": "List trips for the authenticated captain with cursor-based pagination.\n\nService Scope: AMN\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-captain:amn/trips\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "AMN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+    },
+    {
+      "operationId": "amn_captain_trip_update_status",
+      "path": "/api/amn/captain/trips/{trip_id}/status",
+      "method": "POST",
+      "service": "AMN",
+      "tags": [
+        "Captain"
+      ],
+      "summary": "Update trip status (captain)",
+      "description": "Update trip status (arrived, onboard, in_trip, completed).\n\nService Scope: AMN\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-captain:amn/trip-status\nGuard Tags: G-TRACE=1.0, G-NO-SECRETS\n",
+      "xEntityCode": "AMN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+    },
+    {
+      "operationId": "amn_captain_trip_get",
+      "path": "/api/amn/captain/trips/{trip_id}",
+      "method": "GET",
+      "service": "AMN",
+      "tags": [
+        "Captain"
+      ],
+      "summary": "Get trip details (captain)",
+      "description": "Get current status and details of a specific trip for captain.\n\nService Scope: AMN\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-captain:amn/trip-details\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "AMN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+    },
+    {
+      "operationId": "amn_trip_accept",
+      "path": "/api/amn/captain/trips/{trip_id}/accept",
+      "method": "POST",
+      "service": "AMN",
+      "tags": [
+        "Captain"
+      ],
+      "summary": "Accept assigned trip (captain)",
+      "description": "Accept an assigned trip.\n\nService Scope: AMN\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-captain:amn/trip-accept\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+      "xEntityCode": "AMN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+    },
+    {
+      "operationId": "amn_trip_confirm_payment",
+      "path": "/api/amn/captain/trips/{trip_id}/payment-confirm",
+      "method": "POST",
+      "service": "AMN",
+      "tags": [
+        "Captain"
+      ],
+      "summary": "Confirm payment (captain)",
+      "description": "Confirm payment receipt (cash) or verify wallet payment.\n\nService Scope: AMN+WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-captain:amn/payment-confirm\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+      "xEntityCode": "AMN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+    },
+    {
+      "operationId": "amn_trip_sos_driver",
+      "path": "/api/amn/captain/trips/{trip_id}/sos",
+      "method": "POST",
+      "service": "AMN",
+      "tags": [
+        "Captain"
+      ],
+      "summary": "Create SOS event (captain)",
+      "description": "Trigger an SOS event for an in-progress trip (captain).\n\nService Scope: AMN+SND\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-captain:amn/trip-sos\nGuard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0\n",
+      "xEntityCode": "AMN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+    },
+    {
+      "operationId": "amn_trip_offer_respond",
+      "path": "/api/amn/captain/trips/{trip_id}/offers/{offer_id}/respond",
+      "method": "POST",
+      "service": "AMN",
+      "tags": [
+        "Captain"
+      ],
+      "summary": "Respond to passenger offer (captain)",
+      "description": "Accept, reject, or counter passenger's offer.\n\nService Scope: AMN+WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-captain:amn/trip-offers\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+      "xEntityCode": "AMN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+    },
+    {
+      "operationId": "amn_negotiation_start",
+      "path": "/api/amn/negotiations",
+      "method": "POST",
+      "service": "AMN",
+      "tags": [
+        "Passenger"
+      ],
+      "summary": "Start fare negotiation (passenger)",
+      "description": "Start a fare negotiation session for an offer. SSOT: 2 rounds max, 90s timeout per round, 80-120% range.\n\nService Scope: AMN\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:amn/negotiation, web-app:amn/negotiation\nGuard Tags: G-TRACE=1.0, G-NO-SECRETS\n",
+      "xEntityCode": "AMN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+    },
+    {
+      "operationId": "amn_negotiation_get",
+      "path": "/api/amn/negotiations/{id}",
+      "method": "GET",
+      "service": "AMN",
+      "tags": [
+        "Passenger",
+        "Captain"
+      ],
+      "summary": "Get negotiation session",
+      "description": "Get negotiation session details.\n\nService Scope: AMN\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:amn/negotiation, app-captain:amn/negotiation\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "AMN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+    },
+    {
+      "operationId": "amn_negotiation_propose_next",
+      "path": "/api/amn/negotiations/{id}/propose",
+      "method": "POST",
+      "service": "AMN",
+      "tags": [
+        "Passenger"
+      ],
+      "summary": "Propose next round (passenger)",
+      "description": "Propose a new fare for the next negotiation round.\n\nService Scope: AMN\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:amn/negotiation, web-app:amn/negotiation\nGuard Tags: G-TRACE=1.0, G-NO-SECRETS\n",
+      "xEntityCode": "AMN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+    },
+    {
+      "operationId": "amn_captain_negotiation_respond",
+      "path": "/api/amn/captain/negotiations/{id}/respond",
+      "method": "POST",
+      "service": "AMN",
+      "tags": [
+        "Captain"
+      ],
+      "summary": "Respond to negotiation (captain)",
+      "description": "Accept or reject a negotiation proposal.\n\nService Scope: AMN+WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-captain:amn/negotiation\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+      "xEntityCode": "AMN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+    },
+    {
+      "operationId": "amn_captain_negotiations_list",
+      "path": "/api/amn/captain/negotiations",
+      "method": "GET",
+      "service": "AMN",
+      "tags": [
+        "Captain"
+      ],
+      "summary": "List negotiations (captain)",
+      "description": "List negotiation sessions for the authenticated captain.\n\nService Scope: AMN\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-captain:amn/negotiations\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "AMN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+    }
+  ],
+  "endpoints": [],
+  "frontendCalls": [],
+  "gaps": [
+    {
+      "type": "missing_in_backend",
+      "service": "AMN",
+      "item": "POST /api/amn/quotes",
+      "details": {
+        "operation": {
+          "operationId": "amn_quote_create",
+          "path": "/api/amn/quotes",
+          "method": "POST",
+          "service": "AMN",
+          "tags": [
+            "Passenger"
+          ],
+          "summary": "Create price quote and estimated arrival time",
+          "description": "Create a price quote for a trip between pickup and dropoff locations.\n\nService Scope: AMN\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:amn/quote, web-app:amn/quote\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "AMN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+        },
+        "operationId": "amn_quote_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "AMN",
+      "item": "POST /api/amn/trips",
+      "details": {
+        "operation": {
+          "operationId": "amn_trip_create",
+          "path": "/api/amn/trips",
+          "method": "POST",
+          "service": "AMN",
+          "tags": [
+            "Passenger"
+          ],
+          "summary": "Create new trip from accepted quote",
+          "description": "Create a new trip based on an accepted quote.\n\nService Scope: AMN+WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-user:amn/trip-create, web-app:amn/trip-create\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+          "xEntityCode": "AMN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+        },
+        "operationId": "amn_trip_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "AMN",
+      "item": "GET /api/amn/trips",
+      "details": {
+        "operation": {
+          "operationId": "amn_trips_list",
+          "path": "/api/amn/trips",
+          "method": "GET",
+          "service": "AMN",
+          "tags": [
+            "Passenger"
+          ],
+          "summary": "List passenger trips",
+          "description": "List trips for the authenticated passenger with cursor-based pagination.\n\nService Scope: AMN\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:amn/trips, web-app:amn/trips\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "AMN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+        },
+        "operationId": "amn_trips_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "AMN",
+      "item": "GET /api/amn/trips/{trip_id}",
+      "details": {
+        "operation": {
+          "operationId": "amn_trip_get",
+          "path": "/api/amn/trips/{trip_id}",
+          "method": "GET",
+          "service": "AMN",
+          "tags": [
+            "Passenger"
+          ],
+          "summary": "Get trip details",
+          "description": "Get current status and details of a specific trip.\n\nService Scope: AMN\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:amn/trip-details, web-app:amn/trip-details\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "AMN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+        },
+        "operationId": "amn_trip_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "AMN",
+      "item": "POST /api/amn/trips/{trip_id}/cancel",
+      "details": {
+        "operation": {
+          "operationId": "amn_trip_cancel",
+          "path": "/api/amn/trips/{trip_id}/cancel",
+          "method": "POST",
+          "service": "AMN",
+          "tags": [
+            "Passenger"
+          ],
+          "summary": "Cancel trip (passenger)",
+          "description": "Cancel a pending or in-progress trip.\n\nService Scope: AMN+WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-user:amn/trip-details, web-app:amn/trip-details\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+          "xEntityCode": "AMN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+        },
+        "operationId": "amn_trip_cancel"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "AMN",
+      "item": "POST /api/amn/trips/{trip_id}/rating",
+      "details": {
+        "operation": {
+          "operationId": "amn_trip_rate",
+          "path": "/api/amn/trips/{trip_id}/rating",
+          "method": "POST",
+          "service": "AMN",
+          "tags": [
+            "Passenger"
+          ],
+          "summary": "Rate completed trip",
+          "description": "Submit rating and feedback for a completed trip.\n\nService Scope: AMN\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:amn/trip-rating, web-app:amn/trip-rating\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "AMN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+        },
+        "operationId": "amn_trip_rate"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "AMN",
+      "item": "POST /api/amn/trips/{trip_id}/sos",
+      "details": {
+        "operation": {
+          "operationId": "amn_trip_sos",
+          "path": "/api/amn/trips/{trip_id}/sos",
+          "method": "POST",
+          "service": "AMN",
+          "tags": [
+            "Passenger"
+          ],
+          "summary": "Create SOS event (passenger)",
+          "description": "Trigger an SOS event for an in-progress trip.\n\nService Scope: AMN+SND\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-user:amn/trip-sos, web-app:amn/trip-sos\nGuard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0\n",
+          "xEntityCode": "AMN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+        },
+        "operationId": "amn_trip_sos"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "AMN",
+      "item": "POST /api/amn/trips/{trip_id}/offers",
+      "details": {
+        "operation": {
+          "operationId": "amn_trip_offer_create",
+          "path": "/api/amn/trips/{trip_id}/offers",
+          "method": "POST",
+          "service": "AMN",
+          "tags": [
+            "Passenger"
+          ],
+          "summary": "Create counter offer (passenger)",
+          "description": "Create a counter offer for trip pricing.\n\nService Scope: AMN\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:amn/trip-offers, web-app:amn/trip-offers\nGuard Tags: G-TRACE=1.0, G-NO-SECRETS\n",
+          "xEntityCode": "AMN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+        },
+        "operationId": "amn_trip_offer_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "AMN",
+      "item": "POST /api/amn/trips/{trip_id}/offers/{offer_id}/accept",
+      "details": {
+        "operation": {
+          "operationId": "amn_trip_offer_accept",
+          "path": "/api/amn/trips/{trip_id}/offers/{offer_id}/accept",
+          "method": "POST",
+          "service": "AMN",
+          "tags": [
+            "Passenger"
+          ],
+          "summary": "Accept captain's offer (passenger)",
+          "description": "Accept a counter offer from captain.\n\nService Scope: AMN+WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-user:amn/trip-offers, web-app:amn/trip-offers\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+          "xEntityCode": "AMN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+        },
+        "operationId": "amn_trip_offer_accept"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "AMN",
+      "item": "GET /api/amn/places/suggestions",
+      "details": {
+        "operation": {
+          "operationId": "amn_places_autocomplete",
+          "path": "/api/amn/places/suggestions",
+          "method": "GET",
+          "service": "AMN",
+          "tags": [
+            "Passenger"
+          ],
+          "summary": "Autocomplete places",
+          "description": "Get place suggestions for pickup/dropoff locations.\n\nService Scope: AMN\nFinance Impact: none\nPrivacy Impact: low\nSurface: app-user:amn/places, web-app:amn/places\nGuard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms\n",
+          "xEntityCode": "AMN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+        },
+        "operationId": "amn_places_autocomplete"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "AMN",
+      "item": "GET /api/amn/driver/trips/{trip_id}",
+      "details": {
+        "operation": {
+          "operationId": "amn_trip_get_assigned",
+          "path": "/api/amn/driver/trips/{trip_id}",
+          "method": "GET",
+          "service": "AMN",
+          "tags": [
+            "Captain"
+          ],
+          "summary": "Get assigned trip details (captain)",
+          "description": "Get details of assigned trip for captain.\n\nService Scope: AMN\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-captain:amn/trip-details\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "AMN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+        },
+        "operationId": "amn_trip_get_assigned"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "AMN",
+      "item": "POST /api/amn/driver/trips/{trip_id}/accept",
+      "details": {
+        "operation": {
+          "operationId": "amn_trip_accept",
+          "path": "/api/amn/driver/trips/{trip_id}/accept",
+          "method": "POST",
+          "service": "AMN",
+          "tags": [
+            "Captain"
+          ],
+          "summary": "Accept assigned trip (captain)",
+          "description": "Accept an assigned trip.\n\nService Scope: AMN\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-captain:amn/trip-accept\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+          "xEntityCode": "AMN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+        },
+        "operationId": "amn_trip_accept"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "AMN",
+      "item": "POST /api/amn/driver/trips/{trip_id}/status",
+      "details": {
+        "operation": {
+          "operationId": "amn_trip_update_status",
+          "path": "/api/amn/driver/trips/{trip_id}/status",
+          "method": "POST",
+          "service": "AMN",
+          "tags": [
+            "Captain"
+          ],
+          "summary": "Update trip status (captain)",
+          "description": "Update trip status (arrived, onboard, in_trip, completed).\n\nService Scope: AMN\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-captain:amn/trip-status\nGuard Tags: G-TRACE=1.0, G-NO-SECRETS\n",
+          "xEntityCode": "AMN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+        },
+        "operationId": "amn_trip_update_status"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "AMN",
+      "item": "POST /api/amn/driver/trips/{trip_id}/payment-confirm",
+      "details": {
+        "operation": {
+          "operationId": "amn_trip_confirm_payment",
+          "path": "/api/amn/driver/trips/{trip_id}/payment-confirm",
+          "method": "POST",
+          "service": "AMN",
+          "tags": [
+            "Captain"
+          ],
+          "summary": "Confirm payment (captain)",
+          "description": "Confirm payment receipt (cash) or verify wallet payment.\n\nService Scope: AMN+WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-captain:amn/payment-confirm\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+          "xEntityCode": "AMN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+        },
+        "operationId": "amn_trip_confirm_payment"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "AMN",
+      "item": "POST /api/amn/driver/trips/{trip_id}/sos",
+      "details": {
+        "operation": {
+          "operationId": "amn_trip_sos_driver",
+          "path": "/api/amn/driver/trips/{trip_id}/sos",
+          "method": "POST",
+          "service": "AMN",
+          "tags": [
+            "Captain"
+          ],
+          "summary": "Create SOS event (captain)",
+          "description": "Trigger an SOS event for an in-progress trip (captain).\n\nService Scope: AMN+SND\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-captain:amn/trip-sos\nGuard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0\n",
+          "xEntityCode": "AMN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+        },
+        "operationId": "amn_trip_sos_driver"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "AMN",
+      "item": "POST /api/amn/driver/trips/{trip_id}/offers/{offer_id}/respond",
+      "details": {
+        "operation": {
+          "operationId": "amn_trip_offer_respond",
+          "path": "/api/amn/driver/trips/{trip_id}/offers/{offer_id}/respond",
+          "method": "POST",
+          "service": "AMN",
+          "tags": [
+            "Captain"
+          ],
+          "summary": "Respond to passenger offer (captain)",
+          "description": "Accept, reject, or counter passenger's offer.\n\nService Scope: AMN+WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-captain:amn/trip-offers\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+          "xEntityCode": "AMN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+        },
+        "operationId": "amn_trip_offer_respond"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "AMN",
+      "item": "GET /api/amn/captain/offers",
+      "details": {
+        "operation": {
+          "operationId": "amn_captain_offers_list",
+          "path": "/api/amn/captain/offers",
+          "method": "GET",
+          "service": "AMN",
+          "tags": [
+            "Captain"
+          ],
+          "summary": "List pending offers (captain)",
+          "description": "List pending trip offers for the authenticated captain.\n\nService Scope: AMN\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-captain:amn/offers\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "AMN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+        },
+        "operationId": "amn_captain_offers_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "AMN",
+      "item": "POST /api/amn/captain/offers/{offer_id}/accept",
+      "details": {
+        "operation": {
+          "operationId": "amn_captain_offer_accept",
+          "path": "/api/amn/captain/offers/{offer_id}/accept",
+          "method": "POST",
+          "service": "AMN",
+          "tags": [
+            "Captain"
+          ],
+          "summary": "Accept offer (captain)",
+          "description": "Accept, reject, or counter a trip offer.\n\nService Scope: AMN+WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-captain:amn/offers\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+          "xEntityCode": "AMN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+        },
+        "operationId": "amn_captain_offer_accept"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "AMN",
+      "item": "GET /api/amn/captain/trips",
+      "details": {
+        "operation": {
+          "operationId": "amn_captain_trips_list",
+          "path": "/api/amn/captain/trips",
+          "method": "GET",
+          "service": "AMN",
+          "tags": [
+            "Captain"
+          ],
+          "summary": "List captain trips",
+          "description": "List trips for the authenticated captain with cursor-based pagination.\n\nService Scope: AMN\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-captain:amn/trips\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "AMN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+        },
+        "operationId": "amn_captain_trips_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "AMN",
+      "item": "POST /api/amn/captain/trips/{trip_id}/status",
+      "details": {
+        "operation": {
+          "operationId": "amn_captain_trip_update_status",
+          "path": "/api/amn/captain/trips/{trip_id}/status",
+          "method": "POST",
+          "service": "AMN",
+          "tags": [
+            "Captain"
+          ],
+          "summary": "Update trip status (captain)",
+          "description": "Update trip status (arrived, onboard, in_trip, completed).\n\nService Scope: AMN\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-captain:amn/trip-status\nGuard Tags: G-TRACE=1.0, G-NO-SECRETS\n",
+          "xEntityCode": "AMN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+        },
+        "operationId": "amn_captain_trip_update_status"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "AMN",
+      "item": "GET /api/amn/captain/trips/{trip_id}",
+      "details": {
+        "operation": {
+          "operationId": "amn_captain_trip_get",
+          "path": "/api/amn/captain/trips/{trip_id}",
+          "method": "GET",
+          "service": "AMN",
+          "tags": [
+            "Captain"
+          ],
+          "summary": "Get trip details (captain)",
+          "description": "Get current status and details of a specific trip for captain.\n\nService Scope: AMN\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-captain:amn/trip-details\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "AMN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+        },
+        "operationId": "amn_captain_trip_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "AMN",
+      "item": "POST /api/amn/captain/trips/{trip_id}/accept",
+      "details": {
+        "operation": {
+          "operationId": "amn_trip_accept",
+          "path": "/api/amn/captain/trips/{trip_id}/accept",
+          "method": "POST",
+          "service": "AMN",
+          "tags": [
+            "Captain"
+          ],
+          "summary": "Accept assigned trip (captain)",
+          "description": "Accept an assigned trip.\n\nService Scope: AMN\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-captain:amn/trip-accept\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+          "xEntityCode": "AMN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+        },
+        "operationId": "amn_trip_accept"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "AMN",
+      "item": "POST /api/amn/captain/trips/{trip_id}/payment-confirm",
+      "details": {
+        "operation": {
+          "operationId": "amn_trip_confirm_payment",
+          "path": "/api/amn/captain/trips/{trip_id}/payment-confirm",
+          "method": "POST",
+          "service": "AMN",
+          "tags": [
+            "Captain"
+          ],
+          "summary": "Confirm payment (captain)",
+          "description": "Confirm payment receipt (cash) or verify wallet payment.\n\nService Scope: AMN+WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-captain:amn/payment-confirm\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+          "xEntityCode": "AMN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+        },
+        "operationId": "amn_trip_confirm_payment"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "AMN",
+      "item": "POST /api/amn/captain/trips/{trip_id}/sos",
+      "details": {
+        "operation": {
+          "operationId": "amn_trip_sos_driver",
+          "path": "/api/amn/captain/trips/{trip_id}/sos",
+          "method": "POST",
+          "service": "AMN",
+          "tags": [
+            "Captain"
+          ],
+          "summary": "Create SOS event (captain)",
+          "description": "Trigger an SOS event for an in-progress trip (captain).\n\nService Scope: AMN+SND\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-captain:amn/trip-sos\nGuard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0\n",
+          "xEntityCode": "AMN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+        },
+        "operationId": "amn_trip_sos_driver"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "AMN",
+      "item": "POST /api/amn/captain/trips/{trip_id}/offers/{offer_id}/respond",
+      "details": {
+        "operation": {
+          "operationId": "amn_trip_offer_respond",
+          "path": "/api/amn/captain/trips/{trip_id}/offers/{offer_id}/respond",
+          "method": "POST",
+          "service": "AMN",
+          "tags": [
+            "Captain"
+          ],
+          "summary": "Respond to passenger offer (captain)",
+          "description": "Accept, reject, or counter passenger's offer.\n\nService Scope: AMN+WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-captain:amn/trip-offers\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+          "xEntityCode": "AMN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+        },
+        "operationId": "amn_trip_offer_respond"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "AMN",
+      "item": "POST /api/amn/negotiations",
+      "details": {
+        "operation": {
+          "operationId": "amn_negotiation_start",
+          "path": "/api/amn/negotiations",
+          "method": "POST",
+          "service": "AMN",
+          "tags": [
+            "Passenger"
+          ],
+          "summary": "Start fare negotiation (passenger)",
+          "description": "Start a fare negotiation session for an offer. SSOT: 2 rounds max, 90s timeout per round, 80-120% range.\n\nService Scope: AMN\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:amn/negotiation, web-app:amn/negotiation\nGuard Tags: G-TRACE=1.0, G-NO-SECRETS\n",
+          "xEntityCode": "AMN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+        },
+        "operationId": "amn_negotiation_start"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "AMN",
+      "item": "GET /api/amn/negotiations/{id}",
+      "details": {
+        "operation": {
+          "operationId": "amn_negotiation_get",
+          "path": "/api/amn/negotiations/{id}",
+          "method": "GET",
+          "service": "AMN",
+          "tags": [
+            "Passenger",
+            "Captain"
+          ],
+          "summary": "Get negotiation session",
+          "description": "Get negotiation session details.\n\nService Scope: AMN\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:amn/negotiation, app-captain:amn/negotiation\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "AMN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+        },
+        "operationId": "amn_negotiation_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "AMN",
+      "item": "POST /api/amn/negotiations/{id}/propose",
+      "details": {
+        "operation": {
+          "operationId": "amn_negotiation_propose_next",
+          "path": "/api/amn/negotiations/{id}/propose",
+          "method": "POST",
+          "service": "AMN",
+          "tags": [
+            "Passenger"
+          ],
+          "summary": "Propose next round (passenger)",
+          "description": "Propose a new fare for the next negotiation round.\n\nService Scope: AMN\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:amn/negotiation, web-app:amn/negotiation\nGuard Tags: G-TRACE=1.0, G-NO-SECRETS\n",
+          "xEntityCode": "AMN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+        },
+        "operationId": "amn_negotiation_propose_next"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "AMN",
+      "item": "POST /api/amn/captain/negotiations/{id}/respond",
+      "details": {
+        "operation": {
+          "operationId": "amn_captain_negotiation_respond",
+          "path": "/api/amn/captain/negotiations/{id}/respond",
+          "method": "POST",
+          "service": "AMN",
+          "tags": [
+            "Captain"
+          ],
+          "summary": "Respond to negotiation (captain)",
+          "description": "Accept or reject a negotiation proposal.\n\nService Scope: AMN+WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-captain:amn/negotiation\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+          "xEntityCode": "AMN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+        },
+        "operationId": "amn_captain_negotiation_respond"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "AMN",
+      "item": "GET /api/amn/captain/negotiations",
+      "details": {
+        "operation": {
+          "operationId": "amn_captain_negotiations_list",
+          "path": "/api/amn/captain/negotiations",
+          "method": "GET",
+          "service": "AMN",
+          "tags": [
+            "Captain"
+          ],
+          "summary": "List negotiations (captain)",
+          "description": "List negotiation sessions for the authenticated captain.\n\nService Scope: AMN\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-captain:amn/negotiations\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "AMN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+        },
+        "operationId": "amn_captain_negotiations_list"
+      }
+    }
+  ],
+  "duplications": [
+    {
+      "type": "operationId",
+      "items": [
+        "amn_trip_accept"
+      ],
+      "locations": [
+        {
+          "service": "AMN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+        },
+        {
+          "service": "AMN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "amn_trip_confirm_payment"
+      ],
+      "locations": [
+        {
+          "service": "AMN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+        },
+        {
+          "service": "AMN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "amn_trip_sos_driver"
+      ],
+      "locations": [
+        {
+          "service": "AMN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+        },
+        {
+          "service": "AMN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "amn_trip_offer_respond"
+      ],
+      "locations": [
+        {
+          "service": "AMN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+        },
+        {
+          "service": "AMN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\amn.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    }
+  ],
+  "contradictions": []
+}

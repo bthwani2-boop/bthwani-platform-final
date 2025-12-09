@@ -1,0 +1,4922 @@
+{
+  "service": "UNKNOWN",
+  "pass": 2,
+  "timestamp": "2025-12-09T13:03:57.068Z",
+  "statistics": {
+    "operations": 79,
+    "endpoints": 0,
+    "frontendCalls": 59,
+    "gaps": 119,
+    "duplications": 5,
+    "contradictions": 0
+  },
+  "operations": [
+    {
+      "operationId": "assets_create_asset",
+      "path": "/assets/assets",
+      "method": "POST",
+      "service": "UNKNOWN",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "Create asset",
+      "description": "Create a new fixed asset",
+      "xActionId": "create_asset",
+      "xEntityCode": "ASSETS",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "assets_list_assets",
+      "path": "/assets/assets",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "List assets",
+      "description": "List all fixed assets",
+      "xActionId": "list_assets",
+      "xEntityCode": "ASSETS",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "assets_get_asset",
+      "path": "/assets/assets/{id}",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "Get asset by ID",
+      "description": "Get asset details by ID",
+      "xActionId": "get_asset",
+      "xEntityCode": "ASSETS",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "assets_calculate_depreciation",
+      "path": "/assets/depreciation/calculate",
+      "method": "POST",
+      "service": "UNKNOWN",
+      "tags": [
+        "DASH-FIN"
+      ],
+      "summary": "Calculate depreciation",
+      "description": "Calculate depreciation for assets",
+      "xActionId": "calculate_depreciation",
+      "xEntityCode": "ASSETS",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "bi_widget_chart",
+      "path": "/api/bi/widgets/{widget_id}/chart",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "tags": [
+        "APP-DASHBI"
+      ],
+      "summary": "Get widget chart data",
+      "description": "Get chart data for a specific BI widget.\n\nService Scope: BI\nFinance Impact: none\nPrivacy Impact: low\nSurface: app-dashbi:widget-chart\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "UNKNOWN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "notif_preferences_get",
+      "path": "/api/notif/preference",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get notification preferences",
+      "description": "Get user's notification preferences.\n\nService Scope: NOTIF\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:notif-preferences\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "UNKNOWN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "notif_preferences_update",
+      "path": "/api/notif/preference",
+      "method": "PATCH",
+      "service": "UNKNOWN",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Update notification preferences",
+      "description": "Update user's notification preferences.\n\nService Scope: NOTIF\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:notif-preferences\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "UNKNOWN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "notif_setting_get",
+      "path": "/api/notif/settings",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get notification settings",
+      "description": "Get user's notification settings.\n\nService Scope: NOTIF\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:notif-settings\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "UNKNOWN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "notif_setting_update",
+      "path": "/api/notif/settings",
+      "method": "PATCH",
+      "service": "UNKNOWN",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Update notification settings",
+      "description": "Update user's notification settings.\n\nService Scope: NOTIF\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:notif-settings\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "UNKNOWN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_auth_login",
+      "path": "/partner/auth/login",
+      "method": "POST",
+      "service": "UNKNOWN",
+      "tags": [
+        "Authentication"
+      ],
+      "summary": "Partner login",
+      "description": "Authenticate partner and receive JWT token",
+      "xEntityCode": "UNKNOWN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_auth_refresh",
+      "path": "/partner/auth/refresh",
+      "method": "POST",
+      "service": "UNKNOWN",
+      "tags": [
+        "Authentication"
+      ],
+      "summary": "Refresh JWT token",
+      "description": "Refresh expired JWT token",
+      "xEntityCode": "UNKNOWN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_profile_get",
+      "path": "/partner/profile",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "tags": [
+        "Authentication"
+      ],
+      "summary": "Get partner profile",
+      "description": "Get current partner profile and store information",
+      "xEntityCode": "UNKNOWN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_orders_list",
+      "path": "/partner/orders",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "tags": [
+        "DSH Orders"
+      ],
+      "summary": "List partner orders",
+      "description": "List orders for authenticated partner with filters and cursor pagination",
+      "xEntityCode": "UNKNOWN",
+      "xSurface": [
+        "APP-PARTNER"
+      ],
+      "xScreen": [
+        "screen.orders_list"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_orders_get",
+      "path": "/partner/orders/{order_id}",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "tags": [
+        "DSH Orders"
+      ],
+      "summary": "Get order details",
+      "description": "Get order details by ID",
+      "xEntityCode": "UNKNOWN",
+      "xSurface": [
+        "APP-PARTNER"
+      ],
+      "xScreen": [
+        "screen.order_detail"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_orders_accept",
+      "path": "/partner/orders/{order_id}/accept",
+      "method": "POST",
+      "service": "UNKNOWN",
+      "tags": [
+        "DSH Orders"
+      ],
+      "summary": "Accept order",
+      "description": "Accept order for fulfillment (partner or pickup modes)",
+      "xActionId": "accept_order",
+      "xEntityCode": "SRV-DSH-01",
+      "xSurface": [
+        "APP-PARTNER"
+      ],
+      "xScreen": [
+        "screen.order_detail"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_orders_reject",
+      "path": "/partner/orders/{order_id}/reject",
+      "method": "POST",
+      "service": "UNKNOWN",
+      "tags": [
+        "DSH Orders"
+      ],
+      "summary": "Reject order",
+      "description": "Reject order with reason",
+      "xActionId": "reject_order",
+      "xEntityCode": "SRV-DSH-01",
+      "xSurface": [
+        "APP-PARTNER"
+      ],
+      "xScreen": [
+        "screen.order_detail"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_orders_ready",
+      "path": "/partner/orders/{order_id}/ready",
+      "method": "POST",
+      "service": "UNKNOWN",
+      "tags": [
+        "DSH Orders"
+      ],
+      "summary": "Mark order as ready",
+      "description": "Mark order as ready for pickup/delivery",
+      "xActionId": "mark_order_ready",
+      "xEntityCode": "SRV-DSH-01",
+      "xSurface": [
+        "APP-PARTNER"
+      ],
+      "xScreen": [
+        "screen.order_detail"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_orders_handoff",
+      "path": "/partner/orders/{order_id}/handoff",
+      "method": "POST",
+      "service": "UNKNOWN",
+      "tags": [
+        "DSH Orders"
+      ],
+      "summary": "Handoff order to platform",
+      "description": "Handoff order to platform captain for delivery",
+      "xActionId": "handoff_order",
+      "xEntityCode": "SRV-DSH-01",
+      "xSurface": [
+        "APP-PARTNER"
+      ],
+      "xScreen": [
+        "screen.order_detail"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_chat_messages_list",
+      "path": "/partner/orders/{order_id}/chat/messages",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "tags": [
+        "DSH Orders"
+      ],
+      "summary": "List chat messages",
+      "description": "List chat messages for an order (phone numbers masked)",
+      "xEntityCode": "UNKNOWN",
+      "xSurface": [
+        "APP-PARTNER"
+      ],
+      "xScreen": [
+        "screen.order_chat"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_chat_messages_create",
+      "path": "/partner/orders/{order_id}/chat/messages",
+      "method": "POST",
+      "service": "UNKNOWN",
+      "tags": [
+        "DSH Orders"
+      ],
+      "summary": "Send chat message",
+      "description": "Send a chat message (phone numbers and links masked)",
+      "xActionId": "send_chat_message",
+      "xEntityCode": "SRV-DSH-01",
+      "xSurface": [
+        "APP-PARTNER"
+      ],
+      "xScreen": [
+        "screen.order_chat"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_bookings_list",
+      "path": "/partner/bookings",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "tags": [
+        "ARB Bookings"
+      ],
+      "summary": "List partner bookings",
+      "description": "List bookings for authenticated partner with filters and cursor pagination",
+      "xEntityCode": "UNKNOWN",
+      "xSurface": [
+        "APP-PARTNER"
+      ],
+      "xScreen": [
+        "screen.bookings_list"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_bookings_get",
+      "path": "/partner/bookings/{booking_id}",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "tags": [
+        "ARB Bookings"
+      ],
+      "summary": "Get booking details",
+      "description": "Get booking details by ID",
+      "xEntityCode": "UNKNOWN",
+      "xSurface": [
+        "APP-PARTNER"
+      ],
+      "xScreen": [
+        "screen.booking_detail"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_bookings_confirm",
+      "path": "/partner/bookings/{booking_id}/confirm",
+      "method": "POST",
+      "service": "UNKNOWN",
+      "tags": [
+        "ARB Bookings"
+      ],
+      "summary": "Confirm booking",
+      "description": "Confirm booking (partner only)",
+      "xActionId": "confirm_booking",
+      "xEntityCode": "SRV-ARB-01",
+      "xSurface": [
+        "APP-PARTNER"
+      ],
+      "xScreen": [
+        "screen.booking_detail"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_bookings_reject",
+      "path": "/partner/bookings/{booking_id}/reject",
+      "method": "POST",
+      "service": "UNKNOWN",
+      "tags": [
+        "ARB Bookings"
+      ],
+      "summary": "Reject booking",
+      "description": "Reject booking with reason",
+      "xActionId": "reject_booking",
+      "xEntityCode": "SRV-ARB-01",
+      "xSurface": [
+        "APP-PARTNER"
+      ],
+      "xScreen": [
+        "screen.booking_detail"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_booking_chat_messages_list",
+      "path": "/partner/bookings/{booking_id}/chat/messages",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "tags": [
+        "ARB Bookings"
+      ],
+      "summary": "List booking chat messages",
+      "description": "List chat messages for a booking (phone numbers masked)",
+      "xEntityCode": "UNKNOWN",
+      "xSurface": [
+        "APP-PARTNER"
+      ],
+      "xScreen": [
+        "screen.booking_chat"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_booking_chat_messages_create",
+      "path": "/partner/bookings/{booking_id}/chat/messages",
+      "method": "POST",
+      "service": "UNKNOWN",
+      "tags": [
+        "ARB Bookings"
+      ],
+      "summary": "Send booking chat message",
+      "description": "Send a chat message for a booking (phone numbers and links masked)",
+      "xActionId": "send_booking_chat_message",
+      "xEntityCode": "SRV-ARB-01",
+      "xSurface": [
+        "APP-PARTNER"
+      ],
+      "xScreen": [
+        "screen.booking_chat"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_wallet_ledger",
+      "path": "/partner/wallet/ledger",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "tags": [
+        "Finance"
+      ],
+      "summary": "Get partner ledger view",
+      "description": "Get partner ledger transactions (read-only view from WLT).\n\nReturns simplified ledger entries with:\n- Transaction date and time\n- Reference (order/booking ID)\n- Description (sale, commission, refund, subscription fee, etc.)\n- Amount (from partner perspective: +income, -deductions)\n- CoA short code (for accounting mapping)\n- Settlement status\n\nFilters by service (DSH/ARB), transaction type, and settlement status.\n",
+      "xEntityCode": "UNKNOWN",
+      "xSurface": [
+        "APP-PARTNER"
+      ],
+      "xScreen": [
+        "screen.finance_transactions"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_wallet_settlements",
+      "path": "/partner/wallet/settlements",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "tags": [
+        "Finance"
+      ],
+      "summary": "List partner settlements",
+      "description": "List settlement batches for authenticated partner (read-only).\n\nReturns settlement batches with:\n- Period covered (start/end dates)\n- Total sales in period\n- Total commissions and fees in period\n- Net amount transferred to partner\n- Settlement status (scheduled, transferred, under_review)\n- Internal bank transfer reference (no sensitive data)\n\nPartner cannot create or modify settlements; only view status.\n",
+      "xEntityCode": "UNKNOWN",
+      "xSurface": [
+        "APP-PARTNER"
+      ],
+      "xScreen": [
+        "screen.finance_settlements"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_wallet_settlement_get",
+      "path": "/partner/wallet/settlements/{settlement_id}",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "tags": [
+        "Finance"
+      ],
+      "summary": "Get settlement details",
+      "description": "Get settlement batch details with transaction breakdown",
+      "xEntityCode": "UNKNOWN",
+      "xSurface": [
+        "APP-PARTNER"
+      ],
+      "xScreen": [
+        "screen.finance_settlements"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_wallet_exports",
+      "path": "/partner/wallet/exports",
+      "method": "POST",
+      "service": "UNKNOWN",
+      "tags": [
+        "Finance"
+      ],
+      "summary": "Export finance report",
+      "description": "Export finance report as CSV or PDF.\n\nOptions:\n- Time period selection\n- Detail level (per transaction or daily/weekly summary)\n- Include/exclude CoA codes\n- Format (CSV or PDF)\n\nReports are ready for accountant use and include CoA mapping for internal accounting systems.\n",
+      "xActionId": "request_finance_export",
+      "xEntityCode": "SRV-WLT-01",
+      "xSurface": [
+        "APP-PARTNER"
+      ],
+      "xScreen": [
+        "screen.finance_export"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_wallet_finance_overview",
+      "path": "/partner/wallet/finance/overview",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "tags": [
+        "Finance"
+      ],
+      "summary": "Get finance overview",
+      "description": "Get finance overview with simplified numbers for partner.\n\nReturns:\n- Total sales (separated by DSH/ARB)\n- Total platform commission (separated by service)\n- Net payable (settleable amount)\n- Pending balance (e.g., unclosed escrow deposits)\n- Next settlement date and amount estimate\n\nBased on WLT ledger with partner-friendly simplification.\n",
+      "xEntityCode": "UNKNOWN",
+      "xSurface": [
+        "APP-PARTNER"
+      ],
+      "xScreen": [
+        "screen.finance_overview"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_subscriptions_status",
+      "path": "/partner/subscriptions/status",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "tags": [
+        "Subscriptions"
+      ],
+      "summary": "Get subscription status",
+      "description": "Get current Partner Pro subscription status and effects",
+      "xEntityCode": "UNKNOWN",
+      "xSurface": [
+        "APP-PARTNER"
+      ],
+      "xScreen": [
+        "screen.subscription_status"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_subscriptions_plans",
+      "path": "/partner/subscriptions/plans",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "tags": [
+        "Subscriptions"
+      ],
+      "summary": "Get subscription plans",
+      "description": "Get available Partner Pro subscription plans",
+      "xEntityCode": "UNKNOWN",
+      "xSurface": [
+        "APP-PARTNER"
+      ],
+      "xScreen": [
+        "screen.subscription_plans"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_subscriptions_checkout",
+      "path": "/partner/subscriptions/checkout",
+      "method": "POST",
+      "service": "UNKNOWN",
+      "tags": [
+        "Subscriptions"
+      ],
+      "summary": "Checkout subscription",
+      "description": "Request subscription upgrade/downgrade.\n\nPayment methods:\n- Deduct from next settlement (if available)\n- Deduct directly from wallet balance (if sufficient)\n\nSubscription fees appear as ledger entries in finance views.\n",
+      "xActionId": "confirm_subscription_payment",
+      "xEntityCode": "SRV-WLT-01",
+      "xSurface": [
+        "APP-PARTNER"
+      ],
+      "xScreen": [
+        "screen.subscription_checkout"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_store_toggle",
+      "path": "/partner/store/toggle",
+      "method": "POST",
+      "service": "UNKNOWN",
+      "tags": [
+        "Store"
+      ],
+      "summary": "Toggle store open/close",
+      "description": "Toggle store open/close status",
+      "xActionId": "toggle_store_status",
+      "xEntityCode": "SRV-DSH-01",
+      "xSurface": [
+        "APP-PARTNER"
+      ],
+      "xScreen": [
+        "screen.partner_dashboard"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_branches_list",
+      "path": "/partner/branches",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "tags": [
+        "Store"
+      ],
+      "summary": "List partner branches",
+      "description": "List partner branches/stores",
+      "xEntityCode": "UNKNOWN",
+      "xSurface": [
+        "APP-PARTNER"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_portal_dashboard_get",
+      "path": "/partner/portal/dashboard",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "tags": [
+        "Store"
+      ],
+      "summary": "Get partner dashboard overview",
+      "description": "Get partner dashboard overview with today's stats, revenue, and alerts",
+      "xEntityCode": "UNKNOWN",
+      "xSurface": [
+        "WEB-PARTNER"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_portal_orders_list",
+      "path": "/partner/portal/orders",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "tags": [
+        "DSH Orders"
+      ],
+      "summary": "List partner orders",
+      "description": "List orders for authenticated partner with filters and cursor pagination",
+      "xEntityCode": "UNKNOWN",
+      "xSurface": [
+        "WEB-PARTNER"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_portal_orders_get",
+      "path": "/partner/portal/orders/{order_id}",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "tags": [
+        "DSH Orders"
+      ],
+      "summary": "Get order details",
+      "description": "Get order details by ID",
+      "xEntityCode": "UNKNOWN",
+      "xSurface": [
+        "WEB-PARTNER"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_portal_orders_accept",
+      "path": "/partner/portal/orders/{order_id}/accept",
+      "method": "POST",
+      "service": "UNKNOWN",
+      "tags": [
+        "DSH Orders"
+      ],
+      "summary": "Accept order",
+      "description": "Accept order for fulfillment",
+      "xActionId": "accept_order",
+      "xEntityCode": "SRV-DSH-01",
+      "xSurface": [
+        "WEB-PARTNER"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_portal_orders_reject",
+      "path": "/partner/portal/orders/{order_id}/reject",
+      "method": "POST",
+      "service": "UNKNOWN",
+      "tags": [
+        "DSH Orders"
+      ],
+      "summary": "Reject order",
+      "description": "Reject order with reason",
+      "xActionId": "reject_order",
+      "xEntityCode": "SRV-DSH-01",
+      "xSurface": [
+        "WEB-PARTNER"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_portal_orders_ready",
+      "path": "/partner/portal/orders/{order_id}/ready",
+      "method": "POST",
+      "service": "UNKNOWN",
+      "tags": [
+        "DSH Orders"
+      ],
+      "summary": "Mark order as ready",
+      "description": "Mark order as ready for pickup/delivery",
+      "xActionId": "mark_order_ready",
+      "xEntityCode": "SRV-DSH-01",
+      "xSurface": [
+        "WEB-PARTNER"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_portal_orders_handoff",
+      "path": "/partner/portal/orders/{order_id}/handoff",
+      "method": "POST",
+      "service": "UNKNOWN",
+      "tags": [
+        "DSH Orders"
+      ],
+      "summary": "Handoff order to platform",
+      "description": "Handoff order to platform captain for delivery",
+      "xActionId": "handoff_order",
+      "xEntityCode": "SRV-DSH-01",
+      "xSurface": [
+        "WEB-PARTNER"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_portal_bookings_list",
+      "path": "/partner/portal/bookings",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "tags": [
+        "ARB Bookings"
+      ],
+      "summary": "List partner bookings",
+      "description": "List bookings for authenticated partner with filters and cursor pagination",
+      "xEntityCode": "UNKNOWN",
+      "xSurface": [
+        "WEB-PARTNER"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_portal_bookings_get",
+      "path": "/partner/portal/bookings/{booking_id}",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "tags": [
+        "ARB Bookings"
+      ],
+      "summary": "Get booking details",
+      "description": "Get booking details by ID",
+      "xEntityCode": "UNKNOWN",
+      "xSurface": [
+        "WEB-PARTNER"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_portal_bookings_confirm",
+      "path": "/partner/portal/bookings/{booking_id}/confirm",
+      "method": "POST",
+      "service": "UNKNOWN",
+      "tags": [
+        "ARB Bookings"
+      ],
+      "summary": "Confirm booking",
+      "description": "Confirm booking (partner only)",
+      "xActionId": "confirm_booking",
+      "xEntityCode": "SRV-ARB-01",
+      "xSurface": [
+        "WEB-PARTNER"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_portal_bookings_reject",
+      "path": "/partner/portal/bookings/{booking_id}/reject",
+      "method": "POST",
+      "service": "UNKNOWN",
+      "tags": [
+        "ARB Bookings"
+      ],
+      "summary": "Reject booking",
+      "description": "Reject booking with reason",
+      "xActionId": "reject_booking",
+      "xEntityCode": "SRV-ARB-01",
+      "xSurface": [
+        "WEB-PARTNER"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_portal_finance_overview_get",
+      "path": "/partner/portal/finance/overview",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "tags": [
+        "Finance"
+      ],
+      "summary": "Get finance overview",
+      "description": "Get finance overview with simplified numbers for partner",
+      "xEntityCode": "UNKNOWN",
+      "xSurface": [
+        "WEB-PARTNER"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_portal_finance_ledger_get",
+      "path": "/partner/portal/finance/ledger",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "tags": [
+        "Finance"
+      ],
+      "summary": "Get partner ledger view",
+      "description": "Get partner ledger transactions (read-only view from WLT)",
+      "xEntityCode": "UNKNOWN",
+      "xSurface": [
+        "WEB-PARTNER"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_portal_finance_settlements_list",
+      "path": "/partner/portal/finance/settlements",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "tags": [
+        "Finance"
+      ],
+      "summary": "List partner settlements",
+      "description": "List settlement batches for authenticated partner (read-only)",
+      "xEntityCode": "UNKNOWN",
+      "xSurface": [
+        "WEB-PARTNER"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_portal_finance_exports_post",
+      "path": "/partner/portal/finance/exports",
+      "method": "POST",
+      "service": "UNKNOWN",
+      "tags": [
+        "Finance"
+      ],
+      "summary": "Export finance report",
+      "description": "Export finance report as CSV or PDF",
+      "xActionId": "request_finance_export",
+      "xEntityCode": "SRV-WLT-01",
+      "xSurface": [
+        "WEB-PARTNER"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_portal_subscriptions_status_get",
+      "path": "/partner/portal/subscriptions/status",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "tags": [
+        "Subscriptions"
+      ],
+      "summary": "Get subscription status",
+      "description": "Get current Partner Pro subscription status and effects",
+      "xEntityCode": "UNKNOWN",
+      "xSurface": [
+        "WEB-PARTNER"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_portal_subscriptions_plans_get",
+      "path": "/partner/portal/subscriptions/plans",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "tags": [
+        "Subscriptions"
+      ],
+      "summary": "Get subscription plans",
+      "description": "Get available Partner Pro subscription plans",
+      "xEntityCode": "UNKNOWN",
+      "xSurface": [
+        "WEB-PARTNER"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_portal_subscriptions_checkout_post",
+      "path": "/partner/portal/subscriptions/checkout",
+      "method": "POST",
+      "service": "UNKNOWN",
+      "tags": [
+        "Subscriptions"
+      ],
+      "summary": "Checkout subscription",
+      "description": "Request subscription upgrade/downgrade",
+      "xActionId": "confirm_subscription_payment",
+      "xEntityCode": "SRV-WLT-01",
+      "xSurface": [
+        "WEB-PARTNER"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_portal_store_toggle_post",
+      "path": "/partner/portal/store/toggle",
+      "method": "POST",
+      "service": "UNKNOWN",
+      "tags": [
+        "Store"
+      ],
+      "summary": "Toggle store open/close",
+      "description": "Toggle store open/close status",
+      "xActionId": "toggle_store_status",
+      "xEntityCode": "SRV-DSH-01",
+      "xSurface": [
+        "WEB-PARTNER"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_portal_branches_list",
+      "path": "/partner/portal/branches",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "tags": [
+        "Store"
+      ],
+      "summary": "List partner branches",
+      "description": "List partner branches/stores",
+      "xEntityCode": "UNKNOWN",
+      "xSurface": [
+        "WEB-PARTNER"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_kyc_status",
+      "path": "/api/partner/kyc/user",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "tags": [
+        "Authentication"
+      ],
+      "summary": "Get KYC status",
+      "description": "Get Know Your Customer verification status for partner.\n\nService Scope: PARTNER\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-partner:kyc-status\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "UNKNOWN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_kyc_update",
+      "path": "/api/partner/kyc/user",
+      "method": "POST",
+      "service": "UNKNOWN",
+      "tags": [
+        "Authentication"
+      ],
+      "summary": "Update KYC information",
+      "description": "Update Know Your Customer information.\n\nService Scope: PARTNER\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-partner:kyc-update\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "UNKNOWN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_drivers_list",
+      "path": "/api/partner/drivers",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "tags": [
+        "Store"
+      ],
+      "summary": "List partner drivers",
+      "description": "List all drivers associated with the partner.\n\nService Scope: PARTNER\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-partner:drivers-list\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "UNKNOWN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_finance_balance",
+      "path": "/api/partner/finance/balance",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "tags": [
+        "Finance"
+      ],
+      "summary": "Get partner balance",
+      "description": "Get current financial balance for the partner.\n\nService Scope: PARTNER\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-partner:finance-balance\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "UNKNOWN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_finance_reports",
+      "path": "/api/partner/finance/reports",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "tags": [
+        "Finance"
+      ],
+      "summary": "Get finance reports",
+      "description": "Get financial reports for the partner.\n\nService Scope: PARTNER\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-partner:finance-reports\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "UNKNOWN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_finance_payment",
+      "path": "/api/partner/finance/payments",
+      "method": "POST",
+      "service": "UNKNOWN",
+      "tags": [
+        "Finance"
+      ],
+      "summary": "Process partner payment",
+      "description": "Process a payment for the partner.\n\nService Scope: PARTNER\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-partner:finance-payment\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "UNKNOWN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_ops_alerts",
+      "path": "/api/partner/operations/alerts",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "tags": [
+        "Store"
+      ],
+      "summary": "Get operations alerts",
+      "description": "Get operational alerts for the partner.\n\nService Scope: PARTNER\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-partner:ops-alerts\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "UNKNOWN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_ops_create_alert",
+      "path": "/api/partner/operations/alerts",
+      "method": "POST",
+      "service": "UNKNOWN",
+      "tags": [
+        "Store"
+      ],
+      "summary": "Create operations alert",
+      "description": "Create a new operational alert.\n\nService Scope: PARTNER\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-partner:ops-create-alert\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "UNKNOWN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "partner_ops_acknowledge",
+      "path": "/api/partner/operations/alerts/{alert_id}/ack",
+      "method": "POST",
+      "service": "UNKNOWN",
+      "tags": [
+        "Store"
+      ],
+      "summary": "Acknowledge alert",
+      "description": "Acknowledge an operational alert.\n\nService Scope: PARTNER\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-partner:ops-acknowledge\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "UNKNOWN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "privacy_consent_get",
+      "path": "/api/privacy/consent",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get privacy consent status",
+      "description": "Get user's privacy consent and data processing preferences.\n\nService Scope: PRIVACY\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-user:privacy-consent\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "UNKNOWN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "privacy_consent_update",
+      "path": "/api/privacy/consent",
+      "method": "PATCH",
+      "service": "UNKNOWN",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Update privacy consent",
+      "description": "Update user's privacy consent and data processing preferences.\n\nService Scope: PRIVACY\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-user:privacy-consent\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "UNKNOWN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "privacy_sessions_list",
+      "path": "/api/privacy/sessions",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "List active sessions",
+      "description": "List all active user sessions across devices.\n\nService Scope: PRIVACY\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-user:privacy-sessions\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "UNKNOWN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "privacy_session_revoke",
+      "path": "/api/privacy/sessions/{session_id}/revoke",
+      "method": "POST",
+      "service": "UNKNOWN",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Revoke session",
+      "description": "Revoke a specific user session.\n\nService Scope: PRIVACY\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-user:privacy-sessions\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "UNKNOWN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "privacy_get",
+      "path": "/api/privacy/settings",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get privacy settings",
+      "description": "Get user's privacy and data protection settings.\n\nService Scope: PRIVACY\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-user:privacy-settings\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "UNKNOWN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "privacy_update",
+      "path": "/api/privacy/settings",
+      "method": "PATCH",
+      "service": "UNKNOWN",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Update privacy settings",
+      "description": "Update user's privacy and data protection settings.\n\nService Scope: PRIVACY\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-user:privacy-settings\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "UNKNOWN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "support_faq_list",
+      "path": "/api/support/faqs",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "List FAQs",
+      "description": "Get frequently asked questions and answers.\n\nService Scope: SUPPORT\nFinance Impact: none\nPrivacy Impact: low\nSurface: app-user:support-faqs\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "UNKNOWN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "support_chat_init",
+      "path": "/api/support/chats",
+      "method": "POST",
+      "service": "UNKNOWN",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Initialize support chat",
+      "description": "Start a new support chat session.\n\nService Scope: SUPPORT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:support-chat-init\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "UNKNOWN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "support_chat_messages",
+      "path": "/api/support/chats/{chat_id}/messages",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get chat messages",
+      "description": "Get messages for a support chat session.\n\nService Scope: SUPPORT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:support-chat-messages\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "UNKNOWN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "support_chat_reply",
+      "path": "/api/support/chats/{chat_id}/messages",
+      "method": "POST",
+      "service": "UNKNOWN",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Send chat message",
+      "description": "Send a message in a support chat session.\n\nService Scope: SUPPORT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:support-chat-reply\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "UNKNOWN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "support_call_list",
+      "path": "/api/support/calls",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "List support calls",
+      "description": "List support call history.\n\nService Scope: SUPPORT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:support-calls\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "UNKNOWN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "support_call_detail",
+      "path": "/api/support/calls/{call_id}",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get call details",
+      "description": "Get detailed information about a support call.\n\nService Scope: SUPPORT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:support-call-detail\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "UNKNOWN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "support_ticket_open",
+      "path": "/api/support/tickets",
+      "method": "POST",
+      "service": "UNKNOWN",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Open support ticket",
+      "description": "Open a new support ticket.\n\nService Scope: SUPPORT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:support-ticket-open\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "UNKNOWN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    },
+    {
+      "operationId": "support_ticket_status",
+      "path": "/api/support/tickets/{ticket_id}",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get ticket status",
+      "description": "Get status and details of a support ticket.\n\nService Scope: SUPPORT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:support-ticket-status\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "UNKNOWN",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+    }
+  ],
+  "endpoints": [],
+  "frontendCalls": [
+    {
+      "endpoint": "window",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\components\\common\\FAB.tsx",
+      "lineNumber": 122,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "window",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\components\\common\\Toast.tsx",
+      "lineNumber": 4,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "window",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\screens\\onboarding\\OnboardingScreen.tsx",
+      "lineNumber": 16,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "${API_ENDPOINTS.ARB.OFFERS}/${offerId}",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\services\\arb\\arbService.ts",
+      "lineNumber": 23,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "${API_ENDPOINTS.ARB.OFFERS}/${offerId}",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\services\\arb\\arbService.ts",
+      "lineNumber": 23,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "${API_ENDPOINTS.KNZ.ORDERS}/${orderId}",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\services\\knz\\knzService.ts",
+      "lineNumber": 95,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "${API_ENDPOINTS.KNZ.ORDERS}/${orderId}",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\services\\knz\\knzService.ts",
+      "lineNumber": 95,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "${API_ENDPOINTS.KNZ.FAVORITES}/${listingId}",
+      "method": "DELETE",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\services\\knz\\knzService.ts",
+      "lineNumber": 141,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "${API_ENDPOINTS.KNZ.FAVORITES}/${listingId}",
+      "method": "DELETE",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\services\\knz\\knzService.ts",
+      "lineNumber": 141,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "${API_ENDPOINTS.WLT.PAYMENT_METHODS}/${methodId}",
+      "method": "DELETE",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\services\\wlt\\wltService.ts",
+      "lineNumber": 48,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "${API_ENDPOINTS.WLT.PAYMENT_METHODS}/${methodId}",
+      "method": "DELETE",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\services\\wlt\\wltService.ts",
+      "lineNumber": 48,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "authorization",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\auth\\logout\\route.ts",
+      "lineNumber": 13,
+      "hookOrFunction": "authHeader",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "token",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\auth\\logout\\route.ts",
+      "lineNumber": 14,
+      "hookOrFunction": "cookieToken",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "token",
+      "method": "DELETE",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\auth\\logout\\route.ts",
+      "lineNumber": 33,
+      "isServerSide": true
+    },
+    {
+      "endpoint": "token",
+      "method": "DELETE",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\auth\\logout\\route.ts",
+      "lineNumber": 41,
+      "isServerSide": true
+    },
+    {
+      "endpoint": "authorization",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\auth\\me\\route.ts",
+      "lineNumber": 13,
+      "hookOrFunction": "authHeader",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "token",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\auth\\me\\route.ts",
+      "lineNumber": 14,
+      "hookOrFunction": "cookieToken",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "auth-token",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\auth\\me\\route.ts",
+      "lineNumber": 14,
+      "hookOrFunction": "cookieToken",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "token",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\auth\\me\\route.ts",
+      "lineNumber": 64,
+      "hookOrFunction": "cookieToken",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "auth-token",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\auth\\me\\route.ts",
+      "lineNumber": 64,
+      "hookOrFunction": "cookieToken",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "refresh_token",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\auth\\refresh\\route.ts",
+      "lineNumber": 14,
+      "hookOrFunction": "cookieRefreshToken",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "authorization",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\dashboards\\route.ts",
+      "lineNumber": 14,
+      "hookOrFunction": "authHeader",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "token",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\dashboards\\route.ts",
+      "lineNumber": 15,
+      "hookOrFunction": "cookieToken",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "authorization",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\dashboards\\stats\\route.ts",
+      "lineNumber": 14,
+      "hookOrFunction": "authHeader",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "token",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\dashboards\\stats\\route.ts",
+      "lineNumber": 15,
+      "hookOrFunction": "cookieToken",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "authorization",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\dashboards\\[hubId]\\route.ts",
+      "lineNumber": 26,
+      "hookOrFunction": "authHeader",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "token",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\dashboards\\[hubId]\\route.ts",
+      "lineNumber": 27,
+      "hookOrFunction": "cookieToken",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "authorization",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\rbac\\bar\\[barId]\\action\\[actionId]\\route.ts",
+      "lineNumber": 27,
+      "hookOrFunction": "authHeader",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "token",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\rbac\\bar\\[barId]\\action\\[actionId]\\route.ts",
+      "lineNumber": 28,
+      "hookOrFunction": "cookieToken",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "authorization",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\rbac\\bar\\[barId]\\route.ts",
+      "lineNumber": 27,
+      "hookOrFunction": "authHeader",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "token",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\rbac\\bar\\[barId]\\route.ts",
+      "lineNumber": 28,
+      "hookOrFunction": "cookieToken",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "authorization",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\rbac\\check\\route.ts",
+      "lineNumber": 23,
+      "hookOrFunction": "authHeader",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "token",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\rbac\\check\\route.ts",
+      "lineNumber": 24,
+      "hookOrFunction": "cookieToken",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "authorization",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\user\\pinned-dashboards\\route.ts",
+      "lineNumber": 14,
+      "hookOrFunction": "authHeader",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "token",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\user\\pinned-dashboards\\route.ts",
+      "lineNumber": 15,
+      "hookOrFunction": "cookieToken",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "authorization",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\user\\pinned-dashboards\\route.ts",
+      "lineNumber": 59,
+      "hookOrFunction": "authHeader",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "token",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\user\\pinned-dashboards\\route.ts",
+      "lineNumber": 60,
+      "hookOrFunction": "cookieToken",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "authorization",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\user\\preferences\\route.ts",
+      "lineNumber": 14,
+      "hookOrFunction": "authHeader",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "token",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\user\\preferences\\route.ts",
+      "lineNumber": 15,
+      "hookOrFunction": "cookieToken",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "authorization",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\user\\preferences\\route.ts",
+      "lineNumber": 62,
+      "hookOrFunction": "authHeader",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "token",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\api\\user\\preferences\\route.ts",
+      "lineNumber": 63,
+      "hookOrFunction": "cookieToken",
+      "isServerSide": true
+    },
+    {
+      "endpoint": "redirect",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\app\\[locale]\\login\\page.tsx",
+      "lineNumber": 12,
+      "hookOrFunction": "redirect",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "content-type",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\lib\\api-client.ts",
+      "lineNumber": 93,
+      "hookOrFunction": "contentType",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "auth-token",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\middleware.ts",
+      "lineNumber": 34,
+      "hookOrFunction": "token",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "token",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\dashboards\\src\\middleware.ts",
+      "lineNumber": 34,
+      "hookOrFunction": "token",
+      "isServerSide": false
+    },
+    {
+      "endpoint": "returnUrl",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\app\\[locale]\\login\\page.tsx",
+      "lineNumber": 35,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "phone",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\app\\[locale]\\verify\\page.tsx",
+      "lineNumber": 45,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "q",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\components\\Search\\AdvancedSearch.tsx",
+      "lineNumber": 38,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "category",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\components\\Search\\AdvancedSearch.tsx",
+      "lineNumber": 39,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "location",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\components\\Search\\AdvancedSearch.tsx",
+      "lineNumber": 40,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "minPrice",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\components\\Search\\AdvancedSearch.tsx",
+      "lineNumber": 42,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "maxPrice",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\components\\Search\\AdvancedSearch.tsx",
+      "lineNumber": 43,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "rating",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\components\\Search\\AdvancedSearch.tsx",
+      "lineNumber": 45,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "sort",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\components\\Search\\AdvancedSearch.tsx",
+      "lineNumber": 46,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "availability",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\components\\Search\\AdvancedSearch.tsx",
+      "lineNumber": 47,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "name",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\website\\src\\app\\[locale]\\join\\captain\\page.tsx",
+      "lineNumber": 28,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "email",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\website\\src\\app\\[locale]\\join\\captain\\page.tsx",
+      "lineNumber": 29,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "phone",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\website\\src\\app\\[locale]\\join\\captain\\page.tsx",
+      "lineNumber": 30,
+      "isServerSide": false
+    },
+    {
+      "endpoint": "message",
+      "method": "GET",
+      "service": "UNKNOWN",
+      "surface": "UNKNOWN",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\website\\src\\app\\[locale]\\join\\captain\\page.tsx",
+      "lineNumber": 31,
+      "isServerSide": false
+    }
+  ],
+  "gaps": [
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "POST /assets/assets",
+      "details": {
+        "operation": {
+          "operationId": "assets_create_asset",
+          "path": "/assets/assets",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "Create asset",
+          "description": "Create a new fixed asset",
+          "xActionId": "create_asset",
+          "xEntityCode": "ASSETS",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "assets_create_asset"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "GET /assets/assets",
+      "details": {
+        "operation": {
+          "operationId": "assets_list_assets",
+          "path": "/assets/assets",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "List assets",
+          "description": "List all fixed assets",
+          "xActionId": "list_assets",
+          "xEntityCode": "ASSETS",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "assets_list_assets"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "GET /assets/assets/{id}",
+      "details": {
+        "operation": {
+          "operationId": "assets_get_asset",
+          "path": "/assets/assets/{id}",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "Get asset by ID",
+          "description": "Get asset details by ID",
+          "xActionId": "get_asset",
+          "xEntityCode": "ASSETS",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "assets_get_asset"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "POST /assets/depreciation/calculate",
+      "details": {
+        "operation": {
+          "operationId": "assets_calculate_depreciation",
+          "path": "/assets/depreciation/calculate",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "DASH-FIN"
+          ],
+          "summary": "Calculate depreciation",
+          "description": "Calculate depreciation for assets",
+          "xActionId": "calculate_depreciation",
+          "xEntityCode": "ASSETS",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "assets_calculate_depreciation"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "GET /api/bi/widgets/{widget_id}/chart",
+      "details": {
+        "operation": {
+          "operationId": "bi_widget_chart",
+          "path": "/api/bi/widgets/{widget_id}/chart",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "APP-DASHBI"
+          ],
+          "summary": "Get widget chart data",
+          "description": "Get chart data for a specific BI widget.\n\nService Scope: BI\nFinance Impact: none\nPrivacy Impact: low\nSurface: app-dashbi:widget-chart\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "UNKNOWN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "bi_widget_chart"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "GET /api/notif/preference",
+      "details": {
+        "operation": {
+          "operationId": "notif_preferences_get",
+          "path": "/api/notif/preference",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get notification preferences",
+          "description": "Get user's notification preferences.\n\nService Scope: NOTIF\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:notif-preferences\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "UNKNOWN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "notif_preferences_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "PATCH /api/notif/preference",
+      "details": {
+        "operation": {
+          "operationId": "notif_preferences_update",
+          "path": "/api/notif/preference",
+          "method": "PATCH",
+          "service": "UNKNOWN",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Update notification preferences",
+          "description": "Update user's notification preferences.\n\nService Scope: NOTIF\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:notif-preferences\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "UNKNOWN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "notif_preferences_update"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "GET /api/notif/settings",
+      "details": {
+        "operation": {
+          "operationId": "notif_setting_get",
+          "path": "/api/notif/settings",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get notification settings",
+          "description": "Get user's notification settings.\n\nService Scope: NOTIF\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:notif-settings\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "UNKNOWN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "notif_setting_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "PATCH /api/notif/settings",
+      "details": {
+        "operation": {
+          "operationId": "notif_setting_update",
+          "path": "/api/notif/settings",
+          "method": "PATCH",
+          "service": "UNKNOWN",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Update notification settings",
+          "description": "Update user's notification settings.\n\nService Scope: NOTIF\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-user:notif-settings\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "UNKNOWN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "notif_setting_update"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "POST /partner/auth/login",
+      "details": {
+        "operation": {
+          "operationId": "partner_auth_login",
+          "path": "/partner/auth/login",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "Authentication"
+          ],
+          "summary": "Partner login",
+          "description": "Authenticate partner and receive JWT token",
+          "xEntityCode": "UNKNOWN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_auth_login"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "POST /partner/auth/refresh",
+      "details": {
+        "operation": {
+          "operationId": "partner_auth_refresh",
+          "path": "/partner/auth/refresh",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "Authentication"
+          ],
+          "summary": "Refresh JWT token",
+          "description": "Refresh expired JWT token",
+          "xEntityCode": "UNKNOWN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_auth_refresh"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/profile",
+      "details": {
+        "operation": {
+          "operationId": "partner_profile_get",
+          "path": "/partner/profile",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "Authentication"
+          ],
+          "summary": "Get partner profile",
+          "description": "Get current partner profile and store information",
+          "xEntityCode": "UNKNOWN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_profile_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/orders",
+      "details": {
+        "operation": {
+          "operationId": "partner_orders_list",
+          "path": "/partner/orders",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "DSH Orders"
+          ],
+          "summary": "List partner orders",
+          "description": "List orders for authenticated partner with filters and cursor pagination",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.orders_list"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_orders_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/orders/{order_id}",
+      "details": {
+        "operation": {
+          "operationId": "partner_orders_get",
+          "path": "/partner/orders/{order_id}",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "DSH Orders"
+          ],
+          "summary": "Get order details",
+          "description": "Get order details by ID",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.order_detail"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_orders_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "POST /partner/orders/{order_id}/accept",
+      "details": {
+        "operation": {
+          "operationId": "partner_orders_accept",
+          "path": "/partner/orders/{order_id}/accept",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "DSH Orders"
+          ],
+          "summary": "Accept order",
+          "description": "Accept order for fulfillment (partner or pickup modes)",
+          "xActionId": "accept_order",
+          "xEntityCode": "SRV-DSH-01",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.order_detail"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_orders_accept"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "POST /partner/orders/{order_id}/reject",
+      "details": {
+        "operation": {
+          "operationId": "partner_orders_reject",
+          "path": "/partner/orders/{order_id}/reject",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "DSH Orders"
+          ],
+          "summary": "Reject order",
+          "description": "Reject order with reason",
+          "xActionId": "reject_order",
+          "xEntityCode": "SRV-DSH-01",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.order_detail"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_orders_reject"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "POST /partner/orders/{order_id}/ready",
+      "details": {
+        "operation": {
+          "operationId": "partner_orders_ready",
+          "path": "/partner/orders/{order_id}/ready",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "DSH Orders"
+          ],
+          "summary": "Mark order as ready",
+          "description": "Mark order as ready for pickup/delivery",
+          "xActionId": "mark_order_ready",
+          "xEntityCode": "SRV-DSH-01",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.order_detail"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_orders_ready"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "POST /partner/orders/{order_id}/handoff",
+      "details": {
+        "operation": {
+          "operationId": "partner_orders_handoff",
+          "path": "/partner/orders/{order_id}/handoff",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "DSH Orders"
+          ],
+          "summary": "Handoff order to platform",
+          "description": "Handoff order to platform captain for delivery",
+          "xActionId": "handoff_order",
+          "xEntityCode": "SRV-DSH-01",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.order_detail"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_orders_handoff"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/orders/{order_id}/chat/messages",
+      "details": {
+        "operation": {
+          "operationId": "partner_chat_messages_list",
+          "path": "/partner/orders/{order_id}/chat/messages",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "DSH Orders"
+          ],
+          "summary": "List chat messages",
+          "description": "List chat messages for an order (phone numbers masked)",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.order_chat"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_chat_messages_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "POST /partner/orders/{order_id}/chat/messages",
+      "details": {
+        "operation": {
+          "operationId": "partner_chat_messages_create",
+          "path": "/partner/orders/{order_id}/chat/messages",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "DSH Orders"
+          ],
+          "summary": "Send chat message",
+          "description": "Send a chat message (phone numbers and links masked)",
+          "xActionId": "send_chat_message",
+          "xEntityCode": "SRV-DSH-01",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.order_chat"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_chat_messages_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/bookings",
+      "details": {
+        "operation": {
+          "operationId": "partner_bookings_list",
+          "path": "/partner/bookings",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "ARB Bookings"
+          ],
+          "summary": "List partner bookings",
+          "description": "List bookings for authenticated partner with filters and cursor pagination",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.bookings_list"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_bookings_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/bookings/{booking_id}",
+      "details": {
+        "operation": {
+          "operationId": "partner_bookings_get",
+          "path": "/partner/bookings/{booking_id}",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "ARB Bookings"
+          ],
+          "summary": "Get booking details",
+          "description": "Get booking details by ID",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.booking_detail"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_bookings_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "POST /partner/bookings/{booking_id}/confirm",
+      "details": {
+        "operation": {
+          "operationId": "partner_bookings_confirm",
+          "path": "/partner/bookings/{booking_id}/confirm",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "ARB Bookings"
+          ],
+          "summary": "Confirm booking",
+          "description": "Confirm booking (partner only)",
+          "xActionId": "confirm_booking",
+          "xEntityCode": "SRV-ARB-01",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.booking_detail"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_bookings_confirm"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "POST /partner/bookings/{booking_id}/reject",
+      "details": {
+        "operation": {
+          "operationId": "partner_bookings_reject",
+          "path": "/partner/bookings/{booking_id}/reject",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "ARB Bookings"
+          ],
+          "summary": "Reject booking",
+          "description": "Reject booking with reason",
+          "xActionId": "reject_booking",
+          "xEntityCode": "SRV-ARB-01",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.booking_detail"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_bookings_reject"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/bookings/{booking_id}/chat/messages",
+      "details": {
+        "operation": {
+          "operationId": "partner_booking_chat_messages_list",
+          "path": "/partner/bookings/{booking_id}/chat/messages",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "ARB Bookings"
+          ],
+          "summary": "List booking chat messages",
+          "description": "List chat messages for a booking (phone numbers masked)",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.booking_chat"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_booking_chat_messages_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "POST /partner/bookings/{booking_id}/chat/messages",
+      "details": {
+        "operation": {
+          "operationId": "partner_booking_chat_messages_create",
+          "path": "/partner/bookings/{booking_id}/chat/messages",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "ARB Bookings"
+          ],
+          "summary": "Send booking chat message",
+          "description": "Send a chat message for a booking (phone numbers and links masked)",
+          "xActionId": "send_booking_chat_message",
+          "xEntityCode": "SRV-ARB-01",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.booking_chat"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_booking_chat_messages_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/wallet/ledger",
+      "details": {
+        "operation": {
+          "operationId": "partner_wallet_ledger",
+          "path": "/partner/wallet/ledger",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "Finance"
+          ],
+          "summary": "Get partner ledger view",
+          "description": "Get partner ledger transactions (read-only view from WLT).\n\nReturns simplified ledger entries with:\n- Transaction date and time\n- Reference (order/booking ID)\n- Description (sale, commission, refund, subscription fee, etc.)\n- Amount (from partner perspective: +income, -deductions)\n- CoA short code (for accounting mapping)\n- Settlement status\n\nFilters by service (DSH/ARB), transaction type, and settlement status.\n",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.finance_transactions"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_wallet_ledger"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/wallet/settlements",
+      "details": {
+        "operation": {
+          "operationId": "partner_wallet_settlements",
+          "path": "/partner/wallet/settlements",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "Finance"
+          ],
+          "summary": "List partner settlements",
+          "description": "List settlement batches for authenticated partner (read-only).\n\nReturns settlement batches with:\n- Period covered (start/end dates)\n- Total sales in period\n- Total commissions and fees in period\n- Net amount transferred to partner\n- Settlement status (scheduled, transferred, under_review)\n- Internal bank transfer reference (no sensitive data)\n\nPartner cannot create or modify settlements; only view status.\n",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.finance_settlements"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_wallet_settlements"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/wallet/settlements/{settlement_id}",
+      "details": {
+        "operation": {
+          "operationId": "partner_wallet_settlement_get",
+          "path": "/partner/wallet/settlements/{settlement_id}",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "Finance"
+          ],
+          "summary": "Get settlement details",
+          "description": "Get settlement batch details with transaction breakdown",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.finance_settlements"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_wallet_settlement_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "POST /partner/wallet/exports",
+      "details": {
+        "operation": {
+          "operationId": "partner_wallet_exports",
+          "path": "/partner/wallet/exports",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "Finance"
+          ],
+          "summary": "Export finance report",
+          "description": "Export finance report as CSV or PDF.\n\nOptions:\n- Time period selection\n- Detail level (per transaction or daily/weekly summary)\n- Include/exclude CoA codes\n- Format (CSV or PDF)\n\nReports are ready for accountant use and include CoA mapping for internal accounting systems.\n",
+          "xActionId": "request_finance_export",
+          "xEntityCode": "SRV-WLT-01",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.finance_export"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_wallet_exports"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/wallet/finance/overview",
+      "details": {
+        "operation": {
+          "operationId": "partner_wallet_finance_overview",
+          "path": "/partner/wallet/finance/overview",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "Finance"
+          ],
+          "summary": "Get finance overview",
+          "description": "Get finance overview with simplified numbers for partner.\n\nReturns:\n- Total sales (separated by DSH/ARB)\n- Total platform commission (separated by service)\n- Net payable (settleable amount)\n- Pending balance (e.g., unclosed escrow deposits)\n- Next settlement date and amount estimate\n\nBased on WLT ledger with partner-friendly simplification.\n",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.finance_overview"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_wallet_finance_overview"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/subscriptions/status",
+      "details": {
+        "operation": {
+          "operationId": "partner_subscriptions_status",
+          "path": "/partner/subscriptions/status",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "Subscriptions"
+          ],
+          "summary": "Get subscription status",
+          "description": "Get current Partner Pro subscription status and effects",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.subscription_status"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_subscriptions_status"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/subscriptions/plans",
+      "details": {
+        "operation": {
+          "operationId": "partner_subscriptions_plans",
+          "path": "/partner/subscriptions/plans",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "Subscriptions"
+          ],
+          "summary": "Get subscription plans",
+          "description": "Get available Partner Pro subscription plans",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.subscription_plans"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_subscriptions_plans"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "POST /partner/subscriptions/checkout",
+      "details": {
+        "operation": {
+          "operationId": "partner_subscriptions_checkout",
+          "path": "/partner/subscriptions/checkout",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "Subscriptions"
+          ],
+          "summary": "Checkout subscription",
+          "description": "Request subscription upgrade/downgrade.\n\nPayment methods:\n- Deduct from next settlement (if available)\n- Deduct directly from wallet balance (if sufficient)\n\nSubscription fees appear as ledger entries in finance views.\n",
+          "xActionId": "confirm_subscription_payment",
+          "xEntityCode": "SRV-WLT-01",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.subscription_checkout"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_subscriptions_checkout"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "POST /partner/store/toggle",
+      "details": {
+        "operation": {
+          "operationId": "partner_store_toggle",
+          "path": "/partner/store/toggle",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "Store"
+          ],
+          "summary": "Toggle store open/close",
+          "description": "Toggle store open/close status",
+          "xActionId": "toggle_store_status",
+          "xEntityCode": "SRV-DSH-01",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.partner_dashboard"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_store_toggle"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/branches",
+      "details": {
+        "operation": {
+          "operationId": "partner_branches_list",
+          "path": "/partner/branches",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "Store"
+          ],
+          "summary": "List partner branches",
+          "description": "List partner branches/stores",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_branches_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/portal/dashboard",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_dashboard_get",
+          "path": "/partner/portal/dashboard",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "Store"
+          ],
+          "summary": "Get partner dashboard overview",
+          "description": "Get partner dashboard overview with today's stats, revenue, and alerts",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_portal_dashboard_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/portal/orders",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_orders_list",
+          "path": "/partner/portal/orders",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "DSH Orders"
+          ],
+          "summary": "List partner orders",
+          "description": "List orders for authenticated partner with filters and cursor pagination",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_portal_orders_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/portal/orders/{order_id}",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_orders_get",
+          "path": "/partner/portal/orders/{order_id}",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "DSH Orders"
+          ],
+          "summary": "Get order details",
+          "description": "Get order details by ID",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_portal_orders_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "POST /partner/portal/orders/{order_id}/accept",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_orders_accept",
+          "path": "/partner/portal/orders/{order_id}/accept",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "DSH Orders"
+          ],
+          "summary": "Accept order",
+          "description": "Accept order for fulfillment",
+          "xActionId": "accept_order",
+          "xEntityCode": "SRV-DSH-01",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_portal_orders_accept"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "POST /partner/portal/orders/{order_id}/reject",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_orders_reject",
+          "path": "/partner/portal/orders/{order_id}/reject",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "DSH Orders"
+          ],
+          "summary": "Reject order",
+          "description": "Reject order with reason",
+          "xActionId": "reject_order",
+          "xEntityCode": "SRV-DSH-01",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_portal_orders_reject"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "POST /partner/portal/orders/{order_id}/ready",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_orders_ready",
+          "path": "/partner/portal/orders/{order_id}/ready",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "DSH Orders"
+          ],
+          "summary": "Mark order as ready",
+          "description": "Mark order as ready for pickup/delivery",
+          "xActionId": "mark_order_ready",
+          "xEntityCode": "SRV-DSH-01",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_portal_orders_ready"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "POST /partner/portal/orders/{order_id}/handoff",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_orders_handoff",
+          "path": "/partner/portal/orders/{order_id}/handoff",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "DSH Orders"
+          ],
+          "summary": "Handoff order to platform",
+          "description": "Handoff order to platform captain for delivery",
+          "xActionId": "handoff_order",
+          "xEntityCode": "SRV-DSH-01",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_portal_orders_handoff"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/portal/bookings",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_bookings_list",
+          "path": "/partner/portal/bookings",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "ARB Bookings"
+          ],
+          "summary": "List partner bookings",
+          "description": "List bookings for authenticated partner with filters and cursor pagination",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_portal_bookings_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/portal/bookings/{booking_id}",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_bookings_get",
+          "path": "/partner/portal/bookings/{booking_id}",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "ARB Bookings"
+          ],
+          "summary": "Get booking details",
+          "description": "Get booking details by ID",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_portal_bookings_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "POST /partner/portal/bookings/{booking_id}/confirm",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_bookings_confirm",
+          "path": "/partner/portal/bookings/{booking_id}/confirm",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "ARB Bookings"
+          ],
+          "summary": "Confirm booking",
+          "description": "Confirm booking (partner only)",
+          "xActionId": "confirm_booking",
+          "xEntityCode": "SRV-ARB-01",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_portal_bookings_confirm"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "POST /partner/portal/bookings/{booking_id}/reject",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_bookings_reject",
+          "path": "/partner/portal/bookings/{booking_id}/reject",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "ARB Bookings"
+          ],
+          "summary": "Reject booking",
+          "description": "Reject booking with reason",
+          "xActionId": "reject_booking",
+          "xEntityCode": "SRV-ARB-01",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_portal_bookings_reject"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/portal/finance/overview",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_finance_overview_get",
+          "path": "/partner/portal/finance/overview",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "Finance"
+          ],
+          "summary": "Get finance overview",
+          "description": "Get finance overview with simplified numbers for partner",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_portal_finance_overview_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/portal/finance/ledger",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_finance_ledger_get",
+          "path": "/partner/portal/finance/ledger",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "Finance"
+          ],
+          "summary": "Get partner ledger view",
+          "description": "Get partner ledger transactions (read-only view from WLT)",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_portal_finance_ledger_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/portal/finance/settlements",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_finance_settlements_list",
+          "path": "/partner/portal/finance/settlements",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "Finance"
+          ],
+          "summary": "List partner settlements",
+          "description": "List settlement batches for authenticated partner (read-only)",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_portal_finance_settlements_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "POST /partner/portal/finance/exports",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_finance_exports_post",
+          "path": "/partner/portal/finance/exports",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "Finance"
+          ],
+          "summary": "Export finance report",
+          "description": "Export finance report as CSV or PDF",
+          "xActionId": "request_finance_export",
+          "xEntityCode": "SRV-WLT-01",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_portal_finance_exports_post"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/portal/subscriptions/status",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_subscriptions_status_get",
+          "path": "/partner/portal/subscriptions/status",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "Subscriptions"
+          ],
+          "summary": "Get subscription status",
+          "description": "Get current Partner Pro subscription status and effects",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_portal_subscriptions_status_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/portal/subscriptions/plans",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_subscriptions_plans_get",
+          "path": "/partner/portal/subscriptions/plans",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "Subscriptions"
+          ],
+          "summary": "Get subscription plans",
+          "description": "Get available Partner Pro subscription plans",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_portal_subscriptions_plans_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "POST /partner/portal/subscriptions/checkout",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_subscriptions_checkout_post",
+          "path": "/partner/portal/subscriptions/checkout",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "Subscriptions"
+          ],
+          "summary": "Checkout subscription",
+          "description": "Request subscription upgrade/downgrade",
+          "xActionId": "confirm_subscription_payment",
+          "xEntityCode": "SRV-WLT-01",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_portal_subscriptions_checkout_post"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "POST /partner/portal/store/toggle",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_store_toggle_post",
+          "path": "/partner/portal/store/toggle",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "Store"
+          ],
+          "summary": "Toggle store open/close",
+          "description": "Toggle store open/close status",
+          "xActionId": "toggle_store_status",
+          "xEntityCode": "SRV-DSH-01",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_portal_store_toggle_post"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/portal/branches",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_branches_list",
+          "path": "/partner/portal/branches",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "Store"
+          ],
+          "summary": "List partner branches",
+          "description": "List partner branches/stores",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_portal_branches_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "GET /api/partner/kyc/user",
+      "details": {
+        "operation": {
+          "operationId": "partner_kyc_status",
+          "path": "/api/partner/kyc/user",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "Authentication"
+          ],
+          "summary": "Get KYC status",
+          "description": "Get Know Your Customer verification status for partner.\n\nService Scope: PARTNER\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-partner:kyc-status\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "UNKNOWN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_kyc_status"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "POST /api/partner/kyc/user",
+      "details": {
+        "operation": {
+          "operationId": "partner_kyc_update",
+          "path": "/api/partner/kyc/user",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "Authentication"
+          ],
+          "summary": "Update KYC information",
+          "description": "Update Know Your Customer information.\n\nService Scope: PARTNER\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-partner:kyc-update\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "UNKNOWN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_kyc_update"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "GET /api/partner/drivers",
+      "details": {
+        "operation": {
+          "operationId": "partner_drivers_list",
+          "path": "/api/partner/drivers",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "Store"
+          ],
+          "summary": "List partner drivers",
+          "description": "List all drivers associated with the partner.\n\nService Scope: PARTNER\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-partner:drivers-list\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "UNKNOWN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_drivers_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "GET /api/partner/finance/balance",
+      "details": {
+        "operation": {
+          "operationId": "partner_finance_balance",
+          "path": "/api/partner/finance/balance",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "Finance"
+          ],
+          "summary": "Get partner balance",
+          "description": "Get current financial balance for the partner.\n\nService Scope: PARTNER\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-partner:finance-balance\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "UNKNOWN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_finance_balance"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "GET /api/partner/finance/reports",
+      "details": {
+        "operation": {
+          "operationId": "partner_finance_reports",
+          "path": "/api/partner/finance/reports",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "Finance"
+          ],
+          "summary": "Get finance reports",
+          "description": "Get financial reports for the partner.\n\nService Scope: PARTNER\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-partner:finance-reports\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "UNKNOWN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_finance_reports"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "POST /api/partner/finance/payments",
+      "details": {
+        "operation": {
+          "operationId": "partner_finance_payment",
+          "path": "/api/partner/finance/payments",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "Finance"
+          ],
+          "summary": "Process partner payment",
+          "description": "Process a payment for the partner.\n\nService Scope: PARTNER\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-partner:finance-payment\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "UNKNOWN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_finance_payment"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "GET /api/partner/operations/alerts",
+      "details": {
+        "operation": {
+          "operationId": "partner_ops_alerts",
+          "path": "/api/partner/operations/alerts",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "Store"
+          ],
+          "summary": "Get operations alerts",
+          "description": "Get operational alerts for the partner.\n\nService Scope: PARTNER\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-partner:ops-alerts\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "UNKNOWN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_ops_alerts"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "POST /api/partner/operations/alerts",
+      "details": {
+        "operation": {
+          "operationId": "partner_ops_create_alert",
+          "path": "/api/partner/operations/alerts",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "Store"
+          ],
+          "summary": "Create operations alert",
+          "description": "Create a new operational alert.\n\nService Scope: PARTNER\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-partner:ops-create-alert\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "UNKNOWN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_ops_create_alert"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "POST /api/partner/operations/alerts/{alert_id}/ack",
+      "details": {
+        "operation": {
+          "operationId": "partner_ops_acknowledge",
+          "path": "/api/partner/operations/alerts/{alert_id}/ack",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "Store"
+          ],
+          "summary": "Acknowledge alert",
+          "description": "Acknowledge an operational alert.\n\nService Scope: PARTNER\nFinance Impact: none\nPrivacy Impact: medium\nSurface: app-partner:ops-acknowledge\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "UNKNOWN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "partner_ops_acknowledge"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "GET /api/privacy/consent",
+      "details": {
+        "operation": {
+          "operationId": "privacy_consent_get",
+          "path": "/api/privacy/consent",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get privacy consent status",
+          "description": "Get user's privacy consent and data processing preferences.\n\nService Scope: PRIVACY\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-user:privacy-consent\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "UNKNOWN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "privacy_consent_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "PATCH /api/privacy/consent",
+      "details": {
+        "operation": {
+          "operationId": "privacy_consent_update",
+          "path": "/api/privacy/consent",
+          "method": "PATCH",
+          "service": "UNKNOWN",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Update privacy consent",
+          "description": "Update user's privacy consent and data processing preferences.\n\nService Scope: PRIVACY\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-user:privacy-consent\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "UNKNOWN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "privacy_consent_update"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "GET /api/privacy/sessions",
+      "details": {
+        "operation": {
+          "operationId": "privacy_sessions_list",
+          "path": "/api/privacy/sessions",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "List active sessions",
+          "description": "List all active user sessions across devices.\n\nService Scope: PRIVACY\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-user:privacy-sessions\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "UNKNOWN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "privacy_sessions_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "POST /api/privacy/sessions/{session_id}/revoke",
+      "details": {
+        "operation": {
+          "operationId": "privacy_session_revoke",
+          "path": "/api/privacy/sessions/{session_id}/revoke",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Revoke session",
+          "description": "Revoke a specific user session.\n\nService Scope: PRIVACY\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-user:privacy-sessions\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "UNKNOWN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "privacy_session_revoke"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "GET /api/privacy/settings",
+      "details": {
+        "operation": {
+          "operationId": "privacy_get",
+          "path": "/api/privacy/settings",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get privacy settings",
+          "description": "Get user's privacy and data protection settings.\n\nService Scope: PRIVACY\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-user:privacy-settings\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "UNKNOWN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "privacy_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "PATCH /api/privacy/settings",
+      "details": {
+        "operation": {
+          "operationId": "privacy_update",
+          "path": "/api/privacy/settings",
+          "method": "PATCH",
+          "service": "UNKNOWN",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Update privacy settings",
+          "description": "Update user's privacy and data protection settings.\n\nService Scope: PRIVACY\nFinance Impact: none\nPrivacy Impact: high\nSurface: app-user:privacy-settings\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "UNKNOWN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "privacy_update"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "GET /api/support/faqs",
+      "details": {
+        "operation": {
+          "operationId": "support_faq_list",
+          "path": "/api/support/faqs",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "List FAQs",
+          "description": "Get frequently asked questions and answers.\n\nService Scope: SUPPORT\nFinance Impact: none\nPrivacy Impact: low\nSurface: app-user:support-faqs\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "UNKNOWN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "support_faq_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "POST /api/support/chats",
+      "details": {
+        "operation": {
+          "operationId": "support_chat_init",
+          "path": "/api/support/chats",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Initialize support chat",
+          "description": "Start a new support chat session.\n\nService Scope: SUPPORT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:support-chat-init\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "UNKNOWN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "support_chat_init"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "GET /api/support/chats/{chat_id}/messages",
+      "details": {
+        "operation": {
+          "operationId": "support_chat_messages",
+          "path": "/api/support/chats/{chat_id}/messages",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get chat messages",
+          "description": "Get messages for a support chat session.\n\nService Scope: SUPPORT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:support-chat-messages\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "UNKNOWN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "support_chat_messages"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "POST /api/support/chats/{chat_id}/messages",
+      "details": {
+        "operation": {
+          "operationId": "support_chat_reply",
+          "path": "/api/support/chats/{chat_id}/messages",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Send chat message",
+          "description": "Send a message in a support chat session.\n\nService Scope: SUPPORT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:support-chat-reply\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "UNKNOWN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "support_chat_reply"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "GET /api/support/calls",
+      "details": {
+        "operation": {
+          "operationId": "support_call_list",
+          "path": "/api/support/calls",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "List support calls",
+          "description": "List support call history.\n\nService Scope: SUPPORT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:support-calls\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "UNKNOWN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "support_call_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "GET /api/support/calls/{call_id}",
+      "details": {
+        "operation": {
+          "operationId": "support_call_detail",
+          "path": "/api/support/calls/{call_id}",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get call details",
+          "description": "Get detailed information about a support call.\n\nService Scope: SUPPORT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:support-call-detail\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "UNKNOWN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "support_call_detail"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "POST /api/support/tickets",
+      "details": {
+        "operation": {
+          "operationId": "support_ticket_open",
+          "path": "/api/support/tickets",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Open support ticket",
+          "description": "Open a new support ticket.\n\nService Scope: SUPPORT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:support-ticket-open\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "UNKNOWN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "support_ticket_open"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "UNKNOWN",
+      "item": "GET /api/support/tickets/{ticket_id}",
+      "details": {
+        "operation": {
+          "operationId": "support_ticket_status",
+          "path": "/api/support/tickets/{ticket_id}",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get ticket status",
+          "description": "Get status and details of a support ticket.\n\nService Scope: SUPPORT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:support-ticket-status\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "UNKNOWN",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "operationId": "support_ticket_status"
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/orders",
+      "details": {
+        "operation": {
+          "operationId": "partner_orders_list",
+          "path": "/partner/orders",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "DSH Orders"
+          ],
+          "summary": "List partner orders",
+          "description": "List orders for authenticated partner with filters and cursor pagination",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.orders_list"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "APP-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/orders/{order_id}",
+      "details": {
+        "operation": {
+          "operationId": "partner_orders_get",
+          "path": "/partner/orders/{order_id}",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "DSH Orders"
+          ],
+          "summary": "Get order details",
+          "description": "Get order details by ID",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.order_detail"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "APP-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "UNKNOWN",
+      "item": "POST /partner/orders/{order_id}/accept",
+      "details": {
+        "operation": {
+          "operationId": "partner_orders_accept",
+          "path": "/partner/orders/{order_id}/accept",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "DSH Orders"
+          ],
+          "summary": "Accept order",
+          "description": "Accept order for fulfillment (partner or pickup modes)",
+          "xActionId": "accept_order",
+          "xEntityCode": "SRV-DSH-01",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.order_detail"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "APP-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "UNKNOWN",
+      "item": "POST /partner/orders/{order_id}/reject",
+      "details": {
+        "operation": {
+          "operationId": "partner_orders_reject",
+          "path": "/partner/orders/{order_id}/reject",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "DSH Orders"
+          ],
+          "summary": "Reject order",
+          "description": "Reject order with reason",
+          "xActionId": "reject_order",
+          "xEntityCode": "SRV-DSH-01",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.order_detail"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "APP-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "UNKNOWN",
+      "item": "POST /partner/orders/{order_id}/ready",
+      "details": {
+        "operation": {
+          "operationId": "partner_orders_ready",
+          "path": "/partner/orders/{order_id}/ready",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "DSH Orders"
+          ],
+          "summary": "Mark order as ready",
+          "description": "Mark order as ready for pickup/delivery",
+          "xActionId": "mark_order_ready",
+          "xEntityCode": "SRV-DSH-01",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.order_detail"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "APP-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "UNKNOWN",
+      "item": "POST /partner/orders/{order_id}/handoff",
+      "details": {
+        "operation": {
+          "operationId": "partner_orders_handoff",
+          "path": "/partner/orders/{order_id}/handoff",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "DSH Orders"
+          ],
+          "summary": "Handoff order to platform",
+          "description": "Handoff order to platform captain for delivery",
+          "xActionId": "handoff_order",
+          "xEntityCode": "SRV-DSH-01",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.order_detail"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "APP-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/bookings",
+      "details": {
+        "operation": {
+          "operationId": "partner_bookings_list",
+          "path": "/partner/bookings",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "ARB Bookings"
+          ],
+          "summary": "List partner bookings",
+          "description": "List bookings for authenticated partner with filters and cursor pagination",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.bookings_list"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "APP-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/bookings/{booking_id}",
+      "details": {
+        "operation": {
+          "operationId": "partner_bookings_get",
+          "path": "/partner/bookings/{booking_id}",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "ARB Bookings"
+          ],
+          "summary": "Get booking details",
+          "description": "Get booking details by ID",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.booking_detail"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "APP-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "UNKNOWN",
+      "item": "POST /partner/bookings/{booking_id}/confirm",
+      "details": {
+        "operation": {
+          "operationId": "partner_bookings_confirm",
+          "path": "/partner/bookings/{booking_id}/confirm",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "ARB Bookings"
+          ],
+          "summary": "Confirm booking",
+          "description": "Confirm booking (partner only)",
+          "xActionId": "confirm_booking",
+          "xEntityCode": "SRV-ARB-01",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.booking_detail"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "APP-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "UNKNOWN",
+      "item": "POST /partner/bookings/{booking_id}/reject",
+      "details": {
+        "operation": {
+          "operationId": "partner_bookings_reject",
+          "path": "/partner/bookings/{booking_id}/reject",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "ARB Bookings"
+          ],
+          "summary": "Reject booking",
+          "description": "Reject booking with reason",
+          "xActionId": "reject_booking",
+          "xEntityCode": "SRV-ARB-01",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.booking_detail"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "APP-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/wallet/ledger",
+      "details": {
+        "operation": {
+          "operationId": "partner_wallet_ledger",
+          "path": "/partner/wallet/ledger",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "Finance"
+          ],
+          "summary": "Get partner ledger view",
+          "description": "Get partner ledger transactions (read-only view from WLT).\n\nReturns simplified ledger entries with:\n- Transaction date and time\n- Reference (order/booking ID)\n- Description (sale, commission, refund, subscription fee, etc.)\n- Amount (from partner perspective: +income, -deductions)\n- CoA short code (for accounting mapping)\n- Settlement status\n\nFilters by service (DSH/ARB), transaction type, and settlement status.\n",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.finance_transactions"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "APP-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/wallet/settlements",
+      "details": {
+        "operation": {
+          "operationId": "partner_wallet_settlements",
+          "path": "/partner/wallet/settlements",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "Finance"
+          ],
+          "summary": "List partner settlements",
+          "description": "List settlement batches for authenticated partner (read-only).\n\nReturns settlement batches with:\n- Period covered (start/end dates)\n- Total sales in period\n- Total commissions and fees in period\n- Net amount transferred to partner\n- Settlement status (scheduled, transferred, under_review)\n- Internal bank transfer reference (no sensitive data)\n\nPartner cannot create or modify settlements; only view status.\n",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.finance_settlements"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "APP-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/wallet/settlements/{settlement_id}",
+      "details": {
+        "operation": {
+          "operationId": "partner_wallet_settlement_get",
+          "path": "/partner/wallet/settlements/{settlement_id}",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "Finance"
+          ],
+          "summary": "Get settlement details",
+          "description": "Get settlement batch details with transaction breakdown",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.finance_settlements"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "APP-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "UNKNOWN",
+      "item": "POST /partner/wallet/exports",
+      "details": {
+        "operation": {
+          "operationId": "partner_wallet_exports",
+          "path": "/partner/wallet/exports",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "Finance"
+          ],
+          "summary": "Export finance report",
+          "description": "Export finance report as CSV or PDF.\n\nOptions:\n- Time period selection\n- Detail level (per transaction or daily/weekly summary)\n- Include/exclude CoA codes\n- Format (CSV or PDF)\n\nReports are ready for accountant use and include CoA mapping for internal accounting systems.\n",
+          "xActionId": "request_finance_export",
+          "xEntityCode": "SRV-WLT-01",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.finance_export"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "APP-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/wallet/finance/overview",
+      "details": {
+        "operation": {
+          "operationId": "partner_wallet_finance_overview",
+          "path": "/partner/wallet/finance/overview",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "Finance"
+          ],
+          "summary": "Get finance overview",
+          "description": "Get finance overview with simplified numbers for partner.\n\nReturns:\n- Total sales (separated by DSH/ARB)\n- Total platform commission (separated by service)\n- Net payable (settleable amount)\n- Pending balance (e.g., unclosed escrow deposits)\n- Next settlement date and amount estimate\n\nBased on WLT ledger with partner-friendly simplification.\n",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.finance_overview"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "APP-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/subscriptions/status",
+      "details": {
+        "operation": {
+          "operationId": "partner_subscriptions_status",
+          "path": "/partner/subscriptions/status",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "Subscriptions"
+          ],
+          "summary": "Get subscription status",
+          "description": "Get current Partner Pro subscription status and effects",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.subscription_status"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "APP-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/subscriptions/plans",
+      "details": {
+        "operation": {
+          "operationId": "partner_subscriptions_plans",
+          "path": "/partner/subscriptions/plans",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "Subscriptions"
+          ],
+          "summary": "Get subscription plans",
+          "description": "Get available Partner Pro subscription plans",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.subscription_plans"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "APP-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "UNKNOWN",
+      "item": "POST /partner/subscriptions/checkout",
+      "details": {
+        "operation": {
+          "operationId": "partner_subscriptions_checkout",
+          "path": "/partner/subscriptions/checkout",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "Subscriptions"
+          ],
+          "summary": "Checkout subscription",
+          "description": "Request subscription upgrade/downgrade.\n\nPayment methods:\n- Deduct from next settlement (if available)\n- Deduct directly from wallet balance (if sufficient)\n\nSubscription fees appear as ledger entries in finance views.\n",
+          "xActionId": "confirm_subscription_payment",
+          "xEntityCode": "SRV-WLT-01",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.subscription_checkout"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "APP-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "UNKNOWN",
+      "item": "POST /partner/store/toggle",
+      "details": {
+        "operation": {
+          "operationId": "partner_store_toggle",
+          "path": "/partner/store/toggle",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "Store"
+          ],
+          "summary": "Toggle store open/close",
+          "description": "Toggle store open/close status",
+          "xActionId": "toggle_store_status",
+          "xEntityCode": "SRV-DSH-01",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "screen.partner_dashboard"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "APP-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/branches",
+      "details": {
+        "operation": {
+          "operationId": "partner_branches_list",
+          "path": "/partner/branches",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "Store"
+          ],
+          "summary": "List partner branches",
+          "description": "List partner branches/stores",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "APP-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/portal/dashboard",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_dashboard_get",
+          "path": "/partner/portal/dashboard",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "Store"
+          ],
+          "summary": "Get partner dashboard overview",
+          "description": "Get partner dashboard overview with today's stats, revenue, and alerts",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "WEB-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/portal/orders",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_orders_list",
+          "path": "/partner/portal/orders",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "DSH Orders"
+          ],
+          "summary": "List partner orders",
+          "description": "List orders for authenticated partner with filters and cursor pagination",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "WEB-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/portal/orders/{order_id}",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_orders_get",
+          "path": "/partner/portal/orders/{order_id}",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "DSH Orders"
+          ],
+          "summary": "Get order details",
+          "description": "Get order details by ID",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "WEB-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "UNKNOWN",
+      "item": "POST /partner/portal/orders/{order_id}/accept",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_orders_accept",
+          "path": "/partner/portal/orders/{order_id}/accept",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "DSH Orders"
+          ],
+          "summary": "Accept order",
+          "description": "Accept order for fulfillment",
+          "xActionId": "accept_order",
+          "xEntityCode": "SRV-DSH-01",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "WEB-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "UNKNOWN",
+      "item": "POST /partner/portal/orders/{order_id}/reject",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_orders_reject",
+          "path": "/partner/portal/orders/{order_id}/reject",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "DSH Orders"
+          ],
+          "summary": "Reject order",
+          "description": "Reject order with reason",
+          "xActionId": "reject_order",
+          "xEntityCode": "SRV-DSH-01",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "WEB-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "UNKNOWN",
+      "item": "POST /partner/portal/orders/{order_id}/ready",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_orders_ready",
+          "path": "/partner/portal/orders/{order_id}/ready",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "DSH Orders"
+          ],
+          "summary": "Mark order as ready",
+          "description": "Mark order as ready for pickup/delivery",
+          "xActionId": "mark_order_ready",
+          "xEntityCode": "SRV-DSH-01",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "WEB-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "UNKNOWN",
+      "item": "POST /partner/portal/orders/{order_id}/handoff",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_orders_handoff",
+          "path": "/partner/portal/orders/{order_id}/handoff",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "DSH Orders"
+          ],
+          "summary": "Handoff order to platform",
+          "description": "Handoff order to platform captain for delivery",
+          "xActionId": "handoff_order",
+          "xEntityCode": "SRV-DSH-01",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "WEB-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/portal/bookings",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_bookings_list",
+          "path": "/partner/portal/bookings",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "ARB Bookings"
+          ],
+          "summary": "List partner bookings",
+          "description": "List bookings for authenticated partner with filters and cursor pagination",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "WEB-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/portal/bookings/{booking_id}",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_bookings_get",
+          "path": "/partner/portal/bookings/{booking_id}",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "ARB Bookings"
+          ],
+          "summary": "Get booking details",
+          "description": "Get booking details by ID",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "WEB-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "UNKNOWN",
+      "item": "POST /partner/portal/bookings/{booking_id}/confirm",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_bookings_confirm",
+          "path": "/partner/portal/bookings/{booking_id}/confirm",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "ARB Bookings"
+          ],
+          "summary": "Confirm booking",
+          "description": "Confirm booking (partner only)",
+          "xActionId": "confirm_booking",
+          "xEntityCode": "SRV-ARB-01",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "WEB-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "UNKNOWN",
+      "item": "POST /partner/portal/bookings/{booking_id}/reject",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_bookings_reject",
+          "path": "/partner/portal/bookings/{booking_id}/reject",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "ARB Bookings"
+          ],
+          "summary": "Reject booking",
+          "description": "Reject booking with reason",
+          "xActionId": "reject_booking",
+          "xEntityCode": "SRV-ARB-01",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "WEB-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/portal/finance/overview",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_finance_overview_get",
+          "path": "/partner/portal/finance/overview",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "Finance"
+          ],
+          "summary": "Get finance overview",
+          "description": "Get finance overview with simplified numbers for partner",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "WEB-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/portal/finance/ledger",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_finance_ledger_get",
+          "path": "/partner/portal/finance/ledger",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "Finance"
+          ],
+          "summary": "Get partner ledger view",
+          "description": "Get partner ledger transactions (read-only view from WLT)",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "WEB-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/portal/finance/settlements",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_finance_settlements_list",
+          "path": "/partner/portal/finance/settlements",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "Finance"
+          ],
+          "summary": "List partner settlements",
+          "description": "List settlement batches for authenticated partner (read-only)",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "WEB-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "UNKNOWN",
+      "item": "POST /partner/portal/finance/exports",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_finance_exports_post",
+          "path": "/partner/portal/finance/exports",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "Finance"
+          ],
+          "summary": "Export finance report",
+          "description": "Export finance report as CSV or PDF",
+          "xActionId": "request_finance_export",
+          "xEntityCode": "SRV-WLT-01",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "WEB-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/portal/subscriptions/status",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_subscriptions_status_get",
+          "path": "/partner/portal/subscriptions/status",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "Subscriptions"
+          ],
+          "summary": "Get subscription status",
+          "description": "Get current Partner Pro subscription status and effects",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "WEB-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/portal/subscriptions/plans",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_subscriptions_plans_get",
+          "path": "/partner/portal/subscriptions/plans",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "Subscriptions"
+          ],
+          "summary": "Get subscription plans",
+          "description": "Get available Partner Pro subscription plans",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "WEB-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "UNKNOWN",
+      "item": "POST /partner/portal/subscriptions/checkout",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_subscriptions_checkout_post",
+          "path": "/partner/portal/subscriptions/checkout",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "Subscriptions"
+          ],
+          "summary": "Checkout subscription",
+          "description": "Request subscription upgrade/downgrade",
+          "xActionId": "confirm_subscription_payment",
+          "xEntityCode": "SRV-WLT-01",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "WEB-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "UNKNOWN",
+      "item": "POST /partner/portal/store/toggle",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_store_toggle_post",
+          "path": "/partner/portal/store/toggle",
+          "method": "POST",
+          "service": "UNKNOWN",
+          "tags": [
+            "Store"
+          ],
+          "summary": "Toggle store open/close",
+          "description": "Toggle store open/close status",
+          "xActionId": "toggle_store_status",
+          "xEntityCode": "SRV-DSH-01",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "WEB-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "UNKNOWN",
+      "item": "GET /partner/portal/branches",
+      "details": {
+        "operation": {
+          "operationId": "partner_portal_branches_list",
+          "path": "/partner/portal/branches",
+          "method": "GET",
+          "service": "UNKNOWN",
+          "tags": [
+            "Store"
+          ],
+          "summary": "List partner branches",
+          "description": "List partner branches/stores",
+          "xEntityCode": "UNKNOWN",
+          "xSurface": [
+            "WEB-PARTNER"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        "expectedSurfaces": [
+          "WEB-PARTNER"
+        ]
+      }
+    }
+  ],
+  "duplications": [
+    {
+      "type": "operationId",
+      "items": [
+        "assets_create_asset"
+      ],
+      "locations": [
+        {
+          "service": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        {
+          "service": "ASSETS",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\assets.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "assets_list_assets"
+      ],
+      "locations": [
+        {
+          "service": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        {
+          "service": "ASSETS",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\assets.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "assets_get_asset"
+      ],
+      "locations": [
+        {
+          "service": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        {
+          "service": "ASSETS",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\assets.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "assets_calculate_depreciation"
+      ],
+      "locations": [
+        {
+          "service": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        {
+          "service": "ASSETS",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\assets.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    },
+    {
+      "type": "operationId",
+      "items": [
+        "partner_orders_list"
+      ],
+      "locations": [
+        {
+          "service": "UNKNOWN",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+        },
+        {
+          "service": "DSH",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\dsh.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    }
+  ],
+  "contradictions": []
+}

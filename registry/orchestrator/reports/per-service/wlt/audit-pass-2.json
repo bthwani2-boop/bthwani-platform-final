@@ -1,0 +1,3058 @@
+{
+  "service": "WLT",
+  "pass": 2,
+  "timestamp": "2025-12-09T13:03:57.165Z",
+  "statistics": {
+    "operations": 49,
+    "endpoints": 0,
+    "frontendCalls": 0,
+    "gaps": 82,
+    "duplications": 1,
+    "contradictions": 0
+  },
+  "operations": [
+    {
+      "operationId": "wlt_intents_create",
+      "path": "/api/wlt/intents",
+      "method": "POST",
+      "service": "WLT",
+      "tags": [
+        "PaymentIntents"
+      ],
+      "summary": "إنشاء نية دفع جديدة لطلب تابع لخدمة DSH أو خدمة أخرى.",
+      "description": "Creates a new wallet payment intent for an upstream order while enforcing idempotency.\n\nService Scope: WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-user:checkout.payment\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+      "xEntityCode": "WLT",
+      "xSurface": [
+        "APP-USER"
+      ],
+      "xScreen": [
+        "app_user.checkout.payment"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_intents_get",
+      "path": "/api/wlt/intents/{intent_id}",
+      "method": "GET",
+      "service": "WLT",
+      "tags": [
+        "PaymentIntents"
+      ],
+      "summary": "استعلام حالة نية الدفع الحالية.",
+      "description": "Retrieves the latest state of an existing wallet payment intent.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:checkout.payment\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT\n",
+      "xEntityCode": "WLT",
+      "xSurface": [
+        "APP-USER"
+      ],
+      "xScreen": [
+        "app_user.checkout.payment"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_intents_confirm",
+      "path": "/api/wlt/intents/{intent_id}/confirm",
+      "method": "POST",
+      "service": "WLT",
+      "tags": [
+        "PaymentConfirmations"
+      ],
+      "summary": "تأكيد نية الدفع بعد رد مزود الدفع.",
+      "description": "Confirms a wallet payment intent using the PSP callback payload.\n\nService Scope: WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-user:checkout.payment\nGuard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-PRIVACY-EXPORT, G-IDEMPOTENCY\n",
+      "xEntityCode": "WLT",
+      "xSurface": [
+        "APP-USER"
+      ],
+      "xScreen": [
+        "app_user.checkout.payment"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_capture_adjust",
+      "path": "/api/wlt/intents/{intent_id}/capture-adjust",
+      "method": "POST",
+      "service": "WLT",
+      "tags": [
+        "Settlements"
+      ],
+      "summary": "تعديل قيمة الالتقاط بعد تغييرات في الطلب (مثل الاستبدال أو الإرجاع).",
+      "description": "Applies a capture delta to align wallet settlement amounts with downstream order changes.\n\nService Scope: WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: system:settlements.capture\nGuard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-IDEMPOTENCY\n",
+      "xEntityCode": "WLT",
+      "xSurface": [
+        "SYSTEM"
+      ],
+      "xScreen": [
+        "system.settlements.capture"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_refunds_inbound",
+      "path": "/api/wlt/inbound/refunds",
+      "method": "POST",
+      "service": "WLT",
+      "tags": [
+        "WalletWebhooks"
+      ],
+      "summary": "Webhook لاستلام أحداث الاسترداد أو الـ chargeback من مزود الدفع.",
+      "description": "Ingests signed refund or chargeback events emitted by the PSP for wallet reconciliation.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: high\nSurface: system:webhooks.refunds\nGuard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-WEBHOOK-HMAC<=300s\n",
+      "xEntityCode": "WLT",
+      "xSurface": [
+        "SYSTEM"
+      ],
+      "xScreen": [
+        "system.webhooks.refunds"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_accounts_balance",
+      "path": "/wallet/accounts/{account_id}/balance",
+      "method": "GET",
+      "service": "WLT",
+      "tags": [
+        "Accounts"
+      ],
+      "summary": "استعلام رصيد حساب محفظة محدد.",
+      "description": "Retrieves the current balance for a specific wallet account.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:wlt.wallet\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT\n",
+      "xEntityCode": "WLT",
+      "xSurface": [
+        "APP-USER"
+      ],
+      "xScreen": [
+        "app_user.wlt.wallet"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_accounts_transactions",
+      "path": "/wallet/accounts/{account_id}/transactions",
+      "method": "GET",
+      "service": "WLT",
+      "tags": [
+        "Accounts"
+      ],
+      "summary": "قائمة المعاملات المالية للحساب.",
+      "description": "Lists ledger transactions for a wallet account with cursor pagination.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: high\nSurface: app-user:wlt.wallet\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION\n",
+      "xEntityCode": "WLT",
+      "xSurface": [
+        "APP-USER"
+      ],
+      "xScreen": [
+        "app_user.wlt.wallet"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_transfers_create",
+      "path": "/wallet/transfers",
+      "method": "POST",
+      "service": "WLT",
+      "tags": [
+        "Transfers"
+      ],
+      "summary": "تحويل داخلي بين حسابات المحفظة.",
+      "description": "Executes an internal transfer between two wallet accounts.\n\nService Scope: WLT\nFinance Impact: high\nPrivacy Impact: high\nSurface: system:transfers\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+      "xEntityCode": "WLT",
+      "xSurface": [
+        "SYSTEM"
+      ],
+      "xScreen": [
+        "system.transfers"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_holds_create",
+      "path": "/wallet/holds",
+      "method": "POST",
+      "service": "WLT",
+      "tags": [
+        "Holds"
+      ],
+      "summary": "إنشاء حجز (escrow/hold) على حساب.",
+      "description": "Creates an escrow hold on a customer account for an order/booking/trip.\n\nService Scope: WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: system:holds\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0\n",
+      "xEntityCode": "WLT",
+      "xSurface": [
+        "SYSTEM"
+      ],
+      "xScreen": [
+        "system.holds"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_subscriptions_status",
+      "path": "/subscriptions/status",
+      "method": "GET",
+      "service": "WLT",
+      "tags": [
+        "Subscriptions"
+      ],
+      "summary": "حالة الاشتراك الحالية للشريك",
+      "description": "Gets current subscription status for partner.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: low\nSurface: app-partner:subscriptions.status\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT\n",
+      "xEntityCode": "WLT",
+      "xSurface": [
+        "APP-PARTNER"
+      ],
+      "xScreen": [
+        "partner.subscriptions.status"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_subscriptions_plans",
+      "path": "/subscriptions/plans",
+      "method": "GET",
+      "service": "WLT",
+      "tags": [
+        "Subscriptions"
+      ],
+      "summary": "قائمة خطط الاشتراك المتاحة",
+      "description": "Gets available subscription plans (Free, Pro, Pro+).\n\nService Scope: WLT\nFinance Impact: low\nPrivacy Impact: low\nSurface: app-partner:subscriptions.plans\nGuard Tags: G-TRACE=1.0\n",
+      "xEntityCode": "WLT",
+      "xSurface": [
+        "APP-PARTNER"
+      ],
+      "xScreen": [
+        "partner.subscriptions.plans"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_subscriptions_checkout",
+      "path": "/subscriptions/checkout",
+      "method": "POST",
+      "service": "WLT",
+      "tags": [
+        "Subscriptions"
+      ],
+      "summary": "إتمام شراء اشتراك",
+      "description": "Checks out subscription with payment via wallet balance or settlement deduction.\n\nService Scope: WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-partner:subscriptions.checkout\nGuard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-LEDGER-INVARIANTS\n",
+      "xEntityCode": "WLT",
+      "xSurface": [
+        "APP-PARTNER"
+      ],
+      "xScreen": [
+        "partner.subscriptions.checkout"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_subscriptions_invoices_list",
+      "path": "/subscriptions/invoices",
+      "method": "GET",
+      "service": "WLT",
+      "tags": [
+        "Subscriptions"
+      ],
+      "summary": "قائمة فواتير الاشتراك",
+      "description": "List partner subscription invoices.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: low\nSurface: app-partner:subscriptions.invoices\nGuard Tags: G-TRACE=1.0, G-PAGINATION\n",
+      "xEntityCode": "WLT",
+      "xSurface": [
+        "APP-PARTNER"
+      ],
+      "xScreen": [
+        "partner.subscriptions.invoices"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_subscriptions_invoice_get",
+      "path": "/subscriptions/invoices/{invoice_id}",
+      "method": "GET",
+      "service": "WLT",
+      "tags": [
+        "Subscriptions"
+      ],
+      "summary": "تفاصيل فاتورة الاشتراك",
+      "description": "Get subscription invoice details.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: low\nSurface: app-partner:subscriptions.invoice\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT\n",
+      "xEntityCode": "WLT",
+      "xSurface": [
+        "APP-PARTNER"
+      ],
+      "xScreen": [
+        "partner.subscriptions.invoice"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_subscriptions_cancel",
+      "path": "/subscriptions/cancel",
+      "method": "POST",
+      "service": "WLT",
+      "tags": [
+        "Subscriptions"
+      ],
+      "summary": "إلغاء الاشتراك",
+      "description": "Cancel subscription.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-partner:subscriptions.cancel\nGuard Tags: G-TRACE=1.0, G-IDEMPOTENCY\n",
+      "xEntityCode": "WLT",
+      "xSurface": [
+        "APP-PARTNER"
+      ],
+      "xScreen": [
+        "partner.subscriptions.cancel"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_holds_release",
+      "path": "/wallet/holds/{hold_id}/release",
+      "method": "POST",
+      "service": "WLT",
+      "tags": [
+        "Holds"
+      ],
+      "summary": "إطلاق حجز إلى الرصيد أو حساب مستهدف.",
+      "description": "Releases a hold to balance or target accounts.\n\nService Scope: WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: system:holds\nGuard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-IDEMPOTENCY\n",
+      "xEntityCode": "WLT",
+      "xSurface": [
+        "SYSTEM"
+      ],
+      "xScreen": [
+        "system.holds"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_providers_charge",
+      "path": "/pay/providers/{provider_code}/charge",
+      "method": "POST",
+      "service": "WLT",
+      "tags": [
+        "Payments"
+      ],
+      "summary": "شحن عبر مقدم خدمة الدفع الخارجي.",
+      "description": "Charges via external payment provider and maps to wallet.\n\nService Scope: WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: system:payments.charge\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0\n",
+      "xEntityCode": "WLT",
+      "xSurface": [
+        "SYSTEM"
+      ],
+      "xScreen": [
+        "system.payments.charge"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_providers_webhook",
+      "path": "/pay/providers/{provider_code}/webhook",
+      "method": "POST",
+      "service": "WLT",
+      "tags": [
+        "Payments"
+      ],
+      "summary": "Webhook لإشعارات مقدم الخدمة.",
+      "description": "Webhook endpoint for payment provider notifications with HMAC verification.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: system:webhooks.provider\nGuard Tags: G-TRACE=1.0, G-WEBHOOK-HMAC<=300s\n",
+      "xEntityCode": "WLT",
+      "xSurface": [
+        "SYSTEM"
+      ],
+      "xScreen": [
+        "system.webhooks.provider"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_settlements_list",
+      "path": "/wallet/settlements",
+      "method": "GET",
+      "service": "WLT",
+      "tags": [
+        "Settlements"
+      ],
+      "summary": "قائمة دفعات التسوية.",
+      "description": "Lists settlement batches with cursor pagination.\n\nService Scope: WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: dash-finance:settlements\nGuard Tags: G-TRACE=1.0, G-PAGINATION, G-PRIVACY-EXPORT\n",
+      "xEntityCode": "WLT",
+      "xSurface": [
+        "DASH-FINANCE"
+      ],
+      "xScreen": [
+        "finance.settlements"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_settlements_create",
+      "path": "/wallet/settlements",
+      "method": "POST",
+      "service": "WLT",
+      "tags": [
+        "Settlements"
+      ],
+      "summary": "إنشاء دفعة تسوية جديدة.",
+      "description": "Creates a new settlement batch per criteria with Step-Up authentication required.\n\nService Scope: WLT\nFinance Impact: high\nPrivacy Impact: high\nSurface: dash-finance:settlements\nGuard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY, G-LEDGER-INVARIANTS\n",
+      "xEntityCode": "WLT",
+      "xSurface": [
+        "DASH-FINANCE"
+      ],
+      "xScreen": [
+        "finance.settlements"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_settlements_approve",
+      "path": "/wallet/settlements/{batch_id}/approve",
+      "method": "POST",
+      "service": "WLT",
+      "tags": [
+        "Settlements"
+      ],
+      "summary": "الموافقة على دفعة تسوية (dual-sign).",
+      "description": "Approves a settlement batch with dual-sign requirement. Step-Up authentication required.\n\nService Scope: WLT\nFinance Impact: high\nPrivacy Impact: high\nSurface: dash-finance:settlements\nGuard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-LEDGER-INVARIANTS, G-BAR-RBAC/ABAC\n",
+      "xEntityCode": "WLT",
+      "xSurface": [
+        "DASH-FINANCE"
+      ],
+      "xScreen": [
+        "finance.settlements"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_exports_statements",
+      "path": "/wallet/exports/statements",
+      "method": "POST",
+      "service": "WLT",
+      "tags": [
+        "Exports"
+      ],
+      "summary": "تصدير بيانات مالية.",
+      "description": "Generates finance/HR statement export with privacy levels. Step-Up authentication required.\n\nService Scope: WLT\nFinance Impact: low\nPrivacy Impact: high\nSurface: dash-finance:exports\nGuard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-PRIVACY-EXPORT\n",
+      "xEntityCode": "WLT",
+      "xSurface": [
+        "DASH-FINANCE"
+      ],
+      "xScreen": [
+        "finance.exports"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_partner_finance_overview",
+      "path": "/wallet/partner/finance/overview",
+      "method": "GET",
+      "service": "WLT",
+      "tags": [
+        "PartnerFinance"
+      ],
+      "summary": "نظرة عامة على الوضع المالي للشريك.",
+      "description": "Gets partner finance overview including total sales, commissions, net payable, and pending balance.\n\nService Scope: WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-partner:partner.finance.overview\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT\n",
+      "xEntityCode": "WLT",
+      "xSurface": [
+        "APP-PARTNER"
+      ],
+      "xScreen": [
+        "partner.finance.overview"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_partner_ledger",
+      "path": "/wallet/partner/ledger",
+      "method": "GET",
+      "service": "WLT",
+      "tags": [
+        "PartnerFinance"
+      ],
+      "summary": "دفتر الأستاذ للشريك.",
+      "description": "Gets partner ledger transactions with Chart of Accounts (CoA) mapping. Read-only, masked.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: high\nSurface: app-partner:partner.ledger\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION\n",
+      "xEntityCode": "WLT",
+      "xSurface": [
+        "APP-PARTNER"
+      ],
+      "xScreen": [
+        "partner.ledger"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_partner_settlements_list",
+      "path": "/wallet/partner/settlements",
+      "method": "GET",
+      "service": "WLT",
+      "tags": [
+        "PartnerFinance"
+      ],
+      "summary": "قائمة تسويات الشريك.",
+      "description": "Lists partner settlements. Read-only, masked.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: high\nSurface: app-partner:partner.settlements\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION\n",
+      "xEntityCode": "WLT",
+      "xSurface": [
+        "APP-PARTNER"
+      ],
+      "xScreen": [
+        "partner.settlements"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_partner_settlements_get",
+      "path": "/wallet/partner/settlements/{settlement_id}",
+      "method": "GET",
+      "service": "WLT",
+      "tags": [
+        "PartnerFinance"
+      ],
+      "summary": "تفاصيل تسوية شريك محدد.",
+      "description": "Gets settlement details for a partner. Read-only, masked.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: high\nSurface: app-partner:partner.settlements\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT\n",
+      "xEntityCode": "WLT",
+      "xSurface": [
+        "APP-PARTNER"
+      ],
+      "xScreen": [
+        "partner.settlements"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_partner_exports",
+      "path": "/wallet/partner/exports",
+      "method": "POST",
+      "service": "WLT",
+      "tags": [
+        "PartnerFinance"
+      ],
+      "summary": "تصدير تقرير مالي للشريك.",
+      "description": "Exports finance report for partner. Always masked.\n\nService Scope: WLT\nFinance Impact: low\nPrivacy Impact: high\nSurface: app-partner:partner.finance.overview\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT\n",
+      "xEntityCode": "WLT",
+      "xSurface": [
+        "APP-PARTNER"
+      ],
+      "xScreen": [
+        "partner.finance.overview"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_cod_captains_limits",
+      "path": "/wallet/cod/captains/{captain_id}/limits",
+      "method": "GET",
+      "service": "WLT",
+      "tags": [
+        "COD"
+      ],
+      "summary": "حدود COD للكابتن.",
+      "description": "Gets COD float/exposure limits for a captain.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-captain:captain.cod.limits\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT\n",
+      "xEntityCode": "WLT",
+      "xSurface": [
+        "APP-CAPTAIN"
+      ],
+      "xScreen": [
+        "captain.cod.limits"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_config_get",
+      "path": "/wallet/admin/config",
+      "method": "GET",
+      "service": "WLT",
+      "tags": [
+        "Config"
+      ],
+      "summary": "استرجاع إعدادات WLT.",
+      "description": "Gets WLT runtime config (scoped VARs).\n\nService Scope: WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: dash-admin:admin.wallet.config\nGuard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC\n",
+      "xEntityCode": "WLT",
+      "xSurface": [
+        "DASH-ADMIN"
+      ],
+      "xScreen": [
+        "admin.wallet.config"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_config_update",
+      "path": "/wallet/admin/config",
+      "method": "PATCH",
+      "service": "WLT",
+      "tags": [
+        "Config"
+      ],
+      "summary": "تحديث إعدادات WLT.",
+      "description": "Updates WLT runtime config via preview/publish. Step-Up authentication required.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: dash-admin:admin.wallet.config\nGuard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY, G-BAR-RBAC/ABAC\n",
+      "xEntityCode": "WLT",
+      "xSurface": [
+        "DASH-ADMIN"
+      ],
+      "xScreen": [
+        "admin.wallet.config"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_config_publish",
+      "path": "/wallet/admin/config/publish",
+      "method": "POST",
+      "service": "WLT",
+      "tags": [
+        "Config"
+      ],
+      "summary": "نشر إعدادات مسودة.",
+      "description": "Publishes draft config. Step-Up authentication required.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: dash-admin:admin.wallet.config\nGuard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY, G-BAR-RBAC/ABAC\n",
+      "xEntityCode": "WLT",
+      "xSurface": [
+        "DASH-ADMIN"
+      ],
+      "xScreen": [
+        "admin.wallet.config"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_config_rollback",
+      "path": "/wallet/admin/config/rollback",
+      "method": "POST",
+      "service": "WLT",
+      "tags": [
+        "Config"
+      ],
+      "summary": "التراجع عن إعدادات منشورة.",
+      "description": "Rollbacks published config. Step-Up authentication required.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: dash-admin:admin.wallet.config\nGuard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY, G-BAR-RBAC/ABAC\n",
+      "xEntityCode": "WLT",
+      "xSurface": [
+        "DASH-ADMIN"
+      ],
+      "xScreen": [
+        "admin.wallet.config"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_support_account_snapshot",
+      "path": "/wallet/support/accounts/{account_id}/snapshot",
+      "method": "GET",
+      "service": "WLT",
+      "tags": [
+        "Support"
+      ],
+      "summary": "لقطة محجوبة للحساب للتشخيص.",
+      "description": "Gets masked snapshot for support diagnostics.\n\nService Scope: WLT\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-support:support.wallet.snapshot\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC\n",
+      "xEntityCode": "WLT",
+      "xSurface": [
+        "DASH-SUPPORT"
+      ],
+      "xScreen": [
+        "support.wallet.snapshot"
+      ],
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_accounts_list",
+      "path": "/api/wlt/accounts",
+      "method": "GET",
+      "service": "WLT",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "List user accounts",
+      "description": "List wallet accounts for the authenticated user.\n\nService Scope: WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:wallet-accounts\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "WLT",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_account_create",
+      "path": "/api/wlt/accounts",
+      "method": "POST",
+      "service": "WLT",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Create wallet account",
+      "description": "Create a new wallet account for the authenticated user.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: high\nSurface: app-user:wallet-accounts\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "WLT",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_balance_get",
+      "path": "/api/wlt/accounts/{account_id}/balance",
+      "method": "GET",
+      "service": "WLT",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get account balance",
+      "description": "Get current balance for a specific wallet account.\n\nService Scope: WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:wallet-balance\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "WLT",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_account_status",
+      "path": "/api/wlt/accounts/{account_id}/status",
+      "method": "GET",
+      "service": "WLT",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get account status",
+      "description": "Get status and details for a specific wallet account.\n\nService Scope: WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:wallet-status\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "WLT",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_account_limits",
+      "path": "/api/wlt/accounts/{account_id}/limits",
+      "method": "GET",
+      "service": "WLT",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get account limits",
+      "description": "Get spending limits for a specific wallet account.\n\nService Scope: WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:wallet-limits\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "WLT",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_account_statements",
+      "path": "/api/wlt/accounts/{account_id}/statements",
+      "method": "GET",
+      "service": "WLT",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get account statements",
+      "description": "Get financial statements for a specific wallet account.\n\nService Scope: WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:wallet-statements\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "WLT",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_transactions_list",
+      "path": "/api/wlt/accounts/{account_id}/transactions",
+      "method": "GET",
+      "service": "WLT",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get account transactions",
+      "description": "Get transaction history for a specific wallet account.\n\nService Scope: WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:wallet-transactions\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "WLT",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_transactions_list",
+      "path": "/api/wlt/transactions",
+      "method": "GET",
+      "service": "WLT",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "List user transactions",
+      "description": "List all transactions for the authenticated user across all accounts.\n\nService Scope: WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:wallet-transactions\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "WLT",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_transaction_detail",
+      "path": "/api/wlt/transactions/{transaction_id}",
+      "method": "GET",
+      "service": "WLT",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get transaction details",
+      "description": "Get detailed information about a specific transaction.\n\nService Scope: WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:wallet-transactions\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "WLT",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_transfer_create",
+      "path": "/api/wlt/transfers",
+      "method": "POST",
+      "service": "WLT",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Create transfer",
+      "description": "Create a new transfer between accounts.\n\nService Scope: WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-user:wallet-transfers\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+      "xEntityCode": "WLT",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_transfer_status",
+      "path": "/api/wlt/transfers/{transfer_id}",
+      "method": "GET",
+      "service": "WLT",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get transfer status",
+      "description": "Get status and details of a specific transfer.\n\nService Scope: WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:wallet-transfers\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "WLT",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_transfer_fee",
+      "path": "/api/wlt/transfers/fees",
+      "method": "GET",
+      "service": "WLT",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get transfer fees",
+      "description": "Get current transfer fees and limits.\n\nService Scope: WLT\nFinance Impact: low\nPrivacy Impact: low\nSurface: app-user:wallet-transfer-fees\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "WLT",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_kyc_status",
+      "path": "/api/wlt/kyc",
+      "method": "GET",
+      "service": "WLT",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get KYC status",
+      "description": "Get Know Your Customer verification status.\n\nService Scope: WLT\nFinance Impact: low\nPrivacy Impact: high\nSurface: app-user:wallet-kyc\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "WLT",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_vouchers_list",
+      "path": "/api/wlt/vouchers",
+      "method": "GET",
+      "service": "WLT",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "List user vouchers",
+      "description": "List available vouchers for the authenticated user.\n\nService Scope: WLT\nFinance Impact: low\nPrivacy Impact: low\nSurface: app-user:wallet-vouchers\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "WLT",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_voucher_claim",
+      "path": "/api/wlt/vouchers/{voucher_id}/claim",
+      "method": "POST",
+      "service": "WLT",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Claim voucher",
+      "description": "Claim and redeem a voucher.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:wallet-vouchers\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+      "xEntityCode": "WLT",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    },
+    {
+      "operationId": "wlt_shortcuts",
+      "path": "/api/wlt/shortcuts",
+      "method": "GET",
+      "service": "WLT",
+      "tags": [
+        "APP-USER"
+      ],
+      "summary": "Get wallet shortcuts",
+      "description": "Get quick action shortcuts for wallet operations.\n\nService Scope: WLT\nFinance Impact: none\nPrivacy Impact: low\nSurface: app-user:wallet-shortcuts\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+      "xEntityCode": "WLT",
+      "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+    }
+  ],
+  "endpoints": [],
+  "frontendCalls": [],
+  "gaps": [
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "POST /api/wlt/intents",
+      "details": {
+        "operation": {
+          "operationId": "wlt_intents_create",
+          "path": "/api/wlt/intents",
+          "method": "POST",
+          "service": "WLT",
+          "tags": [
+            "PaymentIntents"
+          ],
+          "summary": "إنشاء نية دفع جديدة لطلب تابع لخدمة DSH أو خدمة أخرى.",
+          "description": "Creates a new wallet payment intent for an upstream order while enforcing idempotency.\n\nService Scope: WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-user:checkout.payment\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "APP-USER"
+          ],
+          "xScreen": [
+            "app_user.checkout.payment"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_intents_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "GET /api/wlt/intents/{intent_id}",
+      "details": {
+        "operation": {
+          "operationId": "wlt_intents_get",
+          "path": "/api/wlt/intents/{intent_id}",
+          "method": "GET",
+          "service": "WLT",
+          "tags": [
+            "PaymentIntents"
+          ],
+          "summary": "استعلام حالة نية الدفع الحالية.",
+          "description": "Retrieves the latest state of an existing wallet payment intent.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:checkout.payment\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "APP-USER"
+          ],
+          "xScreen": [
+            "app_user.checkout.payment"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_intents_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "POST /api/wlt/intents/{intent_id}/confirm",
+      "details": {
+        "operation": {
+          "operationId": "wlt_intents_confirm",
+          "path": "/api/wlt/intents/{intent_id}/confirm",
+          "method": "POST",
+          "service": "WLT",
+          "tags": [
+            "PaymentConfirmations"
+          ],
+          "summary": "تأكيد نية الدفع بعد رد مزود الدفع.",
+          "description": "Confirms a wallet payment intent using the PSP callback payload.\n\nService Scope: WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-user:checkout.payment\nGuard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-PRIVACY-EXPORT, G-IDEMPOTENCY\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "APP-USER"
+          ],
+          "xScreen": [
+            "app_user.checkout.payment"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_intents_confirm"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "POST /api/wlt/intents/{intent_id}/capture-adjust",
+      "details": {
+        "operation": {
+          "operationId": "wlt_capture_adjust",
+          "path": "/api/wlt/intents/{intent_id}/capture-adjust",
+          "method": "POST",
+          "service": "WLT",
+          "tags": [
+            "Settlements"
+          ],
+          "summary": "تعديل قيمة الالتقاط بعد تغييرات في الطلب (مثل الاستبدال أو الإرجاع).",
+          "description": "Applies a capture delta to align wallet settlement amounts with downstream order changes.\n\nService Scope: WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: system:settlements.capture\nGuard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-IDEMPOTENCY\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "SYSTEM"
+          ],
+          "xScreen": [
+            "system.settlements.capture"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_capture_adjust"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "POST /api/wlt/inbound/refunds",
+      "details": {
+        "operation": {
+          "operationId": "wlt_refunds_inbound",
+          "path": "/api/wlt/inbound/refunds",
+          "method": "POST",
+          "service": "WLT",
+          "tags": [
+            "WalletWebhooks"
+          ],
+          "summary": "Webhook لاستلام أحداث الاسترداد أو الـ chargeback من مزود الدفع.",
+          "description": "Ingests signed refund or chargeback events emitted by the PSP for wallet reconciliation.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: high\nSurface: system:webhooks.refunds\nGuard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-WEBHOOK-HMAC<=300s\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "SYSTEM"
+          ],
+          "xScreen": [
+            "system.webhooks.refunds"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_refunds_inbound"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "GET /wallet/accounts/{account_id}/balance",
+      "details": {
+        "operation": {
+          "operationId": "wlt_accounts_balance",
+          "path": "/wallet/accounts/{account_id}/balance",
+          "method": "GET",
+          "service": "WLT",
+          "tags": [
+            "Accounts"
+          ],
+          "summary": "استعلام رصيد حساب محفظة محدد.",
+          "description": "Retrieves the current balance for a specific wallet account.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:wlt.wallet\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "APP-USER"
+          ],
+          "xScreen": [
+            "app_user.wlt.wallet"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_accounts_balance"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "GET /wallet/accounts/{account_id}/transactions",
+      "details": {
+        "operation": {
+          "operationId": "wlt_accounts_transactions",
+          "path": "/wallet/accounts/{account_id}/transactions",
+          "method": "GET",
+          "service": "WLT",
+          "tags": [
+            "Accounts"
+          ],
+          "summary": "قائمة المعاملات المالية للحساب.",
+          "description": "Lists ledger transactions for a wallet account with cursor pagination.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: high\nSurface: app-user:wlt.wallet\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "APP-USER"
+          ],
+          "xScreen": [
+            "app_user.wlt.wallet"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_accounts_transactions"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "POST /wallet/transfers",
+      "details": {
+        "operation": {
+          "operationId": "wlt_transfers_create",
+          "path": "/wallet/transfers",
+          "method": "POST",
+          "service": "WLT",
+          "tags": [
+            "Transfers"
+          ],
+          "summary": "تحويل داخلي بين حسابات المحفظة.",
+          "description": "Executes an internal transfer between two wallet accounts.\n\nService Scope: WLT\nFinance Impact: high\nPrivacy Impact: high\nSurface: system:transfers\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "SYSTEM"
+          ],
+          "xScreen": [
+            "system.transfers"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_transfers_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "POST /wallet/holds",
+      "details": {
+        "operation": {
+          "operationId": "wlt_holds_create",
+          "path": "/wallet/holds",
+          "method": "POST",
+          "service": "WLT",
+          "tags": [
+            "Holds"
+          ],
+          "summary": "إنشاء حجز (escrow/hold) على حساب.",
+          "description": "Creates an escrow hold on a customer account for an order/booking/trip.\n\nService Scope: WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: system:holds\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "SYSTEM"
+          ],
+          "xScreen": [
+            "system.holds"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_holds_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "GET /subscriptions/status",
+      "details": {
+        "operation": {
+          "operationId": "wlt_subscriptions_status",
+          "path": "/subscriptions/status",
+          "method": "GET",
+          "service": "WLT",
+          "tags": [
+            "Subscriptions"
+          ],
+          "summary": "حالة الاشتراك الحالية للشريك",
+          "description": "Gets current subscription status for partner.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: low\nSurface: app-partner:subscriptions.status\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "partner.subscriptions.status"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_subscriptions_status"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "GET /subscriptions/plans",
+      "details": {
+        "operation": {
+          "operationId": "wlt_subscriptions_plans",
+          "path": "/subscriptions/plans",
+          "method": "GET",
+          "service": "WLT",
+          "tags": [
+            "Subscriptions"
+          ],
+          "summary": "قائمة خطط الاشتراك المتاحة",
+          "description": "Gets available subscription plans (Free, Pro, Pro+).\n\nService Scope: WLT\nFinance Impact: low\nPrivacy Impact: low\nSurface: app-partner:subscriptions.plans\nGuard Tags: G-TRACE=1.0\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "partner.subscriptions.plans"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_subscriptions_plans"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "POST /subscriptions/checkout",
+      "details": {
+        "operation": {
+          "operationId": "wlt_subscriptions_checkout",
+          "path": "/subscriptions/checkout",
+          "method": "POST",
+          "service": "WLT",
+          "tags": [
+            "Subscriptions"
+          ],
+          "summary": "إتمام شراء اشتراك",
+          "description": "Checks out subscription with payment via wallet balance or settlement deduction.\n\nService Scope: WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-partner:subscriptions.checkout\nGuard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-LEDGER-INVARIANTS\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "partner.subscriptions.checkout"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_subscriptions_checkout"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "GET /subscriptions/invoices",
+      "details": {
+        "operation": {
+          "operationId": "wlt_subscriptions_invoices_list",
+          "path": "/subscriptions/invoices",
+          "method": "GET",
+          "service": "WLT",
+          "tags": [
+            "Subscriptions"
+          ],
+          "summary": "قائمة فواتير الاشتراك",
+          "description": "List partner subscription invoices.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: low\nSurface: app-partner:subscriptions.invoices\nGuard Tags: G-TRACE=1.0, G-PAGINATION\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "partner.subscriptions.invoices"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_subscriptions_invoices_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "GET /subscriptions/invoices/{invoice_id}",
+      "details": {
+        "operation": {
+          "operationId": "wlt_subscriptions_invoice_get",
+          "path": "/subscriptions/invoices/{invoice_id}",
+          "method": "GET",
+          "service": "WLT",
+          "tags": [
+            "Subscriptions"
+          ],
+          "summary": "تفاصيل فاتورة الاشتراك",
+          "description": "Get subscription invoice details.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: low\nSurface: app-partner:subscriptions.invoice\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "partner.subscriptions.invoice"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_subscriptions_invoice_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "POST /subscriptions/cancel",
+      "details": {
+        "operation": {
+          "operationId": "wlt_subscriptions_cancel",
+          "path": "/subscriptions/cancel",
+          "method": "POST",
+          "service": "WLT",
+          "tags": [
+            "Subscriptions"
+          ],
+          "summary": "إلغاء الاشتراك",
+          "description": "Cancel subscription.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-partner:subscriptions.cancel\nGuard Tags: G-TRACE=1.0, G-IDEMPOTENCY\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "partner.subscriptions.cancel"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_subscriptions_cancel"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "POST /wallet/holds/{hold_id}/release",
+      "details": {
+        "operation": {
+          "operationId": "wlt_holds_release",
+          "path": "/wallet/holds/{hold_id}/release",
+          "method": "POST",
+          "service": "WLT",
+          "tags": [
+            "Holds"
+          ],
+          "summary": "إطلاق حجز إلى الرصيد أو حساب مستهدف.",
+          "description": "Releases a hold to balance or target accounts.\n\nService Scope: WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: system:holds\nGuard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-IDEMPOTENCY\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "SYSTEM"
+          ],
+          "xScreen": [
+            "system.holds"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_holds_release"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "POST /pay/providers/{provider_code}/charge",
+      "details": {
+        "operation": {
+          "operationId": "wlt_providers_charge",
+          "path": "/pay/providers/{provider_code}/charge",
+          "method": "POST",
+          "service": "WLT",
+          "tags": [
+            "Payments"
+          ],
+          "summary": "شحن عبر مقدم خدمة الدفع الخارجي.",
+          "description": "Charges via external payment provider and maps to wallet.\n\nService Scope: WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: system:payments.charge\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "SYSTEM"
+          ],
+          "xScreen": [
+            "system.payments.charge"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_providers_charge"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "POST /pay/providers/{provider_code}/webhook",
+      "details": {
+        "operation": {
+          "operationId": "wlt_providers_webhook",
+          "path": "/pay/providers/{provider_code}/webhook",
+          "method": "POST",
+          "service": "WLT",
+          "tags": [
+            "Payments"
+          ],
+          "summary": "Webhook لإشعارات مقدم الخدمة.",
+          "description": "Webhook endpoint for payment provider notifications with HMAC verification.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: system:webhooks.provider\nGuard Tags: G-TRACE=1.0, G-WEBHOOK-HMAC<=300s\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "SYSTEM"
+          ],
+          "xScreen": [
+            "system.webhooks.provider"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_providers_webhook"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "GET /wallet/settlements",
+      "details": {
+        "operation": {
+          "operationId": "wlt_settlements_list",
+          "path": "/wallet/settlements",
+          "method": "GET",
+          "service": "WLT",
+          "tags": [
+            "Settlements"
+          ],
+          "summary": "قائمة دفعات التسوية.",
+          "description": "Lists settlement batches with cursor pagination.\n\nService Scope: WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: dash-finance:settlements\nGuard Tags: G-TRACE=1.0, G-PAGINATION, G-PRIVACY-EXPORT\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "DASH-FINANCE"
+          ],
+          "xScreen": [
+            "finance.settlements"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_settlements_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "POST /wallet/settlements",
+      "details": {
+        "operation": {
+          "operationId": "wlt_settlements_create",
+          "path": "/wallet/settlements",
+          "method": "POST",
+          "service": "WLT",
+          "tags": [
+            "Settlements"
+          ],
+          "summary": "إنشاء دفعة تسوية جديدة.",
+          "description": "Creates a new settlement batch per criteria with Step-Up authentication required.\n\nService Scope: WLT\nFinance Impact: high\nPrivacy Impact: high\nSurface: dash-finance:settlements\nGuard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY, G-LEDGER-INVARIANTS\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "DASH-FINANCE"
+          ],
+          "xScreen": [
+            "finance.settlements"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_settlements_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "POST /wallet/settlements/{batch_id}/approve",
+      "details": {
+        "operation": {
+          "operationId": "wlt_settlements_approve",
+          "path": "/wallet/settlements/{batch_id}/approve",
+          "method": "POST",
+          "service": "WLT",
+          "tags": [
+            "Settlements"
+          ],
+          "summary": "الموافقة على دفعة تسوية (dual-sign).",
+          "description": "Approves a settlement batch with dual-sign requirement. Step-Up authentication required.\n\nService Scope: WLT\nFinance Impact: high\nPrivacy Impact: high\nSurface: dash-finance:settlements\nGuard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-LEDGER-INVARIANTS, G-BAR-RBAC/ABAC\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "DASH-FINANCE"
+          ],
+          "xScreen": [
+            "finance.settlements"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_settlements_approve"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "POST /wallet/exports/statements",
+      "details": {
+        "operation": {
+          "operationId": "wlt_exports_statements",
+          "path": "/wallet/exports/statements",
+          "method": "POST",
+          "service": "WLT",
+          "tags": [
+            "Exports"
+          ],
+          "summary": "تصدير بيانات مالية.",
+          "description": "Generates finance/HR statement export with privacy levels. Step-Up authentication required.\n\nService Scope: WLT\nFinance Impact: low\nPrivacy Impact: high\nSurface: dash-finance:exports\nGuard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-PRIVACY-EXPORT\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "DASH-FINANCE"
+          ],
+          "xScreen": [
+            "finance.exports"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_exports_statements"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "GET /wallet/partner/finance/overview",
+      "details": {
+        "operation": {
+          "operationId": "wlt_partner_finance_overview",
+          "path": "/wallet/partner/finance/overview",
+          "method": "GET",
+          "service": "WLT",
+          "tags": [
+            "PartnerFinance"
+          ],
+          "summary": "نظرة عامة على الوضع المالي للشريك.",
+          "description": "Gets partner finance overview including total sales, commissions, net payable, and pending balance.\n\nService Scope: WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-partner:partner.finance.overview\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "partner.finance.overview"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_partner_finance_overview"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "GET /wallet/partner/ledger",
+      "details": {
+        "operation": {
+          "operationId": "wlt_partner_ledger",
+          "path": "/wallet/partner/ledger",
+          "method": "GET",
+          "service": "WLT",
+          "tags": [
+            "PartnerFinance"
+          ],
+          "summary": "دفتر الأستاذ للشريك.",
+          "description": "Gets partner ledger transactions with Chart of Accounts (CoA) mapping. Read-only, masked.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: high\nSurface: app-partner:partner.ledger\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "partner.ledger"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_partner_ledger"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "GET /wallet/partner/settlements",
+      "details": {
+        "operation": {
+          "operationId": "wlt_partner_settlements_list",
+          "path": "/wallet/partner/settlements",
+          "method": "GET",
+          "service": "WLT",
+          "tags": [
+            "PartnerFinance"
+          ],
+          "summary": "قائمة تسويات الشريك.",
+          "description": "Lists partner settlements. Read-only, masked.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: high\nSurface: app-partner:partner.settlements\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "partner.settlements"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_partner_settlements_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "GET /wallet/partner/settlements/{settlement_id}",
+      "details": {
+        "operation": {
+          "operationId": "wlt_partner_settlements_get",
+          "path": "/wallet/partner/settlements/{settlement_id}",
+          "method": "GET",
+          "service": "WLT",
+          "tags": [
+            "PartnerFinance"
+          ],
+          "summary": "تفاصيل تسوية شريك محدد.",
+          "description": "Gets settlement details for a partner. Read-only, masked.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: high\nSurface: app-partner:partner.settlements\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "partner.settlements"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_partner_settlements_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "POST /wallet/partner/exports",
+      "details": {
+        "operation": {
+          "operationId": "wlt_partner_exports",
+          "path": "/wallet/partner/exports",
+          "method": "POST",
+          "service": "WLT",
+          "tags": [
+            "PartnerFinance"
+          ],
+          "summary": "تصدير تقرير مالي للشريك.",
+          "description": "Exports finance report for partner. Always masked.\n\nService Scope: WLT\nFinance Impact: low\nPrivacy Impact: high\nSurface: app-partner:partner.finance.overview\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "partner.finance.overview"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_partner_exports"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "GET /wallet/cod/captains/{captain_id}/limits",
+      "details": {
+        "operation": {
+          "operationId": "wlt_cod_captains_limits",
+          "path": "/wallet/cod/captains/{captain_id}/limits",
+          "method": "GET",
+          "service": "WLT",
+          "tags": [
+            "COD"
+          ],
+          "summary": "حدود COD للكابتن.",
+          "description": "Gets COD float/exposure limits for a captain.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-captain:captain.cod.limits\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "APP-CAPTAIN"
+          ],
+          "xScreen": [
+            "captain.cod.limits"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_cod_captains_limits"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "GET /wallet/admin/config",
+      "details": {
+        "operation": {
+          "operationId": "wlt_config_get",
+          "path": "/wallet/admin/config",
+          "method": "GET",
+          "service": "WLT",
+          "tags": [
+            "Config"
+          ],
+          "summary": "استرجاع إعدادات WLT.",
+          "description": "Gets WLT runtime config (scoped VARs).\n\nService Scope: WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: dash-admin:admin.wallet.config\nGuard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "DASH-ADMIN"
+          ],
+          "xScreen": [
+            "admin.wallet.config"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_config_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "PATCH /wallet/admin/config",
+      "details": {
+        "operation": {
+          "operationId": "wlt_config_update",
+          "path": "/wallet/admin/config",
+          "method": "PATCH",
+          "service": "WLT",
+          "tags": [
+            "Config"
+          ],
+          "summary": "تحديث إعدادات WLT.",
+          "description": "Updates WLT runtime config via preview/publish. Step-Up authentication required.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: dash-admin:admin.wallet.config\nGuard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY, G-BAR-RBAC/ABAC\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "DASH-ADMIN"
+          ],
+          "xScreen": [
+            "admin.wallet.config"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_config_update"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "POST /wallet/admin/config/publish",
+      "details": {
+        "operation": {
+          "operationId": "wlt_config_publish",
+          "path": "/wallet/admin/config/publish",
+          "method": "POST",
+          "service": "WLT",
+          "tags": [
+            "Config"
+          ],
+          "summary": "نشر إعدادات مسودة.",
+          "description": "Publishes draft config. Step-Up authentication required.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: dash-admin:admin.wallet.config\nGuard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY, G-BAR-RBAC/ABAC\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "DASH-ADMIN"
+          ],
+          "xScreen": [
+            "admin.wallet.config"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_config_publish"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "POST /wallet/admin/config/rollback",
+      "details": {
+        "operation": {
+          "operationId": "wlt_config_rollback",
+          "path": "/wallet/admin/config/rollback",
+          "method": "POST",
+          "service": "WLT",
+          "tags": [
+            "Config"
+          ],
+          "summary": "التراجع عن إعدادات منشورة.",
+          "description": "Rollbacks published config. Step-Up authentication required.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: dash-admin:admin.wallet.config\nGuard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY, G-BAR-RBAC/ABAC\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "DASH-ADMIN"
+          ],
+          "xScreen": [
+            "admin.wallet.config"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_config_rollback"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "GET /wallet/support/accounts/{account_id}/snapshot",
+      "details": {
+        "operation": {
+          "operationId": "wlt_support_account_snapshot",
+          "path": "/wallet/support/accounts/{account_id}/snapshot",
+          "method": "GET",
+          "service": "WLT",
+          "tags": [
+            "Support"
+          ],
+          "summary": "لقطة محجوبة للحساب للتشخيص.",
+          "description": "Gets masked snapshot for support diagnostics.\n\nService Scope: WLT\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-support:support.wallet.snapshot\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "DASH-SUPPORT"
+          ],
+          "xScreen": [
+            "support.wallet.snapshot"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_support_account_snapshot"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "GET /api/wlt/accounts",
+      "details": {
+        "operation": {
+          "operationId": "wlt_accounts_list",
+          "path": "/api/wlt/accounts",
+          "method": "GET",
+          "service": "WLT",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "List user accounts",
+          "description": "List wallet accounts for the authenticated user.\n\nService Scope: WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:wallet-accounts\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "WLT",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_accounts_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "POST /api/wlt/accounts",
+      "details": {
+        "operation": {
+          "operationId": "wlt_account_create",
+          "path": "/api/wlt/accounts",
+          "method": "POST",
+          "service": "WLT",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Create wallet account",
+          "description": "Create a new wallet account for the authenticated user.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: high\nSurface: app-user:wallet-accounts\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "WLT",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_account_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "GET /api/wlt/accounts/{account_id}/balance",
+      "details": {
+        "operation": {
+          "operationId": "wlt_balance_get",
+          "path": "/api/wlt/accounts/{account_id}/balance",
+          "method": "GET",
+          "service": "WLT",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get account balance",
+          "description": "Get current balance for a specific wallet account.\n\nService Scope: WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:wallet-balance\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "WLT",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_balance_get"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "GET /api/wlt/accounts/{account_id}/status",
+      "details": {
+        "operation": {
+          "operationId": "wlt_account_status",
+          "path": "/api/wlt/accounts/{account_id}/status",
+          "method": "GET",
+          "service": "WLT",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get account status",
+          "description": "Get status and details for a specific wallet account.\n\nService Scope: WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:wallet-status\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "WLT",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_account_status"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "GET /api/wlt/accounts/{account_id}/limits",
+      "details": {
+        "operation": {
+          "operationId": "wlt_account_limits",
+          "path": "/api/wlt/accounts/{account_id}/limits",
+          "method": "GET",
+          "service": "WLT",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get account limits",
+          "description": "Get spending limits for a specific wallet account.\n\nService Scope: WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:wallet-limits\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "WLT",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_account_limits"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "GET /api/wlt/accounts/{account_id}/statements",
+      "details": {
+        "operation": {
+          "operationId": "wlt_account_statements",
+          "path": "/api/wlt/accounts/{account_id}/statements",
+          "method": "GET",
+          "service": "WLT",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get account statements",
+          "description": "Get financial statements for a specific wallet account.\n\nService Scope: WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:wallet-statements\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "WLT",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_account_statements"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "GET /api/wlt/accounts/{account_id}/transactions",
+      "details": {
+        "operation": {
+          "operationId": "wlt_transactions_list",
+          "path": "/api/wlt/accounts/{account_id}/transactions",
+          "method": "GET",
+          "service": "WLT",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get account transactions",
+          "description": "Get transaction history for a specific wallet account.\n\nService Scope: WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:wallet-transactions\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "WLT",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_transactions_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "GET /api/wlt/transactions",
+      "details": {
+        "operation": {
+          "operationId": "wlt_transactions_list",
+          "path": "/api/wlt/transactions",
+          "method": "GET",
+          "service": "WLT",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "List user transactions",
+          "description": "List all transactions for the authenticated user across all accounts.\n\nService Scope: WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:wallet-transactions\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "WLT",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_transactions_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "GET /api/wlt/transactions/{transaction_id}",
+      "details": {
+        "operation": {
+          "operationId": "wlt_transaction_detail",
+          "path": "/api/wlt/transactions/{transaction_id}",
+          "method": "GET",
+          "service": "WLT",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get transaction details",
+          "description": "Get detailed information about a specific transaction.\n\nService Scope: WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:wallet-transactions\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "WLT",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_transaction_detail"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "POST /api/wlt/transfers",
+      "details": {
+        "operation": {
+          "operationId": "wlt_transfer_create",
+          "path": "/api/wlt/transfers",
+          "method": "POST",
+          "service": "WLT",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Create transfer",
+          "description": "Create a new transfer between accounts.\n\nService Scope: WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-user:wallet-transfers\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+          "xEntityCode": "WLT",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_transfer_create"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "GET /api/wlt/transfers/{transfer_id}",
+      "details": {
+        "operation": {
+          "operationId": "wlt_transfer_status",
+          "path": "/api/wlt/transfers/{transfer_id}",
+          "method": "GET",
+          "service": "WLT",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get transfer status",
+          "description": "Get status and details of a specific transfer.\n\nService Scope: WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: app-user:wallet-transfers\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "WLT",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_transfer_status"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "GET /api/wlt/transfers/fees",
+      "details": {
+        "operation": {
+          "operationId": "wlt_transfer_fee",
+          "path": "/api/wlt/transfers/fees",
+          "method": "GET",
+          "service": "WLT",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get transfer fees",
+          "description": "Get current transfer fees and limits.\n\nService Scope: WLT\nFinance Impact: low\nPrivacy Impact: low\nSurface: app-user:wallet-transfer-fees\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "WLT",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_transfer_fee"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "GET /api/wlt/kyc",
+      "details": {
+        "operation": {
+          "operationId": "wlt_kyc_status",
+          "path": "/api/wlt/kyc",
+          "method": "GET",
+          "service": "WLT",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get KYC status",
+          "description": "Get Know Your Customer verification status.\n\nService Scope: WLT\nFinance Impact: low\nPrivacy Impact: high\nSurface: app-user:wallet-kyc\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "WLT",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_kyc_status"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "GET /api/wlt/vouchers",
+      "details": {
+        "operation": {
+          "operationId": "wlt_vouchers_list",
+          "path": "/api/wlt/vouchers",
+          "method": "GET",
+          "service": "WLT",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "List user vouchers",
+          "description": "List available vouchers for the authenticated user.\n\nService Scope: WLT\nFinance Impact: low\nPrivacy Impact: low\nSurface: app-user:wallet-vouchers\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "WLT",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_vouchers_list"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "POST /api/wlt/vouchers/{voucher_id}/claim",
+      "details": {
+        "operation": {
+          "operationId": "wlt_voucher_claim",
+          "path": "/api/wlt/vouchers/{voucher_id}/claim",
+          "method": "POST",
+          "service": "WLT",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Claim voucher",
+          "description": "Claim and redeem a voucher.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:wallet-vouchers\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+          "xEntityCode": "WLT",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_voucher_claim"
+      }
+    },
+    {
+      "type": "missing_in_backend",
+      "service": "WLT",
+      "item": "GET /api/wlt/shortcuts",
+      "details": {
+        "operation": {
+          "operationId": "wlt_shortcuts",
+          "path": "/api/wlt/shortcuts",
+          "method": "GET",
+          "service": "WLT",
+          "tags": [
+            "APP-USER"
+          ],
+          "summary": "Get wallet shortcuts",
+          "description": "Get quick action shortcuts for wallet operations.\n\nService Scope: WLT\nFinance Impact: none\nPrivacy Impact: low\nSurface: app-user:wallet-shortcuts\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n",
+          "xEntityCode": "WLT",
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "operationId": "wlt_shortcuts"
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "WLT",
+      "item": "POST /api/wlt/intents",
+      "details": {
+        "operation": {
+          "operationId": "wlt_intents_create",
+          "path": "/api/wlt/intents",
+          "method": "POST",
+          "service": "WLT",
+          "tags": [
+            "PaymentIntents"
+          ],
+          "summary": "إنشاء نية دفع جديدة لطلب تابع لخدمة DSH أو خدمة أخرى.",
+          "description": "Creates a new wallet payment intent for an upstream order while enforcing idempotency.\n\nService Scope: WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-user:checkout.payment\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "APP-USER"
+          ],
+          "xScreen": [
+            "app_user.checkout.payment"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "expectedSurfaces": [
+          "APP-USER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "WLT",
+      "item": "GET /api/wlt/intents/{intent_id}",
+      "details": {
+        "operation": {
+          "operationId": "wlt_intents_get",
+          "path": "/api/wlt/intents/{intent_id}",
+          "method": "GET",
+          "service": "WLT",
+          "tags": [
+            "PaymentIntents"
+          ],
+          "summary": "استعلام حالة نية الدفع الحالية.",
+          "description": "Retrieves the latest state of an existing wallet payment intent.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:checkout.payment\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "APP-USER"
+          ],
+          "xScreen": [
+            "app_user.checkout.payment"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "expectedSurfaces": [
+          "APP-USER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "WLT",
+      "item": "POST /api/wlt/intents/{intent_id}/confirm",
+      "details": {
+        "operation": {
+          "operationId": "wlt_intents_confirm",
+          "path": "/api/wlt/intents/{intent_id}/confirm",
+          "method": "POST",
+          "service": "WLT",
+          "tags": [
+            "PaymentConfirmations"
+          ],
+          "summary": "تأكيد نية الدفع بعد رد مزود الدفع.",
+          "description": "Confirms a wallet payment intent using the PSP callback payload.\n\nService Scope: WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-user:checkout.payment\nGuard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-PRIVACY-EXPORT, G-IDEMPOTENCY\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "APP-USER"
+          ],
+          "xScreen": [
+            "app_user.checkout.payment"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "expectedSurfaces": [
+          "APP-USER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "WLT",
+      "item": "POST /api/wlt/intents/{intent_id}/capture-adjust",
+      "details": {
+        "operation": {
+          "operationId": "wlt_capture_adjust",
+          "path": "/api/wlt/intents/{intent_id}/capture-adjust",
+          "method": "POST",
+          "service": "WLT",
+          "tags": [
+            "Settlements"
+          ],
+          "summary": "تعديل قيمة الالتقاط بعد تغييرات في الطلب (مثل الاستبدال أو الإرجاع).",
+          "description": "Applies a capture delta to align wallet settlement amounts with downstream order changes.\n\nService Scope: WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: system:settlements.capture\nGuard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-IDEMPOTENCY\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "SYSTEM"
+          ],
+          "xScreen": [
+            "system.settlements.capture"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "expectedSurfaces": [
+          "SYSTEM"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "WLT",
+      "item": "POST /api/wlt/inbound/refunds",
+      "details": {
+        "operation": {
+          "operationId": "wlt_refunds_inbound",
+          "path": "/api/wlt/inbound/refunds",
+          "method": "POST",
+          "service": "WLT",
+          "tags": [
+            "WalletWebhooks"
+          ],
+          "summary": "Webhook لاستلام أحداث الاسترداد أو الـ chargeback من مزود الدفع.",
+          "description": "Ingests signed refund or chargeback events emitted by the PSP for wallet reconciliation.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: high\nSurface: system:webhooks.refunds\nGuard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-WEBHOOK-HMAC<=300s\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "SYSTEM"
+          ],
+          "xScreen": [
+            "system.webhooks.refunds"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "expectedSurfaces": [
+          "SYSTEM"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "WLT",
+      "item": "GET /wallet/accounts/{account_id}/balance",
+      "details": {
+        "operation": {
+          "operationId": "wlt_accounts_balance",
+          "path": "/wallet/accounts/{account_id}/balance",
+          "method": "GET",
+          "service": "WLT",
+          "tags": [
+            "Accounts"
+          ],
+          "summary": "استعلام رصيد حساب محفظة محدد.",
+          "description": "Retrieves the current balance for a specific wallet account.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-user:wlt.wallet\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "APP-USER"
+          ],
+          "xScreen": [
+            "app_user.wlt.wallet"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "expectedSurfaces": [
+          "APP-USER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "WLT",
+      "item": "GET /wallet/accounts/{account_id}/transactions",
+      "details": {
+        "operation": {
+          "operationId": "wlt_accounts_transactions",
+          "path": "/wallet/accounts/{account_id}/transactions",
+          "method": "GET",
+          "service": "WLT",
+          "tags": [
+            "Accounts"
+          ],
+          "summary": "قائمة المعاملات المالية للحساب.",
+          "description": "Lists ledger transactions for a wallet account with cursor pagination.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: high\nSurface: app-user:wlt.wallet\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "APP-USER"
+          ],
+          "xScreen": [
+            "app_user.wlt.wallet"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "expectedSurfaces": [
+          "APP-USER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "WLT",
+      "item": "POST /wallet/transfers",
+      "details": {
+        "operation": {
+          "operationId": "wlt_transfers_create",
+          "path": "/wallet/transfers",
+          "method": "POST",
+          "service": "WLT",
+          "tags": [
+            "Transfers"
+          ],
+          "summary": "تحويل داخلي بين حسابات المحفظة.",
+          "description": "Executes an internal transfer between two wallet accounts.\n\nService Scope: WLT\nFinance Impact: high\nPrivacy Impact: high\nSurface: system:transfers\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "SYSTEM"
+          ],
+          "xScreen": [
+            "system.transfers"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "expectedSurfaces": [
+          "SYSTEM"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "WLT",
+      "item": "POST /wallet/holds",
+      "details": {
+        "operation": {
+          "operationId": "wlt_holds_create",
+          "path": "/wallet/holds",
+          "method": "POST",
+          "service": "WLT",
+          "tags": [
+            "Holds"
+          ],
+          "summary": "إنشاء حجز (escrow/hold) على حساب.",
+          "description": "Creates an escrow hold on a customer account for an order/booking/trip.\n\nService Scope: WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: system:holds\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "SYSTEM"
+          ],
+          "xScreen": [
+            "system.holds"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "expectedSurfaces": [
+          "SYSTEM"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "WLT",
+      "item": "GET /subscriptions/status",
+      "details": {
+        "operation": {
+          "operationId": "wlt_subscriptions_status",
+          "path": "/subscriptions/status",
+          "method": "GET",
+          "service": "WLT",
+          "tags": [
+            "Subscriptions"
+          ],
+          "summary": "حالة الاشتراك الحالية للشريك",
+          "description": "Gets current subscription status for partner.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: low\nSurface: app-partner:subscriptions.status\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "partner.subscriptions.status"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "expectedSurfaces": [
+          "APP-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "WLT",
+      "item": "GET /subscriptions/plans",
+      "details": {
+        "operation": {
+          "operationId": "wlt_subscriptions_plans",
+          "path": "/subscriptions/plans",
+          "method": "GET",
+          "service": "WLT",
+          "tags": [
+            "Subscriptions"
+          ],
+          "summary": "قائمة خطط الاشتراك المتاحة",
+          "description": "Gets available subscription plans (Free, Pro, Pro+).\n\nService Scope: WLT\nFinance Impact: low\nPrivacy Impact: low\nSurface: app-partner:subscriptions.plans\nGuard Tags: G-TRACE=1.0\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "partner.subscriptions.plans"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "expectedSurfaces": [
+          "APP-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "WLT",
+      "item": "POST /subscriptions/checkout",
+      "details": {
+        "operation": {
+          "operationId": "wlt_subscriptions_checkout",
+          "path": "/subscriptions/checkout",
+          "method": "POST",
+          "service": "WLT",
+          "tags": [
+            "Subscriptions"
+          ],
+          "summary": "إتمام شراء اشتراك",
+          "description": "Checks out subscription with payment via wallet balance or settlement deduction.\n\nService Scope: WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-partner:subscriptions.checkout\nGuard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-LEDGER-INVARIANTS\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "partner.subscriptions.checkout"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "expectedSurfaces": [
+          "APP-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "WLT",
+      "item": "GET /subscriptions/invoices",
+      "details": {
+        "operation": {
+          "operationId": "wlt_subscriptions_invoices_list",
+          "path": "/subscriptions/invoices",
+          "method": "GET",
+          "service": "WLT",
+          "tags": [
+            "Subscriptions"
+          ],
+          "summary": "قائمة فواتير الاشتراك",
+          "description": "List partner subscription invoices.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: low\nSurface: app-partner:subscriptions.invoices\nGuard Tags: G-TRACE=1.0, G-PAGINATION\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "partner.subscriptions.invoices"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "expectedSurfaces": [
+          "APP-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "WLT",
+      "item": "GET /subscriptions/invoices/{invoice_id}",
+      "details": {
+        "operation": {
+          "operationId": "wlt_subscriptions_invoice_get",
+          "path": "/subscriptions/invoices/{invoice_id}",
+          "method": "GET",
+          "service": "WLT",
+          "tags": [
+            "Subscriptions"
+          ],
+          "summary": "تفاصيل فاتورة الاشتراك",
+          "description": "Get subscription invoice details.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: low\nSurface: app-partner:subscriptions.invoice\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "partner.subscriptions.invoice"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "expectedSurfaces": [
+          "APP-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "WLT",
+      "item": "POST /subscriptions/cancel",
+      "details": {
+        "operation": {
+          "operationId": "wlt_subscriptions_cancel",
+          "path": "/subscriptions/cancel",
+          "method": "POST",
+          "service": "WLT",
+          "tags": [
+            "Subscriptions"
+          ],
+          "summary": "إلغاء الاشتراك",
+          "description": "Cancel subscription.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-partner:subscriptions.cancel\nGuard Tags: G-TRACE=1.0, G-IDEMPOTENCY\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "partner.subscriptions.cancel"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "expectedSurfaces": [
+          "APP-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "WLT",
+      "item": "POST /wallet/holds/{hold_id}/release",
+      "details": {
+        "operation": {
+          "operationId": "wlt_holds_release",
+          "path": "/wallet/holds/{hold_id}/release",
+          "method": "POST",
+          "service": "WLT",
+          "tags": [
+            "Holds"
+          ],
+          "summary": "إطلاق حجز إلى الرصيد أو حساب مستهدف.",
+          "description": "Releases a hold to balance or target accounts.\n\nService Scope: WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: system:holds\nGuard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-IDEMPOTENCY\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "SYSTEM"
+          ],
+          "xScreen": [
+            "system.holds"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "expectedSurfaces": [
+          "SYSTEM"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "WLT",
+      "item": "POST /pay/providers/{provider_code}/charge",
+      "details": {
+        "operation": {
+          "operationId": "wlt_providers_charge",
+          "path": "/pay/providers/{provider_code}/charge",
+          "method": "POST",
+          "service": "WLT",
+          "tags": [
+            "Payments"
+          ],
+          "summary": "شحن عبر مقدم خدمة الدفع الخارجي.",
+          "description": "Charges via external payment provider and maps to wallet.\n\nService Scope: WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: system:payments.charge\nGuard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "SYSTEM"
+          ],
+          "xScreen": [
+            "system.payments.charge"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "expectedSurfaces": [
+          "SYSTEM"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "WLT",
+      "item": "POST /pay/providers/{provider_code}/webhook",
+      "details": {
+        "operation": {
+          "operationId": "wlt_providers_webhook",
+          "path": "/pay/providers/{provider_code}/webhook",
+          "method": "POST",
+          "service": "WLT",
+          "tags": [
+            "Payments"
+          ],
+          "summary": "Webhook لإشعارات مقدم الخدمة.",
+          "description": "Webhook endpoint for payment provider notifications with HMAC verification.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: system:webhooks.provider\nGuard Tags: G-TRACE=1.0, G-WEBHOOK-HMAC<=300s\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "SYSTEM"
+          ],
+          "xScreen": [
+            "system.webhooks.provider"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "expectedSurfaces": [
+          "SYSTEM"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "WLT",
+      "item": "GET /wallet/settlements",
+      "details": {
+        "operation": {
+          "operationId": "wlt_settlements_list",
+          "path": "/wallet/settlements",
+          "method": "GET",
+          "service": "WLT",
+          "tags": [
+            "Settlements"
+          ],
+          "summary": "قائمة دفعات التسوية.",
+          "description": "Lists settlement batches with cursor pagination.\n\nService Scope: WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: dash-finance:settlements\nGuard Tags: G-TRACE=1.0, G-PAGINATION, G-PRIVACY-EXPORT\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "DASH-FINANCE"
+          ],
+          "xScreen": [
+            "finance.settlements"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "expectedSurfaces": [
+          "DASH-FINANCE"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "WLT",
+      "item": "POST /wallet/settlements",
+      "details": {
+        "operation": {
+          "operationId": "wlt_settlements_create",
+          "path": "/wallet/settlements",
+          "method": "POST",
+          "service": "WLT",
+          "tags": [
+            "Settlements"
+          ],
+          "summary": "إنشاء دفعة تسوية جديدة.",
+          "description": "Creates a new settlement batch per criteria with Step-Up authentication required.\n\nService Scope: WLT\nFinance Impact: high\nPrivacy Impact: high\nSurface: dash-finance:settlements\nGuard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY, G-LEDGER-INVARIANTS\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "DASH-FINANCE"
+          ],
+          "xScreen": [
+            "finance.settlements"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "expectedSurfaces": [
+          "DASH-FINANCE"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "WLT",
+      "item": "POST /wallet/settlements/{batch_id}/approve",
+      "details": {
+        "operation": {
+          "operationId": "wlt_settlements_approve",
+          "path": "/wallet/settlements/{batch_id}/approve",
+          "method": "POST",
+          "service": "WLT",
+          "tags": [
+            "Settlements"
+          ],
+          "summary": "الموافقة على دفعة تسوية (dual-sign).",
+          "description": "Approves a settlement batch with dual-sign requirement. Step-Up authentication required.\n\nService Scope: WLT\nFinance Impact: high\nPrivacy Impact: high\nSurface: dash-finance:settlements\nGuard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-LEDGER-INVARIANTS, G-BAR-RBAC/ABAC\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "DASH-FINANCE"
+          ],
+          "xScreen": [
+            "finance.settlements"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "expectedSurfaces": [
+          "DASH-FINANCE"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "WLT",
+      "item": "POST /wallet/exports/statements",
+      "details": {
+        "operation": {
+          "operationId": "wlt_exports_statements",
+          "path": "/wallet/exports/statements",
+          "method": "POST",
+          "service": "WLT",
+          "tags": [
+            "Exports"
+          ],
+          "summary": "تصدير بيانات مالية.",
+          "description": "Generates finance/HR statement export with privacy levels. Step-Up authentication required.\n\nService Scope: WLT\nFinance Impact: low\nPrivacy Impact: high\nSurface: dash-finance:exports\nGuard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-PRIVACY-EXPORT\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "DASH-FINANCE"
+          ],
+          "xScreen": [
+            "finance.exports"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "expectedSurfaces": [
+          "DASH-FINANCE"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "WLT",
+      "item": "GET /wallet/partner/finance/overview",
+      "details": {
+        "operation": {
+          "operationId": "wlt_partner_finance_overview",
+          "path": "/wallet/partner/finance/overview",
+          "method": "GET",
+          "service": "WLT",
+          "tags": [
+            "PartnerFinance"
+          ],
+          "summary": "نظرة عامة على الوضع المالي للشريك.",
+          "description": "Gets partner finance overview including total sales, commissions, net payable, and pending balance.\n\nService Scope: WLT\nFinance Impact: high\nPrivacy Impact: medium\nSurface: app-partner:partner.finance.overview\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "partner.finance.overview"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "expectedSurfaces": [
+          "APP-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "WLT",
+      "item": "GET /wallet/partner/ledger",
+      "details": {
+        "operation": {
+          "operationId": "wlt_partner_ledger",
+          "path": "/wallet/partner/ledger",
+          "method": "GET",
+          "service": "WLT",
+          "tags": [
+            "PartnerFinance"
+          ],
+          "summary": "دفتر الأستاذ للشريك.",
+          "description": "Gets partner ledger transactions with Chart of Accounts (CoA) mapping. Read-only, masked.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: high\nSurface: app-partner:partner.ledger\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "partner.ledger"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "expectedSurfaces": [
+          "APP-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "WLT",
+      "item": "GET /wallet/partner/settlements",
+      "details": {
+        "operation": {
+          "operationId": "wlt_partner_settlements_list",
+          "path": "/wallet/partner/settlements",
+          "method": "GET",
+          "service": "WLT",
+          "tags": [
+            "PartnerFinance"
+          ],
+          "summary": "قائمة تسويات الشريك.",
+          "description": "Lists partner settlements. Read-only, masked.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: high\nSurface: app-partner:partner.settlements\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "partner.settlements"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "expectedSurfaces": [
+          "APP-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "WLT",
+      "item": "GET /wallet/partner/settlements/{settlement_id}",
+      "details": {
+        "operation": {
+          "operationId": "wlt_partner_settlements_get",
+          "path": "/wallet/partner/settlements/{settlement_id}",
+          "method": "GET",
+          "service": "WLT",
+          "tags": [
+            "PartnerFinance"
+          ],
+          "summary": "تفاصيل تسوية شريك محدد.",
+          "description": "Gets settlement details for a partner. Read-only, masked.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: high\nSurface: app-partner:partner.settlements\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "partner.settlements"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "expectedSurfaces": [
+          "APP-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "WLT",
+      "item": "POST /wallet/partner/exports",
+      "details": {
+        "operation": {
+          "operationId": "wlt_partner_exports",
+          "path": "/wallet/partner/exports",
+          "method": "POST",
+          "service": "WLT",
+          "tags": [
+            "PartnerFinance"
+          ],
+          "summary": "تصدير تقرير مالي للشريك.",
+          "description": "Exports finance report for partner. Always masked.\n\nService Scope: WLT\nFinance Impact: low\nPrivacy Impact: high\nSurface: app-partner:partner.finance.overview\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "APP-PARTNER"
+          ],
+          "xScreen": [
+            "partner.finance.overview"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "expectedSurfaces": [
+          "APP-PARTNER"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "WLT",
+      "item": "GET /wallet/cod/captains/{captain_id}/limits",
+      "details": {
+        "operation": {
+          "operationId": "wlt_cod_captains_limits",
+          "path": "/wallet/cod/captains/{captain_id}/limits",
+          "method": "GET",
+          "service": "WLT",
+          "tags": [
+            "COD"
+          ],
+          "summary": "حدود COD للكابتن.",
+          "description": "Gets COD float/exposure limits for a captain.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: app-captain:captain.cod.limits\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "APP-CAPTAIN"
+          ],
+          "xScreen": [
+            "captain.cod.limits"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "expectedSurfaces": [
+          "APP-CAPTAIN"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "WLT",
+      "item": "GET /wallet/admin/config",
+      "details": {
+        "operation": {
+          "operationId": "wlt_config_get",
+          "path": "/wallet/admin/config",
+          "method": "GET",
+          "service": "WLT",
+          "tags": [
+            "Config"
+          ],
+          "summary": "استرجاع إعدادات WLT.",
+          "description": "Gets WLT runtime config (scoped VARs).\n\nService Scope: WLT\nFinance Impact: low\nPrivacy Impact: medium\nSurface: dash-admin:admin.wallet.config\nGuard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "DASH-ADMIN"
+          ],
+          "xScreen": [
+            "admin.wallet.config"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "expectedSurfaces": [
+          "DASH-ADMIN"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "WLT",
+      "item": "PATCH /wallet/admin/config",
+      "details": {
+        "operation": {
+          "operationId": "wlt_config_update",
+          "path": "/wallet/admin/config",
+          "method": "PATCH",
+          "service": "WLT",
+          "tags": [
+            "Config"
+          ],
+          "summary": "تحديث إعدادات WLT.",
+          "description": "Updates WLT runtime config via preview/publish. Step-Up authentication required.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: dash-admin:admin.wallet.config\nGuard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY, G-BAR-RBAC/ABAC\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "DASH-ADMIN"
+          ],
+          "xScreen": [
+            "admin.wallet.config"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "expectedSurfaces": [
+          "DASH-ADMIN"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "WLT",
+      "item": "POST /wallet/admin/config/publish",
+      "details": {
+        "operation": {
+          "operationId": "wlt_config_publish",
+          "path": "/wallet/admin/config/publish",
+          "method": "POST",
+          "service": "WLT",
+          "tags": [
+            "Config"
+          ],
+          "summary": "نشر إعدادات مسودة.",
+          "description": "Publishes draft config. Step-Up authentication required.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: dash-admin:admin.wallet.config\nGuard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY, G-BAR-RBAC/ABAC\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "DASH-ADMIN"
+          ],
+          "xScreen": [
+            "admin.wallet.config"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "expectedSurfaces": [
+          "DASH-ADMIN"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "WLT",
+      "item": "POST /wallet/admin/config/rollback",
+      "details": {
+        "operation": {
+          "operationId": "wlt_config_rollback",
+          "path": "/wallet/admin/config/rollback",
+          "method": "POST",
+          "service": "WLT",
+          "tags": [
+            "Config"
+          ],
+          "summary": "التراجع عن إعدادات منشورة.",
+          "description": "Rollbacks published config. Step-Up authentication required.\n\nService Scope: WLT\nFinance Impact: medium\nPrivacy Impact: medium\nSurface: dash-admin:admin.wallet.config\nGuard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY, G-BAR-RBAC/ABAC\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "DASH-ADMIN"
+          ],
+          "xScreen": [
+            "admin.wallet.config"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "expectedSurfaces": [
+          "DASH-ADMIN"
+        ]
+      }
+    },
+    {
+      "type": "missing_in_frontend",
+      "service": "WLT",
+      "item": "GET /wallet/support/accounts/{account_id}/snapshot",
+      "details": {
+        "operation": {
+          "operationId": "wlt_support_account_snapshot",
+          "path": "/wallet/support/accounts/{account_id}/snapshot",
+          "method": "GET",
+          "service": "WLT",
+          "tags": [
+            "Support"
+          ],
+          "summary": "لقطة محجوبة للحساب للتشخيص.",
+          "description": "Gets masked snapshot for support diagnostics.\n\nService Scope: WLT\nFinance Impact: none\nPrivacy Impact: high\nSurface: dash-support:support.wallet.snapshot\nGuard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC\n",
+          "xEntityCode": "WLT",
+          "xSurface": [
+            "DASH-SUPPORT"
+          ],
+          "xScreen": [
+            "support.wallet.snapshot"
+          ],
+          "fileSource": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        "expectedSurfaces": [
+          "DASH-SUPPORT"
+        ]
+      }
+    }
+  ],
+  "duplications": [
+    {
+      "type": "operationId",
+      "items": [
+        "wlt_transactions_list"
+      ],
+      "locations": [
+        {
+          "service": "WLT",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        },
+        {
+          "service": "WLT",
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\services\\wlt.openapi.yaml"
+        }
+      ],
+      "isIntentional": false
+    }
+  ],
+  "contradictions": []
+}
