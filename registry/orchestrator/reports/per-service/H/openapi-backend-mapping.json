@@ -1,0 +1,59 @@
+{
+  "gaps": {
+    "missingInBackend": [
+      {
+        "service": "H",
+        "path": "/api/hr/employees",
+        "method": "POST",
+        "operationId": "h",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "H",
+        "path": "/api/hr/employees",
+        "method": "GET",
+        "operationId": "h",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "H",
+        "path": "/api/hr/employees",
+        "method": "PATCH",
+        "operationId": "h",
+        "source": "OpenAPI"
+      }
+    ],
+    "missingInOpenApi": [
+      {
+        "service": "H",
+        "path": null,
+        "method": null,
+        "operationId": null,
+        "source": "Backend"
+      }
+    ]
+  },
+  "statistics": {
+    "fuzzyMatchRate": 0.0,
+    "conflicts": {
+      "methodMismatch": 0,
+      "pathMismatch": 0
+    },
+    "missingInOpenApi": 1,
+    "matchRate": 0.0,
+    "exactMatches": 0,
+    "operationIdMatchRate": 0.0,
+    "missingInBackend": 3,
+    "totalOpenApiOperations": 3,
+    "totalBackendEndpoints": 1,
+    "exactMatchRate": 0.0,
+    "matched": 0
+  },
+  "conflicts": {
+    "methodMismatch": [],
+    "pathMismatch": []
+  },
+  "mappings": [],
+  "service": "H",
+  "generatedAt": "2025-12-09T21:54:31.3634543Z"
+}

@@ -1,0 +1,185 @@
+{
+  "gaps": {
+    "missingInBackend": [
+      {
+        "service": "SND",
+        "path": "/api/snd/requests/{request_id}/close",
+        "method": "POST",
+        "operationId": "s",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "SND",
+        "path": "/api/snd/requests/{request_id}/close",
+        "method": "GET",
+        "operationId": "s",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "SND",
+        "path": "/api/snd/requests/{request_id}/close",
+        "method": "PATCH",
+        "operationId": "s",
+        "source": "OpenAPI"
+      }
+    ],
+    "missingInOpenApi": [
+      {
+        "service": "SND",
+        "path": "/api/snd/admin/config",
+        "method": "GET",
+        "operationId": "snd_admin_config_get",
+        "source": "Backend"
+      },
+      {
+        "service": "SND",
+        "path": "/api/snd/admin/config",
+        "method": "PATCH",
+        "operationId": "snd_admin_config_update",
+        "source": "Backend"
+      },
+      {
+        "service": "SND",
+        "path": "/api/snd/admin/kpis",
+        "method": "GET",
+        "operationId": "snd_admin_kpis",
+        "source": "Backend"
+      },
+      {
+        "service": "SND",
+        "path": "/api/snd/provider/requests",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "SND",
+        "path": "/api/snd/provider/requests/{request_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "SND",
+        "path": "/api/snd/provider/requests/{request_id}/accept",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "SND",
+        "path": "/api/snd/provider/requests/{request_id}/status",
+        "method": "PATCH",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "SND",
+        "path": "/api/snd/provider/requests/{request_id}/messages",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "SND",
+        "path": "/api/snd/provider/requests/{request_id}/messages",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "SND",
+        "path": "/api/snd/provider/requests/{request_id}/complete",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "SND",
+        "path": "/api/snd/support/cases",
+        "method": "GET",
+        "operationId": "snd_support_cases_list",
+        "source": "Backend"
+      },
+      {
+        "service": "SND",
+        "path": "/api/snd/support/cases/{case_id}",
+        "method": "GET",
+        "operationId": "snd_support_cases_list",
+        "source": "Backend"
+      },
+      {
+        "service": "SND",
+        "path": "/api/snd/support/actions",
+        "method": "POST",
+        "operationId": "snd_support_action_apply",
+        "source": "Backend"
+      },
+      {
+        "service": "SND",
+        "path": "/api/snd/requests/)\n  @UseGuards(IdempotencyGuard)\n  @HttpCode(HttpStatus.CREATED",
+        "method": "POST",
+        "operationId": "snd_requests_create",
+        "source": "Backend"
+      },
+      {
+        "service": "SND",
+        "path": "/api/snd/requests",
+        "method": "GET",
+        "operationId": "snd_requests_list_user",
+        "source": "Backend"
+      },
+      {
+        "service": "SND",
+        "path": "/api/snd/requests/{request_id}",
+        "method": "GET",
+        "operationId": "snd_request_get_user",
+        "source": "Backend"
+      },
+      {
+        "service": "SND",
+        "path": "/api/snd/requests/{request_id}",
+        "method": "POST",
+        "operationId": "snd_request_status_update",
+        "source": "Backend"
+      },
+      {
+        "service": "SND",
+        "path": "/api/snd/requests/{request_id}/messages",
+        "method": "GET",
+        "operationId": "snd_messages_list",
+        "source": "Backend"
+      },
+      {
+        "service": "SND",
+        "path": "/api/snd/requests/{request_id}/messages",
+        "method": "POST",
+        "operationId": "snd_message_create",
+        "source": "Backend"
+      }
+    ]
+  },
+  "statistics": {
+    "fuzzyMatchRate": 0.0,
+    "conflicts": {
+      "methodMismatch": 0,
+      "pathMismatch": 0
+    },
+    "missingInOpenApi": 19,
+    "matchRate": 0.0,
+    "exactMatches": 0,
+    "operationIdMatchRate": 0.0,
+    "missingInBackend": 3,
+    "totalOpenApiOperations": 3,
+    "totalBackendEndpoints": 19,
+    "exactMatchRate": 0.0,
+    "matched": 0
+  },
+  "conflicts": {
+    "methodMismatch": [],
+    "pathMismatch": []
+  },
+  "mappings": [],
+  "service": "SND",
+  "generatedAt": "2025-12-09T21:54:31.4069851Z"
+}

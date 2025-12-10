@@ -1,0 +1,142 @@
+{
+  "gaps": {
+    "missingInBackend": [],
+    "missingInOpenApi": [
+      {
+        "service": "ASSETS",
+        "path": "/assets/assets/)\n  @HttpCode(HttpStatus.CREATED)\n  @UseGuards(IdempotencyGuard",
+        "method": "POST",
+        "operationId": "assets_create_asset",
+        "source": "Backend"
+      },
+      {
+        "service": "ASSETS",
+        "path": "/assets/assets",
+        "method": "GET",
+        "operationId": "assets_list_assets",
+        "source": "Backend"
+      },
+      {
+        "service": "ASSETS",
+        "path": "/assets/assets/search",
+        "method": "GET",
+        "operationId": "assets_search_assets",
+        "source": "Backend"
+      },
+      {
+        "service": "ASSETS",
+        "path": "/assets/assets/{id}",
+        "method": "GET",
+        "operationId": "assets_get_asset",
+        "source": "Backend"
+      },
+      {
+        "service": "ASSETS",
+        "path": "/assets/assets/{id}",
+        "method": "PATCH",
+        "operationId": "assets_update_asset",
+        "source": "Backend"
+      },
+      {
+        "service": "ASSETS",
+        "path": "/assets/assets/{id}/archive",
+        "method": "DELETE",
+        "operationId": "assets_archive_asset",
+        "source": "Backend"
+      },
+      {
+        "service": "ASSETS",
+        "path": "/assets/assets/{id}/dispose",
+        "method": "DELETE",
+        "operationId": "assets_archive_asset",
+        "source": "Backend"
+      },
+      {
+        "service": "ASSETS",
+        "path": "/assets/assignments/)\n  @HttpCode(HttpStatus.CREATED)\n  @UseGuards(IdempotencyGuard",
+        "method": "POST",
+        "operationId": "assets_assign_asset",
+        "source": "Backend"
+      },
+      {
+        "service": "ASSETS",
+        "path": "/assets/assignments",
+        "method": "GET",
+        "operationId": "assets_list_assignments",
+        "source": "Backend"
+      },
+      {
+        "service": "ASSETS",
+        "path": "/assets/assignments/{id}",
+        "method": "GET",
+        "operationId": "assets_get_assignment",
+        "source": "Backend"
+      },
+      {
+        "service": "ASSETS",
+        "path": "/assets/assignments/{id}",
+        "method": "PATCH",
+        "operationId": "assets_get_assignment",
+        "source": "Backend"
+      },
+      {
+        "service": "ASSETS",
+        "path": "/assets/assignments/{id}/return",
+        "method": "DELETE",
+        "operationId": "assets_return_asset",
+        "source": "Backend"
+      },
+      {
+        "service": "ASSETS",
+        "path": "/assets/assignments/assets/{asset_id}/history",
+        "method": "GET",
+        "operationId": "assets_get_assignment_history",
+        "source": "Backend"
+      },
+      {
+        "service": "ASSETS",
+        "path": "/assets/depreciation/calculate",
+        "method": "POST",
+        "operationId": "assets_calculate_depreciation",
+        "source": "Backend"
+      },
+      {
+        "service": "ASSETS",
+        "path": "/health",
+        "method": "GET",
+        "operationId": "assets_health_check",
+        "source": "Backend"
+      },
+      {
+        "service": "ASSETS",
+        "path": "/health/ready",
+        "method": "GET",
+        "operationId": "assets_health_check",
+        "source": "Backend"
+      }
+    ]
+  },
+  "statistics": {
+    "fuzzyMatchRate": 0.0,
+    "conflicts": {
+      "methodMismatch": 0,
+      "pathMismatch": 0
+    },
+    "missingInOpenApi": 16,
+    "matchRate": 0.0,
+    "exactMatches": 0,
+    "operationIdMatchRate": 0.0,
+    "missingInBackend": 0,
+    "totalOpenApiOperations": 1,
+    "totalBackendEndpoints": 16,
+    "exactMatchRate": 0.0,
+    "matched": 0
+  },
+  "conflicts": {
+    "methodMismatch": [],
+    "pathMismatch": []
+  },
+  "mappings": [],
+  "service": "ASSETS",
+  "generatedAt": "2025-12-09T21:54:31.5163177Z"
+}

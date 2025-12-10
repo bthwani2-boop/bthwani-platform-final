@@ -1,0 +1,224 @@
+{
+  "gaps": {
+    "missingInBackend": [
+      {
+        "service": "AMN",
+        "path": "/api/amn/quotes",
+        "method": "GET",
+        "operationId": "a",
+        "source": "OpenAPI"
+      }
+    ],
+    "missingInOpenApi": [
+      {
+        "service": "AMN",
+        "path": "/api/amn/captain/offers",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/captain/offers/{id}/accept",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/captain/trips",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/captain/trips/{id}/status",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/captain/negotiations/{id}/respond",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/captain/negotiations",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/driver/trips/{id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/driver/trips/{id}/accept",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/driver/trips/{id}/status",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/driver/trips/{id}/payment-confirm",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/driver/trips/{id}/sos",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/driver/trips/{id}/offers/{offer_id}/respond",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/trips",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/trips/{id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/trips",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/trips/{id}/cancel",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/trips/{id}/rating",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/trips/{id}/sos",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/trips/{id}/offers",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/trips/{id}/offers/{offer_id}/accept",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/places/suggestions",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/negotiations",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/negotiations/{id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/negotiations/{id}/propose",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      }
+    ]
+  },
+  "statistics": {
+    "fuzzyMatchRate": 0.0,
+    "conflicts": {
+      "methodMismatch": 0,
+      "pathMismatch": 0
+    },
+    "missingInOpenApi": 24,
+    "matchRate": 50.0,
+    "exactMatches": 1,
+    "operationIdMatchRate": 0.0,
+    "missingInBackend": 1,
+    "totalOpenApiOperations": 2,
+    "totalBackendEndpoints": 25,
+    "exactMatchRate": 50.0,
+    "matched": 1
+  },
+  "conflicts": {
+    "methodMismatch": [],
+    "pathMismatch": []
+  },
+  "mappings": [
+    {
+      "matchType": "path_method_operationid",
+      "matchConfidence": 100,
+      "openApiOperation": {
+        "operationId": "a",
+        "method": "POST",
+        "op_uid": "AMN:POST:/api/amn/quotes",
+        "path": "/api/amn/quotes"
+      },
+      "backendEndpoint": {
+        "method": "POST",
+        "operationId": "",
+        "route_uid": "AMN:POST:/api/amn/quotes",
+        "path": "/api/amn/quotes"
+      },
+      "distance": null
+    }
+  ],
+  "service": "AMN",
+  "generatedAt": "2025-12-09T21:54:31.4728419Z"
+}

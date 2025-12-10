@@ -1,0 +1,125 @@
+{
+  "duplicates": {
+    "openApi": [],
+    "crossSource": [],
+    "backend": []
+  },
+  "consistent": [],
+  "inconsistencies": {
+    "path_mismatch": [],
+    "method_mismatch": [],
+    "missing_in_openapi": [
+      {
+        "operationId": "hr_holiday_create"
+      },
+      {
+        "operationId": "hr_payroll_build"
+      },
+      {
+        "operationId": "hr_create_employee"
+      },
+      {
+        "operationId": "hr_approve_leave_request"
+      },
+      {
+        "operationId": "hr_calculate_payroll"
+      },
+      {
+        "operationId": "hr_shift_assign"
+      },
+      {
+        "operationId": "hr_leave_reject"
+      },
+      {
+        "operationId": "hr_contract_create"
+      },
+      {
+        "operationId": "hr_shifts_list"
+      },
+      {
+        "operationId": "hr_payroll_export"
+      },
+      {
+        "operationId": "hr_approve_payroll"
+      },
+      {
+        "operationId": "hr_lock_payroll"
+      },
+      {
+        "operationId": "hr_timesheets_list"
+      },
+      {
+        "operationId": "hr_payroll_runs_list"
+      },
+      {
+        "operationId": "hr_contracts_list"
+      },
+      {
+        "operationId": "hr_get_employee"
+      },
+      {
+        "operationId": "hr_create_leave_request"
+      },
+      {
+        "operationId": "hr_leaves_list"
+      },
+      {
+        "operationId": "hr_timesheet_approve"
+      },
+      {
+        "operationId": "hr_payroll_payouts_queue"
+      },
+      {
+        "operationId": "hr_incentives_configure"
+      },
+      {
+        "operationId": "hr_payroll_status_webhook"
+      },
+      {
+        "operationId": "hr_benefit_update"
+      },
+      {
+        "operationId": "hr_attendance_range_get"
+      },
+      {
+        "operationId": "hr_metrics_get"
+      },
+      {
+        "operationId": "hr_benefits_list"
+      },
+      {
+        "operationId": "hr_attendance_adjust"
+      },
+      {
+        "operationId": "hr_list_employees"
+      },
+      {
+        "operationId": "hr_get_attendance_summary"
+      },
+      {
+        "operationId": "hr_contract_update"
+      },
+      {
+        "operationId": "hr_record_attendance"
+      },
+      {
+        "operationId": "hr_holidays_list"
+      }
+    ],
+    "missing_in_backend": []
+  },
+  "statistics": {
+    "duplicates": 0,
+    "totalBackendOperationIds": 32,
+    "totalOpenApiOperationIds": 0,
+    "inconsistencies": 32,
+    "consistent": 0,
+    "bySeverity": {
+      "medium": 0,
+      "high": 0,
+      "low": 32
+    }
+  },
+  "service": "HR",
+  "generatedAt": "2025-12-09T22:20:13.5852644Z"
+}

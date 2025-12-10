@@ -1,0 +1,120 @@
+{
+  "duplicates": {
+    "openApi": [
+      {
+        "paths": [
+          "/api/wlt/intents"
+        ],
+        "operationId": "w",
+        "methods": [
+          "POST",
+          "GET"
+        ],
+        "count": 2
+      }
+    ],
+    "crossSource": [],
+    "backend": []
+  },
+  "consistent": [],
+  "inconsistencies": {
+    "path_mismatch": [],
+    "method_mismatch": [],
+    "missing_in_openapi": [
+      {
+        "operationId": "wlt_partner_settlements_list"
+      },
+      {
+        "operationId": "wlt_settlements_create"
+      },
+      {
+        "operationId": "wlt_intents_get"
+      },
+      {
+        "operationId": "wlt_refunds_inbound"
+      },
+      {
+        "operationId": "wlt_intents_create"
+      },
+      {
+        "operationId": "wlt_partner_ledger"
+      },
+      {
+        "operationId": "wlt_subscriptions_checkout"
+      },
+      {
+        "operationId": "wlt_capture_adjust"
+      },
+      {
+        "operationId": "wlt_config_publish"
+      },
+      {
+        "operationId": "wlt_subscriptions_plans"
+      },
+      {
+        "operationId": "wlt_config_get"
+      },
+      {
+        "operationId": "wlt_accounts_transactions"
+      },
+      {
+        "operationId": "wlt_exports_statements"
+      },
+      {
+        "operationId": "wlt_settlements_list"
+      },
+      {
+        "operationId": "wlt_intents_confirm"
+      },
+      {
+        "operationId": "wlt_config_rollback"
+      },
+      {
+        "operationId": "wlt_partner_exports"
+      },
+      {
+        "operationId": "wlt_accounts_balance"
+      },
+      {
+        "operationId": "wlt_config_update"
+      },
+      {
+        "operationId": "wlt_subscriptions_status"
+      },
+      {
+        "operationId": "wlt_support_account_snapshot"
+      },
+      {
+        "operationId": "wlt_cod_captains_limits"
+      },
+      {
+        "operationId": "wlt_settlements_approve"
+      },
+      {
+        "operationId": "wlt_partner_settlements_get"
+      },
+      {
+        "operationId": "wlt_partner_finance_overview"
+      }
+    ],
+    "missing_in_backend": [
+      {
+        "operationId": "w"
+      }
+    ]
+  },
+  "statistics": {
+    "duplicates": 1,
+    "totalBackendOperationIds": 25,
+    "totalOpenApiOperationIds": 1,
+    "inconsistencies": 26,
+    "consistent": 0,
+    "bySeverity": {
+      "medium": 1,
+      "high": 0,
+      "low": 26
+    }
+  },
+  "service": "WLT",
+  "generatedAt": "2025-12-09T22:20:13.6368979Z"
+}

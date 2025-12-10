@@ -124,7 +124,13 @@ function ORCCORE {
         [switch]`$FullAnalysis,
         
         [Parameter(Mandatory = `$false)]
-        [switch]`$Reactivate
+        [switch]`$Reactivate,
+        
+        [Parameter(Mandatory = `$false)]
+        [switch]`$ForceModeA,  # Force Mode A (STRUCTURED) to enable APPLY operations
+        
+        [Parameter(Mandatory = `$false)]
+        [switch]`$AutoApply  # Auto-apply after analysis: automatically transition from analyze to apply mode
     )
 
     try {
@@ -166,7 +172,9 @@ function ORCCORE {
             
             try {
                 Push-Location `$RepoRoot
-                & pwsh $orchestratorPath -Task "full-analysis" -Mode "analyze"
+                `$forceModeAParam = if (`$ForceModeA) { "-ForceModeA" } else { "" }
+                `$autoApplyParam = if (`$AutoApply) { "-AutoApply" } else { "" }
+                & pwsh $orchestratorPath -Task "full-analysis" -Mode "analyze" `$forceModeAParam `$autoApplyParam
                 Pop-Location
                 
                 Write-Host ""
@@ -201,7 +209,9 @@ function ORCCORE {
             
             try {
                 Push-Location `$RepoRoot
-                & pwsh $orchestratorPath -Task `$Task -Mode `$Mode
+                `$forceModeAParam = if (`$ForceModeA) { "-ForceModeA" } else { "" }
+                `$autoApplyParam = if (`$AutoApply) { "-AutoApply" } else { "" }
+                & pwsh $orchestratorPath -Task `$Task -Mode `$Mode `$forceModeAParam `$autoApplyParam
                 Pop-Location
             }
             catch {
@@ -263,7 +273,15 @@ function ORC {
         
         # Skip Reactivate (advanced: run task without reactivation)
         [Parameter(ParameterSetName = "Default")]
-        [switch]`$SkipReactivate
+        [switch]`$SkipReactivate,
+        
+        # Force Mode A to enable APPLY operations
+        [Parameter(ParameterSetName = "Default")]
+        [switch]`$ForceModeA,
+        
+        # Auto-apply after analysis
+        [Parameter(ParameterSetName = "Default")]
+        [switch]`$AutoApply
     )
     
     `$RepoRoot = "$repoRoot"
@@ -276,9 +294,16 @@ function ORC {
     
     # Case 2: Default case - ORC or ORC <Task> <Mode>
     # If Task is default (full-analysis), Reactivate already runs it, so just do Reactivate
-    if (`$Task -eq "full-analysis" -and `$Mode -eq "analyze") {
+    # BUT: If AutoApply is specified, we need to run the task directly with AutoApply
+    if (`$Task -eq "full-analysis" -and `$Mode -eq "analyze" -and -not `$AutoApply) {
         # ORC without parameters = Reactivate (which runs full-analysis/analyze)
         ORCCORE -RepoRoot `$RepoRoot -Reactivate
+        return
+    }
+    
+    # If AutoApply is enabled, skip reactivation and run task directly
+    if (`$AutoApply) {
+        ORCCORE -RepoRoot `$RepoRoot -Task `$Task -Mode `$Mode -ForceModeA:`$ForceModeA -AutoApply:`$AutoApply
         return
     }
     
@@ -319,7 +344,7 @@ function ORC {
     Write-Host ""
     Write-Host "Step 2/2: Running task: `$Task (Mode: `$Mode)..." -ForegroundColor Yellow
     Write-Host ""
-    ORCCORE -RepoRoot `$RepoRoot -Task `$Task -Mode `$Mode
+    ORCCORE -RepoRoot `$RepoRoot -Task `$Task -Mode `$Mode -ForceModeA:`$ForceModeA -AutoApply:`$AutoApply
 }
 
 "@

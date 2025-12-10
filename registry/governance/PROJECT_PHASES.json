@@ -1,0 +1,146 @@
+{
+  "governancePolicyDescription": "currentPhase is read-only from this SSOT file. Phase transitions require manual governance action.",
+  "lastUpdatedAt": "2025-12-10T19:05:07.4871286+03:00",
+  "phases": [
+    {
+      "phaseId": "PHASE_0",
+      "phaseName": "Bootstrap Orchestrator Files",
+      "phaseNameArabic": "تثبيت ملفات الأوركسترا",
+      "phaseFamily": "Family A: Orchestrator Bootstrap & Reality Understanding",
+      "description": "Establish orchestrator as working file structure and scripts, with ability to create state even if platform itself is chaotic.",
+      "objectives": [
+        "Ensure main orchestrator script exists and is loadable",
+        "Ensure state file can be created and read",
+        "Ensure all orchestrator directories exist",
+        "Ensure pre-flight checks pass without fatal errors",
+        "Ensure all orchestrator scripts exist and are loadable",
+        "Ensure no orchestrator fatal errors occur",
+        "Ensure minimum 8 guards are functional",
+        "Ensure core components are available"
+      ],
+      "acceptanceCriteria": [
+        "Main script exists and is loadable",
+        "State file exists and is readable/writable",
+        "All 12 directories exist",
+        "All 4 core modules are loadable",
+        "All 8 guards are implemented",
+        "Pre-flight test passes (or WARN acceptable)",
+        "All 4 components are available"
+      ],
+      "keyMetrics": {
+        "fileExistence": "100%",
+        "loadability": "100%",
+        "guardImplementation": "8/8 (100%)",
+        "componentAvailability": "4/4 (100%)"
+      },
+      "status": "IN_PROGRESS",
+      "startedAt": "2025-12-10T16:30:00+03:00",
+      "completedAt": null,
+      "guards": [
+        "G-ORC-ACTIVATION",
+        "G-ORC-PATH-VALIDATION",
+        "G-ORC-STATE-FILE",
+        "G-ORC-MODULE-LOAD",
+        "G-ORC-PREFLIGHT",
+        "G-ORC-SESSION",
+        "G-ORC-LOGGING",
+        "G-ORC-BASIC-HEALTH"
+      ],
+      "components": [
+        "ActivationManager",
+        "ConfigLoader",
+        "GlobalGuards",
+        "OrchestratorPathGuard"
+      ],
+      "relatedServices": [],
+      "relatedSurfaces": [],
+      "dependencies": {
+        "prerequisites": [],
+        "blocks": [
+          "PHASE_1"
+        ]
+      }
+    },
+    {
+      "objectives": [
+        "Execute full root analysis of repository structure",
+        "Generate Platform Deep Diagnostic Report (PDDR)",
+        "Generate active report with analysis results",
+        "Calculate basic platform metrics",
+        "Ensure no orchestrator core errors occur",
+        "Ensure no global guards errors occur",
+        "Verify all required guards are functional",
+        "Verify all required components are available"
+      ],
+      "startedAt": "2025-12-10T19:05:07.4709352+03:00",
+      "components": [
+        "FullRootAnalysis",
+        "PDDRGenerator",
+        "ActiveReportWriter",
+        "ComponentAudit",
+        "HealthChecker",
+        "PulseMonitoring"
+      ],
+      "completedAt": null,
+      "status": "IN_PROGRESS",
+      "phaseName": "Reality Scan",
+      "dependencies": {
+        "blocks": [
+          "PHASE_2"
+        ],
+        "prerequisites": [
+          "PHASE_0"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Active report exists and contains analysis data",
+        "PDDR exists and contains valid structure",
+        "Full root analysis completes successfully",
+        "Basic platform metrics are calculable",
+        "No orchestrator core errors detected",
+        "No global guards errors detected",
+        "All 20 guards implemented",
+        "All 6 components available"
+      ],
+      "phaseFamily": "Family A: Orchestrator Bootstrap & Reality Understanding",
+      "phaseId": "PHASE_1",
+      "description": "Execute deep reality scan of repository and platform state, generating diagnostic reports like PDDR.",
+      "guards": [
+        "G-ORC-ACTIVATION",
+        "G-ORC-PATH-VALIDATION",
+        "G-ORC-STATE-FILE",
+        "G-ORC-MODULE-LOAD",
+        "G-ORC-PREFLIGHT",
+        "G-ORC-SESSION",
+        "G-ORC-LOGGING",
+        "G-ORC-BASIC-HEALTH",
+        "G-ORC-REALITY-SCAN",
+        "G-PDDR-GENERATION",
+        "G-ACTIVE-REPORT",
+        "G-COMPONENT-AUDIT",
+        "G-BASIC-SSOT-EXISTENCE",
+        "G-HEALTH-CHECK",
+        "G-PULSE-MONITORING",
+        "G-GIT-SAFETY",
+        "G-TERMINAL-GUARD-BASIC",
+        "G-ANALYSIS-ONLY",
+        "G-NO-APPLY"
+      ],
+      "relatedServices": [],
+      "keyMetrics": {
+        "guardImplementation": "20/20 (100%)",
+        "componentAvailability": "6/6 (100%)",
+        "errorStatus": "0 errors",
+        "reportExistence": "2/2 (100%)",
+        "metricsCalculability": "1/1 (100%)",
+        "analysisCompletion": "1/1 (100%)"
+      },
+      "phaseNameArabic": "مسح الواقع",
+      "relatedSurfaces": []
+    }
+  ],
+  "lastUpdatedBy": "orchestrator-script",
+  "governancePolicy": "GOV-PHASE-01",
+  "version": "1.0.0",
+  "currentPhase": "PHASE_0"
+}

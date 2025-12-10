@@ -1,0 +1,245 @@
+{
+  "gaps": {
+    "missingInBackend": [
+      {
+        "service": "WLT",
+        "path": "/api/wlt/intents",
+        "method": "GET",
+        "operationId": "w",
+        "source": "OpenAPI"
+      }
+    ],
+    "missingInOpenApi": [
+      {
+        "service": "WLT",
+        "path": "/wallet/accounts/{account_id}/balance",
+        "method": "GET",
+        "operationId": "wlt_accounts_balance",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/wallet/accounts/{account_id}/transactions",
+        "method": "GET",
+        "operationId": "wlt_accounts_transactions",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/wallet/cod/captains/{captain_id}/limits",
+        "method": "GET",
+        "operationId": "wlt_cod_captains_limits",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/wallet/admin/config",
+        "method": "GET",
+        "operationId": "wlt_config_get",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/wallet/admin/config/)\n  @UseGuards(StepUpGuard",
+        "method": "PATCH",
+        "operationId": "wlt_config_update",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/wallet/admin/config/publish",
+        "method": "POST",
+        "operationId": "wlt_config_publish",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/wallet/admin/config/rollback",
+        "method": "POST",
+        "operationId": "wlt_config_rollback",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/wallet/exports/statements",
+        "method": "POST",
+        "operationId": "wlt_exports_statements",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/wallet/partner/finance/overview",
+        "method": "GET",
+        "operationId": "wlt_partner_finance_overview",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/wallet/partner/ledger",
+        "method": "GET",
+        "operationId": "wlt_partner_ledger",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/wallet/partner/settlements",
+        "method": "GET",
+        "operationId": "wlt_partner_settlements_list",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/wallet/partner/settlements/{settlement_id}",
+        "method": "GET",
+        "operationId": "wlt_partner_settlements_get",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/wallet/partner/exports",
+        "method": "POST",
+        "operationId": "wlt_partner_exports",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/api/wlt/intents/{intent_id}",
+        "method": "GET",
+        "operationId": "wlt_intents_get",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/api/wlt/intents/{intent_id}/confirm",
+        "method": "POST",
+        "operationId": "wlt_intents_confirm",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/api/wlt/intents/{intent_id}/capture-adjust",
+        "method": "POST",
+        "operationId": "wlt_capture_adjust",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/api/wlt/inbound/refunds",
+        "method": "POST",
+        "operationId": "wlt_refunds_inbound",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/wallet/settlements",
+        "method": "GET",
+        "operationId": "wlt_settlements_list",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/wallet/settlements/)\n  @UseGuards(StepUpGuard",
+        "method": "POST",
+        "operationId": "wlt_settlements_create",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/wallet/settlements/{batch_id}/approve",
+        "method": "POST",
+        "operationId": "wlt_settlements_approve",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/subscriptions/status",
+        "method": "GET",
+        "operationId": "wlt_subscriptions_status",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/subscriptions/plans",
+        "method": "GET",
+        "operationId": "wlt_subscriptions_plans",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/subscriptions/checkout",
+        "method": "POST",
+        "operationId": "wlt_subscriptions_checkout",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/subscriptions/invoices",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/subscriptions/invoices/{invoice_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/subscriptions/cancel",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/wallet/support/accounts/{account_id}/snapshot",
+        "method": "GET",
+        "operationId": "wlt_support_account_snapshot",
+        "source": "Backend"
+      }
+    ]
+  },
+  "statistics": {
+    "fuzzyMatchRate": 0.0,
+    "conflicts": {
+      "methodMismatch": 0,
+      "pathMismatch": 0
+    },
+    "missingInOpenApi": 27,
+    "matchRate": 50.0,
+    "exactMatches": 1,
+    "operationIdMatchRate": 0.0,
+    "missingInBackend": 1,
+    "totalOpenApiOperations": 2,
+    "totalBackendEndpoints": 28,
+    "exactMatchRate": 50.0,
+    "matched": 1
+  },
+  "conflicts": {
+    "methodMismatch": [],
+    "pathMismatch": []
+  },
+  "mappings": [
+    {
+      "matchType": "path_method_operationid",
+      "matchConfidence": 100,
+      "openApiOperation": {
+        "operationId": "w",
+        "method": "POST",
+        "op_uid": "WLT:POST:/api/wlt/intents",
+        "path": "/api/wlt/intents"
+      },
+      "backendEndpoint": {
+        "method": "POST",
+        "operationId": "wlt_intents_create",
+        "route_uid": "WLT:POST:/api/wlt/intents",
+        "path": "/api/wlt/intents"
+      },
+      "distance": null
+    }
+  ],
+  "service": "WLT",
+  "generatedAt": "2025-12-09T21:54:31.4825856Z"
+}

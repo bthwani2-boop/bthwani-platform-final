@@ -1,0 +1,226 @@
+{
+  "gaps": {
+    "missingInBackend": [],
+    "missingInOpenApi": [
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/audit/logs",
+        "method": "GET",
+        "operationId": "controlplane_query_audit_logs",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/audit/logs/{entityType}/{entityId}",
+        "method": "GET",
+        "operationId": "controlplane_get_entity_history",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/feature-flags/)\n  async create(\n    @Body() createDto: CreateFeatureFlagDto,\n    @Request() req: any",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/feature-flags",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/feature-flags/{id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/feature-flags/key/{key}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/feature-flags/{id}",
+        "method": "PUT",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/feature-flags/{id}/toggle",
+        "method": "PATCH",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/feature-flags/{id}/rollout",
+        "method": "PATCH",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/feature-flags/key/{key}/check",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/feature-flags/{key}/history",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/providers/)\n  @UseGuards(IdempotencyGuard",
+        "method": "POST",
+        "operationId": "controlplane_create_provider",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/providers",
+        "method": "GET",
+        "operationId": "controlplane_list_providers",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/providers/{id}",
+        "method": "GET",
+        "operationId": "controlplane_get_provider",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/providers/{id}",
+        "method": "PUT",
+        "operationId": "controlplane_get_provider",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/providers/{id}/health",
+        "method": "GET",
+        "operationId": "controlplane_get_provider_health",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/runtime-vars/)\n  async create(\n    @Body() createDto: CreateRuntimeVariableDto,\n    @Request() req: any",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/runtime-vars",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/runtime-vars/{id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/runtime-vars/key/{key}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/runtime-vars/{id}",
+        "method": "PUT",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/runtime-vars/{id}/deprecate",
+        "method": "DELETE",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/runtime-vars/{key}/resolve",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/runtime-vars/{key}/history",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/security/headers",
+        "method": "GET",
+        "operationId": "controlplane_get_security_headers",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/security/headers",
+        "method": "PUT",
+        "operationId": "controlplane_update_security_headers",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/security/csp",
+        "method": "GET",
+        "operationId": "controlplane_get_csp_header",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/security/csp",
+        "method": "PUT",
+        "operationId": "controlplane_get_csp_header",
+        "source": "Backend"
+      }
+    ]
+  },
+  "statistics": {
+    "fuzzyMatchRate": 0.0,
+    "conflicts": {
+      "methodMismatch": 0,
+      "pathMismatch": 0
+    },
+    "missingInOpenApi": 28,
+    "matchRate": 0.0,
+    "exactMatches": 0,
+    "operationIdMatchRate": 0.0,
+    "missingInBackend": 0,
+    "totalOpenApiOperations": 1,
+    "totalBackendEndpoints": 28,
+    "exactMatchRate": 0.0,
+    "matched": 0
+  },
+  "conflicts": {
+    "methodMismatch": [],
+    "pathMismatch": []
+  },
+  "mappings": [],
+  "service": "CONTROLPLANE",
+  "generatedAt": "2025-12-09T21:54:31.3868318Z"
+}

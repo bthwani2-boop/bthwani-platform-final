@@ -1,0 +1,36 @@
+{
+  "duplicates": {
+    "openApi": [],
+    "crossSource": [],
+    "backend": []
+  },
+  "consistent": [],
+  "inconsistencies": {
+    "path_mismatch": [],
+    "method_mismatch": [],
+    "missing_in_openapi": [
+      {
+        "operationId": "mrf_health"
+      }
+    ],
+    "missing_in_backend": [
+      {
+        "operationId": "m"
+      }
+    ]
+  },
+  "statistics": {
+    "duplicates": 0,
+    "totalBackendOperationIds": 1,
+    "totalOpenApiOperationIds": 1,
+    "inconsistencies": 2,
+    "consistent": 0,
+    "bySeverity": {
+      "medium": 0,
+      "high": 0,
+      "low": 2
+    }
+  },
+  "service": "MRF",
+  "generatedAt": "2025-12-09T22:20:13.6164679Z"
+}

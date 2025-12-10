@@ -1,6 +1,6 @@
 {
   "version": "v2.2.0",
-  "updated_at": "2025-12-04T12:00:00.000Z",
+  "updated_at": "2025-12-09T22:20:14.1970458Z",
   "services": [
     {
       "code": "MASTER-OAS",
@@ -297,6 +297,1056 @@
         "analysis_complete": "📊_KWD_ANALYSIS_COMPLETE_20251203.md",
         "perfect_score_report": "🏆_KWD_PERFECT_SCORE_20251203.md",
         "final_verification": "reports/kwd_final_verification.json"
+      }
+    },
+    {
+      "code": "OPERATIONS-UNIVERSE",
+      "name": "Operations Universe",
+      "artifacts": {
+        "operations": "registry/master/Master_OPERATIONS_UNIVERSE_normalized.csv"
+      },
+      "status": "ACTIVE",
+      "statistics": {
+        "uniqueOperations": 76,
+        "services": 16,
+        "totalOperations": 76
+      }
+    },
+    {
+      "name": "Backend Routes Discovery",
+      "code": "BACKEND-ROUTES",
+      "status": "ACTIVE",
+      "statistics": {
+        "routesWithoutOperationId": 423,
+        "totalControllers": 119,
+        "hasRouterPatterns": false,
+        "totalRoutes": 629,
+        "routesWithOperationId": 206,
+        "routerPatternsNote": "NestJS uses @Controller decorators. All endpoints discovered via controllers.",
+        "services": [
+          "AMN",
+          "ARB",
+          "ASSETS",
+          "CONFIG",
+          "CONTROLPLANE",
+          "CORE",
+          "DASHBOARDS",
+          "DSH",
+          "ESF",
+          "FIN",
+          "GUARDS",
+          "HR",
+          "KNZ",
+          "KWD",
+          "MODULES",
+          "MRF",
+          "SHARED",
+          "SND",
+          "WLT"
+        ]
+      },
+      "artifacts": {
+        "controllers": "registry/master/Master_CONTROLLERS_BACKEND.csv",
+        "routes": "registry/master/Master_ROUTES_BACKEND.csv",
+        "router_discovery": "registry/orchestrator/reports/backend-routers-discovery.json",
+        "discovery_report": "registry/orchestrator/reports/backend-endpoints-discovery.json"
+      }
+    },
+    {
+      "statistics": {
+        "byApp": {
+          "app-partner": 41,
+          "app-user": 114,
+          "app-captain": 25,
+          "app-field": 13
+        },
+        "byService": {
+          "ARB": 16,
+          "KWD": 4,
+          "KNZ": 24,
+          "MRF": 9,
+          "WLT": 21,
+          "DSH": 73,
+          "ESF": 8,
+          "AMN": 19,
+          "SND": 5,
+          "PARTNER": 14
+        },
+        "totalApiCalls": 193,
+        "byType": {
+          "api-endpoints": 158,
+          "sdk-client": 35
+        },
+        "byMethod": {
+          "GET": 24,
+          "PUT": 2,
+          "POST": 7,
+          "UNKNOWN": 158,
+          "DELETE": 2
+        },
+        "totalFiles": 28
+      },
+      "code": "FRONTEND-MOBILE",
+      "status": "ACTIVE",
+      "name": "Frontend Mobile API Calls Discovery",
+      "artifacts": {
+        "routes": "registry/master/Master_ROUTES_FRONTEND_MOBILE.csv",
+        "discovery_report": "registry/orchestrator/reports/mobile-api-calls-discovery.json"
+      }
+    },
+    {
+      "status": "ACTIVE",
+      "name": "Frontend Web API Calls Discovery",
+      "statistics": {
+        "totalFiles": 20,
+        "byMethod": {
+          "GET": 8,
+          "POST": 12
+        },
+        "byHub": {
+          "src": 12
+        },
+        "byType": {
+          "api-route": 12,
+          "api-client": 8
+        },
+        "totalApiCalls": 20,
+        "byService": {
+          "DLS": 3,
+          "AUTH": 5,
+          "WEB": 12
+        },
+        "bySurface": {
+          "web-client": 8,
+          "dash-src": 12
+        }
+      },
+      "artifacts": {
+        "discovery_report": "registry/orchestrator/reports/web-api-calls-discovery.json",
+        "routes": "registry/master/Master_ROUTES_FRONTEND_WEB.csv"
+      },
+      "code": "FRONTEND-WEB"
+    },
+    {
+      "statistics": {
+        "backendMatched": 11,
+        "frontendMatched": 0,
+        "backendEndpoints": 629,
+        "openApiOperations": 76,
+        "backendUnmatched": 618,
+        "frontendCalls": 213,
+        "matchRate": {
+          "backend": 1.75,
+          "frontend": 0.0
+        },
+        "frontendUnmatched": 213
+      },
+      "status": "ACTIVE",
+      "name": "Endpoint to OpenAPI Mapping",
+      "code": "ENDPOINT-MAPPING",
+      "artifacts": {
+        "mapping": "registry/master/Master_ENDPOINT_OPENAPI_MAPPING.csv",
+        "mapping_report": "registry/orchestrator/reports/endpoint-openapi-mapping.json"
+      }
+    },
+    {
+      "code": "DUPLICATIONS",
+      "name": "API Duplications Analysis",
+      "status": "ACTIVE",
+      "owner": "Platform Governance",
+      "notes": [
+        "Detected duplications across OpenAPI, Backend, and Frontend layers"
+      ],
+      "artifacts": {
+        "report": "registry/orchestrator/reports/duplications-report.json"
+      },
+      "statistics": {
+        "bySurface": {
+          "app-partner": 15,
+          "app-captain": 16,
+          "app-user": 12
+        },
+        "byService": {
+          "DLS": 2,
+          "C": 3,
+          "H": 3,
+          "ARB": 11,
+          "MODULES": 10,
+          "ASSETS": 5,
+          "D": 11,
+          "F": 6,
+          "AMN": 12,
+          "KNZ": 12,
+          "A": 4,
+          "ESF": 9,
+          "AUTH": 6,
+          "UNKNOWN": 5,
+          "S": 12,
+          "DSH": 32,
+          "WLT": 14,
+          "MRF": 8,
+          "CONTROLPLANE": 4,
+          "SND": 6,
+          "FIN": 4,
+          "HR": 2,
+          "KWD": 2
+        },
+        "byType": {
+          "crossService": 13,
+          "paths": 57,
+          "crossSurface": 20,
+          "operationIds": 62
+        },
+        "totalDuplicates": 152,
+        "bySeverity": {
+          "medium": 33,
+          "low": 81,
+          "high": 38
+        }
+      }
+    },
+    {
+      "code": "UNIFIED-INDEX",
+      "name": "Phase 1 Unified API Index",
+      "status": "ACTIVE",
+      "owner": "Platform Governance",
+      "notes": [
+        "Comprehensive unified index of all API operations across OpenAPI, Backend, and Frontend layers"
+      ],
+      "artifacts": {
+        "index": "registry/orchestrator/reports/phase1-unified-index.json"
+      },
+      "statistics": {
+        "overallCoverage": 7.04,
+        "hubsIndexed": 1,
+        "servicesIndexed": 27,
+        "totalUniqueOperations": 810,
+        "duplications": {
+          "crossService": 13,
+          "operationIds": 62,
+          "total": 152,
+          "paths": 57,
+          "crossSurface": 20
+        },
+        "backendCoverage": 1.75,
+        "surfacesIndexed": 6,
+        "gaps": {
+          "missingInBackend": {
+            "frontend": 202,
+            "openApi": 59,
+            "total": 261
+          },
+          "missingInOpenApi": {
+            "frontend": 213,
+            "backend": 618,
+            "total": 831
+          }
+        },
+        "frontendCoverage": 0.0
+      }
+    },
+    {
+      "code": "OPENAPI-BACKEND-MAPPING",
+      "name": "OpenAPI to Backend Mapping",
+      "status": "ACTIVE",
+      "owner": "Platform Governance",
+      "notes": [
+        "Maps OpenAPI operations to Backend endpoints per service"
+      ],
+      "artifacts": {
+        "report": "registry/orchestrator/reports/mapping-openapi-backend.json"
+      },
+      "statistics": {
+        "totalMissingInBackend": 64,
+        "globalMatchRate": 7.89,
+        "totalMissingInOpenApi": 633,
+        "totalBackendEndpoints": 629,
+        "byService": {
+          "WEB": {
+            "fuzzyMatchRate": 0.0,
+            "conflicts": {
+              "methodMismatch": 0,
+              "pathMismatch": 0
+            },
+            "missingInOpenApi": 1,
+            "matchRate": 0.0,
+            "exactMatches": 0,
+            "operationIdMatchRate": 0.0,
+            "missingInBackend": 0,
+            "totalOpenApiOperations": 1,
+            "totalBackendEndpoints": 1,
+            "exactMatchRate": 0.0,
+            "matched": 0
+          },
+          "ARB": {
+            "fuzzyMatchRate": 0.0,
+            "conflicts": {
+              "methodMismatch": 0,
+              "pathMismatch": 0
+            },
+            "missingInOpenApi": 25,
+            "matchRate": 0.0,
+            "exactMatches": 0,
+            "operationIdMatchRate": 0.0,
+            "missingInBackend": 1,
+            "totalOpenApiOperations": 1,
+            "totalBackendEndpoints": 25,
+            "exactMatchRate": 0.0,
+            "matched": 0
+          },
+          "C": {
+            "fuzzyMatchRate": 0.0,
+            "conflicts": {
+              "methodMismatch": 0,
+              "pathMismatch": 0
+            },
+            "missingInOpenApi": 1,
+            "matchRate": 0.0,
+            "exactMatches": 0,
+            "operationIdMatchRate": 0.0,
+            "missingInBackend": 4,
+            "totalOpenApiOperations": 4,
+            "totalBackendEndpoints": 1,
+            "exactMatchRate": 0.0,
+            "matched": 0
+          },
+          "HR": {
+            "fuzzyMatchRate": 0.0,
+            "conflicts": {
+              "methodMismatch": 0,
+              "pathMismatch": 0
+            },
+            "missingInOpenApi": 32,
+            "matchRate": 0.0,
+            "exactMatches": 0,
+            "operationIdMatchRate": 0.0,
+            "missingInBackend": 0,
+            "totalOpenApiOperations": 1,
+            "totalBackendEndpoints": 32,
+            "exactMatchRate": 0.0,
+            "matched": 0
+          },
+          "ESF": {
+            "fuzzyMatchRate": 0.0,
+            "conflicts": {
+              "methodMismatch": 0,
+              "pathMismatch": 0
+            },
+            "missingInOpenApi": 18,
+            "matchRate": 100.0,
+            "exactMatches": 1,
+            "operationIdMatchRate": 0.0,
+            "missingInBackend": 0,
+            "totalOpenApiOperations": 1,
+            "totalBackendEndpoints": 19,
+            "exactMatchRate": 100.0,
+            "matched": 1
+          },
+          "SND": {
+            "fuzzyMatchRate": 0.0,
+            "conflicts": {
+              "methodMismatch": 0,
+              "pathMismatch": 0
+            },
+            "missingInOpenApi": 19,
+            "matchRate": 0.0,
+            "exactMatches": 0,
+            "operationIdMatchRate": 0.0,
+            "missingInBackend": 3,
+            "totalOpenApiOperations": 3,
+            "totalBackendEndpoints": 19,
+            "exactMatchRate": 0.0,
+            "matched": 0
+          },
+          "S": {
+            "fuzzyMatchRate": 0.0,
+            "conflicts": {
+              "methodMismatch": 0,
+              "pathMismatch": 0
+            },
+            "missingInOpenApi": 1,
+            "matchRate": 0.0,
+            "exactMatches": 0,
+            "operationIdMatchRate": 0.0,
+            "missingInBackend": 11,
+            "totalOpenApiOperations": 11,
+            "totalBackendEndpoints": 1,
+            "exactMatchRate": 0.0,
+            "matched": 0
+          },
+          "AMN": {
+            "fuzzyMatchRate": 0.0,
+            "conflicts": {
+              "methodMismatch": 0,
+              "pathMismatch": 0
+            },
+            "missingInOpenApi": 24,
+            "matchRate": 50.0,
+            "exactMatches": 1,
+            "operationIdMatchRate": 0.0,
+            "missingInBackend": 1,
+            "totalOpenApiOperations": 2,
+            "totalBackendEndpoints": 25,
+            "exactMatchRate": 50.0,
+            "matched": 1
+          },
+          "DSH": {
+            "fuzzyMatchRate": 0.0,
+            "conflicts": {
+              "methodMismatch": 0,
+              "pathMismatch": 0
+            },
+            "missingInOpenApi": 199,
+            "matchRate": 0.0,
+            "exactMatches": 0,
+            "operationIdMatchRate": 0.0,
+            "missingInBackend": 16,
+            "totalOpenApiOperations": 16,
+            "totalBackendEndpoints": 199,
+            "exactMatchRate": 0.0,
+            "matched": 0
+          },
+          "F": {
+            "fuzzyMatchRate": 0.0,
+            "conflicts": {
+              "methodMismatch": 0,
+              "pathMismatch": 0
+            },
+            "missingInOpenApi": 1,
+            "matchRate": 0.0,
+            "exactMatches": 0,
+            "operationIdMatchRate": 0.0,
+            "missingInBackend": 5,
+            "totalOpenApiOperations": 5,
+            "totalBackendEndpoints": 1,
+            "exactMatchRate": 0.0,
+            "matched": 0
+          },
+          "D": {
+            "fuzzyMatchRate": 0.0,
+            "conflicts": {
+              "methodMismatch": 0,
+              "pathMismatch": 0
+            },
+            "missingInOpenApi": 1,
+            "matchRate": 0.0,
+            "exactMatches": 0,
+            "operationIdMatchRate": 0.0,
+            "missingInBackend": 13,
+            "totalOpenApiOperations": 13,
+            "totalBackendEndpoints": 1,
+            "exactMatchRate": 0.0,
+            "matched": 0
+          },
+          "DLS": {
+            "fuzzyMatchRate": 0.0,
+            "conflicts": {
+              "methodMismatch": 0,
+              "pathMismatch": 0
+            },
+            "missingInOpenApi": 1,
+            "matchRate": 0.0,
+            "exactMatches": 0,
+            "operationIdMatchRate": 0.0,
+            "missingInBackend": 0,
+            "totalOpenApiOperations": 1,
+            "totalBackendEndpoints": 1,
+            "exactMatchRate": 0.0,
+            "matched": 0
+          },
+          "CORE": {
+            "fuzzyMatchRate": 0.0,
+            "conflicts": {
+              "methodMismatch": 0,
+              "pathMismatch": 0
+            },
+            "missingInOpenApi": 5,
+            "matchRate": 0.0,
+            "exactMatches": 0,
+            "operationIdMatchRate": 0.0,
+            "missingInBackend": 0,
+            "totalOpenApiOperations": 1,
+            "totalBackendEndpoints": 5,
+            "exactMatchRate": 0.0,
+            "matched": 0
+          },
+          "CONFIG": {
+            "fuzzyMatchRate": 0.0,
+            "conflicts": {
+              "methodMismatch": 0,
+              "pathMismatch": 0
+            },
+            "missingInOpenApi": 11,
+            "matchRate": 0.0,
+            "exactMatches": 0,
+            "operationIdMatchRate": 0.0,
+            "missingInBackend": 0,
+            "totalOpenApiOperations": 1,
+            "totalBackendEndpoints": 11,
+            "exactMatchRate": 0.0,
+            "matched": 0
+          },
+          "AUTH": {
+            "fuzzyMatchRate": 0.0,
+            "conflicts": {
+              "methodMismatch": 0,
+              "pathMismatch": 0
+            },
+            "missingInOpenApi": 1,
+            "matchRate": 0.0,
+            "exactMatches": 0,
+            "operationIdMatchRate": 0.0,
+            "missingInBackend": 0,
+            "totalOpenApiOperations": 1,
+            "totalBackendEndpoints": 1,
+            "exactMatchRate": 0.0,
+            "matched": 0
+          },
+          "MODULES": {
+            "fuzzyMatchRate": 0.0,
+            "conflicts": {
+              "methodMismatch": 0,
+              "pathMismatch": 0
+            },
+            "missingInOpenApi": 118,
+            "matchRate": 0.0,
+            "exactMatches": 0,
+            "operationIdMatchRate": 0.0,
+            "missingInBackend": 0,
+            "totalOpenApiOperations": 1,
+            "totalBackendEndpoints": 118,
+            "exactMatchRate": 0.0,
+            "matched": 0
+          },
+          "FIN": {
+            "fuzzyMatchRate": 0.0,
+            "conflicts": {
+              "methodMismatch": 0,
+              "pathMismatch": 0
+            },
+            "missingInOpenApi": 13,
+            "matchRate": 0.0,
+            "exactMatches": 0,
+            "operationIdMatchRate": 0.0,
+            "missingInBackend": 0,
+            "totalOpenApiOperations": 1,
+            "totalBackendEndpoints": 13,
+            "exactMatchRate": 0.0,
+            "matched": 0
+          },
+          "A": {
+            "fuzzyMatchRate": 0.0,
+            "conflicts": {
+              "methodMismatch": 0,
+              "pathMismatch": 0
+            },
+            "missingInOpenApi": 1,
+            "matchRate": 0.0,
+            "exactMatches": 0,
+            "operationIdMatchRate": 0.0,
+            "missingInBackend": 3,
+            "totalOpenApiOperations": 3,
+            "totalBackendEndpoints": 1,
+            "exactMatchRate": 0.0,
+            "matched": 0
+          },
+          "KNZ": {
+            "fuzzyMatchRate": 0.0,
+            "conflicts": {
+              "methodMismatch": 0,
+              "pathMismatch": 0
+            },
+            "missingInOpenApi": 42,
+            "matchRate": 33.33,
+            "exactMatches": 1,
+            "operationIdMatchRate": 0.0,
+            "missingInBackend": 2,
+            "totalOpenApiOperations": 3,
+            "totalBackendEndpoints": 43,
+            "exactMatchRate": 33.33,
+            "matched": 1
+          },
+          "PARTNER": {
+            "fuzzyMatchRate": 0.0,
+            "conflicts": {
+              "methodMismatch": 0,
+              "pathMismatch": 0
+            },
+            "missingInOpenApi": 1,
+            "matchRate": 0.0,
+            "exactMatches": 0,
+            "operationIdMatchRate": 0.0,
+            "missingInBackend": 0,
+            "totalOpenApiOperations": 1,
+            "totalBackendEndpoints": 1,
+            "exactMatchRate": 0.0,
+            "matched": 0
+          },
+          "ASSETS": {
+            "fuzzyMatchRate": 0.0,
+            "conflicts": {
+              "methodMismatch": 0,
+              "pathMismatch": 0
+            },
+            "missingInOpenApi": 16,
+            "matchRate": 0.0,
+            "exactMatches": 0,
+            "operationIdMatchRate": 0.0,
+            "missingInBackend": 0,
+            "totalOpenApiOperations": 1,
+            "totalBackendEndpoints": 16,
+            "exactMatchRate": 0.0,
+            "matched": 0
+          },
+          "WLT": {
+            "fuzzyMatchRate": 0.0,
+            "conflicts": {
+              "methodMismatch": 0,
+              "pathMismatch": 0
+            },
+            "missingInOpenApi": 27,
+            "matchRate": 50.0,
+            "exactMatches": 1,
+            "operationIdMatchRate": 0.0,
+            "missingInBackend": 1,
+            "totalOpenApiOperations": 2,
+            "totalBackendEndpoints": 28,
+            "exactMatchRate": 50.0,
+            "matched": 1
+          },
+          "CONTROLPLANE": {
+            "fuzzyMatchRate": 0.0,
+            "conflicts": {
+              "methodMismatch": 0,
+              "pathMismatch": 0
+            },
+            "missingInOpenApi": 28,
+            "matchRate": 0.0,
+            "exactMatches": 0,
+            "operationIdMatchRate": 0.0,
+            "missingInBackend": 0,
+            "totalOpenApiOperations": 1,
+            "totalBackendEndpoints": 28,
+            "exactMatchRate": 0.0,
+            "matched": 0
+          },
+          "SHARED": {
+            "fuzzyMatchRate": 0.0,
+            "conflicts": {
+              "methodMismatch": 0,
+              "pathMismatch": 0
+            },
+            "missingInOpenApi": 13,
+            "matchRate": 0.0,
+            "exactMatches": 0,
+            "operationIdMatchRate": 0.0,
+            "missingInBackend": 0,
+            "totalOpenApiOperations": 1,
+            "totalBackendEndpoints": 13,
+            "exactMatchRate": 0.0,
+            "matched": 0
+          },
+          "KWD": {
+            "fuzzyMatchRate": 0.0,
+            "conflicts": {
+              "methodMismatch": 0,
+              "pathMismatch": 0
+            },
+            "missingInOpenApi": 14,
+            "matchRate": 50.0,
+            "exactMatches": 1,
+            "operationIdMatchRate": 0.0,
+            "missingInBackend": 1,
+            "totalOpenApiOperations": 2,
+            "totalBackendEndpoints": 15,
+            "exactMatchRate": 50.0,
+            "matched": 1
+          },
+          "MRF": {
+            "fuzzyMatchRate": 0.0,
+            "conflicts": {
+              "methodMismatch": 0,
+              "pathMismatch": 0
+            },
+            "missingInOpenApi": 19,
+            "matchRate": 100.0,
+            "exactMatches": 1,
+            "operationIdMatchRate": 0.0,
+            "missingInBackend": 0,
+            "totalOpenApiOperations": 1,
+            "totalBackendEndpoints": 20,
+            "exactMatchRate": 100.0,
+            "matched": 1
+          },
+          "H": {
+            "fuzzyMatchRate": 0.0,
+            "conflicts": {
+              "methodMismatch": 0,
+              "pathMismatch": 0
+            },
+            "missingInOpenApi": 1,
+            "matchRate": 0.0,
+            "exactMatches": 0,
+            "operationIdMatchRate": 0.0,
+            "missingInBackend": 3,
+            "totalOpenApiOperations": 3,
+            "totalBackendEndpoints": 1,
+            "exactMatchRate": 0.0,
+            "matched": 0
+          }
+        },
+        "totalMatched": 6,
+        "totalOpenApiOperations": 76
+      }
+    },
+    {
+      "code": "OPERATIONID-CONSISTENCY",
+      "name": "OperationId Consistency Validation",
+      "status": "ACTIVE",
+      "owner": "Platform Governance",
+      "notes": [
+        "Validates OperationId consistency between OpenAPI and Backend per service"
+      ],
+      "artifacts": {
+        "report": "registry/orchestrator/reports/operationid-consistency.json"
+      },
+      "statistics": {
+        "totalConsistent": 0.0,
+        "totalBackendOperationIds": 195.0,
+        "totalOpenApiOperationIds": 30.0,
+        "totalDuplicates": 36.0,
+        "byService": {
+          "WLT": {
+            "duplicates": 1,
+            "totalBackendOperationIds": 25,
+            "totalOpenApiOperationIds": 1,
+            "inconsistencies": 26,
+            "consistent": 0,
+            "bySeverity": {
+              "medium": 1,
+              "high": 0,
+              "low": 26
+            }
+          },
+          "HR": {
+            "duplicates": 0,
+            "totalBackendOperationIds": 32,
+            "totalOpenApiOperationIds": 0,
+            "inconsistencies": 32,
+            "consistent": 0,
+            "bySeverity": {
+              "medium": 0,
+              "high": 0,
+              "low": 32
+            }
+          },
+          "WEB": {
+            "duplicates": 0,
+            "totalBackendOperationIds": 0,
+            "totalOpenApiOperationIds": 0,
+            "inconsistencies": 0,
+            "consistent": 0,
+            "bySeverity": {
+              "medium": 0,
+              "high": 0,
+              "low": 0
+            }
+          },
+          "D": {
+            "duplicates": 5,
+            "totalBackendOperationIds": 0,
+            "totalOpenApiOperationIds": 5,
+            "inconsistencies": 5,
+            "consistent": 0,
+            "bySeverity": {
+              "medium": 5,
+              "high": 0,
+              "low": 5
+            }
+          },
+          "ESF": {
+            "duplicates": 1,
+            "totalBackendOperationIds": 18,
+            "totalOpenApiOperationIds": 1,
+            "inconsistencies": 19,
+            "consistent": 0,
+            "bySeverity": {
+              "medium": 1,
+              "high": 0,
+              "low": 19
+            }
+          },
+          "A": {
+            "duplicates": 1,
+            "totalBackendOperationIds": 0,
+            "totalOpenApiOperationIds": 1,
+            "inconsistencies": 1,
+            "consistent": 0,
+            "bySeverity": {
+              "medium": 1,
+              "high": 0,
+              "low": 1
+            }
+          },
+          "ASSETS": {
+            "duplicates": 3,
+            "totalBackendOperationIds": 13,
+            "totalOpenApiOperationIds": 0,
+            "inconsistencies": 13,
+            "consistent": 0,
+            "bySeverity": {
+              "medium": 3,
+              "high": 0,
+              "low": 13
+            }
+          },
+          "PARTNER": {
+            "duplicates": 0,
+            "totalBackendOperationIds": 0,
+            "totalOpenApiOperationIds": 0,
+            "inconsistencies": 0,
+            "consistent": 0,
+            "bySeverity": {
+              "medium": 0,
+              "high": 0,
+              "low": 0
+            }
+          },
+          "C": {
+            "duplicates": 1,
+            "totalBackendOperationIds": 0,
+            "totalOpenApiOperationIds": 1,
+            "inconsistencies": 1,
+            "consistent": 0,
+            "bySeverity": {
+              "medium": 1,
+              "high": 0,
+              "low": 1
+            }
+          },
+          "CORE": {
+            "duplicates": 0,
+            "totalBackendOperationIds": 0,
+            "totalOpenApiOperationIds": 0,
+            "inconsistencies": 0,
+            "consistent": 0,
+            "bySeverity": {
+              "medium": 0,
+              "high": 0,
+              "low": 0
+            }
+          },
+          "KNZ": {
+            "duplicates": 1,
+            "totalBackendOperationIds": 0,
+            "totalOpenApiOperationIds": 1,
+            "inconsistencies": 1,
+            "consistent": 0,
+            "bySeverity": {
+              "medium": 1,
+              "high": 0,
+              "low": 1
+            }
+          },
+          "S": {
+            "duplicates": 5,
+            "totalBackendOperationIds": 0,
+            "totalOpenApiOperationIds": 6,
+            "inconsistencies": 6,
+            "consistent": 0,
+            "bySeverity": {
+              "medium": 5,
+              "high": 0,
+              "low": 6
+            }
+          },
+          "H": {
+            "duplicates": 1,
+            "totalBackendOperationIds": 0,
+            "totalOpenApiOperationIds": 1,
+            "inconsistencies": 1,
+            "consistent": 0,
+            "bySeverity": {
+              "medium": 1,
+              "high": 0,
+              "low": 1
+            }
+          },
+          "SHARED": {
+            "duplicates": 0,
+            "totalBackendOperationIds": 2,
+            "totalOpenApiOperationIds": 0,
+            "inconsistencies": 2,
+            "consistent": 0,
+            "bySeverity": {
+              "medium": 0,
+              "high": 0,
+              "low": 2
+            }
+          },
+          "MODULES": {
+            "duplicates": 4,
+            "totalBackendOperationIds": 52,
+            "totalOpenApiOperationIds": 0,
+            "inconsistencies": 52,
+            "consistent": 0,
+            "bySeverity": {
+              "medium": 4,
+              "high": 0,
+              "low": 52
+            }
+          },
+          "CONTROLPLANE": {
+            "duplicates": 2,
+            "totalBackendOperationIds": 9,
+            "totalOpenApiOperationIds": 0,
+            "inconsistencies": 9,
+            "consistent": 0,
+            "bySeverity": {
+              "medium": 2,
+              "high": 0,
+              "low": 9
+            }
+          },
+          "DLS": {
+            "duplicates": 0,
+            "totalBackendOperationIds": 0,
+            "totalOpenApiOperationIds": 0,
+            "inconsistencies": 0,
+            "consistent": 0,
+            "bySeverity": {
+              "medium": 0,
+              "high": 0,
+              "low": 0
+            }
+          },
+          "ARB": {
+            "duplicates": 0,
+            "totalBackendOperationIds": 0,
+            "totalOpenApiOperationIds": 1,
+            "inconsistencies": 1,
+            "consistent": 0,
+            "bySeverity": {
+              "medium": 0,
+              "high": 0,
+              "low": 1
+            }
+          },
+          "KWD": {
+            "duplicates": 1,
+            "totalBackendOperationIds": 15,
+            "totalOpenApiOperationIds": 1,
+            "inconsistencies": 16,
+            "consistent": 0,
+            "bySeverity": {
+              "medium": 1,
+              "high": 0,
+              "low": 16
+            }
+          },
+          "FIN": {
+            "duplicates": 0,
+            "totalBackendOperationIds": 13,
+            "totalOpenApiOperationIds": 0,
+            "inconsistencies": 13,
+            "consistent": 0,
+            "bySeverity": {
+              "medium": 0,
+              "high": 0,
+              "low": 13
+            }
+          },
+          "AMN": {
+            "duplicates": 1,
+            "totalBackendOperationIds": 0,
+            "totalOpenApiOperationIds": 1,
+            "inconsistencies": 1,
+            "consistent": 0,
+            "bySeverity": {
+              "medium": 1,
+              "high": 0,
+              "low": 1
+            }
+          },
+          "MRF": {
+            "duplicates": 0,
+            "totalBackendOperationIds": 1,
+            "totalOpenApiOperationIds": 1,
+            "inconsistencies": 2,
+            "consistent": 0,
+            "bySeverity": {
+              "medium": 0,
+              "high": 0,
+              "low": 2
+            }
+          },
+          "AUTH": {
+            "duplicates": 0,
+            "totalBackendOperationIds": 0,
+            "totalOpenApiOperationIds": 0,
+            "inconsistencies": 0,
+            "consistent": 0,
+            "bySeverity": {
+              "medium": 0,
+              "high": 0,
+              "low": 0
+            }
+          },
+          "DSH": {
+            "duplicates": 5,
+            "totalBackendOperationIds": 0,
+            "totalOpenApiOperationIds": 6,
+            "inconsistencies": 6,
+            "consistent": 0,
+            "bySeverity": {
+              "medium": 5,
+              "high": 0,
+              "low": 6
+            }
+          },
+          "CONFIG": {
+            "duplicates": 0,
+            "totalBackendOperationIds": 4,
+            "totalOpenApiOperationIds": 0,
+            "inconsistencies": 4,
+            "consistent": 0,
+            "bySeverity": {
+              "medium": 0,
+              "high": 0,
+              "low": 4
+            }
+          },
+          "F": {
+            "duplicates": 2,
+            "totalBackendOperationIds": 0,
+            "totalOpenApiOperationIds": 2,
+            "inconsistencies": 2,
+            "consistent": 0,
+            "bySeverity": {
+              "medium": 2,
+              "high": 0,
+              "low": 2
+            }
+          },
+          "SND": {
+            "duplicates": 2,
+            "totalBackendOperationIds": 11,
+            "totalOpenApiOperationIds": 1,
+            "inconsistencies": 12,
+            "consistent": 0,
+            "bySeverity": {
+              "medium": 2,
+              "high": 0,
+              "low": 12
+            }
+          }
+        },
+        "totalInconsistencies": 225.0,
+        "bySeverity": {
+          "medium": 36.0,
+          "high": 0.0,
+          "low": 225.0
+        }
       }
     }
   ],
@@ -717,10 +1767,10 @@
     "✅ v2.2.0: Added 7 missing dashboards (hr, tech-xp, platform, observability, services, products, repository) to match actual codebase implementation (2025-12-04)",
     "✅ v2.2.0: Extracted and documented 25 screens from 4 dashboards (observability: 4, services: 10, products: 8, repository: 3) - Added to Master_SCREENS_CATALOG.csv (2025-12-04)"
   ],
-  "last_updated": "2025-12-04T12:00:00.000Z",
+  "last_updated": "2025-12-04T12:00:00Z",
   "metadata": {
     "enrichment_session": "DSH-COMPLETE-KNZ-ANALYZED-20251203",
-    "enrichment_timestamp": "2025-12-03T18:15:00.000Z",
+    "enrichment_timestamp": "2025-12-03T18:15:00Z",
     "tasks_completed": "DSH: 100%, KNZ: Analysis Complete",
     "goal_achieved": "DSH: 98/100, KNZ: 30/100 (awaiting execution)",
     "master_operations": 2779,

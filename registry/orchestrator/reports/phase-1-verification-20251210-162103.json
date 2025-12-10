@@ -1,0 +1,55 @@
+{
+  "overallStatus": "FAIL",
+  "warnings": 1,
+  "checks": [
+    {
+      "check": "phase_0_prerequisite",
+      "status": "PASS",
+      "details": "PHASE_0 verification passed"
+    },
+    {
+      "check": "active_report_exists",
+      "status": "FAIL",
+      "details": "Active report exists but parsing failed: The provided JSON includes a property whose name is an empty string, this is only supported using the -AsHashTable switch."
+    },
+    {
+      "check": "pddr_exists",
+      "status": "PASS",
+      "details": "PDDR exists and contains valid structure"
+    },
+    {
+      "check": "full_root_analysis_complete",
+      "status": "FAIL",
+      "details": "Error checking full root analysis: The provided JSON includes a property whose name is an empty string, this is only supported using the -AsHashTable switch."
+    },
+    {
+      "check": "platform_metrics_calculable",
+      "status": "FAIL",
+      "details": "Error checking platform metrics: The provided JSON includes a property whose name is an empty string, this is only supported using the -AsHashTable switch."
+    },
+    {
+      "check": "no_orchestrator_core_errors",
+      "status": "PASS",
+      "details": "No orchestrator core errors found in component audit"
+    },
+    {
+      "check": "no_global_guards_errors",
+      "status": "PASS",
+      "details": "Global guards script exists and contains guard functions"
+    },
+    {
+      "check": "required_guards",
+      "status": "WARN",
+      "details": "16 of 19 guards implemented (minimum 18 required)"
+    },
+    {
+      "check": "required_components",
+      "status": "PASS",
+      "details": "All 6 required components exist"
+    }
+  ],
+  "verifiedAt": "2025-12-10T16:20:27.5973170+03:00",
+  "phase": "PHASE_1_REALITY_SCAN",
+  "failed": 3,
+  "passed": 5
+}

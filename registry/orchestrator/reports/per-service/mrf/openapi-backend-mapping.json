@@ -1,0 +1,181 @@
+{
+  "gaps": {
+    "missingInBackend": [],
+    "missingInOpenApi": [
+      {
+        "service": "MRF",
+        "path": "/api/mrf/admin/reports",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MRF",
+        "path": "/api/mrf/admin/reports/{id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MRF",
+        "path": "/api/mrf/admin/reports/{id}/status",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MRF",
+        "path": "/api/mrf/admin/claims",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MRF",
+        "path": "/api/mrf/admin/claims/{id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MRF",
+        "path": "/api/mrf/admin/claims/{id}/approve",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MRF",
+        "path": "/api/mrf/admin/claims/{id}/reject",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MRF",
+        "path": "/api/mrf/support/reports",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MRF",
+        "path": "/api/mrf/support/reports/{id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MRF",
+        "path": "/api/mrf/support/matches/{id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MRF",
+        "path": "/api/mrf/support/claims/{id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MRF",
+        "path": "/api/mrf/reports",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MRF",
+        "path": "/api/mrf/reports/{id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MRF",
+        "path": "/api/mrf/reports",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MRF",
+        "path": "/api/mrf/reports/{id}/matches",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MRF",
+        "path": "/api/mrf/matches/{id}/respond",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MRF",
+        "path": "/api/mrf/matches/{id}/claims",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MRF",
+        "path": "/api/mrf/matches/{id}/messages",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MRF",
+        "path": "/api/mrf/matches/{id}/messages",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      }
+    ]
+  },
+  "statistics": {
+    "fuzzyMatchRate": 0.0,
+    "conflicts": {
+      "methodMismatch": 0,
+      "pathMismatch": 0
+    },
+    "missingInOpenApi": 19,
+    "matchRate": 100.0,
+    "exactMatches": 1,
+    "operationIdMatchRate": 0.0,
+    "missingInBackend": 0,
+    "totalOpenApiOperations": 1,
+    "totalBackendEndpoints": 20,
+    "exactMatchRate": 100.0,
+    "matched": 1
+  },
+  "conflicts": {
+    "methodMismatch": [],
+    "pathMismatch": []
+  },
+  "mappings": [
+    {
+      "matchType": "path_method_operationid",
+      "matchConfidence": 100,
+      "openApiOperation": {
+        "operationId": "m",
+        "method": "GET",
+        "op_uid": "MRF:GET:/api/mrf/health",
+        "path": "/api/mrf/health"
+      },
+      "backendEndpoint": {
+        "method": "GET",
+        "operationId": "mrf_health",
+        "route_uid": "MRF:GET:/api/mrf/health",
+        "path": "/api/mrf/health"
+      },
+      "distance": null
+    }
+  ],
+  "service": "MRF",
+  "generatedAt": "2025-12-09T21:54:31.4583758Z"
+}

@@ -1,0 +1,5445 @@
+{
+  "gaps": {
+    "missingInOpenApi": [
+      {
+        "service": "H",
+        "path": null,
+        "method": null,
+        "operationId": null,
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/audit/logs",
+        "method": "GET",
+        "operationId": "controlplane_query_audit_logs",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/audit/logs/{entityType}/{entityId}",
+        "method": "GET",
+        "operationId": "controlplane_get_entity_history",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/feature-flags/)\n  async create(\n    @Body() createDto: CreateFeatureFlagDto,\n    @Request() req: any",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/feature-flags",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/feature-flags/{id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/feature-flags/key/{key}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/feature-flags/{id}",
+        "method": "PUT",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/feature-flags/{id}/toggle",
+        "method": "PATCH",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/feature-flags/{id}/rollout",
+        "method": "PATCH",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/feature-flags/key/{key}/check",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/feature-flags/{key}/history",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/providers/)\n  @UseGuards(IdempotencyGuard",
+        "method": "POST",
+        "operationId": "controlplane_create_provider",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/providers",
+        "method": "GET",
+        "operationId": "controlplane_list_providers",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/providers/{id}",
+        "method": "GET",
+        "operationId": "controlplane_get_provider",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/providers/{id}",
+        "method": "PUT",
+        "operationId": "controlplane_get_provider",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/providers/{id}/health",
+        "method": "GET",
+        "operationId": "controlplane_get_provider_health",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/runtime-vars/)\n  async create(\n    @Body() createDto: CreateRuntimeVariableDto,\n    @Request() req: any",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/runtime-vars",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/runtime-vars/{id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/runtime-vars/key/{key}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/runtime-vars/{id}",
+        "method": "PUT",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/runtime-vars/{id}/deprecate",
+        "method": "DELETE",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/runtime-vars/{key}/resolve",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/runtime-vars/{key}/history",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/security/headers",
+        "method": "GET",
+        "operationId": "controlplane_get_security_headers",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/security/headers",
+        "method": "PUT",
+        "operationId": "controlplane_update_security_headers",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/security/csp",
+        "method": "GET",
+        "operationId": "controlplane_get_csp_header",
+        "source": "Backend"
+      },
+      {
+        "service": "CONTROLPLANE",
+        "path": "/api/control-plane/security/csp",
+        "method": "PUT",
+        "operationId": "controlplane_get_csp_header",
+        "source": "Backend"
+      },
+      {
+        "service": "FIN",
+        "path": "/fin/export/payroll",
+        "method": "POST",
+        "operationId": "fin_export_payroll",
+        "source": "Backend"
+      },
+      {
+        "service": "FIN",
+        "path": "/fin/export/settlement",
+        "method": "POST",
+        "operationId": "fin_export_settlement",
+        "source": "Backend"
+      },
+      {
+        "service": "FIN",
+        "path": "/fin/journal/)\n  @HttpCode(HttpStatus.CREATED",
+        "method": "POST",
+        "operationId": "fin_create_journal_entry",
+        "source": "Backend"
+      },
+      {
+        "service": "FIN",
+        "path": "/fin/journal/{id}",
+        "method": "GET",
+        "operationId": "fin_get_journal_entry",
+        "source": "Backend"
+      },
+      {
+        "service": "FIN",
+        "path": "/fin/journal/{id}",
+        "method": "POST",
+        "operationId": "fin_post_journal_entry",
+        "source": "Backend"
+      },
+      {
+        "service": "FIN",
+        "path": "/fin/journal/{id}/reverse",
+        "method": "POST",
+        "operationId": "fin_reverse_journal_entry",
+        "source": "Backend"
+      },
+      {
+        "service": "FIN",
+        "path": "/fin/ledger/accounts",
+        "method": "POST",
+        "operationId": "fin_create_ledger_account",
+        "source": "Backend"
+      },
+      {
+        "service": "FIN",
+        "path": "/fin/ledger/accounts",
+        "method": "GET",
+        "operationId": "fin_list_ledger_accounts",
+        "source": "Backend"
+      },
+      {
+        "service": "FIN",
+        "path": "/fin/ledger/accounts/tree",
+        "method": "GET",
+        "operationId": "fin_get_chart_of_accounts_tree",
+        "source": "Backend"
+      },
+      {
+        "service": "FIN",
+        "path": "/fin/ledger/accounts/{id}",
+        "method": "GET",
+        "operationId": "fin_get_ledger_account",
+        "source": "Backend"
+      },
+      {
+        "service": "FIN",
+        "path": "/fin/parties/)\n  @HttpCode(HttpStatus.CREATED",
+        "method": "POST",
+        "operationId": "fin_create_party",
+        "source": "Backend"
+      },
+      {
+        "service": "FIN",
+        "path": "/fin/parties",
+        "method": "GET",
+        "operationId": "fin_list_parties",
+        "source": "Backend"
+      },
+      {
+        "service": "FIN",
+        "path": "/fin/parties/{id}",
+        "method": "GET",
+        "operationId": "fin_get_party",
+        "source": "Backend"
+      },
+      {
+        "service": "F",
+        "path": null,
+        "method": null,
+        "operationId": null,
+        "source": "Backend"
+      },
+      {
+        "service": "SND",
+        "path": "/api/snd/admin/config",
+        "method": "GET",
+        "operationId": "snd_admin_config_get",
+        "source": "Backend"
+      },
+      {
+        "service": "SND",
+        "path": "/api/snd/admin/config",
+        "method": "PATCH",
+        "operationId": "snd_admin_config_update",
+        "source": "Backend"
+      },
+      {
+        "service": "SND",
+        "path": "/api/snd/admin/kpis",
+        "method": "GET",
+        "operationId": "snd_admin_kpis",
+        "source": "Backend"
+      },
+      {
+        "service": "SND",
+        "path": "/api/snd/provider/requests",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "SND",
+        "path": "/api/snd/provider/requests/{request_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "SND",
+        "path": "/api/snd/provider/requests/{request_id}/accept",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "SND",
+        "path": "/api/snd/provider/requests/{request_id}/status",
+        "method": "PATCH",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "SND",
+        "path": "/api/snd/provider/requests/{request_id}/messages",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "SND",
+        "path": "/api/snd/provider/requests/{request_id}/messages",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "SND",
+        "path": "/api/snd/provider/requests/{request_id}/complete",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "SND",
+        "path": "/api/snd/support/cases",
+        "method": "GET",
+        "operationId": "snd_support_cases_list",
+        "source": "Backend"
+      },
+      {
+        "service": "SND",
+        "path": "/api/snd/support/cases/{case_id}",
+        "method": "GET",
+        "operationId": "snd_support_cases_list",
+        "source": "Backend"
+      },
+      {
+        "service": "SND",
+        "path": "/api/snd/support/actions",
+        "method": "POST",
+        "operationId": "snd_support_action_apply",
+        "source": "Backend"
+      },
+      {
+        "service": "SND",
+        "path": "/api/snd/requests/)\n  @UseGuards(IdempotencyGuard)\n  @HttpCode(HttpStatus.CREATED",
+        "method": "POST",
+        "operationId": "snd_requests_create",
+        "source": "Backend"
+      },
+      {
+        "service": "SND",
+        "path": "/api/snd/requests",
+        "method": "GET",
+        "operationId": "snd_requests_list_user",
+        "source": "Backend"
+      },
+      {
+        "service": "SND",
+        "path": "/api/snd/requests/{request_id}",
+        "method": "GET",
+        "operationId": "snd_request_get_user",
+        "source": "Backend"
+      },
+      {
+        "service": "SND",
+        "path": "/api/snd/requests/{request_id}",
+        "method": "POST",
+        "operationId": "snd_request_status_update",
+        "source": "Backend"
+      },
+      {
+        "service": "SND",
+        "path": "/api/snd/requests/{request_id}/messages",
+        "method": "GET",
+        "operationId": "snd_messages_list",
+        "source": "Backend"
+      },
+      {
+        "service": "SND",
+        "path": "/api/snd/requests/{request_id}/messages",
+        "method": "POST",
+        "operationId": "snd_message_create",
+        "source": "Backend"
+      },
+      {
+        "service": "S",
+        "path": null,
+        "method": null,
+        "operationId": null,
+        "source": "Backend"
+      },
+      {
+        "service": "DLS",
+        "path": null,
+        "method": null,
+        "operationId": null,
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/auth/login",
+        "method": "POST",
+        "operationId": "captain_auth_login",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/auth/otp/verify",
+        "method": "POST",
+        "operationId": "captain_auth_login",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/auth/refresh",
+        "method": "POST",
+        "operationId": "captain_auth_refresh",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/auth/logout",
+        "method": "POST",
+        "operationId": "captain_auth_logout",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/api/dls/availability",
+        "method": "PATCH",
+        "operationId": "captain_dls_availability_update",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/api/amn/availability",
+        "method": "PATCH",
+        "operationId": "captain_amn_availability_update",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/api/availability/status",
+        "method": "GET",
+        "operationId": "captain_availability_status",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/wallet/me/balance",
+        "method": "GET",
+        "operationId": "captain_wallet_balance",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/wallet/me/earnings",
+        "method": "GET",
+        "operationId": "captain_wallet_balance",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/wallet/payouts",
+        "method": "POST",
+        "operationId": "captain_wallet_payouts_create",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/wallet/payouts",
+        "method": "GET",
+        "operationId": "captain_wallet_payouts_list",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/api/dls/jobs/offers",
+        "method": "GET",
+        "operationId": "captain_dls_jobs_offers",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/api/dls/jobs/{id}/accept",
+        "method": "POST",
+        "operationId": "captain_dls_jobs_offers",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/api/dls/jobs/{id}/reject",
+        "method": "POST",
+        "operationId": "captain_dls_jobs_reject",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/api/dls/jobs/{id}/status",
+        "method": "PATCH",
+        "operationId": "captain_dls_jobs_status_update",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/api/amn/offers",
+        "method": "GET",
+        "operationId": "captain_amn_offers",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/api/amn/trips/{id}/accept",
+        "method": "POST",
+        "operationId": "captain_amn_offers",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/api/amn/trips/{id}/status",
+        "method": "PATCH",
+        "operationId": "captain_amn_trips_status_update",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/api/amn/trips/{id}/negotiate",
+        "method": "POST",
+        "operationId": "captain_amn_trips_negotiate",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/api/dls/location",
+        "method": "POST",
+        "operationId": "captain_dls_location_update",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/api/dls/jobs/{id}/pod/code",
+        "method": "POST",
+        "operationId": "captain_dls_jobs_pod_code",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/api/dls/jobs/{id}/pod/photo",
+        "method": "POST",
+        "operationId": "captain_dls_jobs_pod_photo",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/api/control-plane/feature-flags/)\n  @RequirePermissions(Permission.FEATURE_FLAG_CREATE)\n  @RequireStepup(SensitivityLevel.MEDIUM)\n  @RequireApproval(ChangeType.CREATE)\n  async create(\n    @Body() createDto: CreateFeatureFlagDto,\n    @Request() req: any",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/api/control-plane/runtime-vars/)\n  @RequirePermissions(Permission.RUNTIME_VAR_CREATE)\n  @RequireStepup(SensitivityLevel.MEDIUM)\n  @RequireApproval(ChangeType.CREATE)\n  async create(\n    @Body() createDto: CreateRuntimeVariableDto,\n    @Request() req: any",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/auth/login",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/auth/verify",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/auth/me",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/auth/zones",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/auth/tutorial/complete",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/media/presigned-url",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/media/{media_id}/verify",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/media/partners/{partner_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/leads",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/leads/{partner_id}",
+        "method": "PATCH",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/{partner_id}/site-survey",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/{partner_id}/kyc-docs",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/{partner_id}/consent",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/{partner_id}/readiness",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/)\n  async listPartners(\n    @Query() query: ListPartnersDto,\n    @CurrentUser() user: JwtPayload,\n  ): Promise<unknown> {\n    return this.partnersService.listPartners(user.sub, {\n      ...(query.cursor !== undefined && { cursor: query.cursor }),\n      ...(query.limit !== undefined && { limit: query.limit }),\n      ...(query.status !== undefined && { status: query.status }),\n      ...(query.search !== undefined && { search: query.search }),\n    }",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/{partner_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/{partner_id}/visits",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/{partner_id}/identity",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/{partner_id}/documents",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/{partner_id}/stores",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/stores/{store_id}",
+        "method": "PATCH",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/stores/{store_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/stores/{store_id}/zones",
+        "method": "PUT",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/stores/{store_id}/delivery-modes",
+        "method": "PUT",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/stores/{store_id}/commission",
+        "method": "PUT",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/{partner_id}/bank",
+        "method": "PUT",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/{partner_id}/users/invite",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/{partner_id}/submit-review",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/pending",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/{partner_id}/approve",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/{partner_id}/reject",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/tasks/)\n  async listTasks(@Query() query: ListTasksDto, @CurrentUser() user: JwtPayload): Promise<unknown> {\n    return this.tasksService.listTasks(user.sub, {\n      ...(query.cursor !== undefined && { cursor: query.cursor }),\n      ...(query.limit !== undefined && { limit: query.limit }),\n      ...(query.status !== undefined && { status: query.status }),\n      ...(query.priority !== undefined && { priority: query.priority }),\n    }",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/tasks/today",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/tasks/{task_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/tasks/{task_id}/status",
+        "method": "PATCH",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/tasks/{task_id}/visit/start",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/tasks/{task_id}/visit/finish",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/tasks/route/optimize",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/api/ops/heatmap",
+        "method": "GET",
+        "operationId": "get_ops_heatmap",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/api/captain/heatmap",
+        "method": "GET",
+        "operationId": "get_captain_heatmap",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/api/partner/heatmap/pro",
+        "method": "GET",
+        "operationId": "get_partner_heatmap",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/profile",
+        "method": "GET",
+        "operationId": "partner_profile_get",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/orders",
+        "method": "GET",
+        "operationId": "partner_orders_list",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/orders/{order_id}",
+        "method": "GET",
+        "operationId": "partner_orders_get",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/orders/{order_id}/accept",
+        "method": "POST",
+        "operationId": "partner_orders_accept",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/orders/{order_id}/reject",
+        "method": "POST",
+        "operationId": "partner_orders_reject",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/orders/{order_id}/ready",
+        "method": "POST",
+        "operationId": "partner_orders_ready",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/orders/{order_id}/handoff",
+        "method": "POST",
+        "operationId": "partner_orders_handoff",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/orders/{order_id}/chat/messages",
+        "method": "GET",
+        "operationId": "partner_chat_messages_list",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/orders/{order_id}/chat/messages",
+        "method": "POST",
+        "operationId": "partner_chat_messages_create",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/bookings",
+        "method": "GET",
+        "operationId": "partner_bookings_list",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/bookings/{booking_id}",
+        "method": "GET",
+        "operationId": "partner_bookings_get",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/bookings/{booking_id}/confirm",
+        "method": "POST",
+        "operationId": "partner_bookings_confirm",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/bookings/{booking_id}/reject",
+        "method": "POST",
+        "operationId": "partner_bookings_reject",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/bookings/{booking_id}/chat/messages",
+        "method": "GET",
+        "operationId": "partner_booking_chat_messages_list",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/bookings/{booking_id}/chat/messages",
+        "method": "POST",
+        "operationId": "partner_booking_chat_messages_create",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/wallet/ledger",
+        "method": "GET",
+        "operationId": "partner_wallet_ledger",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/wallet/settlements",
+        "method": "GET",
+        "operationId": "partner_wallet_settlements",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/wallet/settlements/{settlement_id}",
+        "method": "GET",
+        "operationId": "partner_wallet_settlement_get",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/wallet/exports",
+        "method": "POST",
+        "operationId": "partner_wallet_exports",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/wallet/finance/overview",
+        "method": "GET",
+        "operationId": "partner_wallet_finance_overview",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/subscriptions/status",
+        "method": "GET",
+        "operationId": "partner_subscriptions_status",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/subscriptions/plans",
+        "method": "GET",
+        "operationId": "partner_subscriptions_plans",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/subscriptions/checkout",
+        "method": "POST",
+        "operationId": "partner_subscriptions_checkout",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/store/toggle",
+        "method": "POST",
+        "operationId": "partner_store_toggle",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/branches",
+        "method": "GET",
+        "operationId": "partner_branches_list",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/support/tickets",
+        "method": "GET",
+        "operationId": "partner_support_tickets_list",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/support/tickets",
+        "method": "POST",
+        "operationId": "partner_support_tickets_create",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/support/tickets/{ticket_id}",
+        "method": "GET",
+        "operationId": "partner_support_tickets_get",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/support/tickets/{ticket_id}",
+        "method": "PATCH",
+        "operationId": "partner_support_tickets_update",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/onboarding-history",
+        "method": "GET",
+        "operationId": "partner_onboarding_history_get",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/onboarding-documents",
+        "method": "GET",
+        "operationId": "partner_onboarding_documents_list",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/auth/login",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/auth/refresh",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/portal/dashboard",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/portal/orders",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/portal/orders/{order_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/portal/orders/{order_id}/accept",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/portal/orders/{order_id}/reject",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/portal/orders/{order_id}/ready",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/portal/orders/{order_id}/handoff",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/portal/bookings",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/portal/bookings/{booking_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/portal/bookings/{booking_id}/confirm",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/portal/bookings/{booking_id}/reject",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/portal/finance/overview",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/portal/finance/ledger",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/portal/finance/settlements",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/portal/finance/exports",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/portal/subscriptions/status",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/portal/subscriptions/plans",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/portal/subscriptions/checkout",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/portal/store/toggle",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/portal/branches",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/attendance/record",
+        "method": "POST",
+        "operationId": "hr_record_attendance",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/attendance/{employee_id}/adjust",
+        "method": "POST",
+        "operationId": "hr_attendance_adjust",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/attendance",
+        "method": "GET",
+        "operationId": "hr_attendance_range_get",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/attendance/summary/{employeeId}",
+        "method": "GET",
+        "operationId": "hr_get_attendance_summary",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/benefits",
+        "method": "GET",
+        "operationId": "hr_benefits_list",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/benefits/{benefit_id}",
+        "method": "PATCH",
+        "operationId": "hr_benefit_update",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/contracts",
+        "method": "GET",
+        "operationId": "hr_contracts_list",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/contracts/)\n  @HttpCode(HttpStatus.CREATED)\n  @UseGuards(IdempotencyGuard",
+        "method": "POST",
+        "operationId": "hr_contract_create",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/contracts/{contract_id}",
+        "method": "PATCH",
+        "operationId": "hr_contract_update",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/employees/)\n  @HttpCode(HttpStatus.CREATED)\n  @UseGuards(IdempotencyGuard",
+        "method": "POST",
+        "operationId": "hr_create_employee",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/employees",
+        "method": "GET",
+        "operationId": "hr_list_employees",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/employees/{id}",
+        "method": "GET",
+        "operationId": "hr_get_employee",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/holidays",
+        "method": "GET",
+        "operationId": "hr_holidays_list",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/holidays/)\n  @HttpCode(HttpStatus.CREATED)\n  @UseGuards(IdempotencyGuard",
+        "method": "POST",
+        "operationId": "hr_holiday_create",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/incentives/configure",
+        "method": "POST",
+        "operationId": "hr_incentives_configure",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/leaves",
+        "method": "GET",
+        "operationId": "hr_leaves_list",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/leaves/request",
+        "method": "POST",
+        "operationId": "hr_create_leave_request",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/leaves/request/{id}/approve",
+        "method": "POST",
+        "operationId": "hr_approve_leave_request",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/leaves/{leave_id}/reject",
+        "method": "POST",
+        "operationId": "hr_leave_reject",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/metrics",
+        "method": "GET",
+        "operationId": "hr_metrics_get",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/payroll/build",
+        "method": "POST",
+        "operationId": "hr_payroll_build",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/payroll/calculate",
+        "method": "POST",
+        "operationId": "hr_calculate_payroll",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/payroll/runs",
+        "method": "GET",
+        "operationId": "hr_payroll_runs_list",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/payroll/{id}/approve",
+        "method": "POST",
+        "operationId": "hr_approve_payroll",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/payroll/{id}/lock",
+        "method": "POST",
+        "operationId": "hr_lock_payroll",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/payroll/runs/{run_id}/export",
+        "method": "POST",
+        "operationId": "hr_payroll_export",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/payroll/runs/{run_id}/payouts/queue",
+        "method": "POST",
+        "operationId": "hr_payroll_payouts_queue",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/shifts",
+        "method": "GET",
+        "operationId": "hr_shifts_list",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/shifts/{shift_id}/assign",
+        "method": "POST",
+        "operationId": "hr_shift_assign",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/timesheets",
+        "method": "GET",
+        "operationId": "hr_timesheets_list",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/timesheets/{timesheet_id}/approve",
+        "method": "POST",
+        "operationId": "hr_timesheet_approve",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/inbound/payroll-status",
+        "method": "POST",
+        "operationId": "hr_payroll_status_webhook",
+        "source": "Backend"
+      },
+      {
+        "service": "D",
+        "path": null,
+        "method": null,
+        "operationId": null,
+        "source": "Backend"
+      },
+      {
+        "service": "C",
+        "path": null,
+        "method": null,
+        "operationId": null,
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/thwani/captain/requests",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/thwani/captain/requests/{request_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/thwani/captain/requests/{request_id}/accept",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/thwani/captain/requests/{request_id}/status",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/thwani/captain/requests/{request_id}/close-code",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/thwani/captain/requests/{request_id}/messages",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/thwani/captain/requests/{request_id}/messages",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/thwani/requests/)\n  @UseGuards(IdempotencyGuard)\n  @HttpCode(HttpStatus.CREATED",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/thwani/requests",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/thwani/requests/{request_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/thwani/requests/{request_id}/status",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/thwani/requests/{request_id}/close",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/thwani/requests/{request_id}/messages",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/thwani/requests/{request_id}/messages",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dsh/delivery/orders/{orderId}",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dsh/delivery/{deliveryId}/assign/{captainId}",
+        "method": "PUT",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dsh/delivery/{deliveryId}/status",
+        "method": "PUT",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dsh/delivery/{deliveryId}/location",
+        "method": "PUT",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dsh/delivery/{deliveryId}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dsh/delivery/captain/{captainId}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dsh/delivery/captain/{captainId}/performance",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dsh/delivery/calculate-fee",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/captains/orders/{order_id}",
+        "method": "PATCH",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/captain/availability",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/captain/earnings",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/captain/location",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/captain/orders",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/captain/orders/{order_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/captain/orders/{order_id}/accept",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/captain/orders/{order_id}/arrived-customer",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/captain/orders/{order_id}/arrived-store",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/captain/orders/{order_id}/chat/messages",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/captain/orders/{order_id}/chat/messages",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/captain/orders/{order_id}/chat/read-ack",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/captain/orders/{order_id}/delivered",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/captain/orders/{order_id}/picked-up",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/captain/orders/{order_id}/reject",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/captain/orders/{order_id}/timeline",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/captain/profile",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/captain/performance",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/captain/ratings",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/captain/ratings",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/captain/tiers/info",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/captain/tiers/upgrade-path",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/captain/admin/statistics",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/captains/me",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/captains/orders",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/captains/orders/{order_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/captains/orders/{order_id}/accept",
+        "method": "PATCH",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/captains/orders/{order_id}/pickup",
+        "method": "PATCH",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/captains/orders/{order_id}/deliver",
+        "method": "PATCH",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/captains/orders/{order_id}/change-wallet",
+        "method": "PATCH",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/categories",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/categories/featured",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/categories/{code}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/customers/me",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/customers/me",
+        "method": "PATCH",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/customers/addresses",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/customers/preferences",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/families",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/families/{familyId}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/families/{familyId}/members",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/families/invitations/{memberId}/accept",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/families/invitations/{memberId}/reject",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/families/{familyId}/members/{userId}",
+        "method": "DELETE",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/families/{familyId}/members/{userId}/role",
+        "method": "PUT",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/families/{familyId}/points",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/families/{familyId}/points/redeem",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/families/{familyId}/leave",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/families/invitations/pending",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/families/{familyId}/stats",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dsh/hr/employees",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dsh/hr/employees/)\n  @UseGuards(IdempotencyGuard",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dsh/hr/employees/{employee_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dsh/hr/employees/{employee_id}",
+        "method": "PATCH",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dsh/hr/employees/{employee_id}/deactivate",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/cancel-reasons",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/quotes",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/slots",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/stores/{store_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/stores/{store_id}",
+        "method": "PATCH",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/stores/{store_id}/commission",
+        "method": "PUT",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/stores/{store_id}/delivery-modes",
+        "method": "PUT",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/stores/{store_id}/zones",
+        "method": "PUT",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/inbound/messages",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/inbound/status",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/thwani/captain/requests/{request_id}",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/partner/orders/{order_id}/chat/messages",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/partner/orders/{order_id}/chat/messages",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/partner/orders/{order_id}/chat/read-ack",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/partner/orders/{order_id}/notes",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/partner/orders/{order_id}/notes",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/orders",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/orders/)\n  @UseGuards(IdempotencyGuard",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/orders/{order_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/orders/{order_id}",
+        "method": "PATCH",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/orders/{order_id}/cancel",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/orders/{order_id}/chat/messages",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/orders/{order_id}/chat/messages",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/orders/{order_id}/chat/read-ack",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/orders/{order_id}/eta",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/orders/{order_id}/feedback",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/orders/{order_id}/notes",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/orders/{order_id}/notes",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/orders/{order_id}/pickup/close",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/orders/{order_id}/pod/verify",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/orders/{order_id}/receipt",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/orders/{order_id}/reorder",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/orders/{order_id}/timeline",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/orders/{order_id}/tracking",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/orders/)\n  @UseGuards(IdempotencyGuard, WalletLedgerGuard)\n  @FinancialOperation(",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/orders/{order_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/orders",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/orders/{order_id}/cancel",
+        "method": "PATCH",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/partner/orders/{order_id}",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/ledger/stats",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/ledger/balance",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/ledger/entries",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/ledger/entries",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/ledger/entries/{entryId}",
+        "method": "PUT",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/ledger/entries/{entryId}",
+        "method": "DELETE",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/ledger/entries/{entryId}/payments",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/ledger/customer-debts",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/ledger/supplier-debts",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/ledger/rent-utilities",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/ledger/salaries",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/ledger/overdue",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/ledger/monthly-summary/{year}/{month}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/orders",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/orders/{order_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/orders/{order_id}/accept",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/orders/{order_id}/chat/messages",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/orders/{order_id}/chat/messages",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/orders/{order_id}/chat/read-ack",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/orders/{order_id}/handoff",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/orders/{order_id}/notes",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/orders/{order_id}/notes",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/orders/{order_id}/pickup/close",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/orders/{order_id}/ready",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/orders/{order_id}/receipt/issue",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/orders/{order_id}/reject",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/orders/{order_id}/timeline",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partners/intake",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partners/me/inventory/adjust",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partners/me/policies",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partners/me/policies",
+        "method": "PATCH",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partners/me/slots",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partners/me/slots",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partners/me/slots/{slot_id}",
+        "method": "DELETE",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partners/me/zones",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partners/me/zones",
+        "method": "PATCH",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partners/pending",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partners/{partner_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partners/{partner_id}/approve",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partners/{partner_id}/bank",
+        "method": "PUT",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partners/{partner_id}/documents",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partners/{partner_id}/identity",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partners/{partner_id}/notifications",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partners/{partner_id}/policies",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partners/{partner_id}/reject",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partners/{partner_id}/stores",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partners/{partner_id}/submit-review",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partners/{partner_id}/users/invite",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partners/{partner_id}/zones",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/partner/profile",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/partner/orders",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/partner/orders/{order_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/partner/orders/{order_id}/accept",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/partner/orders/{order_id}/reject",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/partner/orders/{order_id}/prepare",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/partner/orders/{order_id}/ready",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/partner/orders/{order_id}/handoff",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/rewards/balance",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/rewards/history",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/rewards/redeem",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/rewards/families/{familyId}/redeem",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/rewards/earn",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/rewards/expiring",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/rewards/stats",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/rewards/admin/expire-points",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/rewards/admin/global-stats",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/subscriptions/me",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/subscriptions/plans",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/subscriptions/upgrade",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/subscriptions/downgrade",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/subscriptions/cancel",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/subscriptions/preview",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/subscriptions/history",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/subscriptions/admin/stats",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/monitoring/health",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/monitoring/metrics",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/monitoring/cache/stats",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/monitoring/readiness",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/monitoring/liveness",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/shein/requests",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/shein/requests",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/shein/requests/{request_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/shein/requests/{request_id}/confirm",
+        "method": "PATCH",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/shein/requests/{request_id}/cancel",
+        "method": "PATCH",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AUTH",
+        "path": null,
+        "method": null,
+        "operationId": null,
+        "source": "Backend"
+      },
+      {
+        "service": "MRF",
+        "path": "/api/mrf/admin/reports",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MRF",
+        "path": "/api/mrf/admin/reports/{id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MRF",
+        "path": "/api/mrf/admin/reports/{id}/status",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MRF",
+        "path": "/api/mrf/admin/claims",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MRF",
+        "path": "/api/mrf/admin/claims/{id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MRF",
+        "path": "/api/mrf/admin/claims/{id}/approve",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MRF",
+        "path": "/api/mrf/admin/claims/{id}/reject",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MRF",
+        "path": "/api/mrf/support/reports",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MRF",
+        "path": "/api/mrf/support/reports/{id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MRF",
+        "path": "/api/mrf/support/matches/{id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MRF",
+        "path": "/api/mrf/support/claims/{id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MRF",
+        "path": "/api/mrf/reports",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MRF",
+        "path": "/api/mrf/reports/{id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MRF",
+        "path": "/api/mrf/reports",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MRF",
+        "path": "/api/mrf/reports/{id}/matches",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MRF",
+        "path": "/api/mrf/matches/{id}/respond",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MRF",
+        "path": "/api/mrf/matches/{id}/claims",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MRF",
+        "path": "/api/mrf/matches/{id}/messages",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MRF",
+        "path": "/api/mrf/matches/{id}/messages",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/admin/abuse/reports",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/admin/abuse/reports/{id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/admin/abuse/listings/{id}/moderate",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/admin/abuse/reports/{id}/resolve",
+        "method": "PUT",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/admin/categories/)\n  @HttpCode(HttpStatus.CREATED",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/admin/categories/{category_id}",
+        "method": "PUT",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/admin/categories/{category_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/admin/categories",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/admin/categories/{category_id}/enable",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/admin/categories/{category_id}/disable",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/export/)\n  @HttpCode(HttpStatus.ACCEPTED",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/admin/fees/)\n  @HttpCode(HttpStatus.CREATED",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/admin/fees/{id}",
+        "method": "PUT",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/admin/fees/{id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/admin/fees",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/admin/fees/scope/{scope}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/search",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/categories",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/listings/{listing_id}/chat/messages",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/listings/{listing_id}/chat/messages",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/listings/{listing_id}/chat/messages/read",
+        "method": "PUT",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/listings/{listing_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/listings/{listing_id}/favorite",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/listings/favorites",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/orders/)\n  @HttpCode(HttpStatus.CREATED",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/orders/{id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/orders",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/orders/{id}/pay",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/orders/{id}/dispatch-dls",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/orders/{id}/cancel",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/reports/)\n  @HttpCode(HttpStatus.CREATED)\n  @Public(",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/reporting/listings",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/reporting/listings/{id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/reporting/orders",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/reporting/orders/{id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/reporting/abuse-reports",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/reporting/abuse-reports/{id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/reporting/metrics",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/admin/ssot/decisions",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/admin/ssot/parity/{artifact_type}/{artifact_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/admin/ssot/guards",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/admin/ssot/decisions/{id}/approve",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/captain/offers",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/captain/offers/{id}/accept",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/captain/trips",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/captain/trips/{id}/status",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/captain/negotiations/{id}/respond",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/captain/negotiations",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/driver/trips/{id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/driver/trips/{id}/accept",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/driver/trips/{id}/status",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/driver/trips/{id}/payment-confirm",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/driver/trips/{id}/sos",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/driver/trips/{id}/offers/{offer_id}/respond",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/trips",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/trips/{id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/trips",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/trips/{id}/cancel",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/trips/{id}/rating",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/trips/{id}/sos",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/trips/{id}/offers",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/trips/{id}/offers/{offer_id}/accept",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/places/suggestions",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/negotiations",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/negotiations/{id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/negotiations/{id}/propose",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/wallet/accounts/{account_id}/balance",
+        "method": "GET",
+        "operationId": "wlt_accounts_balance",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/wallet/accounts/{account_id}/transactions",
+        "method": "GET",
+        "operationId": "wlt_accounts_transactions",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/wallet/cod/captains/{captain_id}/limits",
+        "method": "GET",
+        "operationId": "wlt_cod_captains_limits",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/wallet/admin/config",
+        "method": "GET",
+        "operationId": "wlt_config_get",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/wallet/admin/config/)\n  @UseGuards(StepUpGuard",
+        "method": "PATCH",
+        "operationId": "wlt_config_update",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/wallet/admin/config/publish",
+        "method": "POST",
+        "operationId": "wlt_config_publish",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/wallet/admin/config/rollback",
+        "method": "POST",
+        "operationId": "wlt_config_rollback",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/wallet/exports/statements",
+        "method": "POST",
+        "operationId": "wlt_exports_statements",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/wallet/partner/finance/overview",
+        "method": "GET",
+        "operationId": "wlt_partner_finance_overview",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/wallet/partner/ledger",
+        "method": "GET",
+        "operationId": "wlt_partner_ledger",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/wallet/partner/settlements",
+        "method": "GET",
+        "operationId": "wlt_partner_settlements_list",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/wallet/partner/settlements/{settlement_id}",
+        "method": "GET",
+        "operationId": "wlt_partner_settlements_get",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/wallet/partner/exports",
+        "method": "POST",
+        "operationId": "wlt_partner_exports",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/api/wlt/intents/{intent_id}",
+        "method": "GET",
+        "operationId": "wlt_intents_get",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/api/wlt/intents/{intent_id}/confirm",
+        "method": "POST",
+        "operationId": "wlt_intents_confirm",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/api/wlt/intents/{intent_id}/capture-adjust",
+        "method": "POST",
+        "operationId": "wlt_capture_adjust",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/api/wlt/inbound/refunds",
+        "method": "POST",
+        "operationId": "wlt_refunds_inbound",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/wallet/settlements",
+        "method": "GET",
+        "operationId": "wlt_settlements_list",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/wallet/settlements/)\n  @UseGuards(StepUpGuard",
+        "method": "POST",
+        "operationId": "wlt_settlements_create",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/wallet/settlements/{batch_id}/approve",
+        "method": "POST",
+        "operationId": "wlt_settlements_approve",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/subscriptions/status",
+        "method": "GET",
+        "operationId": "wlt_subscriptions_status",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/subscriptions/plans",
+        "method": "GET",
+        "operationId": "wlt_subscriptions_plans",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/subscriptions/checkout",
+        "method": "POST",
+        "operationId": "wlt_subscriptions_checkout",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/subscriptions/invoices",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/subscriptions/invoices/{invoice_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/subscriptions/cancel",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "WLT",
+        "path": "/wallet/support/accounts/{account_id}/snapshot",
+        "method": "GET",
+        "operationId": "wlt_support_account_snapshot",
+        "source": "Backend"
+      },
+      {
+        "service": "SHARED",
+        "path": "/api/admin/banners/)\n  @HttpCode(HttpStatus.CREATED",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "SHARED",
+        "path": "/api/admin/banners",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "SHARED",
+        "path": "/api/admin/banners/{id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "SHARED",
+        "path": "/api/admin/banners/{id}",
+        "method": "PUT",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "SHARED",
+        "path": "/api/admin/banners/{id}",
+        "method": "DELETE",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "SHARED",
+        "path": "/api/banners",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "SHARED",
+        "path": "/api/banners/refresh-interval",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "SHARED",
+        "path": "/health/metrics",
+        "method": "GET",
+        "operationId": "health_metrics",
+        "source": "Backend"
+      },
+      {
+        "service": "SHARED",
+        "path": "/health/deep",
+        "method": "GET",
+        "operationId": "health_deep",
+        "source": "Backend"
+      },
+      {
+        "service": "SHARED",
+        "path": "/api/search/suggestions",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "SHARED",
+        "path": "/api/search",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "SHARED",
+        "path": "/api/search/voice",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "SHARED",
+        "path": "/api/search/image",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/admin/config",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/admin/config",
+        "method": "PATCH",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/admin/kpis",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/bookings/{booking_id}/amendments/)\n  @UseGuards(JwtAuthGuard, IdempotencyGuard)\n  @HttpCode(HttpStatus.CREATED",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/bookings/{booking_id}/amendments/)\n  @UseGuards(JwtAuthGuard",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/bookings/{booking_id}/amendments/{amendment_id}/accept",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/bookings/{booking_id}/amendments/{amendment_id}/reject",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/bookings/)\n  @UseGuards(JwtAuthGuard, IdempotencyGuard)\n  @HttpCode(HttpStatus.CREATED)\n  async createBooking(\n    @Body(",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/bookings/{booking_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/bookings/)\n  @UseGuards(JwtAuthGuard)\n  async listBookings(\n    @Query() query: ListBookingsDto,\n    @CurrentUser() user: JwtPayload,\n  ): Promise<unknown> {\n    return this.bookingQueryService.findByCustomer(user.sub, query",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/bookings/{booking_id}/status",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/bookings/)\n  @UseGuards(JwtAuthGuard)\n  async listPartnerBookings(\n    @Query() query: ListBookingsDto,\n    @CurrentUser() user: JwtPayload,\n  ): Promise<unknown> {\n    return this.bookingQueryService.findByPartner(user.sub, query",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/bookings/{booking_id}/confirm",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/bookings/{booking_id}/reject",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/bookings/{booking_id}/chat/messages",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/bookings/{booking_id}/chat/messages",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/bookings/{booking_id}/chat/escalate",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/bookings/{booking_id}/chat/audit",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/offers/)\n  async searchOffers(@Query() query: SearchOffersDto): Promise<unknown> {\n    return this.offerService.search(query",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/offers/{offer_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/offers/)\n  @UseGuards(JwtAuthGuard, IdempotencyGuard)\n  @HttpCode(HttpStatus.CREATED)\n  async createOffer(\n    @Body(",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/offers/{offer_id}",
+        "method": "PATCH",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/support/disputes",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/support/bookings/{booking_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/support/resolutions",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ESF",
+        "path": "/esf/admin/requests",
+        "method": "GET",
+        "operationId": "esf_admin_requests_search",
+        "source": "Backend"
+      },
+      {
+        "service": "ESF",
+        "path": "/esf/admin/config",
+        "method": "GET",
+        "operationId": "esf_admin_config_get",
+        "source": "Backend"
+      },
+      {
+        "service": "ESF",
+        "path": "/esf/admin/config",
+        "method": "PATCH",
+        "operationId": "esf_admin_config_update",
+        "source": "Backend"
+      },
+      {
+        "service": "ESF",
+        "path": "/esf/admin/metrics",
+        "method": "GET",
+        "operationId": "esf_admin_metrics_get",
+        "source": "Backend"
+      },
+      {
+        "service": "ESF",
+        "path": "/esf/admin/alerts",
+        "method": "GET",
+        "operationId": "esf_admin_alerts_get",
+        "source": "Backend"
+      },
+      {
+        "service": "ESF",
+        "path": "/esf/support/requests/{request_id}",
+        "method": "GET",
+        "operationId": "esf_support_request_detail",
+        "source": "Backend"
+      },
+      {
+        "service": "ESF",
+        "path": "/esf/support/requests/{request_id}/messages",
+        "method": "GET",
+        "operationId": "esf_support_messages_list",
+        "source": "Backend"
+      },
+      {
+        "service": "ESF",
+        "path": "/esf/support/actions",
+        "method": "POST",
+        "operationId": "esf_support_action_apply",
+        "source": "Backend"
+      },
+      {
+        "service": "ESF",
+        "path": "/esf/requests",
+        "method": "POST",
+        "operationId": "esf_request_create",
+        "source": "Backend"
+      },
+      {
+        "service": "ESF",
+        "path": "/esf/requests/{request_id}",
+        "method": "GET",
+        "operationId": "esf_request_get",
+        "source": "Backend"
+      },
+      {
+        "service": "ESF",
+        "path": "/esf/requests",
+        "method": "GET",
+        "operationId": "esf_requests_list",
+        "source": "Backend"
+      },
+      {
+        "service": "ESF",
+        "path": "/esf/matches/inbox",
+        "method": "GET",
+        "operationId": "esf_donor_matches_inbox",
+        "source": "Backend"
+      },
+      {
+        "service": "ESF",
+        "path": "/esf/me/availability",
+        "method": "PATCH",
+        "operationId": "esf_donor_availability_update",
+        "source": "Backend"
+      },
+      {
+        "service": "ESF",
+        "path": "/esf/me/profile",
+        "method": "GET",
+        "operationId": "esf_me_profile_get",
+        "source": "Backend"
+      },
+      {
+        "service": "ESF",
+        "path": "/esf/requests/{request_id}/messages",
+        "method": "GET",
+        "operationId": "esf_me_profile_get",
+        "source": "Backend"
+      },
+      {
+        "service": "ESF",
+        "path": "/esf/requests/{request_id}/messages",
+        "method": "POST",
+        "operationId": "esf_request_message_create",
+        "source": "Backend"
+      },
+      {
+        "service": "ESF",
+        "path": "/esf/matches/{match_id}/accept",
+        "method": "PATCH",
+        "operationId": "esf_match_accept",
+        "source": "Backend"
+      },
+      {
+        "service": "ESF",
+        "path": "/esf/matches/{match_id}/decline",
+        "method": "PATCH",
+        "operationId": "esf_match_decline",
+        "source": "Backend"
+      },
+      {
+        "service": "CORE",
+        "path": "/health/live",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CORE",
+        "path": "/metrics",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CORE",
+        "path": "/auth/step-up/initiate",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CORE",
+        "path": "/auth/step-up/verify",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CORE",
+        "path": "/auth/step-up/check",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CONFIG",
+        "path": "/admin/config",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CONFIG",
+        "path": "/admin/config/placeholders",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CONFIG",
+        "path": "/admin/config/validation",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CONFIG",
+        "path": "/admin/config/{key}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CONFIG",
+        "path": "/admin/config/)\n  @HttpCode(HttpStatus.CREATED",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CONFIG",
+        "path": "/admin/config/{key}",
+        "method": "PUT",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CONFIG",
+        "path": "/admin/config/{key}",
+        "method": "DELETE",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CONFIG",
+        "path": "/api/admin/service-flags",
+        "method": "GET",
+        "operationId": "admin_service_flags_list",
+        "source": "Backend"
+      },
+      {
+        "service": "CONFIG",
+        "path": "/api/admin/service-flags/{service}",
+        "method": "GET",
+        "operationId": "admin_service_flags_get",
+        "source": "Backend"
+      },
+      {
+        "service": "CONFIG",
+        "path": "/api/admin/service-flags/{service}",
+        "method": "PATCH",
+        "operationId": "admin_service_flags_update",
+        "source": "Backend"
+      },
+      {
+        "service": "CONFIG",
+        "path": "/api/admin/service-flags/reset",
+        "method": "POST",
+        "operationId": "admin_service_flags_reset",
+        "source": "Backend"
+      },
+      {
+        "service": "PARTNER",
+        "path": null,
+        "method": null,
+        "operationId": null,
+        "source": "Backend"
+      },
+      {
+        "service": "ASSETS",
+        "path": "/assets/assets/)\n  @HttpCode(HttpStatus.CREATED)\n  @UseGuards(IdempotencyGuard",
+        "method": "POST",
+        "operationId": "assets_create_asset",
+        "source": "Backend"
+      },
+      {
+        "service": "ASSETS",
+        "path": "/assets/assets",
+        "method": "GET",
+        "operationId": "assets_list_assets",
+        "source": "Backend"
+      },
+      {
+        "service": "ASSETS",
+        "path": "/assets/assets/search",
+        "method": "GET",
+        "operationId": "assets_search_assets",
+        "source": "Backend"
+      },
+      {
+        "service": "ASSETS",
+        "path": "/assets/assets/{id}",
+        "method": "GET",
+        "operationId": "assets_get_asset",
+        "source": "Backend"
+      },
+      {
+        "service": "ASSETS",
+        "path": "/assets/assets/{id}",
+        "method": "PATCH",
+        "operationId": "assets_update_asset",
+        "source": "Backend"
+      },
+      {
+        "service": "ASSETS",
+        "path": "/assets/assets/{id}/archive",
+        "method": "DELETE",
+        "operationId": "assets_archive_asset",
+        "source": "Backend"
+      },
+      {
+        "service": "ASSETS",
+        "path": "/assets/assets/{id}/dispose",
+        "method": "DELETE",
+        "operationId": "assets_archive_asset",
+        "source": "Backend"
+      },
+      {
+        "service": "ASSETS",
+        "path": "/assets/assignments/)\n  @HttpCode(HttpStatus.CREATED)\n  @UseGuards(IdempotencyGuard",
+        "method": "POST",
+        "operationId": "assets_assign_asset",
+        "source": "Backend"
+      },
+      {
+        "service": "ASSETS",
+        "path": "/assets/assignments",
+        "method": "GET",
+        "operationId": "assets_list_assignments",
+        "source": "Backend"
+      },
+      {
+        "service": "ASSETS",
+        "path": "/assets/assignments/{id}",
+        "method": "GET",
+        "operationId": "assets_get_assignment",
+        "source": "Backend"
+      },
+      {
+        "service": "ASSETS",
+        "path": "/assets/assignments/{id}",
+        "method": "PATCH",
+        "operationId": "assets_get_assignment",
+        "source": "Backend"
+      },
+      {
+        "service": "ASSETS",
+        "path": "/assets/assignments/{id}/return",
+        "method": "DELETE",
+        "operationId": "assets_return_asset",
+        "source": "Backend"
+      },
+      {
+        "service": "ASSETS",
+        "path": "/assets/assignments/assets/{asset_id}/history",
+        "method": "GET",
+        "operationId": "assets_get_assignment_history",
+        "source": "Backend"
+      },
+      {
+        "service": "ASSETS",
+        "path": "/assets/depreciation/calculate",
+        "method": "POST",
+        "operationId": "assets_calculate_depreciation",
+        "source": "Backend"
+      },
+      {
+        "service": "ASSETS",
+        "path": "/health",
+        "method": "GET",
+        "operationId": "assets_health_check",
+        "source": "Backend"
+      },
+      {
+        "service": "ASSETS",
+        "path": "/health/ready",
+        "method": "GET",
+        "operationId": "assets_health_check",
+        "source": "Backend"
+      },
+      {
+        "service": "KWD",
+        "path": "/api/kawader/admin/listings",
+        "method": "GET",
+        "operationId": "kwd_admin_listings_review",
+        "source": "Backend"
+      },
+      {
+        "service": "KWD",
+        "path": "/api/kawader/admin/listings/{id}/decision",
+        "method": "POST",
+        "operationId": "kwd_admin_listing_decision",
+        "source": "Backend"
+      },
+      {
+        "service": "KWD",
+        "path": "/api/kawader/admin/catalog/skills",
+        "method": "GET",
+        "operationId": "kwd_admin_catalog",
+        "source": "Backend"
+      },
+      {
+        "service": "KWD",
+        "path": "/api/kawader/admin/catalog/skills",
+        "method": "PATCH",
+        "operationId": "kwd_admin_catalog_update",
+        "source": "Backend"
+      },
+      {
+        "service": "KWD",
+        "path": "/api/kawader/admin/ranking/config",
+        "method": "GET",
+        "operationId": "kwd_admin_ranking_config",
+        "source": "Backend"
+      },
+      {
+        "service": "KWD",
+        "path": "/api/kawader/admin/ranking/config",
+        "method": "PATCH",
+        "operationId": "kwd_admin_ranking_update",
+        "source": "Backend"
+      },
+      {
+        "service": "KWD",
+        "path": "/api/kawader/{id}",
+        "method": "GET",
+        "operationId": "kwd_listing_get",
+        "source": "Backend"
+      },
+      {
+        "service": "KWD",
+        "path": "/api/kawader/)\n  @HttpCode(HttpStatus.CREATED)\n  @ApiBearerAuth(",
+        "method": "POST",
+        "operationId": "kwd_listing_create",
+        "source": "Backend"
+      },
+      {
+        "service": "KWD",
+        "path": "/api/kawader/{id}",
+        "method": "PATCH",
+        "operationId": "kwd_listing_update",
+        "source": "Backend"
+      },
+      {
+        "service": "KWD",
+        "path": "/api/kawader/{id}",
+        "method": "DELETE",
+        "operationId": "kwd_listing_delete",
+        "source": "Backend"
+      },
+      {
+        "service": "KWD",
+        "path": "/api/kawader/{id}/report",
+        "method": "POST",
+        "operationId": "kwd_listing_report",
+        "source": "Backend"
+      },
+      {
+        "service": "KWD",
+        "path": "/api/kawader/support/reports",
+        "method": "GET",
+        "operationId": "kwd_support_reports_inbox",
+        "source": "Backend"
+      },
+      {
+        "service": "KWD",
+        "path": "/api/kawader/support/listings/{id}",
+        "method": "GET",
+        "operationId": "kwd_support_listing_detail",
+        "source": "Backend"
+      },
+      {
+        "service": "KWD",
+        "path": "/api/kawader/support/actions",
+        "method": "POST",
+        "operationId": "kwd_support_action_apply",
+        "source": "Backend"
+      },
+      {
+        "service": "WEB",
+        "path": null,
+        "method": null,
+        "operationId": null,
+        "source": "Backend"
+      },
+      {
+        "service": "A",
+        "path": null,
+        "method": null,
+        "operationId": null,
+        "source": "Backend"
+      }
+    ],
+    "missingInBackend": [
+      {
+        "service": "H",
+        "path": "/api/hr/employees",
+        "method": "POST",
+        "operationId": "h",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "H",
+        "path": "/api/hr/employees",
+        "method": "GET",
+        "operationId": "h",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "H",
+        "path": "/api/hr/employees",
+        "method": "PATCH",
+        "operationId": "h",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "F",
+        "path": "/fin/ledger/accounts",
+        "method": "POST",
+        "operationId": "f",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "F",
+        "path": "/fin/ledger/accounts",
+        "method": "GET",
+        "operationId": "f",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "F",
+        "path": "/fin/ledger/accounts",
+        "method": "POST",
+        "operationId": "p",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "F",
+        "path": "/fin/ledger/accounts",
+        "method": "GET",
+        "operationId": "p",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "F",
+        "path": "/fin/ledger/accounts",
+        "method": "PATCH",
+        "operationId": "f",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "SND",
+        "path": "/api/snd/requests/{request_id}/close",
+        "method": "POST",
+        "operationId": "s",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "SND",
+        "path": "/api/snd/requests/{request_id}/close",
+        "method": "GET",
+        "operationId": "s",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "SND",
+        "path": "/api/snd/requests/{request_id}/close",
+        "method": "PATCH",
+        "operationId": "s",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "S",
+        "path": "/api/arb/offers",
+        "method": "GET",
+        "operationId": "a",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "S",
+        "path": "/api/arb/offers",
+        "method": "POST",
+        "operationId": "a",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "S",
+        "path": "/admin/audit/logs",
+        "method": "DELETE",
+        "operationId": "d",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "S",
+        "path": "/admin/audit/logs",
+        "method": "PUT",
+        "operationId": "d",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "S",
+        "path": "/admin/audit/logs",
+        "method": "GET",
+        "operationId": "s",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "S",
+        "path": "/admin/audit/logs",
+        "method": "POST",
+        "operationId": "s",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "S",
+        "path": "/admin/audit/logs",
+        "method": "POST",
+        "operationId": "w",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "S",
+        "path": "/admin/audit/logs",
+        "method": "GET",
+        "operationId": "w",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "S",
+        "path": "/esf/health",
+        "method": "POST",
+        "operationId": "e",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "S",
+        "path": "/esf/health",
+        "method": "PATCH",
+        "operationId": "e",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "S",
+        "path": "/api/mrf/health",
+        "method": "POST",
+        "operationId": "m",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "D",
+        "path": "/admin/audit/logs",
+        "method": "GET",
+        "operationId": "d",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "D",
+        "path": "/admin/audit/logs",
+        "method": "POST",
+        "operationId": "d",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "D",
+        "path": "/admin/audit/logs",
+        "method": "GET",
+        "operationId": "c",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "D",
+        "path": "/admin/audit/logs",
+        "method": "POST",
+        "operationId": "c",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "D",
+        "path": "/admin/audit/logs",
+        "method": "PATCH",
+        "operationId": "c",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "D",
+        "path": "/admin/audit/logs",
+        "method": "POST",
+        "operationId": "h",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "D",
+        "path": "/admin/audit/logs",
+        "method": "GET",
+        "operationId": "h",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "D",
+        "path": "/admin/audit/logs",
+        "method": "PATCH",
+        "operationId": "h",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "D",
+        "path": "/admin/audit/logs",
+        "method": "GET",
+        "operationId": "m",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "D",
+        "path": "/admin/audit/logs",
+        "method": "POST",
+        "operationId": "m",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "D",
+        "path": "/admin/audit/logs",
+        "method": "PATCH",
+        "operationId": "q",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "D",
+        "path": "/admin/audit/logs",
+        "method": "GET",
+        "operationId": "q",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "D",
+        "path": "/admin/audit/logs",
+        "method": "POST",
+        "operationId": "q",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "C",
+        "path": "/api/control-plane/runtime-vars",
+        "method": "POST",
+        "operationId": "c",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "C",
+        "path": "/api/control-plane/runtime-vars",
+        "method": "GET",
+        "operationId": "c",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "C",
+        "path": "/api/control-plane/runtime-vars",
+        "method": "DELETE",
+        "operationId": "c",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "C",
+        "path": "/api/control-plane/runtime-vars",
+        "method": "PUT",
+        "operationId": "c",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "DSH",
+        "path": "/admin/audit/logs",
+        "method": "GET",
+        "operationId": "a",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "DSH",
+        "path": "/admin/audit/logs",
+        "method": "POST",
+        "operationId": "a",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "DSH",
+        "path": "/admin/audit/logs",
+        "method": "PUT",
+        "operationId": "a",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "DSH",
+        "path": "/admin/audit/logs",
+        "method": "GET",
+        "operationId": "b",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "DSH",
+        "path": "/admin/audit/logs",
+        "method": "PATCH",
+        "operationId": "b",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "DSH",
+        "path": "/admin/audit/logs",
+        "method": "POST",
+        "operationId": "b",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "DSH",
+        "path": "/admin/audit/logs",
+        "method": "PATCH",
+        "operationId": "d",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "DSH",
+        "path": "/admin/audit/logs",
+        "method": "POST",
+        "operationId": "p",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "DSH",
+        "path": "/admin/audit/logs",
+        "method": "GET",
+        "operationId": "p",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "DSH",
+        "path": "/admin/audit/logs",
+        "method": "GET",
+        "operationId": "f",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "DSH",
+        "path": "/admin/audit/logs",
+        "method": "POST",
+        "operationId": "f",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "DSH",
+        "path": "/admin/audit/logs",
+        "method": "GET",
+        "operationId": "o",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "DSH",
+        "path": "/admin/audit/logs",
+        "method": "POST",
+        "operationId": "o",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "DSH",
+        "path": "/admin/audit/logs",
+        "method": "PATCH",
+        "operationId": "o",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "DSH",
+        "path": "/admin/audit/logs",
+        "method": "PUT",
+        "operationId": "p",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "DSH",
+        "path": "/admin/audit/logs",
+        "method": "PATCH",
+        "operationId": "f",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/home-feed",
+        "method": "POST",
+        "operationId": "k",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/home-feed",
+        "method": "PUT",
+        "operationId": "k",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "AMN",
+        "path": "/api/amn/quotes",
+        "method": "GET",
+        "operationId": "a",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "WLT",
+        "path": "/api/wlt/intents",
+        "method": "GET",
+        "operationId": "w",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/offers",
+        "method": "PATCH",
+        "operationId": "a",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "KWD",
+        "path": "/api/kawader/search",
+        "method": "POST",
+        "operationId": "k",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "A",
+        "path": "/assets/assets",
+        "method": "POST",
+        "operationId": "a",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "A",
+        "path": "/assets/assets",
+        "method": "GET",
+        "operationId": "a",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "A",
+        "path": "/assets/assets",
+        "method": "DELETE",
+        "operationId": "a",
+        "source": "OpenAPI"
+      }
+    ]
+  },
+  "statistics": {
+    "totalMissingInBackend": 64,
+    "globalMatchRate": 7.89,
+    "totalMissingInOpenApi": 633,
+    "totalBackendEndpoints": 629,
+    "byService": {
+      "WEB": {
+        "fuzzyMatchRate": 0.0,
+        "conflicts": {
+          "methodMismatch": 0,
+          "pathMismatch": 0
+        },
+        "missingInOpenApi": 1,
+        "matchRate": 0.0,
+        "exactMatches": 0,
+        "operationIdMatchRate": 0.0,
+        "missingInBackend": 0,
+        "totalOpenApiOperations": 1,
+        "totalBackendEndpoints": 1,
+        "exactMatchRate": 0.0,
+        "matched": 0
+      },
+      "ARB": {
+        "fuzzyMatchRate": 0.0,
+        "conflicts": {
+          "methodMismatch": 0,
+          "pathMismatch": 0
+        },
+        "missingInOpenApi": 25,
+        "matchRate": 0.0,
+        "exactMatches": 0,
+        "operationIdMatchRate": 0.0,
+        "missingInBackend": 1,
+        "totalOpenApiOperations": 1,
+        "totalBackendEndpoints": 25,
+        "exactMatchRate": 0.0,
+        "matched": 0
+      },
+      "C": {
+        "fuzzyMatchRate": 0.0,
+        "conflicts": {
+          "methodMismatch": 0,
+          "pathMismatch": 0
+        },
+        "missingInOpenApi": 1,
+        "matchRate": 0.0,
+        "exactMatches": 0,
+        "operationIdMatchRate": 0.0,
+        "missingInBackend": 4,
+        "totalOpenApiOperations": 4,
+        "totalBackendEndpoints": 1,
+        "exactMatchRate": 0.0,
+        "matched": 0
+      },
+      "HR": {
+        "fuzzyMatchRate": 0.0,
+        "conflicts": {
+          "methodMismatch": 0,
+          "pathMismatch": 0
+        },
+        "missingInOpenApi": 32,
+        "matchRate": 0.0,
+        "exactMatches": 0,
+        "operationIdMatchRate": 0.0,
+        "missingInBackend": 0,
+        "totalOpenApiOperations": 1,
+        "totalBackendEndpoints": 32,
+        "exactMatchRate": 0.0,
+        "matched": 0
+      },
+      "ESF": {
+        "fuzzyMatchRate": 0.0,
+        "conflicts": {
+          "methodMismatch": 0,
+          "pathMismatch": 0
+        },
+        "missingInOpenApi": 18,
+        "matchRate": 100.0,
+        "exactMatches": 1,
+        "operationIdMatchRate": 0.0,
+        "missingInBackend": 0,
+        "totalOpenApiOperations": 1,
+        "totalBackendEndpoints": 19,
+        "exactMatchRate": 100.0,
+        "matched": 1
+      },
+      "SND": {
+        "fuzzyMatchRate": 0.0,
+        "conflicts": {
+          "methodMismatch": 0,
+          "pathMismatch": 0
+        },
+        "missingInOpenApi": 19,
+        "matchRate": 0.0,
+        "exactMatches": 0,
+        "operationIdMatchRate": 0.0,
+        "missingInBackend": 3,
+        "totalOpenApiOperations": 3,
+        "totalBackendEndpoints": 19,
+        "exactMatchRate": 0.0,
+        "matched": 0
+      },
+      "S": {
+        "fuzzyMatchRate": 0.0,
+        "conflicts": {
+          "methodMismatch": 0,
+          "pathMismatch": 0
+        },
+        "missingInOpenApi": 1,
+        "matchRate": 0.0,
+        "exactMatches": 0,
+        "operationIdMatchRate": 0.0,
+        "missingInBackend": 11,
+        "totalOpenApiOperations": 11,
+        "totalBackendEndpoints": 1,
+        "exactMatchRate": 0.0,
+        "matched": 0
+      },
+      "AMN": {
+        "fuzzyMatchRate": 0.0,
+        "conflicts": {
+          "methodMismatch": 0,
+          "pathMismatch": 0
+        },
+        "missingInOpenApi": 24,
+        "matchRate": 50.0,
+        "exactMatches": 1,
+        "operationIdMatchRate": 0.0,
+        "missingInBackend": 1,
+        "totalOpenApiOperations": 2,
+        "totalBackendEndpoints": 25,
+        "exactMatchRate": 50.0,
+        "matched": 1
+      },
+      "DSH": {
+        "fuzzyMatchRate": 0.0,
+        "conflicts": {
+          "methodMismatch": 0,
+          "pathMismatch": 0
+        },
+        "missingInOpenApi": 199,
+        "matchRate": 0.0,
+        "exactMatches": 0,
+        "operationIdMatchRate": 0.0,
+        "missingInBackend": 16,
+        "totalOpenApiOperations": 16,
+        "totalBackendEndpoints": 199,
+        "exactMatchRate": 0.0,
+        "matched": 0
+      },
+      "F": {
+        "fuzzyMatchRate": 0.0,
+        "conflicts": {
+          "methodMismatch": 0,
+          "pathMismatch": 0
+        },
+        "missingInOpenApi": 1,
+        "matchRate": 0.0,
+        "exactMatches": 0,
+        "operationIdMatchRate": 0.0,
+        "missingInBackend": 5,
+        "totalOpenApiOperations": 5,
+        "totalBackendEndpoints": 1,
+        "exactMatchRate": 0.0,
+        "matched": 0
+      },
+      "D": {
+        "fuzzyMatchRate": 0.0,
+        "conflicts": {
+          "methodMismatch": 0,
+          "pathMismatch": 0
+        },
+        "missingInOpenApi": 1,
+        "matchRate": 0.0,
+        "exactMatches": 0,
+        "operationIdMatchRate": 0.0,
+        "missingInBackend": 13,
+        "totalOpenApiOperations": 13,
+        "totalBackendEndpoints": 1,
+        "exactMatchRate": 0.0,
+        "matched": 0
+      },
+      "DLS": {
+        "fuzzyMatchRate": 0.0,
+        "conflicts": {
+          "methodMismatch": 0,
+          "pathMismatch": 0
+        },
+        "missingInOpenApi": 1,
+        "matchRate": 0.0,
+        "exactMatches": 0,
+        "operationIdMatchRate": 0.0,
+        "missingInBackend": 0,
+        "totalOpenApiOperations": 1,
+        "totalBackendEndpoints": 1,
+        "exactMatchRate": 0.0,
+        "matched": 0
+      },
+      "CORE": {
+        "fuzzyMatchRate": 0.0,
+        "conflicts": {
+          "methodMismatch": 0,
+          "pathMismatch": 0
+        },
+        "missingInOpenApi": 5,
+        "matchRate": 0.0,
+        "exactMatches": 0,
+        "operationIdMatchRate": 0.0,
+        "missingInBackend": 0,
+        "totalOpenApiOperations": 1,
+        "totalBackendEndpoints": 5,
+        "exactMatchRate": 0.0,
+        "matched": 0
+      },
+      "CONFIG": {
+        "fuzzyMatchRate": 0.0,
+        "conflicts": {
+          "methodMismatch": 0,
+          "pathMismatch": 0
+        },
+        "missingInOpenApi": 11,
+        "matchRate": 0.0,
+        "exactMatches": 0,
+        "operationIdMatchRate": 0.0,
+        "missingInBackend": 0,
+        "totalOpenApiOperations": 1,
+        "totalBackendEndpoints": 11,
+        "exactMatchRate": 0.0,
+        "matched": 0
+      },
+      "AUTH": {
+        "fuzzyMatchRate": 0.0,
+        "conflicts": {
+          "methodMismatch": 0,
+          "pathMismatch": 0
+        },
+        "missingInOpenApi": 1,
+        "matchRate": 0.0,
+        "exactMatches": 0,
+        "operationIdMatchRate": 0.0,
+        "missingInBackend": 0,
+        "totalOpenApiOperations": 1,
+        "totalBackendEndpoints": 1,
+        "exactMatchRate": 0.0,
+        "matched": 0
+      },
+      "MODULES": {
+        "fuzzyMatchRate": 0.0,
+        "conflicts": {
+          "methodMismatch": 0,
+          "pathMismatch": 0
+        },
+        "missingInOpenApi": 118,
+        "matchRate": 0.0,
+        "exactMatches": 0,
+        "operationIdMatchRate": 0.0,
+        "missingInBackend": 0,
+        "totalOpenApiOperations": 1,
+        "totalBackendEndpoints": 118,
+        "exactMatchRate": 0.0,
+        "matched": 0
+      },
+      "FIN": {
+        "fuzzyMatchRate": 0.0,
+        "conflicts": {
+          "methodMismatch": 0,
+          "pathMismatch": 0
+        },
+        "missingInOpenApi": 13,
+        "matchRate": 0.0,
+        "exactMatches": 0,
+        "operationIdMatchRate": 0.0,
+        "missingInBackend": 0,
+        "totalOpenApiOperations": 1,
+        "totalBackendEndpoints": 13,
+        "exactMatchRate": 0.0,
+        "matched": 0
+      },
+      "A": {
+        "fuzzyMatchRate": 0.0,
+        "conflicts": {
+          "methodMismatch": 0,
+          "pathMismatch": 0
+        },
+        "missingInOpenApi": 1,
+        "matchRate": 0.0,
+        "exactMatches": 0,
+        "operationIdMatchRate": 0.0,
+        "missingInBackend": 3,
+        "totalOpenApiOperations": 3,
+        "totalBackendEndpoints": 1,
+        "exactMatchRate": 0.0,
+        "matched": 0
+      },
+      "KNZ": {
+        "fuzzyMatchRate": 0.0,
+        "conflicts": {
+          "methodMismatch": 0,
+          "pathMismatch": 0
+        },
+        "missingInOpenApi": 42,
+        "matchRate": 33.33,
+        "exactMatches": 1,
+        "operationIdMatchRate": 0.0,
+        "missingInBackend": 2,
+        "totalOpenApiOperations": 3,
+        "totalBackendEndpoints": 43,
+        "exactMatchRate": 33.33,
+        "matched": 1
+      },
+      "PARTNER": {
+        "fuzzyMatchRate": 0.0,
+        "conflicts": {
+          "methodMismatch": 0,
+          "pathMismatch": 0
+        },
+        "missingInOpenApi": 1,
+        "matchRate": 0.0,
+        "exactMatches": 0,
+        "operationIdMatchRate": 0.0,
+        "missingInBackend": 0,
+        "totalOpenApiOperations": 1,
+        "totalBackendEndpoints": 1,
+        "exactMatchRate": 0.0,
+        "matched": 0
+      },
+      "ASSETS": {
+        "fuzzyMatchRate": 0.0,
+        "conflicts": {
+          "methodMismatch": 0,
+          "pathMismatch": 0
+        },
+        "missingInOpenApi": 16,
+        "matchRate": 0.0,
+        "exactMatches": 0,
+        "operationIdMatchRate": 0.0,
+        "missingInBackend": 0,
+        "totalOpenApiOperations": 1,
+        "totalBackendEndpoints": 16,
+        "exactMatchRate": 0.0,
+        "matched": 0
+      },
+      "WLT": {
+        "fuzzyMatchRate": 0.0,
+        "conflicts": {
+          "methodMismatch": 0,
+          "pathMismatch": 0
+        },
+        "missingInOpenApi": 27,
+        "matchRate": 50.0,
+        "exactMatches": 1,
+        "operationIdMatchRate": 0.0,
+        "missingInBackend": 1,
+        "totalOpenApiOperations": 2,
+        "totalBackendEndpoints": 28,
+        "exactMatchRate": 50.0,
+        "matched": 1
+      },
+      "CONTROLPLANE": {
+        "fuzzyMatchRate": 0.0,
+        "conflicts": {
+          "methodMismatch": 0,
+          "pathMismatch": 0
+        },
+        "missingInOpenApi": 28,
+        "matchRate": 0.0,
+        "exactMatches": 0,
+        "operationIdMatchRate": 0.0,
+        "missingInBackend": 0,
+        "totalOpenApiOperations": 1,
+        "totalBackendEndpoints": 28,
+        "exactMatchRate": 0.0,
+        "matched": 0
+      },
+      "SHARED": {
+        "fuzzyMatchRate": 0.0,
+        "conflicts": {
+          "methodMismatch": 0,
+          "pathMismatch": 0
+        },
+        "missingInOpenApi": 13,
+        "matchRate": 0.0,
+        "exactMatches": 0,
+        "operationIdMatchRate": 0.0,
+        "missingInBackend": 0,
+        "totalOpenApiOperations": 1,
+        "totalBackendEndpoints": 13,
+        "exactMatchRate": 0.0,
+        "matched": 0
+      },
+      "KWD": {
+        "fuzzyMatchRate": 0.0,
+        "conflicts": {
+          "methodMismatch": 0,
+          "pathMismatch": 0
+        },
+        "missingInOpenApi": 14,
+        "matchRate": 50.0,
+        "exactMatches": 1,
+        "operationIdMatchRate": 0.0,
+        "missingInBackend": 1,
+        "totalOpenApiOperations": 2,
+        "totalBackendEndpoints": 15,
+        "exactMatchRate": 50.0,
+        "matched": 1
+      },
+      "MRF": {
+        "fuzzyMatchRate": 0.0,
+        "conflicts": {
+          "methodMismatch": 0,
+          "pathMismatch": 0
+        },
+        "missingInOpenApi": 19,
+        "matchRate": 100.0,
+        "exactMatches": 1,
+        "operationIdMatchRate": 0.0,
+        "missingInBackend": 0,
+        "totalOpenApiOperations": 1,
+        "totalBackendEndpoints": 20,
+        "exactMatchRate": 100.0,
+        "matched": 1
+      },
+      "H": {
+        "fuzzyMatchRate": 0.0,
+        "conflicts": {
+          "methodMismatch": 0,
+          "pathMismatch": 0
+        },
+        "missingInOpenApi": 1,
+        "matchRate": 0.0,
+        "exactMatches": 0,
+        "operationIdMatchRate": 0.0,
+        "missingInBackend": 3,
+        "totalOpenApiOperations": 3,
+        "totalBackendEndpoints": 1,
+        "exactMatchRate": 0.0,
+        "matched": 0
+      }
+    },
+    "totalMatched": 6,
+    "totalOpenApiOperations": 76
+  },
+  "repoRoot": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform",
+  "mappings": [
+    {
+      "backendEndpoint": {
+        "method": "GET",
+        "operationId": "mrf_health",
+        "route_uid": "MRF:GET:/api/mrf/health",
+        "path": "/api/mrf/health"
+      },
+      "matchConfidence": 100,
+      "distance": null,
+      "service": "MRF",
+      "openApiOperation": {
+        "operationId": "m",
+        "method": "GET",
+        "op_uid": "MRF:GET:/api/mrf/health",
+        "path": "/api/mrf/health"
+      },
+      "matchType": "path_method_operationid"
+    },
+    {
+      "backendEndpoint": {
+        "method": "GET",
+        "operationId": "",
+        "route_uid": "KNZ:GET:/knz/home-feed",
+        "path": "/knz/home-feed"
+      },
+      "matchConfidence": 100,
+      "distance": null,
+      "service": "KNZ",
+      "openApiOperation": {
+        "operationId": "k",
+        "method": "GET",
+        "op_uid": "KNZ:GET:/knz/home-feed",
+        "path": "/knz/home-feed"
+      },
+      "matchType": "path_method_operationid"
+    },
+    {
+      "backendEndpoint": {
+        "method": "POST",
+        "operationId": "",
+        "route_uid": "AMN:POST:/api/amn/quotes",
+        "path": "/api/amn/quotes"
+      },
+      "matchConfidence": 100,
+      "distance": null,
+      "service": "AMN",
+      "openApiOperation": {
+        "operationId": "a",
+        "method": "POST",
+        "op_uid": "AMN:POST:/api/amn/quotes",
+        "path": "/api/amn/quotes"
+      },
+      "matchType": "path_method_operationid"
+    },
+    {
+      "backendEndpoint": {
+        "method": "POST",
+        "operationId": "wlt_intents_create",
+        "route_uid": "WLT:POST:/api/wlt/intents",
+        "path": "/api/wlt/intents"
+      },
+      "matchConfidence": 100,
+      "distance": null,
+      "service": "WLT",
+      "openApiOperation": {
+        "operationId": "w",
+        "method": "POST",
+        "op_uid": "WLT:POST:/api/wlt/intents",
+        "path": "/api/wlt/intents"
+      },
+      "matchType": "path_method_operationid"
+    },
+    {
+      "backendEndpoint": {
+        "method": "GET",
+        "operationId": "esf_health",
+        "route_uid": "ESF:GET:/esf/health",
+        "path": "/esf/health"
+      },
+      "matchConfidence": 100,
+      "distance": null,
+      "service": "ESF",
+      "openApiOperation": {
+        "operationId": "e",
+        "method": "GET",
+        "op_uid": "ESF:GET:/esf/health",
+        "path": "/esf/health"
+      },
+      "matchType": "path_method_operationid"
+    },
+    {
+      "backendEndpoint": {
+        "method": "GET",
+        "operationId": "kwd_listings_search",
+        "route_uid": "KWD:GET:/api/kawader/search",
+        "path": "/api/kawader/search"
+      },
+      "matchConfidence": 100,
+      "distance": null,
+      "service": "KWD",
+      "openApiOperation": {
+        "operationId": "k",
+        "method": "GET",
+        "op_uid": "KWD:GET:/api/kawader/search",
+        "path": "/api/kawader/search"
+      },
+      "matchType": "path_method_operationid"
+    }
+  ],
+  "generatedAt": "2025-12-09T21:54:31.5495531Z",
+  "conflicts": {
+    "methodMismatch": [],
+    "pathMismatch": []
+  }
+}

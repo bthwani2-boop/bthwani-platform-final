@@ -1,0 +1,856 @@
+{
+  "gaps": {
+    "missingInBackend": [],
+    "missingInOpenApi": [
+      {
+        "service": "MODULES",
+        "path": "/auth/login",
+        "method": "POST",
+        "operationId": "captain_auth_login",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/auth/otp/verify",
+        "method": "POST",
+        "operationId": "captain_auth_login",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/auth/refresh",
+        "method": "POST",
+        "operationId": "captain_auth_refresh",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/auth/logout",
+        "method": "POST",
+        "operationId": "captain_auth_logout",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/api/dls/availability",
+        "method": "PATCH",
+        "operationId": "captain_dls_availability_update",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/api/amn/availability",
+        "method": "PATCH",
+        "operationId": "captain_amn_availability_update",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/api/availability/status",
+        "method": "GET",
+        "operationId": "captain_availability_status",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/wallet/me/balance",
+        "method": "GET",
+        "operationId": "captain_wallet_balance",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/wallet/me/earnings",
+        "method": "GET",
+        "operationId": "captain_wallet_balance",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/wallet/payouts",
+        "method": "POST",
+        "operationId": "captain_wallet_payouts_create",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/wallet/payouts",
+        "method": "GET",
+        "operationId": "captain_wallet_payouts_list",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/api/dls/jobs/offers",
+        "method": "GET",
+        "operationId": "captain_dls_jobs_offers",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/api/dls/jobs/{id}/accept",
+        "method": "POST",
+        "operationId": "captain_dls_jobs_offers",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/api/dls/jobs/{id}/reject",
+        "method": "POST",
+        "operationId": "captain_dls_jobs_reject",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/api/dls/jobs/{id}/status",
+        "method": "PATCH",
+        "operationId": "captain_dls_jobs_status_update",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/api/amn/offers",
+        "method": "GET",
+        "operationId": "captain_amn_offers",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/api/amn/trips/{id}/accept",
+        "method": "POST",
+        "operationId": "captain_amn_offers",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/api/amn/trips/{id}/status",
+        "method": "PATCH",
+        "operationId": "captain_amn_trips_status_update",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/api/amn/trips/{id}/negotiate",
+        "method": "POST",
+        "operationId": "captain_amn_trips_negotiate",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/api/dls/location",
+        "method": "POST",
+        "operationId": "captain_dls_location_update",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/api/dls/jobs/{id}/pod/code",
+        "method": "POST",
+        "operationId": "captain_dls_jobs_pod_code",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/api/dls/jobs/{id}/pod/photo",
+        "method": "POST",
+        "operationId": "captain_dls_jobs_pod_photo",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/api/control-plane/feature-flags/)\n  @RequirePermissions(Permission.FEATURE_FLAG_CREATE)\n  @RequireStepup(SensitivityLevel.MEDIUM)\n  @RequireApproval(ChangeType.CREATE)\n  async create(\n    @Body() createDto: CreateFeatureFlagDto,\n    @Request() req: any",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/api/control-plane/runtime-vars/)\n  @RequirePermissions(Permission.RUNTIME_VAR_CREATE)\n  @RequireStepup(SensitivityLevel.MEDIUM)\n  @RequireApproval(ChangeType.CREATE)\n  async create(\n    @Body() createDto: CreateRuntimeVariableDto,\n    @Request() req: any",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/auth/login",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/auth/verify",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/auth/me",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/auth/zones",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/auth/tutorial/complete",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/media/presigned-url",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/media/{media_id}/verify",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/media/partners/{partner_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/leads",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/leads/{partner_id}",
+        "method": "PATCH",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/{partner_id}/site-survey",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/{partner_id}/kyc-docs",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/{partner_id}/consent",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/{partner_id}/readiness",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/)\n  async listPartners(\n    @Query() query: ListPartnersDto,\n    @CurrentUser() user: JwtPayload,\n  ): Promise<unknown> {\n    return this.partnersService.listPartners(user.sub, {\n      ...(query.cursor !== undefined && { cursor: query.cursor }),\n      ...(query.limit !== undefined && { limit: query.limit }),\n      ...(query.status !== undefined && { status: query.status }),\n      ...(query.search !== undefined && { search: query.search }),\n    }",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/{partner_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/{partner_id}/visits",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/{partner_id}/identity",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/{partner_id}/documents",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/{partner_id}/stores",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/stores/{store_id}",
+        "method": "PATCH",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/stores/{store_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/stores/{store_id}/zones",
+        "method": "PUT",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/stores/{store_id}/delivery-modes",
+        "method": "PUT",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/stores/{store_id}/commission",
+        "method": "PUT",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/{partner_id}/bank",
+        "method": "PUT",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/{partner_id}/users/invite",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/{partner_id}/submit-review",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/pending",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/{partner_id}/approve",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/partners/{partner_id}/reject",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/tasks/)\n  async listTasks(@Query() query: ListTasksDto, @CurrentUser() user: JwtPayload): Promise<unknown> {\n    return this.tasksService.listTasks(user.sub, {\n      ...(query.cursor !== undefined && { cursor: query.cursor }),\n      ...(query.limit !== undefined && { limit: query.limit }),\n      ...(query.status !== undefined && { status: query.status }),\n      ...(query.priority !== undefined && { priority: query.priority }),\n    }",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/tasks/today",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/tasks/{task_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/tasks/{task_id}/status",
+        "method": "PATCH",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/tasks/{task_id}/visit/start",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/tasks/{task_id}/visit/finish",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/field/tasks/route/optimize",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/api/ops/heatmap",
+        "method": "GET",
+        "operationId": "get_ops_heatmap",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/api/captain/heatmap",
+        "method": "GET",
+        "operationId": "get_captain_heatmap",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/api/partner/heatmap/pro",
+        "method": "GET",
+        "operationId": "get_partner_heatmap",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/profile",
+        "method": "GET",
+        "operationId": "partner_profile_get",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/orders",
+        "method": "GET",
+        "operationId": "partner_orders_list",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/orders/{order_id}",
+        "method": "GET",
+        "operationId": "partner_orders_get",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/orders/{order_id}/accept",
+        "method": "POST",
+        "operationId": "partner_orders_accept",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/orders/{order_id}/reject",
+        "method": "POST",
+        "operationId": "partner_orders_reject",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/orders/{order_id}/ready",
+        "method": "POST",
+        "operationId": "partner_orders_ready",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/orders/{order_id}/handoff",
+        "method": "POST",
+        "operationId": "partner_orders_handoff",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/orders/{order_id}/chat/messages",
+        "method": "GET",
+        "operationId": "partner_chat_messages_list",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/orders/{order_id}/chat/messages",
+        "method": "POST",
+        "operationId": "partner_chat_messages_create",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/bookings",
+        "method": "GET",
+        "operationId": "partner_bookings_list",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/bookings/{booking_id}",
+        "method": "GET",
+        "operationId": "partner_bookings_get",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/bookings/{booking_id}/confirm",
+        "method": "POST",
+        "operationId": "partner_bookings_confirm",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/bookings/{booking_id}/reject",
+        "method": "POST",
+        "operationId": "partner_bookings_reject",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/bookings/{booking_id}/chat/messages",
+        "method": "GET",
+        "operationId": "partner_booking_chat_messages_list",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/bookings/{booking_id}/chat/messages",
+        "method": "POST",
+        "operationId": "partner_booking_chat_messages_create",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/wallet/ledger",
+        "method": "GET",
+        "operationId": "partner_wallet_ledger",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/wallet/settlements",
+        "method": "GET",
+        "operationId": "partner_wallet_settlements",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/wallet/settlements/{settlement_id}",
+        "method": "GET",
+        "operationId": "partner_wallet_settlement_get",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/wallet/exports",
+        "method": "POST",
+        "operationId": "partner_wallet_exports",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/wallet/finance/overview",
+        "method": "GET",
+        "operationId": "partner_wallet_finance_overview",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/subscriptions/status",
+        "method": "GET",
+        "operationId": "partner_subscriptions_status",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/subscriptions/plans",
+        "method": "GET",
+        "operationId": "partner_subscriptions_plans",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/subscriptions/checkout",
+        "method": "POST",
+        "operationId": "partner_subscriptions_checkout",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/store/toggle",
+        "method": "POST",
+        "operationId": "partner_store_toggle",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/branches",
+        "method": "GET",
+        "operationId": "partner_branches_list",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/support/tickets",
+        "method": "GET",
+        "operationId": "partner_support_tickets_list",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/support/tickets",
+        "method": "POST",
+        "operationId": "partner_support_tickets_create",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/support/tickets/{ticket_id}",
+        "method": "GET",
+        "operationId": "partner_support_tickets_get",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/support/tickets/{ticket_id}",
+        "method": "PATCH",
+        "operationId": "partner_support_tickets_update",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/onboarding-history",
+        "method": "GET",
+        "operationId": "partner_onboarding_history_get",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/onboarding-documents",
+        "method": "GET",
+        "operationId": "partner_onboarding_documents_list",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/auth/login",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/auth/refresh",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/portal/dashboard",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/portal/orders",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/portal/orders/{order_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/portal/orders/{order_id}/accept",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/portal/orders/{order_id}/reject",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/portal/orders/{order_id}/ready",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/portal/orders/{order_id}/handoff",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/portal/bookings",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/portal/bookings/{booking_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/portal/bookings/{booking_id}/confirm",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/portal/bookings/{booking_id}/reject",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/portal/finance/overview",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/portal/finance/ledger",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/portal/finance/settlements",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/portal/finance/exports",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/portal/subscriptions/status",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/portal/subscriptions/plans",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/portal/subscriptions/checkout",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/portal/store/toggle",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "MODULES",
+        "path": "/partner/portal/branches",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      }
+    ]
+  },
+  "statistics": {
+    "fuzzyMatchRate": 0.0,
+    "conflicts": {
+      "methodMismatch": 0,
+      "pathMismatch": 0
+    },
+    "missingInOpenApi": 118,
+    "matchRate": 0.0,
+    "exactMatches": 0,
+    "operationIdMatchRate": 0.0,
+    "missingInBackend": 0,
+    "totalOpenApiOperations": 1,
+    "totalBackendEndpoints": 118,
+    "exactMatchRate": 0.0,
+    "matched": 0
+  },
+  "conflicts": {
+    "methodMismatch": [],
+    "pathMismatch": []
+  },
+  "mappings": [],
+  "service": "MODULES",
+  "generatedAt": "2025-12-09T21:54:31.4213279Z"
+}

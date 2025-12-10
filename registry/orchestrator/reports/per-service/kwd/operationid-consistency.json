@@ -1,0 +1,90 @@
+{
+  "duplicates": {
+    "openApi": [
+      {
+        "paths": [
+          "/api/kawader/search"
+        ],
+        "operationId": "k",
+        "methods": [
+          "GET",
+          "POST"
+        ],
+        "count": 2
+      }
+    ],
+    "crossSource": [],
+    "backend": []
+  },
+  "consistent": [],
+  "inconsistencies": {
+    "path_mismatch": [],
+    "method_mismatch": [],
+    "missing_in_openapi": [
+      {
+        "operationId": "kwd_listing_create"
+      },
+      {
+        "operationId": "kwd_listing_report"
+      },
+      {
+        "operationId": "kwd_admin_listings_review"
+      },
+      {
+        "operationId": "kwd_admin_catalog_update"
+      },
+      {
+        "operationId": "kwd_support_reports_inbox"
+      },
+      {
+        "operationId": "kwd_admin_ranking_update"
+      },
+      {
+        "operationId": "kwd_admin_catalog"
+      },
+      {
+        "operationId": "kwd_listing_delete"
+      },
+      {
+        "operationId": "kwd_admin_ranking_config"
+      },
+      {
+        "operationId": "kwd_support_listing_detail"
+      },
+      {
+        "operationId": "kwd_support_action_apply"
+      },
+      {
+        "operationId": "kwd_listing_get"
+      },
+      {
+        "operationId": "kwd_listings_search"
+      },
+      {
+        "operationId": "kwd_listing_update"
+      },
+      {
+        "operationId": "kwd_admin_listing_decision"
+      }
+    ],
+    "missing_in_backend": [
+      {
+        "operationId": "k"
+      }
+    ]
+  },
+  "statistics": {
+    "duplicates": 1,
+    "totalBackendOperationIds": 15,
+    "totalOpenApiOperationIds": 1,
+    "inconsistencies": 16,
+    "consistent": 0,
+    "bySeverity": {
+      "medium": 1,
+      "high": 0,
+      "low": 16
+    }
+  },
+  "service": "KWD",
+  "generatedAt": "2025-12-09T22:20:13.6948938Z"
+}

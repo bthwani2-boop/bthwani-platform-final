@@ -1,0 +1,65 @@
+{
+  "gaps": {
+    "missingInBackend": [],
+    "missingInOpenApi": [
+      {
+        "service": "CORE",
+        "path": "/health/live",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CORE",
+        "path": "/metrics",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CORE",
+        "path": "/auth/step-up/initiate",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CORE",
+        "path": "/auth/step-up/verify",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "CORE",
+        "path": "/auth/step-up/check",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      }
+    ]
+  },
+  "statistics": {
+    "fuzzyMatchRate": 0.0,
+    "conflicts": {
+      "methodMismatch": 0,
+      "pathMismatch": 0
+    },
+    "missingInOpenApi": 5,
+    "matchRate": 0.0,
+    "exactMatches": 0,
+    "operationIdMatchRate": 0.0,
+    "missingInBackend": 0,
+    "totalOpenApiOperations": 1,
+    "totalBackendEndpoints": 5,
+    "exactMatchRate": 0.0,
+    "matched": 0
+  },
+  "conflicts": {
+    "methodMismatch": [],
+    "pathMismatch": []
+  },
+  "mappings": [],
+  "service": "CORE",
+  "generatedAt": "2025-12-09T21:54:31.5027418Z"
+}

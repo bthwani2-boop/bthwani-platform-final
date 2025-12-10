@@ -19,7 +19,10 @@ function New-Plan {
         [psobject]$AnalysisResults,
         
         [Parameter(Mandatory = $true)]
-        [string]$PlansDir
+        [string]$PlansDir,
+        
+        [Parameter(Mandatory = $false)]
+        [psobject]$TaskHierarchy = $null  # Rule X: Hierarchical decomposition
     )
     
     Write-Info "=== Creating New Plan ==="
@@ -27,6 +30,34 @@ function New-Plan {
     # Generate unique PlanId
     $timestamp = Get-Date -Format "yyyy-MM-dd-HHmmss"
     $planId = "PLAN-$timestamp-$(New-Guid | ForEach-Object { $_.ToString('N').Substring(0, 4) })"
+    
+    # Rule X: Use hierarchical structure if available
+    $operations = $AnalysisResults.operations ?? @()
+    if ($TaskHierarchy -and $TaskHierarchy.mainTasks) {
+        Write-Info "Rule X: Using hierarchical task decomposition"
+        # Convert hierarchical tasks to operations
+        $hierarchicalOperations = @()
+        foreach ($mainTask in $TaskHierarchy.mainTasks) {
+            $op = [PSCustomObject]@{
+                operationId = $mainTask.taskId
+                title = $mainTask.title
+                phase = $mainTask.phase
+                drive = $mainTask.drive
+                wave = $mainTask.wave
+                segment = $mainTask.segment
+                layer = $mainTask.layer
+                scope = $mainTask.scope
+                goal = $mainTask.goal
+                method = $mainTask.method
+                actionSteps = $mainTask.actionSteps
+                verificationCommand = $mainTask.verificationCommand
+                verificationCriteria = $mainTask.verificationCriteria
+                enabledByDefault = $true
+            }
+            $hierarchicalOperations += $op
+        }
+        $operations = $hierarchicalOperations
+    }
     
     # Build plan structure
     $plan = [PSCustomObject]@{
@@ -43,6 +74,18 @@ function New-Plan {
             initialScope = $NormalizedTask.initialScope
         }
         
+        # Rule X: Add hierarchical structure if available
+        hierarchy = if ($TaskHierarchy) {
+            [PSCustomObject]@{
+                phase = $TaskHierarchy.phase
+                drive = $TaskHierarchy.drive
+                wave = $TaskHierarchy.wave
+                segment = $TaskHierarchy.segment
+                totalMainTasks = $TaskHierarchy.mainTasks.Count
+                totalActionSteps = $TaskHierarchy.totalActionSteps
+            }
+        } else { $null }
+        
         metrics = [PSCustomObject]@{
             filesScanned = $AnalysisResults.fullRootAnalysis.filesScanned ?? 0
             touchEstimate = $AnalysisResults.touchEstimate ?? 0
@@ -56,7 +99,7 @@ function New-Plan {
             timestamp = (Get-Date).ToString("o")
         }
         
-        operations = $AnalysisResults.operations ?? @()
+        operations = $operations
         
         exclusions = [PSCustomObject]@{
             paths = Extract-ExcludedPaths -NormalizedTask $NormalizedTask
@@ -404,7 +447,13 @@ function Update-PlanStatus {
     }
     
     $plan.status = $Status
-    $plan.updatedAt = (Get-Date).ToString("o")
+    
+    # Add updatedAt property if it doesn't exist
+    if (-not $plan.PSObject.Properties.Name -contains "updatedAt") {
+        $plan | Add-Member -MemberType NoteProperty -Name "updatedAt" -Value (Get-Date).ToString("o")
+    } else {
+        $plan.updatedAt = (Get-Date).ToString("o")
+    }
     
     if ($ApprovedBy) {
         $approval = [PSCustomObject]@{

@@ -91,3 +91,55 @@ function Invoke-SafeFailure {
     return $true
 }
 
+# Rule X: Ultra Fine-Grained Task Decomposition Guard
+# See: scripts/orchestrator/core/rules/Rule_Task_Decomposition_Guard.md
+function Test-RuleXTaskDecomposition {
+    <#
+    .SYNOPSIS
+        Rule X: Enforces hierarchical task decomposition
+        Phase → Drive → Wave → Segment → Main Task → Sub-Task → Action Step → Verification Command
+    #>
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$TaskDescription,
+        
+        [Parameter(Mandatory = $false)]
+        [psobject]$TaskHierarchy = $null
+    )
+    
+    # If hierarchy is provided, validate it
+    if ($TaskHierarchy) {
+        # Check mandatory fields
+        if (-not $TaskHierarchy.mainTasks -or $TaskHierarchy.mainTasks.Count -eq 0) {
+            Write-Warn "Rule X: Task hierarchy has no main tasks"
+            return $false
+        }
+        
+        # Check for verification commands
+        $missingVerification = @()
+        foreach ($mainTask in $TaskHierarchy.mainTasks) {
+            if ([string]::IsNullOrWhiteSpace($mainTask.verificationCommand)) {
+                $missingVerification += $mainTask.taskId
+            }
+        }
+        
+        if ($missingVerification.Count -gt 0) {
+            Write-Warn "Rule X: Missing verification commands for tasks: $($missingVerification -join ', ')"
+            return $false
+        }
+        
+        return $true
+    }
+    
+    # If no hierarchy, check if task is monolithic
+    if (Get-Command Test-AntiMonolithEnforcement -ErrorAction SilentlyContinue) {
+        $monolithCheck = Test-AntiMonolithEnforcement -Task $TaskDescription
+        if ($monolithCheck.isMonolith) {
+            Write-Fatal "Rule X Violation: Monolithic task detected - $($monolithCheck.reason)"
+            return $false
+        }
+    }
+    
+    return $true
+}
+

@@ -1,0 +1,92 @@
+{
+  "phase": "PHASE_0",
+  "phaseStatus": "incomplete",
+  "phaseEvidence": {
+    "PHASE_0": {
+      "stateFileCreatable": {
+        "passed": true,
+        "value": true,
+        "evidence": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\orchestrator-state.json"
+      },
+      "preFlightPasses": {
+        "passed": true,
+        "value": true,
+        "evidence": null
+      },
+      "orchestratorScriptExists": {
+        "passed": true,
+        "value": true,
+        "evidence": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\scripts\\orchestrator\\universal-agent-orchestrator.ps1"
+      },
+      "orchestratorDirectoriesExist": {
+        "passed": true,
+        "value": true,
+        "evidence": null
+      },
+      "noOrchestratorFatalErrors": {
+        "passed": true,
+        "value": true,
+        "evidence": null
+      }
+    },
+    "PHASE_1": {
+      "noGlobalGuardsErrors": {
+        "passed": true,
+        "value": true,
+        "evidence": null
+      },
+      "fullRootAnalysisComplete": {
+        "passed": true,
+        "value": true,
+        "evidence": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\reports\\active-report.json"
+      },
+      "activeReportGenerated": {
+        "passed": true,
+        "value": true,
+        "evidence": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\reports\\active-report.json"
+      },
+      "noOrchestratorCoreErrors": {
+        "passed": false,
+        "value": false,
+        "evidence": null
+      },
+      "platformMetricsCalculated": {
+        "passed": true,
+        "value": 1,
+        "required": 1,
+        "evidence": null
+      },
+      "pddrGenerated": {
+        "passed": true,
+        "value": true,
+        "evidence": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\diagnostics\\PDDR_SNAPSHOT.json"
+      }
+    }
+  },
+  "nextPhase": "PHASE_1",
+  "nextPhaseMissing": [
+    "noOrchestratorCoreErrors"
+  ],
+  "requiredGuards": [
+    "G-ORC-ACTIVATION",
+    "G-ORC-PATH-VALIDATION",
+    "G-ORC-STATE-FILE",
+    "G-ORC-MODULE-LOAD",
+    "G-ORC-PREFLIGHT",
+    "G-ORC-SESSION",
+    "G-ORC-LOGGING",
+    "G-ORC-BASIC-HEALTH"
+  ],
+  "activeGuards": [
+    "G-ORC-ACTIVATION",
+    "G-ORC-PATH-VALIDATION",
+    "G-ORC-STATE-FILE",
+    "G-ORC-MODULE-LOAD",
+    "G-ORC-PREFLIGHT",
+    "G-ORC-SESSION",
+    "G-ORC-LOGGING",
+    "G-ORC-BASIC-HEALTH"
+  ],
+  "evaluatedAt": "2025-12-10T04:09:11.2932477+03:00",
+  "evaluationStrategy": "bottom-up-verification"
+}

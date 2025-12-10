@@ -1,0 +1,65 @@
+{
+  "passed": 8,
+  "phase": "PHASE_1_REALITY_SCAN",
+  "failed": 0,
+  "executedAt": "2025-12-10T19:02:42.5414767+03:00",
+  "overallStatus": "PASS",
+  "scripts": [
+    {
+      "name": "Update Governance SSOT",
+      "script": "phase-1-update-governance-ssot.ps1",
+      "status": "PASS",
+      "exitCode": 0,
+      "duration": 145.0115976
+    },
+    {
+      "name": "Reports Validation",
+      "script": "phase-1-reports-validation.ps1",
+      "status": "PASS",
+      "exitCode": 0,
+      "duration": 0.8152678
+    },
+    {
+      "name": "Full Root Analysis Verification",
+      "script": "phase-1-full-root-analysis-verification.ps1",
+      "status": "PASS",
+      "exitCode": 0,
+      "duration": 0.732382
+    },
+    {
+      "name": "Metrics Calculation Test",
+      "script": "phase-1-metrics-calculation-test.ps1",
+      "status": "PASS",
+      "exitCode": 0,
+      "duration": 0.8050034
+    },
+    {
+      "name": "Error Detection",
+      "script": "phase-1-error-detection.ps1",
+      "status": "PASS",
+      "exitCode": 0,
+      "duration": 0.8120773
+    },
+    {
+      "name": "Guard Verification",
+      "script": "phase-1-guard-verification.ps1",
+      "status": "PASS",
+      "exitCode": 0,
+      "duration": 0.7566258
+    },
+    {
+      "name": "Component Verification",
+      "script": "phase-1-component-verification.ps1",
+      "status": "PASS",
+      "exitCode": 0,
+      "duration": 0.6281204
+    },
+    {
+      "name": "Complete Verification",
+      "script": "phase-1-complete-verification.ps1",
+      "status": "PASS",
+      "exitCode": 0,
+      "duration": 16.52742
+    }
+  ]
+}

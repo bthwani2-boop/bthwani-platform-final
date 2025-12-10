@@ -1,0 +1,103 @@
+{
+  "duplicates": {
+    "openApi": [
+      {
+        "paths": [
+          "/admin/audit/logs"
+        ],
+        "operationId": "h",
+        "methods": [
+          "POST",
+          "GET",
+          "PATCH"
+        ],
+        "count": 3
+      },
+      {
+        "paths": [
+          "/admin/audit/logs"
+        ],
+        "operationId": "q",
+        "methods": [
+          "PATCH",
+          "GET",
+          "POST"
+        ],
+        "count": 3
+      },
+      {
+        "paths": [
+          "/admin/audit/logs"
+        ],
+        "operationId": "c",
+        "methods": [
+          "GET",
+          "POST",
+          "PATCH"
+        ],
+        "count": 3
+      },
+      {
+        "paths": [
+          "/admin/audit/logs"
+        ],
+        "operationId": "m",
+        "methods": [
+          "GET",
+          "POST"
+        ],
+        "count": 2
+      },
+      {
+        "paths": [
+          "/admin/audit/logs"
+        ],
+        "operationId": "d",
+        "methods": [
+          "GET",
+          "POST"
+        ],
+        "count": 2
+      }
+    ],
+    "crossSource": [],
+    "backend": []
+  },
+  "consistent": [],
+  "inconsistencies": {
+    "path_mismatch": [],
+    "method_mismatch": [],
+    "missing_in_openapi": [],
+    "missing_in_backend": [
+      {
+        "operationId": "h"
+      },
+      {
+        "operationId": "q"
+      },
+      {
+        "operationId": "c"
+      },
+      {
+        "operationId": "m"
+      },
+      {
+        "operationId": "d"
+      }
+    ]
+  },
+  "statistics": {
+    "duplicates": 5,
+    "totalBackendOperationIds": 0,
+    "totalOpenApiOperationIds": 5,
+    "inconsistencies": 5,
+    "consistent": 0,
+    "bySeverity": {
+      "medium": 5,
+      "high": 0,
+      "low": 5
+    }
+  },
+  "service": "D",
+  "generatedAt": "2025-12-09T22:20:13.5934698Z"
+}

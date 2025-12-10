@@ -1,11 +1,11 @@
 # Platform Deep Diagnostic Report (PDDR)
 
 **Report Version:** 1.0  
-**Snapshot ID:** PDDR-20251209-151306-d72c793e  
-**Generated:** 2025-12-09T15:13:07.0044156+03:00  
+**Snapshot ID:** PDDR-20251210-172150-daba397f  
+**Generated:** 2025-12-10T17:21:50.6367503+03:00  
 **Created By:** PDDR Engine  
 **Branch:** clean03  
-**Commit:** 45ff8860169a5e8caf258806f78cce6b1f67fcc0  
+**Commit:** e5086ad63c1b99c3567b1250d5e41c8a0903ca76  
 **Environment:** local  
 
 ---
@@ -39,9 +39,9 @@
 ### Top 5 Critical Gaps & Risks
 1. **Master OpenAPI missing** - Severity: Critical, Impact: OpenAPI
 2. **Traceability file missing** - Severity: Critical, Impact: Traceability
-3. **Main module missing in srv-amn** - Severity: High, Impact: Service
-4. **Main module missing in srv-arb** - Severity: High, Impact: Service
-5. **Main module missing in srv-assets** - Severity: High, Impact: Service
+3. **Inventory parity mismatch** - Severity: High, Impact: Repository
+4. **Main module missing in srv-amn** - Severity: High, Impact: Service
+5. **Main module missing in srv-arb** - Severity: High, Impact: Service
 
 ### Top 3 Critical Scenarios
 1. **Master OpenAPI missing**  
@@ -62,10 +62,10 @@
 
 ### Key Metrics
 - **Critical Issues:** 2
-- **High Issues:** 17
+- **High Issues:** 18
 - **Medium Issues:** 8
 - **Low Issues:** 0
-- **Total Next Actions:** 19
+- **Total Next Actions:** 20
 
 ---
 
@@ -73,10 +73,10 @@
 
 | Section | Name | Score | Status | Summary |
 |---------|------|-------|--------|---------|| 0 | Meta & Source | **10/10** | ✅ OK | PDDR metadata and source information. Constraints: 3, Confidence: Low |
-| 1 | Executive Summary | **5.89/10** | ⚠️ DEGRADED | Platform diagnostic summary: Average score 5.89/10, 2 critical issues, 25 warnings |
+| 1 | Executive Summary | **5.89/10** | ⚠️ DEGRADED | Platform diagnostic summary: Average score 5.89/10, 2 critical issues, 26 warnings |
 | 2 | Methodology | **10/10** | ✅ OK | Cross-Layer Deep Audit Framework with Zero-Omission Protocol |
 | 3 | Layer Scores Overview | **5.67/10** | ✅ OK | Overview of all layer scores |
-| 4 | Repository Structure & Inventory Diagnostics | **10/10** | ✅ OK | Repository structure analysis: 3266 Git files, Inventory parity: 99%, Missing SSoT artifacts: 2 |
+| 4 | Repository Structure & Inventory Diagnostics | **10/10** | ✅ OK | Repository structure analysis: 3449 Git files, Inventory parity: 94%, Missing SSoT artifacts: 2 |
 | 5 | OpenAPI & Operations Diagnostics | **0/10** | ❌ BROKEN | OpenAPI analysis: 0 operations in Master OpenAPI, 3425 operations in Universe, 0 without serviceCode, Average parity: 0%, Operations only in OpenAPI: 0, Operations only in Backend: 0 |
 | 6 | Backend Service Diagnostics | **5/10** | ⚠️ DEGRADED | Backend analysis: 14 services found, 13 with controllers, Routes coverage: 92.86%, Average OpenAPI parity: 0% |
 | 7 | Frontend Apps Diagnostics | **6/10** | ⚠️ DEGRADED | Frontend analysis: 4 apps found, 308 total screens, 524 API calls, 0 routes, Average screen-to-operation coverage: 0%, Average i18n readiness: 59.31% |
@@ -88,7 +88,7 @@
 | 13 | Cross-Layer Consistency & Drift | **0/10** | ❌ BROKEN | Cross-layer analysis: Consistency score: 0%, API-Backend: 0%, API-Frontend: 0%, Traceability: 0% |
 | 14 | Red Flags Report | **9/10** | ❌ BROKEN | Critical issues found: 2 |
 | 15 | Readiness Scores & Waves | **5.05/10** | ❌ BROKEN | Readiness analysis: Weighted score: 5.05/10, Last completed: Wave 0, Current: Wave 1, Next: Wave 2 |
-| 16 | Final Snapshot & Execution Plan | **5.316/10** | ❌ BROKEN | Final snapshot: Global score 53.16/100, 2 critical issues, 17 high issues, 19 next actions. Projected score after fixes: 53/100 |
+| 16 | Final Snapshot & Execution Plan | **5.316/10** | ❌ BROKEN | Final snapshot: Global score 53.16/100, 2 critical issues, 18 high issues, 20 next actions. Projected score after fixes: 53/100 |
 | 17 | Appendices & Quality Guidelines | **10/10** | ✅ OK | Appendices section with CSV exports, detailed data files, and quality guidelines for future PDDR runs |
 
 ---
@@ -104,15 +104,15 @@
 
 | Metric | Value |
 |--------|-------|
-| constraintsCount | 3 |
-| snapshotId | PDDR-20251209-151306-d72c793e |
-| confidenceLevel | Low |
-| ssotArtifactsMissing | 3 |
-| repoRoot | C:\Users\b\Documents\GitHub\bthwani-platform |
-| branch | clean03 |
-| commitHash | 45ff8860169a5e8caf258806f78cce6b1f67fcc0 |
-| ssotArtifactsPresent | False |
 | assumptionsCount | 0 |
+| repoRoot | C:\Users\b\Documents\GitHub\bthwani-platform |
+| commitHash | e5086ad63c1b99c3567b1250d5e41c8a0903ca76 |
+| constraintsCount | 3 |
+| confidenceLevel | Low |
+| branch | clean03 |
+| snapshotId | PDDR-20251210-172150-daba397f |
+| ssotArtifactsMissing | 3 |
+| ssotArtifactsPresent | False |
 
 
 ---
@@ -121,28 +121,28 @@
 
 **Score:** 5.89/10  
 **Status:** DEGRADED  
-**Summary:** Platform diagnostic summary: Average score 5.89/10, 2 critical issues, 25 warnings  
+**Summary:** Platform diagnostic summary: Average score 5.89/10, 2 critical issues, 26 warnings  
 #### Metrics
 
 | Metric | Value |
 |--------|-------|
-| globalProgressScore | 53.16 |
-| top5Strengths | 5 items |
-| stabilityIndex | 0 |
-| mediumIssues | 8 |
-| confidenceLevel | Low |
 | globalCoverageSnapshot | @{servicesCount=14; servicesCoverage=92.86; appsCount=4; appsCoverage=0; surfacesCount=21; surfacesCoverage=0; totalOperations=0; operationsParity=0; traceabilityScore=0; testsCoverage=14} |
-| averageScore | 5.89 |
-| warnings | 25 |
-| lowIssues | 0 |
-| overallStatus | BROKEN |
 | maturityIndex | 0 |
 | top3Scenarios | 3 items |
 | totalSections | 18 |
-| top5Gaps | 5 items |
-| criticalIssues | 2 |
+| confidenceLevel | Low |
+| highIssues | 18 |
+| lowIssues | 0 |
+| globalProgressScore | 53.16 |
+| top5Strengths | 5 items |
+| averageScore | 5.89 |
+| warnings | 26 |
 | riskIndex | 0 |
-| highIssues | 17 |
+| criticalIssues | 2 |
+| overallStatus | BROKEN |
+| top5Gaps | 5 items |
+| mediumIssues | 8 |
+| stabilityIndex | 0 |
 
 
 ---
@@ -167,20 +167,24 @@
 
 **Score:** 10/10  
 **Status:** OK  
-**Summary:** Repository structure analysis: 3266 Git files, Inventory parity: 99%, Missing SSoT artifacts: 2  
+**Summary:** Repository structure analysis: 3449 Git files, Inventory parity: 94%, Missing SSoT artifacts: 2  
 #### Metrics
 
 | Metric | Value |
 |--------|-------|
-| missingSSoTArtifacts | 2 items |
-| totalFilesInventoryTXT | 3243 |
 | repoTreeAlignment | 100 |
-| inventoryParityScore | 99 |
-| totalFilesGit | 3266 |
+| inventoryParityScore | 94 |
+| missingSSoTArtifacts | 2 items |
 | totalFilesInventoryJSON | 3243 |
+| totalFilesGit | 3449 |
+| totalFilesInventoryTXT | 3243 |
 
-#### Issues (2)
+#### Issues (3)
 
+- **INV-003:** Inventory parity mismatch (🟠 **HIGH**)
+  - Description: Git files (3449) vs Inventory JSON (3243) - Difference: 206
+  - Impact: Repository
+  - Affected Layers: Inventory
 - **SSOT-001:** SSoT artifact missing: Screens_Catalog (🟠 **HIGH**)
   - Description: File not found: C:\Users\b\Documents\GitHub\bthwani-platform\registry\master\Master_SCREENS.csv
   - Impact: SSoT
@@ -189,6 +193,13 @@
   - Description: File not found: C:\Users\b\Documents\GitHub\bthwani-platform\registry\master\Master_TRACEABILITY.csv
   - Impact: SSoT
   - Affected Layers: SSoT, Operations
+#### Next Actions (1)
+
+- **NA-INV-001:** Sync inventory with Git 🟠
+  - Description: Update FILE_INVENTORY_COMPLETE.json to match Git-tracked files
+  - Priority: High
+  - Wave: Wave 1
+  - Owner: Engineer
 
 ---
 
@@ -201,14 +212,14 @@
 
 | Metric | Value |
 |--------|-------|
-| totalOpsOnlyInBackend | 0 |
-| operationsWithoutServiceCode | 0 |
-| operationsInUniverse | 3425 |
-| averageParityPercentage | 0 |
 | totalOperations | 0 |
-| openapiDiscoveryCompleteness | 0 |
 | totalOpsUnused | 0 |
+| totalOpsOnlyInBackend | 0 |
+| operationsInUniverse | 3425 |
 | totalOpsOnlyInOpenAPI | 0 |
+| operationsWithoutServiceCode | 0 |
+| averageParityPercentage | 0 |
+| openapiDiscoveryCompleteness | 0 |
 
 #### Issues (1)
 
@@ -228,10 +239,10 @@
 
 | Metric | Value |
 |--------|-------|
-| totalServices | 14 |
 | averageOpenAPIParity | 0 |
-| servicesWithControllers | 13 |
 | backendRoutesCoverage | 92.86 |
+| servicesWithControllers | 13 |
+| totalServices | 14 |
 
 #### Backend Services Detailed Analysis
 
@@ -407,14 +418,14 @@
 
 | Metric | Value |
 |--------|-------|
-| appsWithScreens | 4 |
 | averageScreenToOperationCoverage | 0 |
+| totalRoutes | 0 |
 | totalApps | 4 |
 | screensTraceLinkedRatio | 100 |
-| totalRoutes | 0 |
-| totalScreens | 308 |
-| averageI18nReadiness | 59.31 |
 | totalApiCalls | 524 |
+| appsWithScreens | 4 |
+| averageI18nReadiness | 59.31 |
+| totalScreens | 308 |
 
 #### Frontend Apps Detailed Analysis
 
@@ -484,10 +495,10 @@
 
 | Metric | Value |
 |--------|-------|
-| dashboards | 17 items |
-| totalSurfaces | 21 |
-| webSurfacesCount | 4 |
 | dashboardsCount | 17 |
+| dashboards | 17 items |
+| webSurfacesCount | 4 |
+| totalSurfaces | 21 |
 | surfaces | 4 items |
 
 
@@ -502,10 +513,10 @@
 
 | Metric | Value |
 |--------|-------|
-| totalTraces | 0 |
-| traceAccuracyScore | 0 |
 | operationsWithScreens | 0 |
 | screensWithOperations | 0 |
+| totalTraces | 0 |
+| traceAccuracyScore | 0 |
 
 #### Issues (1)
 
@@ -532,10 +543,10 @@
 
 | Metric | Value |
 |--------|-------|
-| runtimeVarsAlignmentScore | 0 |
 | runtimeVarsCount | 0 |
-| ssotIndexPresent | True |
 | guardsPresent | True |
+| ssotIndexPresent | True |
+| runtimeVarsAlignmentScore | 0 |
 
 
 ---
@@ -549,11 +560,11 @@
 
 | Metric | Value |
 |--------|-------|
+| envTemplatesCount | 0 |
 | migrationsCount | 0 |
 | dbMigrationsCompletenessScore | 50 |
-| envTemplatesCount | 0 |
-| ciCoverageScore | 100 |
 | ciWorkflowsCount | 8 |
+| ciCoverageScore | 100 |
 
 
 ---
@@ -567,11 +578,11 @@
 
 | Metric | Value |
 |--------|-------|
-| testsCoverageApprox | 14 |
 | testFilesCount | 37 |
 | specFilesCount | 103 |
-| coveragePresent | False |
+| testsCoverageApprox | 14 |
 | totalTestFiles | 140 |
+| coveragePresent | False |
 | testQualityIndex | 7 |
 
 
@@ -590,10 +601,10 @@
 | openAPIOps | 0 |
 | backendServices | 14 |
 | apiBackendConsistency | 0 |
-| traceabilityConsistency | 0 |
 | apiFrontendConsistency | 0 |
-| crossLayerConsistencyScore | 0 |
 | traceabilityOps | 0 |
+| crossLayerConsistencyScore | 0 |
+| traceabilityConsistency | 0 |
 
 
 ---
@@ -621,11 +632,11 @@
 
 | Metric | Value |
 |--------|-------|
-| weightedScore | 5.05 |
+| lastCompletedWave | Wave 0 |
 | currentWave | Wave 1 |
 | recommendedNextWave | Wave 2 |
 | readinessScores | System.Collections.Hashtable |
-| lastCompletedWave | Wave 0 |
+| weightedScore | 5.05 |
 
 
 ---
@@ -634,30 +645,30 @@
 
 **Score:** 5.316/10  
 **Status:** BROKEN  
-**Summary:** Final snapshot: Global score 53.16/100, 2 critical issues, 17 high issues, 19 next actions. Projected score after fixes: 53/100  
+**Summary:** Final snapshot: Global score 53.16/100, 2 critical issues, 18 high issues, 20 next actions. Projected score after fixes: 53/100  
 #### Metrics
 
 | Metric | Value |
 |--------|-------|
-| shortTermActions | 10 items |
-| immediateActions | 5 items |
-| criticalIssues | 2 |
 | globalProgressScore | 53.16 |
-| projectedGlobalScore | 53 |
-| mediumTermActions | 3 items |
-| mediumIssues | 8 |
-| waveDistribution | @{wave0Count=15; wave1Count=4; wave2Count=0; wave3Count=0; unassignedCount=0; totalActions=19; distribution=System.Collections.Hashtable} |
-| confidenceLevel | Low |
-| lowIssues | 0 |
 | sectionsToImprove | 3 items |
-| highIssues | 17 |
-| totalIssues | 27 |
-| top10Actions | 10 items |
+| confidenceLevel | Low |
+| totalIssues | 28 |
 | needsWork | 8 items |
+| top10Actions | 10 items |
+| totalNextActions | 20 |
+| projectedGlobalScore | 53 |
+| criticalIssues | 2 |
+| lowIssues | 0 |
+| immediateActions | 5 items |
+| mediumTermActions | 3 items |
+| overallStatus | BROKEN |
+| highIssues | 18 |
 | workingWell | 6 items |
 | broken | 8 items |
-| totalNextActions | 19 |
-| overallStatus | BROKEN |
+| waveDistribution | @{wave0Count=15; wave1Count=5; wave2Count=0; wave3Count=0; unassignedCount=0; totalActions=20; distribution=System.Collections.Hashtable} |
+| shortTermActions | 10 items |
+| mediumIssues | 8 |
 
 
 ---
@@ -671,10 +682,10 @@
 
 | Metric | Value |
 |--------|-------|
-| guidelinesCount | 17 |
-| qualityGuidelinesVersion | 1.0 |
 | csvExportsGenerated | 10 |
+| guidelinesCount | 17 |
 | rawDataFiles | 10 items |
+| qualityGuidelinesVersion | 1.0 |
 
 
 ---
@@ -691,85 +702,85 @@
 
 **Issues Breakdown:**
 - Critical: 2
-- High: 17
+- High: 18
 - Medium: 8
 - Low: 0
-- Total: 27
+- Total: 28
 
-**Total Next Actions:** 19
+**Total Next Actions:** 20
 
 ### Top 10 Actions Platform-Wide
-1. **Create main module for srv-amn** 🟠
-   - ID: NA-BE-srv-amn-002
-   - Section: Backend Service Diagnostics (Section 6)
-   - Priority: High
-   - Wave: Wave 0
-   - Expected Impact: Enables proper NestJS module registration for srv-amn
-2. **Create main module for srv-wlt** 🟠
-   - ID: NA-BE-srv-wlt-002
-   - Section: Backend Service Diagnostics (Section 6)
-   - Priority: High
-   - Wave: Wave 0
-   - Expected Impact: Enables proper NestJS module registration for srv-wlt
-3. **Create main module for srv-snd** 🟠
-   - ID: NA-BE-srv-snd-002
-   - Section: Backend Service Diagnostics (Section 6)
-   - Priority: High
-   - Wave: Wave 0
-   - Expected Impact: Enables proper NestJS module registration for srv-snd
-4. **Create main module for srv-shared** 🟠
-   - ID: NA-BE-srv-shared-002
-   - Section: Backend Service Diagnostics (Section 6)
-   - Priority: High
-   - Wave: Wave 0
-   - Expected Impact: Enables proper NestJS module registration for srv-shared
-5. **Add controllers to srv-shared** 🟠
-   - ID: NA-BE-srv-shared-001
-   - Section: Backend Service Diagnostics (Section 6)
-   - Priority: High
-   - Wave: Wave 0
-   - Expected Impact: Enables API endpoints for srv-shared, improves routes coverage
-6. **Create main module for srv-mrf** 🟠
-   - ID: NA-BE-srv-mrf-002
-   - Section: Backend Service Diagnostics (Section 6)
-   - Priority: High
-   - Wave: Wave 0
-   - Expected Impact: Enables proper NestJS module registration for srv-mrf
-7. **Create main module for srv-knz** 🟠
+1. **Create main module for srv-knz** 🟠
    - ID: NA-BE-srv-knz-002
    - Section: Backend Service Diagnostics (Section 6)
    - Priority: High
    - Wave: Wave 0
    - Expected Impact: Enables proper NestJS module registration for srv-knz
-8. **Create main module for srv-kwd** 🟠
-   - ID: NA-BE-srv-kwd-002
+2. **Create main module for srv-amn** 🟠
+   - ID: NA-BE-srv-amn-002
    - Section: Backend Service Diagnostics (Section 6)
    - Priority: High
    - Wave: Wave 0
-   - Expected Impact: Enables proper NestJS module registration for srv-kwd
-9. **Create main module for srv-fin** 🟠
-   - ID: NA-BE-srv-fin-002
+   - Expected Impact: Enables proper NestJS module registration for srv-amn
+3. **Create main module for srv-arb** 🟠
+   - ID: NA-BE-srv-arb-002
    - Section: Backend Service Diagnostics (Section 6)
    - Priority: High
    - Wave: Wave 0
-   - Expected Impact: Enables proper NestJS module registration for srv-fin
-10. **Create main module for srv-esf** 🟠
+   - Expected Impact: Enables proper NestJS module registration for srv-arb
+4. **Create main module for srv-assets** 🟠
+   - ID: NA-BE-srv-assets-002
+   - Section: Backend Service Diagnostics (Section 6)
+   - Priority: High
+   - Wave: Wave 0
+   - Expected Impact: Enables proper NestJS module registration for srv-assets
+5. **Create main module for srv-controlplane** 🟠
+   - ID: NA-BE-srv-controlplane-002
+   - Section: Backend Service Diagnostics (Section 6)
+   - Priority: High
+   - Wave: Wave 0
+   - Expected Impact: Enables proper NestJS module registration for srv-controlplane
+6. **Create main module for srv-dsh** 🟠
+   - ID: NA-BE-srv-dsh-002
+   - Section: Backend Service Diagnostics (Section 6)
+   - Priority: High
+   - Wave: Wave 0
+   - Expected Impact: Enables proper NestJS module registration for srv-dsh
+7. **Create main module for srv-esf** 🟠
    - ID: NA-BE-srv-esf-002
    - Section: Backend Service Diagnostics (Section 6)
    - Priority: High
    - Wave: Wave 0
    - Expected Impact: Enables proper NestJS module registration for srv-esf
+8. **Create main module for srv-fin** 🟠
+   - ID: NA-BE-srv-fin-002
+   - Section: Backend Service Diagnostics (Section 6)
+   - Priority: High
+   - Wave: Wave 0
+   - Expected Impact: Enables proper NestJS module registration for srv-fin
+9. **Create main module for srv-hr** 🟠
+   - ID: NA-BE-srv-hr-002
+   - Section: Backend Service Diagnostics (Section 6)
+   - Priority: High
+   - Wave: Wave 0
+   - Expected Impact: Enables proper NestJS module registration for srv-hr
+10. **Create main module for srv-wlt** 🟠
+   - ID: NA-BE-srv-wlt-002
+   - Section: Backend Service Diagnostics (Section 6)
+   - Priority: High
+   - Wave: Wave 0
+   - Expected Impact: Enables proper NestJS module registration for srv-wlt
 
 ### Wave Distribution
 
 | Wave | Action Count |
 |------|--------------|
 | Wave 0 (Immediate) | 15 |
-| Wave 1 (Short-term) | 4 |
+| Wave 1 (Short-term) | 5 |
 | Wave 2 (Medium-term) | 0 |
 | Wave 3 (Long-term) | 0 |
 | Unassigned | 0 |
-| **Total** | **19** |
+| **Total** | **20** |
 
 ### What Works Well
 - **Meta & Source** - Score: 10/10 (OK)
@@ -804,6 +815,7 @@ If the top actions are completed, the following sections are expected to improve
 - **Create main module for srv-dsh** - Priority: High, Wave: Wave 0
 
 ### Short-term Actions (Wave 1)
+- **Sync inventory with Git** - Priority: High, Wave: Wave 1
 - **Create main module for srv-esf** - Priority: High, Wave: Wave 0
 - **Create main module for srv-fin** - Priority: High, Wave: Wave 0
 - **Create main module for srv-hr** - Priority: High, Wave: Wave 0
@@ -813,7 +825,6 @@ If the top actions are completed, the following sections are expected to improve
 - **Add controllers to srv-shared** - Priority: High, Wave: Wave 0
 - **Create main module for srv-shared** - Priority: High, Wave: Wave 0
 - **Create main module for srv-snd** - Priority: High, Wave: Wave 0
-- **Create main module for srv-wlt** - Priority: High, Wave: Wave 0
 
 ---
 
@@ -834,7 +845,7 @@ See egistry/diagnostics/ directory for detailed CSV exports:
 ### Quality Guidelines for Future PDDR Runs
 
 **Version:** 1.0  
-**Last Updated:** 2025-12-09  
+**Last Updated:** 2025-12-10  
 **Total Guidelines:** 17
 #### GUIDE-001: توحيد مصدر الحقيقة للدرجات العامة 🔴
 

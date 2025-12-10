@@ -1,0 +1,102 @@
+{
+  "duplicates": {
+    "openApi": [],
+    "crossSource": [],
+    "backend": [
+      {
+        "paths": [
+          "/assets/assignments/{id}"
+        ],
+        "operationId": "assets_get_assignment",
+        "methods": [
+          "GET",
+          "PATCH"
+        ],
+        "count": 2
+      },
+      {
+        "paths": [
+          "/health",
+          "/health/ready"
+        ],
+        "operationId": "assets_health_check",
+        "methods": [
+          "GET"
+        ],
+        "count": 2
+      },
+      {
+        "paths": [
+          "/assets/assets/{id}/archive",
+          "/assets/assets/{id}/dispose"
+        ],
+        "operationId": "assets_archive_asset",
+        "methods": [
+          "DELETE"
+        ],
+        "count": 2
+      }
+    ]
+  },
+  "consistent": [],
+  "inconsistencies": {
+    "path_mismatch": [],
+    "method_mismatch": [],
+    "missing_in_openapi": [
+      {
+        "operationId": "assets_assign_asset"
+      },
+      {
+        "operationId": "assets_get_assignment"
+      },
+      {
+        "operationId": "assets_list_assets"
+      },
+      {
+        "operationId": "assets_get_asset"
+      },
+      {
+        "operationId": "assets_calculate_depreciation"
+      },
+      {
+        "operationId": "assets_get_assignment_history"
+      },
+      {
+        "operationId": "assets_health_check"
+      },
+      {
+        "operationId": "assets_create_asset"
+      },
+      {
+        "operationId": "assets_archive_asset"
+      },
+      {
+        "operationId": "assets_list_assignments"
+      },
+      {
+        "operationId": "assets_return_asset"
+      },
+      {
+        "operationId": "assets_search_assets"
+      },
+      {
+        "operationId": "assets_update_asset"
+      }
+    ],
+    "missing_in_backend": []
+  },
+  "statistics": {
+    "duplicates": 3,
+    "totalBackendOperationIds": 13,
+    "totalOpenApiOperationIds": 0,
+    "inconsistencies": 13,
+    "consistent": 0,
+    "bySeverity": {
+      "medium": 3,
+      "high": 0,
+      "low": 13
+    }
+  },
+  "service": "ASSETS",
+  "generatedAt": "2025-12-09T22:20:13.6898466Z"
+}

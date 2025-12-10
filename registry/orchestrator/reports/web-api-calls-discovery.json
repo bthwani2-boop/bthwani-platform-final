@@ -1,0 +1,432 @@
+{
+  "generatedAt": "2025-12-09T21:05:20.7260873Z",
+  "repoRoot": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform",
+  "statistics": {
+    "totalApiCalls": 20,
+    "bySurface": {
+      "web-client": 8,
+      "dash-src": 12
+    },
+    "byType": {
+      "api-route": 12,
+      "api-client": 8
+    },
+    "byHub": {
+      "src": 12
+    },
+    "byService": {
+      "DLS": 3,
+      "AUTH": 5,
+      "WEB": 12
+    },
+    "totalFiles": 20,
+    "byMethod": {
+      "GET": 8,
+      "POST": 12
+    }
+  },
+  "apiCalls": [
+    {
+      "type": "api-route",
+      "url": "UNKNOWN",
+      "path": "/web/dashboards/src/app/api/auth/login",
+      "pathLower": "/web/dashboards/src/app/api/auth/login",
+      "method": "POST",
+      "surface": "dash-src",
+      "sourceFile": "web\\dashboards\\src\\app\\api\\auth\\login\\route.ts",
+      "serviceHint": "WEB",
+      "operationId": null,
+      "hubName": "src",
+      "normalized": true
+    },
+    {
+      "type": "api-route",
+      "url": "UNKNOWN",
+      "path": "/web/dashboards/src/app/api/auth/logout",
+      "pathLower": "/web/dashboards/src/app/api/auth/logout",
+      "method": "POST",
+      "surface": "dash-src",
+      "sourceFile": "web\\dashboards\\src\\app\\api\\auth\\logout\\route.ts",
+      "serviceHint": "WEB",
+      "operationId": null,
+      "hubName": "src",
+      "normalized": true
+    },
+    {
+      "type": "api-route",
+      "url": "UNKNOWN",
+      "path": "/web/dashboards/src/app/api/auth/me",
+      "pathLower": "/web/dashboards/src/app/api/auth/me",
+      "method": "GET",
+      "surface": "dash-src",
+      "sourceFile": "web\\dashboards\\src\\app\\api\\auth\\me\\route.ts",
+      "serviceHint": "WEB",
+      "operationId": null,
+      "hubName": "src",
+      "normalized": true
+    },
+    {
+      "type": "api-route",
+      "url": "UNKNOWN",
+      "path": "/web/dashboards/src/app/api/auth/refresh",
+      "pathLower": "/web/dashboards/src/app/api/auth/refresh",
+      "method": "POST",
+      "surface": "dash-src",
+      "sourceFile": "web\\dashboards\\src\\app\\api\\auth\\refresh\\route.ts",
+      "serviceHint": "WEB",
+      "operationId": null,
+      "hubName": "src",
+      "normalized": true
+    },
+    {
+      "type": "api-route",
+      "url": "UNKNOWN",
+      "path": "/web/dashboards/src/app/api/dashboards",
+      "pathLower": "/web/dashboards/src/app/api/dashboards",
+      "method": "GET",
+      "surface": "dash-src",
+      "sourceFile": "web\\dashboards\\src\\app\\api\\dashboards\\route.ts",
+      "serviceHint": "WEB",
+      "operationId": null,
+      "hubName": "src",
+      "normalized": true
+    },
+    {
+      "type": "api-route",
+      "url": "UNKNOWN",
+      "path": "/web/dashboards/src/app/api/dashboards/stats",
+      "pathLower": "/web/dashboards/src/app/api/dashboards/stats",
+      "method": "GET",
+      "surface": "dash-src",
+      "sourceFile": "web\\dashboards\\src\\app\\api\\dashboards\\stats\\route.ts",
+      "serviceHint": "WEB",
+      "operationId": null,
+      "hubName": "src",
+      "normalized": true
+    },
+    {
+      "type": "api-route",
+      "url": "UNKNOWN",
+      "path": "/web/dashboards/src/app/api/health",
+      "pathLower": "/web/dashboards/src/app/api/health",
+      "method": "GET",
+      "surface": "dash-src",
+      "sourceFile": "web\\dashboards\\src\\app\\api\\health\\route.ts",
+      "serviceHint": "WEB",
+      "operationId": null,
+      "hubName": "src",
+      "normalized": true
+    },
+    {
+      "type": "api-route",
+      "url": "UNKNOWN",
+      "path": "/web/dashboards/src/app/api/rbac/check",
+      "pathLower": "/web/dashboards/src/app/api/rbac/check",
+      "method": "POST",
+      "surface": "dash-src",
+      "sourceFile": "web\\dashboards\\src\\app\\api\\rbac\\check\\route.ts",
+      "serviceHint": "WEB",
+      "operationId": null,
+      "hubName": "src",
+      "normalized": true
+    },
+    {
+      "type": "api-route",
+      "url": "UNKNOWN",
+      "path": "/web/dashboards/src/app/api/user/pinned-dashboards",
+      "pathLower": "/web/dashboards/src/app/api/user/pinned-dashboards",
+      "method": "GET",
+      "surface": "dash-src",
+      "sourceFile": "web\\dashboards\\src\\app\\api\\user\\pinned-dashboards\\route.ts",
+      "serviceHint": "WEB",
+      "operationId": null,
+      "hubName": "src",
+      "normalized": true
+    },
+    {
+      "type": "api-route",
+      "url": "UNKNOWN",
+      "path": "/web/dashboards/src/app/api/user/pinned-dashboards",
+      "pathLower": "/web/dashboards/src/app/api/user/pinned-dashboards",
+      "method": "POST",
+      "surface": "dash-src",
+      "sourceFile": "web\\dashboards\\src\\app\\api\\user\\pinned-dashboards\\route.ts",
+      "serviceHint": "WEB",
+      "operationId": null,
+      "hubName": "src",
+      "normalized": true
+    },
+    {
+      "type": "api-route",
+      "url": "UNKNOWN",
+      "path": "/web/dashboards/src/app/api/user/preferences",
+      "pathLower": "/web/dashboards/src/app/api/user/preferences",
+      "method": "GET",
+      "surface": "dash-src",
+      "sourceFile": "web\\dashboards\\src\\app\\api\\user\\preferences\\route.ts",
+      "serviceHint": "WEB",
+      "operationId": null,
+      "hubName": "src",
+      "normalized": true
+    },
+    {
+      "type": "api-route",
+      "url": "UNKNOWN",
+      "path": "/web/dashboards/src/app/api/user/preferences",
+      "pathLower": "/web/dashboards/src/app/api/user/preferences",
+      "method": "POST",
+      "surface": "dash-src",
+      "sourceFile": "web\\dashboards\\src\\app\\api\\user\\preferences\\route.ts",
+      "serviceHint": "WEB",
+      "operationId": null,
+      "hubName": "src",
+      "normalized": true
+    },
+    {
+      "type": "api-client",
+      "url": "/auth/login",
+      "path": "/auth/login",
+      "pathLower": "/auth/login",
+      "method": "POST",
+      "surface": "web-client",
+      "sourceFile": "web\\webapp\\src\\services\\authService.ts",
+      "serviceHint": "AUTH",
+      "operationId": null,
+      "hubName": null,
+      "normalized": true
+    },
+    {
+      "type": "api-client",
+      "url": "/auth/verify",
+      "path": "/auth/verify",
+      "pathLower": "/auth/verify",
+      "method": "POST",
+      "surface": "web-client",
+      "sourceFile": "web\\webapp\\src\\services\\authService.ts",
+      "serviceHint": "AUTH",
+      "operationId": null,
+      "hubName": null,
+      "normalized": true
+    },
+    {
+      "type": "api-client",
+      "url": "/auth/refresh",
+      "path": "/auth/refresh",
+      "pathLower": "/auth/refresh",
+      "method": "POST",
+      "surface": "web-client",
+      "sourceFile": "web\\webapp\\src\\services\\authService.ts",
+      "serviceHint": "AUTH",
+      "operationId": null,
+      "hubName": null,
+      "normalized": true
+    },
+    {
+      "type": "api-client",
+      "url": "/auth/logout",
+      "path": "/auth/logout",
+      "pathLower": "/auth/logout",
+      "method": "POST",
+      "surface": "web-client",
+      "sourceFile": "web\\webapp\\src\\services\\authService.ts",
+      "serviceHint": "AUTH",
+      "operationId": null,
+      "hubName": null,
+      "normalized": true
+    },
+    {
+      "type": "api-client",
+      "url": "/auth/me",
+      "path": "/auth/me",
+      "pathLower": "/auth/me",
+      "method": "GET",
+      "surface": "web-client",
+      "sourceFile": "web\\webapp\\src\\services\\authService.ts",
+      "serviceHint": "AUTH",
+      "operationId": null,
+      "hubName": null,
+      "normalized": true
+    },
+    {
+      "type": "api-client",
+      "url": "/dls/orders",
+      "path": "/dls/orders",
+      "pathLower": "/dls/orders",
+      "method": "GET",
+      "surface": "web-client",
+      "sourceFile": "web\\webapp\\src\\services\\dshService.ts",
+      "serviceHint": "DLS",
+      "operationId": null,
+      "hubName": null,
+      "normalized": true
+    },
+    {
+      "type": "api-client",
+      "url": "/dls/orders",
+      "path": "/dls/orders",
+      "pathLower": "/dls/orders",
+      "method": "POST",
+      "surface": "web-client",
+      "sourceFile": "web\\webapp\\src\\services\\dshService.ts",
+      "serviceHint": "DLS",
+      "operationId": null,
+      "hubName": null,
+      "normalized": true
+    },
+    {
+      "type": "api-client",
+      "url": "/dls/quotes",
+      "path": "/dls/quotes",
+      "pathLower": "/dls/quotes",
+      "method": "POST",
+      "surface": "web-client",
+      "sourceFile": "web\\webapp\\src\\services\\dshService.ts",
+      "serviceHint": "DLS",
+      "operationId": null,
+      "hubName": null,
+      "normalized": true
+    }
+  ],
+  "files": [
+    {
+      "Path": "web\\dashboards\\src\\app\\api\\auth\\login\\route.ts",
+      "Name": "route.ts",
+      "Extension": ".ts",
+      "Surface": "dash-src",
+      "HubName": "src"
+    },
+    {
+      "Path": "web\\dashboards\\src\\app\\api\\auth\\logout\\route.ts",
+      "Name": "route.ts",
+      "Extension": ".ts",
+      "Surface": "dash-src",
+      "HubName": "src"
+    },
+    {
+      "Path": "web\\dashboards\\src\\app\\api\\auth\\me\\route.ts",
+      "Name": "route.ts",
+      "Extension": ".ts",
+      "Surface": "dash-src",
+      "HubName": "src"
+    },
+    {
+      "Path": "web\\dashboards\\src\\app\\api\\auth\\refresh\\route.ts",
+      "Name": "route.ts",
+      "Extension": ".ts",
+      "Surface": "dash-src",
+      "HubName": "src"
+    },
+    {
+      "Path": "web\\dashboards\\src\\app\\api\\dashboards\\[hubId]\\route.ts",
+      "Name": "route.ts",
+      "Extension": ".ts",
+      "Surface": "dash-src",
+      "HubName": "src"
+    },
+    {
+      "Path": "web\\dashboards\\src\\app\\api\\dashboards\\route.ts",
+      "Name": "route.ts",
+      "Extension": ".ts",
+      "Surface": "dash-src",
+      "HubName": "src"
+    },
+    {
+      "Path": "web\\dashboards\\src\\app\\api\\dashboards\\stats\\route.ts",
+      "Name": "route.ts",
+      "Extension": ".ts",
+      "Surface": "dash-src",
+      "HubName": "src"
+    },
+    {
+      "Path": "web\\dashboards\\src\\app\\api\\health\\route.ts",
+      "Name": "route.ts",
+      "Extension": ".ts",
+      "Surface": "dash-src",
+      "HubName": "src"
+    },
+    {
+      "Path": "web\\dashboards\\src\\app\\api\\rbac\\bar\\[barId]\\action\\[actionId]\\route.ts",
+      "Name": "route.ts",
+      "Extension": ".ts",
+      "Surface": "dash-src",
+      "HubName": "src"
+    },
+    {
+      "Path": "web\\dashboards\\src\\app\\api\\rbac\\bar\\[barId]\\route.ts",
+      "Name": "route.ts",
+      "Extension": ".ts",
+      "Surface": "dash-src",
+      "HubName": "src"
+    },
+    {
+      "Path": "web\\dashboards\\src\\app\\api\\rbac\\check\\route.ts",
+      "Name": "route.ts",
+      "Extension": ".ts",
+      "Surface": "dash-src",
+      "HubName": "src"
+    },
+    {
+      "Path": "web\\dashboards\\src\\app\\api\\user\\pinned-dashboards\\route.ts",
+      "Name": "route.ts",
+      "Extension": ".ts",
+      "Surface": "dash-src",
+      "HubName": "src"
+    },
+    {
+      "Path": "web\\dashboards\\src\\app\\api\\user\\preferences\\route.ts",
+      "Name": "route.ts",
+      "Extension": ".ts",
+      "Surface": "dash-src",
+      "HubName": "src"
+    },
+    {
+      "Path": "web\\dashboards\\src\\components\\dashboards\\hubs\\platform\\tabs\\GovServicesTab.tsx",
+      "Name": "GovServicesTab.tsx",
+      "Extension": ".tsx",
+      "Surface": "dash-src",
+      "HubName": "src"
+    },
+    {
+      "Path": "web\\dashboards\\src\\components\\dashboards\\hubs\\services\\ServicesDashboard.tsx",
+      "Name": "ServicesDashboard.tsx",
+      "Extension": ".tsx",
+      "Surface": "dash-src",
+      "HubName": "src"
+    },
+    {
+      "Path": "web\\dashboards\\src\\lib\\api-client.ts",
+      "Name": "api-client.ts",
+      "Extension": ".ts",
+      "Surface": "dash-src",
+      "HubName": "src"
+    },
+    {
+      "Path": "web\\webapp\\src\\lib\\api\\client.ts",
+      "Name": "client.ts",
+      "Extension": ".ts",
+      "Surface": "web-client",
+      "HubName": null
+    },
+    {
+      "Path": "web\\webapp\\src\\services\\authService.ts",
+      "Name": "authService.ts",
+      "Extension": ".ts",
+      "Surface": "web-client",
+      "HubName": null
+    },
+    {
+      "Path": "web\\webapp\\src\\services\\dshService.ts",
+      "Name": "dshService.ts",
+      "Extension": ".ts",
+      "Surface": "web-client",
+      "HubName": null
+    },
+    {
+      "Path": "web\\website\\src\\lib\\guards\\api.guard.ts",
+      "Name": "api.guard.ts",
+      "Extension": ".ts",
+      "Surface": "web-client",
+      "HubName": null
+    }
+  ]
+}

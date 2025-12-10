@@ -1,0 +1,154 @@
+{
+  "gaps": {
+    "missingInBackend": [
+      {
+        "service": "KWD",
+        "path": "/api/kawader/search",
+        "method": "POST",
+        "operationId": "k",
+        "source": "OpenAPI"
+      }
+    ],
+    "missingInOpenApi": [
+      {
+        "service": "KWD",
+        "path": "/api/kawader/admin/listings",
+        "method": "GET",
+        "operationId": "kwd_admin_listings_review",
+        "source": "Backend"
+      },
+      {
+        "service": "KWD",
+        "path": "/api/kawader/admin/listings/{id}/decision",
+        "method": "POST",
+        "operationId": "kwd_admin_listing_decision",
+        "source": "Backend"
+      },
+      {
+        "service": "KWD",
+        "path": "/api/kawader/admin/catalog/skills",
+        "method": "GET",
+        "operationId": "kwd_admin_catalog",
+        "source": "Backend"
+      },
+      {
+        "service": "KWD",
+        "path": "/api/kawader/admin/catalog/skills",
+        "method": "PATCH",
+        "operationId": "kwd_admin_catalog_update",
+        "source": "Backend"
+      },
+      {
+        "service": "KWD",
+        "path": "/api/kawader/admin/ranking/config",
+        "method": "GET",
+        "operationId": "kwd_admin_ranking_config",
+        "source": "Backend"
+      },
+      {
+        "service": "KWD",
+        "path": "/api/kawader/admin/ranking/config",
+        "method": "PATCH",
+        "operationId": "kwd_admin_ranking_update",
+        "source": "Backend"
+      },
+      {
+        "service": "KWD",
+        "path": "/api/kawader/{id}",
+        "method": "GET",
+        "operationId": "kwd_listing_get",
+        "source": "Backend"
+      },
+      {
+        "service": "KWD",
+        "path": "/api/kawader/)\n  @HttpCode(HttpStatus.CREATED)\n  @ApiBearerAuth(",
+        "method": "POST",
+        "operationId": "kwd_listing_create",
+        "source": "Backend"
+      },
+      {
+        "service": "KWD",
+        "path": "/api/kawader/{id}",
+        "method": "PATCH",
+        "operationId": "kwd_listing_update",
+        "source": "Backend"
+      },
+      {
+        "service": "KWD",
+        "path": "/api/kawader/{id}",
+        "method": "DELETE",
+        "operationId": "kwd_listing_delete",
+        "source": "Backend"
+      },
+      {
+        "service": "KWD",
+        "path": "/api/kawader/{id}/report",
+        "method": "POST",
+        "operationId": "kwd_listing_report",
+        "source": "Backend"
+      },
+      {
+        "service": "KWD",
+        "path": "/api/kawader/support/reports",
+        "method": "GET",
+        "operationId": "kwd_support_reports_inbox",
+        "source": "Backend"
+      },
+      {
+        "service": "KWD",
+        "path": "/api/kawader/support/listings/{id}",
+        "method": "GET",
+        "operationId": "kwd_support_listing_detail",
+        "source": "Backend"
+      },
+      {
+        "service": "KWD",
+        "path": "/api/kawader/support/actions",
+        "method": "POST",
+        "operationId": "kwd_support_action_apply",
+        "source": "Backend"
+      }
+    ]
+  },
+  "statistics": {
+    "fuzzyMatchRate": 0.0,
+    "conflicts": {
+      "methodMismatch": 0,
+      "pathMismatch": 0
+    },
+    "missingInOpenApi": 14,
+    "matchRate": 50.0,
+    "exactMatches": 1,
+    "operationIdMatchRate": 0.0,
+    "missingInBackend": 1,
+    "totalOpenApiOperations": 2,
+    "totalBackendEndpoints": 15,
+    "exactMatchRate": 50.0,
+    "matched": 1
+  },
+  "conflicts": {
+    "methodMismatch": [],
+    "pathMismatch": []
+  },
+  "mappings": [
+    {
+      "matchType": "path_method_operationid",
+      "matchConfidence": 100,
+      "openApiOperation": {
+        "operationId": "k",
+        "method": "GET",
+        "op_uid": "KWD:GET:/api/kawader/search",
+        "path": "/api/kawader/search"
+      },
+      "backendEndpoint": {
+        "method": "GET",
+        "operationId": "kwd_listings_search",
+        "route_uid": "KWD:GET:/api/kawader/search",
+        "path": "/api/kawader/search"
+      },
+      "distance": null
+    }
+  ],
+  "service": "KWD",
+  "generatedAt": "2025-12-09T21:54:31.5206901Z"
+}

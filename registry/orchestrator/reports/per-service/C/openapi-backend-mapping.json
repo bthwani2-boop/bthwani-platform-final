@@ -1,0 +1,66 @@
+{
+  "gaps": {
+    "missingInBackend": [
+      {
+        "service": "C",
+        "path": "/api/control-plane/runtime-vars",
+        "method": "POST",
+        "operationId": "c",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "C",
+        "path": "/api/control-plane/runtime-vars",
+        "method": "GET",
+        "operationId": "c",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "C",
+        "path": "/api/control-plane/runtime-vars",
+        "method": "DELETE",
+        "operationId": "c",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "C",
+        "path": "/api/control-plane/runtime-vars",
+        "method": "PUT",
+        "operationId": "c",
+        "source": "OpenAPI"
+      }
+    ],
+    "missingInOpenApi": [
+      {
+        "service": "C",
+        "path": null,
+        "method": null,
+        "operationId": null,
+        "source": "Backend"
+      }
+    ]
+  },
+  "statistics": {
+    "fuzzyMatchRate": 0.0,
+    "conflicts": {
+      "methodMismatch": 0,
+      "pathMismatch": 0
+    },
+    "missingInOpenApi": 1,
+    "matchRate": 0.0,
+    "exactMatches": 0,
+    "operationIdMatchRate": 0.0,
+    "missingInBackend": 4,
+    "totalOpenApiOperations": 4,
+    "totalBackendEndpoints": 1,
+    "exactMatchRate": 0.0,
+    "matched": 0
+  },
+  "conflicts": {
+    "methodMismatch": [],
+    "pathMismatch": []
+  },
+  "mappings": [],
+  "service": "C",
+  "generatedAt": "2025-12-09T21:54:31.4396826Z"
+}

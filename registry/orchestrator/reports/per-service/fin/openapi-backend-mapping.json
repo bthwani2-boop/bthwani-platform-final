@@ -1,0 +1,121 @@
+{
+  "gaps": {
+    "missingInBackend": [],
+    "missingInOpenApi": [
+      {
+        "service": "FIN",
+        "path": "/fin/export/payroll",
+        "method": "POST",
+        "operationId": "fin_export_payroll",
+        "source": "Backend"
+      },
+      {
+        "service": "FIN",
+        "path": "/fin/export/settlement",
+        "method": "POST",
+        "operationId": "fin_export_settlement",
+        "source": "Backend"
+      },
+      {
+        "service": "FIN",
+        "path": "/fin/journal/)\n  @HttpCode(HttpStatus.CREATED",
+        "method": "POST",
+        "operationId": "fin_create_journal_entry",
+        "source": "Backend"
+      },
+      {
+        "service": "FIN",
+        "path": "/fin/journal/{id}",
+        "method": "GET",
+        "operationId": "fin_get_journal_entry",
+        "source": "Backend"
+      },
+      {
+        "service": "FIN",
+        "path": "/fin/journal/{id}",
+        "method": "POST",
+        "operationId": "fin_post_journal_entry",
+        "source": "Backend"
+      },
+      {
+        "service": "FIN",
+        "path": "/fin/journal/{id}/reverse",
+        "method": "POST",
+        "operationId": "fin_reverse_journal_entry",
+        "source": "Backend"
+      },
+      {
+        "service": "FIN",
+        "path": "/fin/ledger/accounts",
+        "method": "POST",
+        "operationId": "fin_create_ledger_account",
+        "source": "Backend"
+      },
+      {
+        "service": "FIN",
+        "path": "/fin/ledger/accounts",
+        "method": "GET",
+        "operationId": "fin_list_ledger_accounts",
+        "source": "Backend"
+      },
+      {
+        "service": "FIN",
+        "path": "/fin/ledger/accounts/tree",
+        "method": "GET",
+        "operationId": "fin_get_chart_of_accounts_tree",
+        "source": "Backend"
+      },
+      {
+        "service": "FIN",
+        "path": "/fin/ledger/accounts/{id}",
+        "method": "GET",
+        "operationId": "fin_get_ledger_account",
+        "source": "Backend"
+      },
+      {
+        "service": "FIN",
+        "path": "/fin/parties/)\n  @HttpCode(HttpStatus.CREATED",
+        "method": "POST",
+        "operationId": "fin_create_party",
+        "source": "Backend"
+      },
+      {
+        "service": "FIN",
+        "path": "/fin/parties",
+        "method": "GET",
+        "operationId": "fin_list_parties",
+        "source": "Backend"
+      },
+      {
+        "service": "FIN",
+        "path": "/fin/parties/{id}",
+        "method": "GET",
+        "operationId": "fin_get_party",
+        "source": "Backend"
+      }
+    ]
+  },
+  "statistics": {
+    "fuzzyMatchRate": 0.0,
+    "conflicts": {
+      "methodMismatch": 0,
+      "pathMismatch": 0
+    },
+    "missingInOpenApi": 13,
+    "matchRate": 0.0,
+    "exactMatches": 0,
+    "operationIdMatchRate": 0.0,
+    "missingInBackend": 0,
+    "totalOpenApiOperations": 1,
+    "totalBackendEndpoints": 13,
+    "exactMatchRate": 0.0,
+    "matched": 0
+  },
+  "conflicts": {
+    "methodMismatch": [],
+    "pathMismatch": []
+  },
+  "mappings": [],
+  "service": "FIN",
+  "generatedAt": "2025-12-09T21:54:31.3983979Z"
+}

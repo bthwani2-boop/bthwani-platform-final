@@ -1,0 +1,41 @@
+{
+  "planId": "PLAN-2025-12-10-175140-1a40",
+  "version": "1.0",
+  "createdAt": "2025-12-10T17:51:40.0720341+03:00",
+  "sessionId": "ORCH-SESSION-20251210-175055-78357f1f",
+  "status": "pending_approval",
+  "task": {
+    "rawInput": "full-analysis",
+    "nts": "Analyze repository structure and dependencies and generate an ANALYZE plan first (no direct APPLY yet)",
+    "taskType": "general_analysis",
+    "initialScope": {
+      "paths": [],
+      "modules": [],
+      "services": []
+    }
+  },
+  "hierarchy": null,
+  "metrics": {
+    "filesScanned": 0,
+    "touchEstimate": 0,
+    "riskLevel": "low",
+    "runtimeEstimate": "30s"
+  },
+  "snapshot": {
+    "gitBranch": "clean03",
+    "gitCommit": "e5086ad63c1b99c3567b1250d5e41c8a0903ca76",
+    "timestamp": "2025-12-10T17:51:40.0901104+03:00"
+  },
+  "operations": [],
+  "exclusions": {
+    "paths": null,
+    "patterns": [
+      "node_modules/**",
+      ".git/**",
+      "dist/**",
+      ".nx/**",
+      "build/**"
+    ]
+  },
+  "approvals": []
+}

@@ -1,0 +1,103 @@
+{
+  "duplicates": {
+    "openApi": [
+      {
+        "paths": [
+          "/admin/audit/logs"
+        ],
+        "operationId": "w",
+        "methods": [
+          "POST",
+          "GET"
+        ],
+        "count": 2
+      },
+      {
+        "paths": [
+          "/admin/audit/logs"
+        ],
+        "operationId": "d",
+        "methods": [
+          "DELETE",
+          "PUT"
+        ],
+        "count": 2
+      },
+      {
+        "paths": [
+          "/esf/health"
+        ],
+        "operationId": "e",
+        "methods": [
+          "POST",
+          "PATCH"
+        ],
+        "count": 2
+      },
+      {
+        "paths": [
+          "/api/arb/offers"
+        ],
+        "operationId": "a",
+        "methods": [
+          "GET",
+          "POST"
+        ],
+        "count": 2
+      },
+      {
+        "paths": [
+          "/admin/audit/logs"
+        ],
+        "operationId": "s",
+        "methods": [
+          "GET",
+          "POST"
+        ],
+        "count": 2
+      }
+    ],
+    "crossSource": [],
+    "backend": []
+  },
+  "consistent": [],
+  "inconsistencies": {
+    "path_mismatch": [],
+    "method_mismatch": [],
+    "missing_in_openapi": [],
+    "missing_in_backend": [
+      {
+        "operationId": "w"
+      },
+      {
+        "operationId": "d"
+      },
+      {
+        "operationId": "m"
+      },
+      {
+        "operationId": "e"
+      },
+      {
+        "operationId": "a"
+      },
+      {
+        "operationId": "s"
+      }
+    ]
+  },
+  "statistics": {
+    "duplicates": 5,
+    "totalBackendOperationIds": 0,
+    "totalOpenApiOperationIds": 6,
+    "inconsistencies": 6,
+    "consistent": 0,
+    "bySeverity": {
+      "medium": 5,
+      "high": 0,
+      "low": 6
+    }
+  },
+  "service": "S",
+  "generatedAt": "2025-12-09T22:20:13.5591893Z"
+}

@@ -1,0 +1,121 @@
+{
+  "gaps": {
+    "missingInBackend": [],
+    "missingInOpenApi": [
+      {
+        "service": "SHARED",
+        "path": "/api/admin/banners/)\n  @HttpCode(HttpStatus.CREATED",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "SHARED",
+        "path": "/api/admin/banners",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "SHARED",
+        "path": "/api/admin/banners/{id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "SHARED",
+        "path": "/api/admin/banners/{id}",
+        "method": "PUT",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "SHARED",
+        "path": "/api/admin/banners/{id}",
+        "method": "DELETE",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "SHARED",
+        "path": "/api/banners",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "SHARED",
+        "path": "/api/banners/refresh-interval",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "SHARED",
+        "path": "/health/metrics",
+        "method": "GET",
+        "operationId": "health_metrics",
+        "source": "Backend"
+      },
+      {
+        "service": "SHARED",
+        "path": "/health/deep",
+        "method": "GET",
+        "operationId": "health_deep",
+        "source": "Backend"
+      },
+      {
+        "service": "SHARED",
+        "path": "/api/search/suggestions",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "SHARED",
+        "path": "/api/search",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "SHARED",
+        "path": "/api/search/voice",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "SHARED",
+        "path": "/api/search/image",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      }
+    ]
+  },
+  "statistics": {
+    "fuzzyMatchRate": 0.0,
+    "conflicts": {
+      "methodMismatch": 0,
+      "pathMismatch": 0
+    },
+    "missingInOpenApi": 13,
+    "matchRate": 0.0,
+    "exactMatches": 0,
+    "operationIdMatchRate": 0.0,
+    "missingInBackend": 0,
+    "totalOpenApiOperations": 1,
+    "totalBackendEndpoints": 13,
+    "exactMatchRate": 0.0,
+    "matched": 0
+  },
+  "conflicts": {
+    "methodMismatch": [],
+    "pathMismatch": []
+  },
+  "mappings": [],
+  "service": "SHARED",
+  "generatedAt": "2025-12-09T21:54:31.4872173Z"
+}

@@ -1,0 +1,174 @@
+{
+  "gaps": {
+    "missingInBackend": [],
+    "missingInOpenApi": [
+      {
+        "service": "ESF",
+        "path": "/esf/admin/requests",
+        "method": "GET",
+        "operationId": "esf_admin_requests_search",
+        "source": "Backend"
+      },
+      {
+        "service": "ESF",
+        "path": "/esf/admin/config",
+        "method": "GET",
+        "operationId": "esf_admin_config_get",
+        "source": "Backend"
+      },
+      {
+        "service": "ESF",
+        "path": "/esf/admin/config",
+        "method": "PATCH",
+        "operationId": "esf_admin_config_update",
+        "source": "Backend"
+      },
+      {
+        "service": "ESF",
+        "path": "/esf/admin/metrics",
+        "method": "GET",
+        "operationId": "esf_admin_metrics_get",
+        "source": "Backend"
+      },
+      {
+        "service": "ESF",
+        "path": "/esf/admin/alerts",
+        "method": "GET",
+        "operationId": "esf_admin_alerts_get",
+        "source": "Backend"
+      },
+      {
+        "service": "ESF",
+        "path": "/esf/support/requests/{request_id}",
+        "method": "GET",
+        "operationId": "esf_support_request_detail",
+        "source": "Backend"
+      },
+      {
+        "service": "ESF",
+        "path": "/esf/support/requests/{request_id}/messages",
+        "method": "GET",
+        "operationId": "esf_support_messages_list",
+        "source": "Backend"
+      },
+      {
+        "service": "ESF",
+        "path": "/esf/support/actions",
+        "method": "POST",
+        "operationId": "esf_support_action_apply",
+        "source": "Backend"
+      },
+      {
+        "service": "ESF",
+        "path": "/esf/requests",
+        "method": "POST",
+        "operationId": "esf_request_create",
+        "source": "Backend"
+      },
+      {
+        "service": "ESF",
+        "path": "/esf/requests/{request_id}",
+        "method": "GET",
+        "operationId": "esf_request_get",
+        "source": "Backend"
+      },
+      {
+        "service": "ESF",
+        "path": "/esf/requests",
+        "method": "GET",
+        "operationId": "esf_requests_list",
+        "source": "Backend"
+      },
+      {
+        "service": "ESF",
+        "path": "/esf/matches/inbox",
+        "method": "GET",
+        "operationId": "esf_donor_matches_inbox",
+        "source": "Backend"
+      },
+      {
+        "service": "ESF",
+        "path": "/esf/me/availability",
+        "method": "PATCH",
+        "operationId": "esf_donor_availability_update",
+        "source": "Backend"
+      },
+      {
+        "service": "ESF",
+        "path": "/esf/me/profile",
+        "method": "GET",
+        "operationId": "esf_me_profile_get",
+        "source": "Backend"
+      },
+      {
+        "service": "ESF",
+        "path": "/esf/requests/{request_id}/messages",
+        "method": "GET",
+        "operationId": "esf_me_profile_get",
+        "source": "Backend"
+      },
+      {
+        "service": "ESF",
+        "path": "/esf/requests/{request_id}/messages",
+        "method": "POST",
+        "operationId": "esf_request_message_create",
+        "source": "Backend"
+      },
+      {
+        "service": "ESF",
+        "path": "/esf/matches/{match_id}/accept",
+        "method": "PATCH",
+        "operationId": "esf_match_accept",
+        "source": "Backend"
+      },
+      {
+        "service": "ESF",
+        "path": "/esf/matches/{match_id}/decline",
+        "method": "PATCH",
+        "operationId": "esf_match_decline",
+        "source": "Backend"
+      }
+    ]
+  },
+  "statistics": {
+    "fuzzyMatchRate": 0.0,
+    "conflicts": {
+      "methodMismatch": 0,
+      "pathMismatch": 0
+    },
+    "missingInOpenApi": 18,
+    "matchRate": 100.0,
+    "exactMatches": 1,
+    "operationIdMatchRate": 0.0,
+    "missingInBackend": 0,
+    "totalOpenApiOperations": 1,
+    "totalBackendEndpoints": 19,
+    "exactMatchRate": 100.0,
+    "matched": 1
+  },
+  "conflicts": {
+    "methodMismatch": [],
+    "pathMismatch": []
+  },
+  "mappings": [
+    {
+      "matchType": "path_method_operationid",
+      "matchConfidence": 100,
+      "openApiOperation": {
+        "operationId": "e",
+        "method": "GET",
+        "op_uid": "ESF:GET:/esf/health",
+        "path": "/esf/health"
+      },
+      "backendEndpoint": {
+        "method": "GET",
+        "operationId": "esf_health",
+        "route_uid": "ESF:GET:/esf/health",
+        "path": "/esf/health"
+      },
+      "distance": null
+    }
+  ],
+  "service": "ESF",
+  "generatedAt": "2025-12-09T21:54:31.4976594Z"
+}

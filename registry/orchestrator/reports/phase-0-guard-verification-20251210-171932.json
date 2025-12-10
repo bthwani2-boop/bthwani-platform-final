@@ -1,0 +1,57 @@
+{
+  "overallStatus": "PASS",
+  "guards": [
+    {
+      "guardId": "G-ORC-ACTIVATION",
+      "function": "Test-OrchestratorActive",
+      "file": "enforcement\\activation-manager.ps1",
+      "status": "FOUND"
+    },
+    {
+      "guardId": "G-ORC-PATH-VALIDATION",
+      "function": "Test-OrchestratorPath",
+      "file": "core\\orchestrator-path-validator.ps1",
+      "status": "FOUND"
+    },
+    {
+      "guardId": "G-ORC-STATE-FILE",
+      "function": "Get-OrchestratorState",
+      "file": "enforcement\\activation-manager.ps1",
+      "status": "FOUND"
+    },
+    {
+      "guardId": "G-ORC-MODULE-LOAD",
+      "function": "Load-OrchestratorConfig",
+      "file": "core\\config-loader.ps1",
+      "status": "FOUND"
+    },
+    {
+      "guardId": "G-ORC-PREFLIGHT",
+      "function": "Invoke-OrchestratorGuardsCore",
+      "file": "core\\global-guards.ps1",
+      "status": "FOUND"
+    },
+    {
+      "guardId": "G-ORC-SESSION",
+      "function": "Set-OrchestratorActive",
+      "file": "enforcement\\activation-manager.ps1",
+      "status": "FOUND"
+    },
+    {
+      "guardId": "G-ORC-LOGGING",
+      "function": "Write-Info",
+      "file": "core\\logging.ps1",
+      "status": "FOUND"
+    },
+    {
+      "guardId": "G-ORC-BASIC-HEALTH",
+      "function": "Invoke-OrcHealthCheck",
+      "file": "core\\health-checker.ps1",
+      "status": "FOUND"
+    }
+  ],
+  "found": 8,
+  "phase": "PHASE_0_BOOTSTRAP_ORC_FILES",
+  "verifiedAt": "2025-12-10T17:19:31.9633620+03:00",
+  "missing": 0
+}

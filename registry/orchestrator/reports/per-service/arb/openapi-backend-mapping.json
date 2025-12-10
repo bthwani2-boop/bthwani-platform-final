@@ -1,0 +1,213 @@
+{
+  "gaps": {
+    "missingInBackend": [
+      {
+        "service": "ARB",
+        "path": "/api/arb/offers",
+        "method": "PATCH",
+        "operationId": "a",
+        "source": "OpenAPI"
+      }
+    ],
+    "missingInOpenApi": [
+      {
+        "service": "ARB",
+        "path": "/api/arb/admin/config",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/admin/config",
+        "method": "PATCH",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/admin/kpis",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/bookings/{booking_id}/amendments/)\n  @UseGuards(JwtAuthGuard, IdempotencyGuard)\n  @HttpCode(HttpStatus.CREATED",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/bookings/{booking_id}/amendments/)\n  @UseGuards(JwtAuthGuard",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/bookings/{booking_id}/amendments/{amendment_id}/accept",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/bookings/{booking_id}/amendments/{amendment_id}/reject",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/bookings/)\n  @UseGuards(JwtAuthGuard, IdempotencyGuard)\n  @HttpCode(HttpStatus.CREATED)\n  async createBooking(\n    @Body(",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/bookings/{booking_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/bookings/)\n  @UseGuards(JwtAuthGuard)\n  async listBookings(\n    @Query() query: ListBookingsDto,\n    @CurrentUser() user: JwtPayload,\n  ): Promise<unknown> {\n    return this.bookingQueryService.findByCustomer(user.sub, query",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/bookings/{booking_id}/status",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/bookings/)\n  @UseGuards(JwtAuthGuard)\n  async listPartnerBookings(\n    @Query() query: ListBookingsDto,\n    @CurrentUser() user: JwtPayload,\n  ): Promise<unknown> {\n    return this.bookingQueryService.findByPartner(user.sub, query",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/bookings/{booking_id}/confirm",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/bookings/{booking_id}/reject",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/bookings/{booking_id}/chat/messages",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/bookings/{booking_id}/chat/messages",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/bookings/{booking_id}/chat/escalate",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/bookings/{booking_id}/chat/audit",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/offers/)\n  async searchOffers(@Query() query: SearchOffersDto): Promise<unknown> {\n    return this.offerService.search(query",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/offers/{offer_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/offers/)\n  @UseGuards(JwtAuthGuard, IdempotencyGuard)\n  @HttpCode(HttpStatus.CREATED)\n  async createOffer(\n    @Body(",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/offers/{offer_id}",
+        "method": "PATCH",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/support/disputes",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/support/bookings/{booking_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "ARB",
+        "path": "/api/arb/support/resolutions",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      }
+    ]
+  },
+  "statistics": {
+    "fuzzyMatchRate": 0.0,
+    "conflicts": {
+      "methodMismatch": 0,
+      "pathMismatch": 0
+    },
+    "missingInOpenApi": 25,
+    "matchRate": 0.0,
+    "exactMatches": 0,
+    "operationIdMatchRate": 0.0,
+    "missingInBackend": 1,
+    "totalOpenApiOperations": 1,
+    "totalBackendEndpoints": 25,
+    "exactMatchRate": 0.0,
+    "matched": 0
+  },
+  "conflicts": {
+    "methodMismatch": [],
+    "pathMismatch": []
+  },
+  "mappings": [],
+  "service": "ARB",
+  "generatedAt": "2025-12-09T21:54:31.4904320Z"
+}

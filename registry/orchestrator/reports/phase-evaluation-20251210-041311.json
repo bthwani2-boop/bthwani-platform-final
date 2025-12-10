@@ -1,0 +1,92 @@
+{
+  "phase": "PHASE_0",
+  "phaseStatus": "incomplete",
+  "phaseEvidence": {
+    "PHASE_0": {
+      "stateFileCreatable": {
+        "passed": true,
+        "value": true,
+        "evidence": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\orchestrator-state.json"
+      },
+      "noOrchestratorFatalErrors": {
+        "passed": true,
+        "value": true,
+        "evidence": null
+      },
+      "orchestratorDirectoriesExist": {
+        "passed": true,
+        "value": true,
+        "evidence": null
+      },
+      "orchestratorScriptExists": {
+        "passed": true,
+        "value": true,
+        "evidence": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\scripts\\orchestrator\\universal-agent-orchestrator.ps1"
+      },
+      "preFlightPasses": {
+        "passed": true,
+        "value": true,
+        "evidence": null
+      }
+    },
+    "PHASE_1": {
+      "noGlobalGuardsErrors": {
+        "passed": true,
+        "value": true,
+        "evidence": null
+      },
+      "pddrGenerated": {
+        "passed": true,
+        "value": true,
+        "evidence": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\diagnostics\\PDDR_SNAPSHOT.json"
+      },
+      "noOrchestratorCoreErrors": {
+        "passed": false,
+        "value": 0.49382716049382713,
+        "evidence": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\reports\\component-audit-20251210-014951.json"
+      },
+      "platformMetricsCalculated": {
+        "passed": true,
+        "value": 1,
+        "required": 1,
+        "evidence": null
+      },
+      "activeReportGenerated": {
+        "passed": true,
+        "value": true,
+        "evidence": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\reports\\active-report.json"
+      },
+      "fullRootAnalysisComplete": {
+        "passed": true,
+        "value": true,
+        "evidence": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\reports\\active-report.json"
+      }
+    }
+  },
+  "nextPhase": "PHASE_1",
+  "nextPhaseMissing": [
+    "noOrchestratorCoreErrors"
+  ],
+  "requiredGuards": [
+    "G-ORC-ACTIVATION",
+    "G-ORC-PATH-VALIDATION",
+    "G-ORC-STATE-FILE",
+    "G-ORC-MODULE-LOAD",
+    "G-ORC-PREFLIGHT",
+    "G-ORC-SESSION",
+    "G-ORC-LOGGING",
+    "G-ORC-BASIC-HEALTH"
+  ],
+  "activeGuards": [
+    "G-ORC-ACTIVATION",
+    "G-ORC-PATH-VALIDATION",
+    "G-ORC-STATE-FILE",
+    "G-ORC-MODULE-LOAD",
+    "G-ORC-PREFLIGHT",
+    "G-ORC-SESSION",
+    "G-ORC-LOGGING",
+    "G-ORC-BASIC-HEALTH"
+  ],
+  "evaluatedAt": "2025-12-10T04:13:05.4532790+03:00",
+  "evaluationStrategy": "bottom-up-verification"
+}

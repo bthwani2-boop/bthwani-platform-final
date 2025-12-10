@@ -1,0 +1,68 @@
+{
+  "duplicates": {
+    "openApi": [],
+    "crossSource": [],
+    "backend": []
+  },
+  "consistent": [],
+  "inconsistencies": {
+    "path_mismatch": [],
+    "method_mismatch": [],
+    "missing_in_openapi": [
+      {
+        "operationId": "fin_create_journal_entry"
+      },
+      {
+        "operationId": "fin_get_chart_of_accounts_tree"
+      },
+      {
+        "operationId": "fin_create_party"
+      },
+      {
+        "operationId": "fin_post_journal_entry"
+      },
+      {
+        "operationId": "fin_export_settlement"
+      },
+      {
+        "operationId": "fin_reverse_journal_entry"
+      },
+      {
+        "operationId": "fin_get_journal_entry"
+      },
+      {
+        "operationId": "fin_list_ledger_accounts"
+      },
+      {
+        "operationId": "fin_create_ledger_account"
+      },
+      {
+        "operationId": "fin_get_party"
+      },
+      {
+        "operationId": "fin_list_parties"
+      },
+      {
+        "operationId": "fin_export_payroll"
+      },
+      {
+        "operationId": "fin_get_ledger_account"
+      }
+    ],
+    "missing_in_backend": []
+  },
+  "statistics": {
+    "duplicates": 0,
+    "totalBackendOperationIds": 13,
+    "totalOpenApiOperationIds": 0,
+    "inconsistencies": 13,
+    "consistent": 0,
+    "bySeverity": {
+      "medium": 0,
+      "high": 0,
+      "low": 13
+    }
+  },
+  "service": "FIN",
+  "generatedAt": "2025-12-09T22:20:13.5386900Z"
+}

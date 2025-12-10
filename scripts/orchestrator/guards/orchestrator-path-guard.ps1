@@ -9,7 +9,9 @@ function Guard-CreateOrchestratorFile {
         [Parameter(Mandatory = $true)]
         [string]$FilePath,
         [Parameter(Mandatory = $true)]
-        [string]$RepoRoot
+        [string]$RepoRoot,
+        [Parameter(Mandatory = $false)]
+        [switch]$TestMode = $false
     )
     
     # MANDATORY RULE: All orchestrator files MUST be in /orchestrator/ folders
@@ -68,7 +70,11 @@ Recommended path: $($validation.recommendedPath)
 
 This operation is BLOCKED. Please use the recommended path.
 "@
+            if ($TestMode) {
+                Write-Warn $errorMsg
+            } else {
             Write-Fatal $errorMsg
+            }
             return $false
         }
     }

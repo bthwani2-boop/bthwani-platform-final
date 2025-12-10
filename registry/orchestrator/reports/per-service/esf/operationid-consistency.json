@@ -1,0 +1,99 @@
+{
+  "duplicates": {
+    "openApi": [],
+    "crossSource": [],
+    "backend": [
+      {
+        "paths": [
+          "/esf/me/profile",
+          "/esf/requests/{request_id}/messages"
+        ],
+        "operationId": "esf_me_profile_get",
+        "methods": [
+          "GET"
+        ],
+        "count": 2
+      }
+    ]
+  },
+  "consistent": [],
+  "inconsistencies": {
+    "path_mismatch": [],
+    "method_mismatch": [],
+    "missing_in_openapi": [
+      {
+        "operationId": "esf_admin_config_update"
+      },
+      {
+        "operationId": "esf_request_create"
+      },
+      {
+        "operationId": "esf_support_messages_list"
+      },
+      {
+        "operationId": "esf_request_get"
+      },
+      {
+        "operationId": "esf_admin_config_get"
+      },
+      {
+        "operationId": "esf_requests_list"
+      },
+      {
+        "operationId": "esf_support_request_detail"
+      },
+      {
+        "operationId": "esf_health"
+      },
+      {
+        "operationId": "esf_admin_alerts_get"
+      },
+      {
+        "operationId": "esf_admin_metrics_get"
+      },
+      {
+        "operationId": "esf_match_accept"
+      },
+      {
+        "operationId": "esf_admin_requests_search"
+      },
+      {
+        "operationId": "esf_support_action_apply"
+      },
+      {
+        "operationId": "esf_me_profile_get"
+      },
+      {
+        "operationId": "esf_match_decline"
+      },
+      {
+        "operationId": "esf_donor_availability_update"
+      },
+      {
+        "operationId": "esf_request_message_create"
+      },
+      {
+        "operationId": "esf_donor_matches_inbox"
+      }
+    ],
+    "missing_in_backend": [
+      {
+        "operationId": "e"
+      }
+    ]
+  },
+  "statistics": {
+    "duplicates": 1,
+    "totalBackendOperationIds": 18,
+    "totalOpenApiOperationIds": 1,
+    "inconsistencies": 19,
+    "consistent": 0,
+    "bySeverity": {
+      "medium": 1,
+      "high": 0,
+      "low": 19
+    }
+  },
+  "service": "ESF",
+  "generatedAt": "2025-12-09T22:20:13.6623212Z"
+}

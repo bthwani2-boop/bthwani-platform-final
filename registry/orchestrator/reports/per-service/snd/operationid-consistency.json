@@ -1,0 +1,91 @@
+{
+  "duplicates": {
+    "openApi": [
+      {
+        "paths": [
+          "/api/snd/requests/{request_id}/close"
+        ],
+        "operationId": "s",
+        "methods": [
+          "POST",
+          "GET",
+          "PATCH"
+        ],
+        "count": 3
+      }
+    ],
+    "crossSource": [],
+    "backend": [
+      {
+        "paths": [
+          "/api/snd/support/cases",
+          "/api/snd/support/cases/{case_id}"
+        ],
+        "operationId": "snd_support_cases_list",
+        "methods": [
+          "GET"
+        ],
+        "count": 2
+      }
+    ]
+  },
+  "consistent": [],
+  "inconsistencies": {
+    "path_mismatch": [],
+    "method_mismatch": [],
+    "missing_in_openapi": [
+      {
+        "operationId": "snd_support_action_apply"
+      },
+      {
+        "operationId": "snd_requests_list_user"
+      },
+      {
+        "operationId": "snd_support_cases_list"
+      },
+      {
+        "operationId": "snd_messages_list"
+      },
+      {
+        "operationId": "snd_admin_config_get"
+      },
+      {
+        "operationId": "snd_request_get_user"
+      },
+      {
+        "operationId": "snd_admin_config_update"
+      },
+      {
+        "operationId": "snd_admin_kpis"
+      },
+      {
+        "operationId": "snd_requests_create"
+      },
+      {
+        "operationId": "snd_message_create"
+      },
+      {
+        "operationId": "snd_request_status_update"
+      }
+    ],
+    "missing_in_backend": [
+      {
+        "operationId": "s"
+      }
+    ]
+  },
+  "statistics": {
+    "duplicates": 2,
+    "totalBackendOperationIds": 11,
+    "totalOpenApiOperationIds": 1,
+    "inconsistencies": 12,
+    "consistent": 0,
+    "bySeverity": {
+      "medium": 2,
+      "high": 0,
+      "low": 12
+    }
+  },
+  "service": "SND",
+  "generatedAt": "2025-12-09T22:20:13.5508898Z"
+}

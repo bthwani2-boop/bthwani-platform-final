@@ -1,0 +1,2797 @@
+﻿{
+  "repoRoot": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform",
+  "duplications": [
+    {
+      "path": "/api/arb/bookings/{booking_id}",
+      "method": "GET",
+      "count": 2,
+      "files": [
+        "services/srv-arb/src/interfaces/controllers/arb-bookings.controller.ts",
+        "services/srv-arb/src/interfaces/controllers/arb-bookings.controller.ts"
+      ]
+    },
+    {
+      "path": "/api/control-plane/feature-flags",
+      "method": "GET",
+      "count": 2,
+      "files": [
+        "services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts",
+        "src/modules/controlplane/controllers/feature-flags.controller.ts"
+      ]
+    },
+    {
+      "path": "/api/control-plane/feature-flags/{id}",
+      "method": "GET",
+      "count": 2,
+      "files": [
+        "services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts",
+        "src/modules/controlplane/controllers/feature-flags.controller.ts"
+      ]
+    },
+    {
+      "path": "/api/control-plane/feature-flags/{id}",
+      "method": "PUT",
+      "count": 2,
+      "files": [
+        "services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts",
+        "src/modules/controlplane/controllers/feature-flags.controller.ts"
+      ]
+    },
+    {
+      "path": "/api/control-plane/feature-flags/{id}/rollout",
+      "method": "PATCH",
+      "count": 2,
+      "files": [
+        "services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts",
+        "src/modules/controlplane/controllers/feature-flags.controller.ts"
+      ]
+    },
+    {
+      "path": "/api/control-plane/feature-flags/{id}/toggle",
+      "method": "PATCH",
+      "count": 2,
+      "files": [
+        "services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts",
+        "src/modules/controlplane/controllers/feature-flags.controller.ts"
+      ]
+    },
+    {
+      "path": "/api/control-plane/feature-flags/{key}/history",
+      "method": "GET",
+      "count": 2,
+      "files": [
+        "services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts",
+        "src/modules/controlplane/controllers/feature-flags.controller.ts"
+      ]
+    },
+    {
+      "path": "/api/control-plane/feature-flags/key/{key}",
+      "method": "GET",
+      "count": 2,
+      "files": [
+        "services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts",
+        "src/modules/controlplane/controllers/feature-flags.controller.ts"
+      ]
+    },
+    {
+      "path": "/api/control-plane/feature-flags/key/{key}/check",
+      "method": "GET",
+      "count": 2,
+      "files": [
+        "services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts",
+        "src/modules/controlplane/controllers/feature-flags.controller.ts"
+      ]
+    },
+    {
+      "path": "/api/control-plane/runtime-vars",
+      "method": "GET",
+      "count": 2,
+      "files": [
+        "services/srv-controlplane/src/interfaces/controllers/runtime-variables.controller.ts",
+        "src/modules/controlplane/controllers/runtime-variables.controller.ts"
+      ]
+    },
+    {
+      "path": "/api/control-plane/runtime-vars/{id}",
+      "method": "GET",
+      "count": 2,
+      "files": [
+        "services/srv-controlplane/src/interfaces/controllers/runtime-variables.controller.ts",
+        "src/modules/controlplane/controllers/runtime-variables.controller.ts"
+      ]
+    },
+    {
+      "path": "/api/control-plane/runtime-vars/{id}",
+      "method": "PUT",
+      "count": 2,
+      "files": [
+        "services/srv-controlplane/src/interfaces/controllers/runtime-variables.controller.ts",
+        "src/modules/controlplane/controllers/runtime-variables.controller.ts"
+      ]
+    },
+    {
+      "path": "/api/control-plane/runtime-vars/{id}/deprecate",
+      "method": "DELETE",
+      "count": 2,
+      "files": [
+        "services/srv-controlplane/src/interfaces/controllers/runtime-variables.controller.ts",
+        "src/modules/controlplane/controllers/runtime-variables.controller.ts"
+      ]
+    },
+    {
+      "path": "/api/control-plane/runtime-vars/{key}/history",
+      "method": "GET",
+      "count": 2,
+      "files": [
+        "services/srv-controlplane/src/interfaces/controllers/runtime-variables.controller.ts",
+        "src/modules/controlplane/controllers/runtime-variables.controller.ts"
+      ]
+    },
+    {
+      "path": "/api/control-plane/runtime-vars/{key}/resolve",
+      "method": "GET",
+      "count": 2,
+      "files": [
+        "services/srv-controlplane/src/interfaces/controllers/runtime-variables.controller.ts",
+        "src/modules/controlplane/controllers/runtime-variables.controller.ts"
+      ]
+    },
+    {
+      "path": "/api/control-plane/runtime-vars/key/{key}",
+      "method": "GET",
+      "count": 2,
+      "files": [
+        "services/srv-controlplane/src/interfaces/controllers/runtime-variables.controller.ts",
+        "src/modules/controlplane/controllers/runtime-variables.controller.ts"
+      ]
+    },
+    {
+      "path": "/health",
+      "method": "GET",
+      "count": 2,
+      "files": [
+        "services/srv-assets/src/interfaces/controllers/assets-health.controller.ts",
+        "services/srv-controlplane/src/interfaces/controllers/controlplane-health.controller.ts"
+      ]
+    },
+    {
+      "path": "/health/live",
+      "method": "GET",
+      "count": 2,
+      "files": [
+        "src/core/controllers/health.controller.ts",
+        "src/shared/controllers/health.controller.ts"
+      ]
+    },
+    {
+      "path": "/health/ready",
+      "method": "GET",
+      "count": 4,
+      "files": [
+        "services/srv-assets/src/interfaces/controllers/assets-health.controller.ts",
+        "services/srv-controlplane/src/interfaces/controllers/controlplane-health.controller.ts",
+        "src/core/controllers/health.controller.ts",
+        "src/shared/controllers/health.controller.ts"
+      ]
+    }
+  ],
+  "parity": {
+    "totalEndpoints": 655,
+    "matched": 12,
+    "totalOpenApiOperations": 711,
+    "matchPercentage": 1.83
+  },
+  "gaps": {
+    "missingInOpenApi": [
+      {
+        "operationId": null,
+        "path": "/api/amn/captain/offers",
+        "method": "GET",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-captain.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/captain/offers/{id}/accept",
+        "method": "POST",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-captain.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/captain/trips",
+        "method": "GET",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-captain.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/captain/trips/{id}/status",
+        "method": "POST",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-captain.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/captain/negotiations/{id}/respond",
+        "method": "POST",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-captain.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/captain/negotiations",
+        "method": "GET",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-captain.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/driver/trips/{id}",
+        "method": "GET",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-driver.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/driver/trips/{id}/accept",
+        "method": "POST",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-driver.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/driver/trips/{id}/status",
+        "method": "POST",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-driver.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/driver/trips/{id}/payment-confirm",
+        "method": "POST",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-driver.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/driver/trips/{id}/sos",
+        "method": "POST",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-driver.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/driver/trips/{id}/offers/{offer_id}/respond",
+        "method": "POST",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-driver.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/trips",
+        "method": "POST",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-passenger.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/trips/{id}",
+        "method": "GET",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-passenger.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/trips",
+        "method": "GET",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-passenger.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/trips/{id}/cancel",
+        "method": "POST",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-passenger.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/trips/{id}/rating",
+        "method": "POST",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-passenger.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/trips/{id}/sos",
+        "method": "POST",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-passenger.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/trips/{id}/offers",
+        "method": "POST",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-passenger.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/trips/{id}/offers/{offer_id}/accept",
+        "method": "POST",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-passenger.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/places/suggestions",
+        "method": "GET",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-passenger.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/negotiations",
+        "method": "POST",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-passenger.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/negotiations/{id}",
+        "method": "GET",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-passenger.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/negotiations/{id}/propose",
+        "method": "POST",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-passenger.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/admin/config",
+        "method": "GET",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-admin.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/admin/config",
+        "method": "PATCH",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-admin.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/admin/kpis",
+        "method": "GET",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-admin.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/bookings/{booking_id}/amendments/)\n  @useguards(jwtauthguard, idempotencyguard)\n  @httpcode(httpstatus.created",
+        "method": "POST",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-amendments.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/bookings/{booking_id}/amendments/)\n  @useguards(jwtauthguard",
+        "method": "GET",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-amendments.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/bookings/{booking_id}/amendments/{amendment_id}/accept",
+        "method": "POST",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-amendments.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/bookings/{booking_id}/amendments/{amendment_id}/reject",
+        "method": "POST",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-amendments.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/bookings/)\n  @useguards(jwtauthguard, idempotencyguard)\n  @httpcode(httpstatus.created)\n  async createbooking(\n    @body(",
+        "method": "POST",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-bookings.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/bookings/{booking_id}",
+        "method": "GET",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-bookings.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/bookings/)\n  @useguards(jwtauthguard)\n  async listbookings(\n    @query() query: listbookingsdto,\n    @currentuser() user: jwtpayload,\n  ): promise<unknown> {\n    return this.bookingqueryservice.findbycustomer(user.sub, query",
+        "method": "GET",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-bookings.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/bookings/{booking_id}/status",
+        "method": "POST",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-bookings.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/bookings/)\n  @useguards(jwtauthguard)\n  async listpartnerbookings(\n    @query() query: listbookingsdto,\n    @currentuser() user: jwtpayload,\n  ): promise<unknown> {\n    return this.bookingqueryservice.findbypartner(user.sub, query",
+        "method": "GET",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-bookings.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/bookings/{booking_id}",
+        "method": "GET",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-bookings.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/bookings/{booking_id}/confirm",
+        "method": "POST",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-bookings.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/bookings/{booking_id}/reject",
+        "method": "POST",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-bookings.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/bookings/{booking_id}/chat/messages",
+        "method": "GET",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-chat.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/bookings/{booking_id}/chat/messages",
+        "method": "POST",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-chat.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/bookings/{booking_id}/chat/escalate",
+        "method": "POST",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-chat.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/bookings/{booking_id}/chat/audit",
+        "method": "GET",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-chat.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/offers/)\n  async searchoffers(@query() query: searchoffersdto): promise<unknown> {\n    return this.offerservice.search(query",
+        "method": "GET",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-offers.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/offers/{offer_id}",
+        "method": "GET",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-offers.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/offers/)\n  @useguards(jwtauthguard, idempotencyguard)\n  @httpcode(httpstatus.created)\n  async createoffer(\n    @body(",
+        "method": "POST",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-offers.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/offers/{offer_id}",
+        "method": "PATCH",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-offers.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/support/disputes",
+        "method": "GET",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-support.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/support/bookings/{booking_id}",
+        "method": "GET",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-support.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/support/resolutions",
+        "method": "POST",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-support.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": "assets_create_asset",
+        "path": "/assets/assets/)\n  @httpcode(httpstatus.created)\n  @useguards(idempotencyguard",
+        "method": "POST",
+        "serviceHint": "ASSETS",
+        "sourceFile": "services/srv-assets/src/interfaces/controllers/assets-asset.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": true,
+        "normalized": true
+      },
+      {
+        "operationId": "assets_search_assets",
+        "path": "/assets/assets/search",
+        "method": "GET",
+        "serviceHint": "ASSETS",
+        "sourceFile": "services/srv-assets/src/interfaces/controllers/assets-asset.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": true,
+        "normalized": true
+      },
+      {
+        "operationId": "assets_get_asset",
+        "path": "/assets/assets/{id}",
+        "method": "GET",
+        "serviceHint": "ASSETS",
+        "sourceFile": "services/srv-assets/src/interfaces/controllers/assets-asset.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": true,
+        "normalized": true
+      },
+      {
+        "operationId": "assets_update_asset",
+        "path": "/assets/assets/{id}",
+        "method": "PATCH",
+        "serviceHint": "ASSETS",
+        "sourceFile": "services/srv-assets/src/interfaces/controllers/assets-asset.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": true,
+        "normalized": true
+      },
+      {
+        "operationId": "assets_archive_asset",
+        "path": "/assets/assets/{id}/archive",
+        "method": "DELETE",
+        "serviceHint": "ASSETS",
+        "sourceFile": "services/srv-assets/src/interfaces/controllers/assets-asset.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": true,
+        "normalized": true
+      },
+      {
+        "operationId": "assets_archive_asset",
+        "path": "/assets/assets/{id}/dispose",
+        "method": "DELETE",
+        "serviceHint": "ASSETS",
+        "sourceFile": "services/srv-assets/src/interfaces/controllers/assets-asset.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": true,
+        "normalized": true
+      },
+      {
+        "operationId": "assets_assign_asset",
+        "path": "/assets/assignments/)\n  @httpcode(httpstatus.created)\n  @useguards(idempotencyguard",
+        "method": "POST",
+        "serviceHint": "ASSETS",
+        "sourceFile": "services/srv-assets/src/interfaces/controllers/assets-assignment.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": true,
+        "normalized": true
+      },
+      {
+        "operationId": "assets_list_assignments",
+        "path": "/assets/assignments",
+        "method": "GET",
+        "serviceHint": "ASSETS",
+        "sourceFile": "services/srv-assets/src/interfaces/controllers/assets-assignment.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": true,
+        "normalized": true
+      },
+      {
+        "operationId": "assets_get_assignment",
+        "path": "/assets/assignments/{id}",
+        "method": "GET",
+        "serviceHint": "ASSETS",
+        "sourceFile": "services/srv-assets/src/interfaces/controllers/assets-assignment.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": true,
+        "normalized": true
+      },
+      {
+        "operationId": "assets_get_assignment",
+        "path": "/assets/assignments/{id}",
+        "method": "PATCH",
+        "serviceHint": "ASSETS",
+        "sourceFile": "services/srv-assets/src/interfaces/controllers/assets-assignment.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": true,
+        "normalized": true
+      },
+      {
+        "operationId": "assets_return_asset",
+        "path": "/assets/assignments/{id}/return",
+        "method": "DELETE",
+        "serviceHint": "ASSETS",
+        "sourceFile": "services/srv-assets/src/interfaces/controllers/assets-assignment.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": true,
+        "normalized": true
+      },
+      {
+        "operationId": "assets_get_assignment_history",
+        "path": "/assets/assignments/assets/{asset_id}/history",
+        "method": "GET",
+        "serviceHint": "ASSETS",
+        "sourceFile": "services/srv-assets/src/interfaces/controllers/assets-assignment.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": true,
+        "normalized": true
+      },
+      {
+        "operationId": "assets_calculate_depreciation",
+        "path": "/assets/depreciation/calculate",
+        "method": "POST",
+        "serviceHint": "ASSETS",
+        "sourceFile": "services/srv-assets/src/interfaces/controllers/assets-depreciation.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": true,
+        "normalized": true
+      },
+      {
+        "operationId": "assets_health_check",
+        "path": "/health",
+        "method": "GET",
+        "serviceHint": "ASSETS",
+        "sourceFile": "services/srv-assets/src/interfaces/controllers/assets-health.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": true,
+        "normalized": true
+      },
+      {
+        "operationId": "assets_health_check",
+        "path": "/health/ready",
+        "method": "GET",
+        "serviceHint": "ASSETS",
+        "sourceFile": "services/srv-assets/src/interfaces/controllers/assets-health.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": true,
+        "normalized": true
+      },
+      {
+        "operationId": "controlplane_query_audit_logs",
+        "path": "/api/control-plane/audit/logs",
+        "method": "GET",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/audit.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": true,
+        "normalized": true
+      },
+      {
+        "operationId": "controlplane_get_entity_history",
+        "path": "/api/control-plane/audit/logs/{entitytype}/{entityid}",
+        "method": "GET",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/audit.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": true,
+        "normalized": true
+      },
+      {
+        "operationId": "controlplane_health_check",
+        "path": "/health",
+        "method": "GET",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/controlplane-health.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": true,
+        "normalized": true
+      },
+      {
+        "operationId": "controlplane_health_check",
+        "path": "/health/ready",
+        "method": "GET",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/controlplane-health.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": true,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/control-plane/feature-flags/)\n  async create(\n    @body() createdto: createfeatureflagdto,\n    @request() req: any",
+        "method": "POST",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/control-plane/feature-flags",
+        "method": "GET",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/control-plane/feature-flags/{id}",
+        "method": "GET",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/control-plane/feature-flags/key/{key}",
+        "method": "GET",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/control-plane/feature-flags/{id}",
+        "method": "PUT",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/control-plane/feature-flags/{id}/toggle",
+        "method": "PATCH",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/control-plane/feature-flags/{id}/rollout",
+        "method": "PATCH",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/control-plane/feature-flags/key/{key}/check",
+        "method": "GET",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/control-plane/feature-flags/{key}/history",
+        "method": "GET",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": "controlplane_create_provider",
+        "path": "/api/control-plane/providers/)\n  @useguards(idempotencyguard",
+        "method": "POST",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/providers.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": true,
+        "normalized": true
+      },
+      {
+        "operationId": "controlplane_list_providers",
+        "path": "/api/control-plane/providers",
+        "method": "GET",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/providers.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": true,
+        "normalized": true
+      },
+      {
+        "operationId": "controlplane_get_provider",
+        "path": "/api/control-plane/providers/{id}",
+        "method": "GET",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/providers.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": true,
+        "normalized": true
+      },
+      {
+        "operationId": "controlplane_get_provider",
+        "path": "/api/control-plane/providers/{id}",
+        "method": "PUT",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/providers.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": true,
+        "normalized": true
+      },
+      {
+        "operationId": "controlplane_get_provider_health",
+        "path": "/api/control-plane/providers/{id}/health",
+        "method": "GET",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/providers.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": true,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/control-plane/runtime-vars/)\n  async create(\n    @body() createdto: createruntimevariabledto,\n    @request() req: any",
+        "method": "POST",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/runtime-variables.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/control-plane/runtime-vars/{id}",
+        "method": "GET",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/runtime-variables.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/control-plane/runtime-vars/key/{key}",
+        "method": "GET",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/runtime-variables.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/control-plane/runtime-vars/{id}",
+        "method": "PUT",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/runtime-variables.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/control-plane/runtime-vars/{id}/deprecate",
+        "method": "DELETE",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/runtime-variables.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/control-plane/runtime-vars/{key}/resolve",
+        "method": "GET",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/runtime-variables.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/control-plane/runtime-vars/{key}/history",
+        "method": "GET",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/runtime-variables.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": "controlplane_get_security_headers",
+        "path": "/api/control-plane/security/headers",
+        "method": "GET",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/security.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": true,
+        "normalized": true
+      },
+      {
+        "operationId": "controlplane_update_security_headers",
+        "path": "/api/control-plane/security/headers",
+        "method": "PUT",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/security.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": true,
+        "normalized": true
+      },
+      {
+        "operationId": "controlplane_get_csp_header",
+        "path": "/api/control-plane/security/csp",
+        "method": "GET",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/security.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": true,
+        "normalized": true
+      },
+      {
+        "operationId": "controlplane_get_csp_header",
+        "path": "/api/control-plane/security/csp",
+        "method": "PUT",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/security.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": true,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/dls/thwani/captain/requests",
+        "method": "GET",
+        "serviceHint": "DSH",
+        "sourceFile": "services/srv-dsh/src/application/thwani/controllers/thwani-captain.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/dls/thwani/captain/requests/{request_id}",
+        "method": "GET",
+        "serviceHint": "DSH",
+        "sourceFile": "services/srv-dsh/src/application/thwani/controllers/thwani-captain.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/dls/thwani/captain/requests/{request_id}/accept",
+        "method": "POST",
+        "serviceHint": "DSH",
+        "sourceFile": "services/srv-dsh/src/application/thwani/controllers/thwani-captain.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/dls/thwani/captain/requests/{request_id}/status",
+        "method": "POST",
+        "serviceHint": "DSH",
+        "sourceFile": "services/srv-dsh/src/application/thwani/controllers/thwani-captain.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/dls/thwani/captain/requests/{request_id}/close-code",
+        "method": "POST",
+        "serviceHint": "DSH",
+        "sourceFile": "services/srv-dsh/src/application/thwani/controllers/thwani-captain.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/dls/thwani/captain/requests/{request_id}/messages",
+        "method": "GET",
+        "serviceHint": "DSH",
+        "sourceFile": "services/srv-dsh/src/application/thwani/controllers/thwani-captain.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      }
+    ],
+    "missingInOpenApiCount": 643,
+    "missingOperationId": [
+      {
+        "operationId": null,
+        "path": "/api/amn/captain/offers",
+        "method": "GET",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-captain.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/captain/offers/{id}/accept",
+        "method": "POST",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-captain.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/captain/trips",
+        "method": "GET",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-captain.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/captain/trips/{id}/status",
+        "method": "POST",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-captain.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/captain/negotiations/{id}/respond",
+        "method": "POST",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-captain.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/captain/negotiations",
+        "method": "GET",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-captain.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/driver/trips/{id}",
+        "method": "GET",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-driver.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/driver/trips/{id}/accept",
+        "method": "POST",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-driver.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/driver/trips/{id}/status",
+        "method": "POST",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-driver.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/driver/trips/{id}/payment-confirm",
+        "method": "POST",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-driver.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/driver/trips/{id}/sos",
+        "method": "POST",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-driver.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/driver/trips/{id}/offers/{offer_id}/respond",
+        "method": "POST",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-driver.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/quotes",
+        "method": "POST",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-passenger.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/trips",
+        "method": "POST",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-passenger.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/trips/{id}",
+        "method": "GET",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-passenger.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/trips",
+        "method": "GET",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-passenger.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/trips/{id}/cancel",
+        "method": "POST",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-passenger.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/trips/{id}/rating",
+        "method": "POST",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-passenger.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/trips/{id}/sos",
+        "method": "POST",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-passenger.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/trips/{id}/offers",
+        "method": "POST",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-passenger.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/trips/{id}/offers/{offer_id}/accept",
+        "method": "POST",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-passenger.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/places/suggestions",
+        "method": "GET",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-passenger.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/negotiations",
+        "method": "POST",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-passenger.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/negotiations/{id}",
+        "method": "GET",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-passenger.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/amn/negotiations/{id}/propose",
+        "method": "POST",
+        "serviceHint": "AMN",
+        "sourceFile": "services/srv-amn/src/interfaces/controllers/amn-passenger.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/admin/config",
+        "method": "GET",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-admin.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/admin/config",
+        "method": "PATCH",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-admin.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/admin/kpis",
+        "method": "GET",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-admin.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/bookings/{booking_id}/amendments/)\n  @useguards(jwtauthguard, idempotencyguard)\n  @httpcode(httpstatus.created",
+        "method": "POST",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-amendments.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/bookings/{booking_id}/amendments/)\n  @useguards(jwtauthguard",
+        "method": "GET",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-amendments.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/bookings/{booking_id}/amendments/{amendment_id}/accept",
+        "method": "POST",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-amendments.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/bookings/{booking_id}/amendments/{amendment_id}/reject",
+        "method": "POST",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-amendments.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/bookings/)\n  @useguards(jwtauthguard, idempotencyguard)\n  @httpcode(httpstatus.created)\n  async createbooking(\n    @body(",
+        "method": "POST",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-bookings.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/bookings/{booking_id}",
+        "method": "GET",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-bookings.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/bookings/)\n  @useguards(jwtauthguard)\n  async listbookings(\n    @query() query: listbookingsdto,\n    @currentuser() user: jwtpayload,\n  ): promise<unknown> {\n    return this.bookingqueryservice.findbycustomer(user.sub, query",
+        "method": "GET",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-bookings.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/bookings/{booking_id}/status",
+        "method": "POST",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-bookings.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/bookings/)\n  @useguards(jwtauthguard)\n  async listpartnerbookings(\n    @query() query: listbookingsdto,\n    @currentuser() user: jwtpayload,\n  ): promise<unknown> {\n    return this.bookingqueryservice.findbypartner(user.sub, query",
+        "method": "GET",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-bookings.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/bookings/{booking_id}",
+        "method": "GET",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-bookings.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/bookings/{booking_id}/confirm",
+        "method": "POST",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-bookings.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/bookings/{booking_id}/reject",
+        "method": "POST",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-bookings.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/bookings/{booking_id}/chat/messages",
+        "method": "GET",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-chat.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/bookings/{booking_id}/chat/messages",
+        "method": "POST",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-chat.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/bookings/{booking_id}/chat/escalate",
+        "method": "POST",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-chat.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/bookings/{booking_id}/chat/audit",
+        "method": "GET",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-chat.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/offers/)\n  async searchoffers(@query() query: searchoffersdto): promise<unknown> {\n    return this.offerservice.search(query",
+        "method": "GET",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-offers.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/offers/{offer_id}",
+        "method": "GET",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-offers.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/offers/)\n  @useguards(jwtauthguard, idempotencyguard)\n  @httpcode(httpstatus.created)\n  async createoffer(\n    @body(",
+        "method": "POST",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-offers.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/offers/{offer_id}",
+        "method": "PATCH",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-offers.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/support/disputes",
+        "method": "GET",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-support.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/support/bookings/{booking_id}",
+        "method": "GET",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-support.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/arb/support/resolutions",
+        "method": "POST",
+        "serviceHint": "ARB",
+        "sourceFile": "services/srv-arb/src/interfaces/controllers/arb-support.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/control-plane/feature-flags/)\n  async create(\n    @body() createdto: createfeatureflagdto,\n    @request() req: any",
+        "method": "POST",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/control-plane/feature-flags",
+        "method": "GET",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/control-plane/feature-flags/{id}",
+        "method": "GET",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/control-plane/feature-flags/key/{key}",
+        "method": "GET",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/control-plane/feature-flags/{id}",
+        "method": "PUT",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/control-plane/feature-flags/{id}/toggle",
+        "method": "PATCH",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/control-plane/feature-flags/{id}/rollout",
+        "method": "PATCH",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/control-plane/feature-flags/key/{key}/check",
+        "method": "GET",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/control-plane/feature-flags/{key}/history",
+        "method": "GET",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/control-plane/runtime-vars/)\n  async create(\n    @body() createdto: createruntimevariabledto,\n    @request() req: any",
+        "method": "POST",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/runtime-variables.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/control-plane/runtime-vars",
+        "method": "GET",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/runtime-variables.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/control-plane/runtime-vars/{id}",
+        "method": "GET",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/runtime-variables.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/control-plane/runtime-vars/key/{key}",
+        "method": "GET",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/runtime-variables.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/control-plane/runtime-vars/{id}",
+        "method": "PUT",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/runtime-variables.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/control-plane/runtime-vars/{id}/deprecate",
+        "method": "DELETE",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/runtime-variables.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/control-plane/runtime-vars/{key}/resolve",
+        "method": "GET",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/runtime-variables.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/control-plane/runtime-vars/{key}/history",
+        "method": "GET",
+        "serviceHint": "CONTROLPLANE",
+        "sourceFile": "services/srv-controlplane/src/interfaces/controllers/runtime-variables.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/dls/thwani/captain/requests",
+        "method": "GET",
+        "serviceHint": "DSH",
+        "sourceFile": "services/srv-dsh/src/application/thwani/controllers/thwani-captain.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/dls/thwani/captain/requests/{request_id}",
+        "method": "GET",
+        "serviceHint": "DSH",
+        "sourceFile": "services/srv-dsh/src/application/thwani/controllers/thwani-captain.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/dls/thwani/captain/requests/{request_id}/accept",
+        "method": "POST",
+        "serviceHint": "DSH",
+        "sourceFile": "services/srv-dsh/src/application/thwani/controllers/thwani-captain.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/dls/thwani/captain/requests/{request_id}/status",
+        "method": "POST",
+        "serviceHint": "DSH",
+        "sourceFile": "services/srv-dsh/src/application/thwani/controllers/thwani-captain.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/dls/thwani/captain/requests/{request_id}/close-code",
+        "method": "POST",
+        "serviceHint": "DSH",
+        "sourceFile": "services/srv-dsh/src/application/thwani/controllers/thwani-captain.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/dls/thwani/captain/requests/{request_id}/messages",
+        "method": "GET",
+        "serviceHint": "DSH",
+        "sourceFile": "services/srv-dsh/src/application/thwani/controllers/thwani-captain.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/dls/thwani/captain/requests/{request_id}/messages",
+        "method": "POST",
+        "serviceHint": "DSH",
+        "sourceFile": "services/srv-dsh/src/application/thwani/controllers/thwani-captain.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/dls/thwani/requests/)\n  @useguards(idempotencyguard)\n  @httpcode(httpstatus.created",
+        "method": "POST",
+        "serviceHint": "DSH",
+        "sourceFile": "services/srv-dsh/src/application/thwani/controllers/thwani-user.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/dls/thwani/requests",
+        "method": "GET",
+        "serviceHint": "DSH",
+        "sourceFile": "services/srv-dsh/src/application/thwani/controllers/thwani-user.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/dls/thwani/requests/{request_id}",
+        "method": "GET",
+        "serviceHint": "DSH",
+        "sourceFile": "services/srv-dsh/src/application/thwani/controllers/thwani-user.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/dls/thwani/requests/{request_id}/status",
+        "method": "POST",
+        "serviceHint": "DSH",
+        "sourceFile": "services/srv-dsh/src/application/thwani/controllers/thwani-user.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/dls/thwani/requests/{request_id}/close",
+        "method": "POST",
+        "serviceHint": "DSH",
+        "sourceFile": "services/srv-dsh/src/application/thwani/controllers/thwani-user.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/dls/thwani/requests/{request_id}/messages",
+        "method": "GET",
+        "serviceHint": "DSH",
+        "sourceFile": "services/srv-dsh/src/application/thwani/controllers/thwani-user.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/dls/thwani/requests/{request_id}/messages",
+        "method": "POST",
+        "serviceHint": "DSH",
+        "sourceFile": "services/srv-dsh/src/application/thwani/controllers/thwani-user.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/dsh/delivery/orders/{orderid}",
+        "method": "POST",
+        "serviceHint": "DSH",
+        "sourceFile": "services/srv-dsh/src/interfaces/controllers/delivery.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/dsh/delivery/{deliveryid}/assign/{captainid}",
+        "method": "PUT",
+        "serviceHint": "DSH",
+        "sourceFile": "services/srv-dsh/src/interfaces/controllers/delivery.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/dsh/delivery/{deliveryid}/status",
+        "method": "PUT",
+        "serviceHint": "DSH",
+        "sourceFile": "services/srv-dsh/src/interfaces/controllers/delivery.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/dsh/delivery/{deliveryid}/location",
+        "method": "PUT",
+        "serviceHint": "DSH",
+        "sourceFile": "services/srv-dsh/src/interfaces/controllers/delivery.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/dsh/delivery/{deliveryid}",
+        "method": "GET",
+        "serviceHint": "DSH",
+        "sourceFile": "services/srv-dsh/src/interfaces/controllers/delivery.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/dsh/delivery/captain/{captainid}",
+        "method": "GET",
+        "serviceHint": "DSH",
+        "sourceFile": "services/srv-dsh/src/interfaces/controllers/delivery.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/dsh/delivery/captain/{captainid}/performance",
+        "method": "GET",
+        "serviceHint": "DSH",
+        "sourceFile": "services/srv-dsh/src/interfaces/controllers/delivery.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/dsh/delivery/calculate-fee",
+        "method": "POST",
+        "serviceHint": "DSH",
+        "sourceFile": "services/srv-dsh/src/interfaces/controllers/delivery.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/dls/captains/orders/{order_id}",
+        "method": "PATCH",
+        "serviceHint": "DSH",
+        "sourceFile": "services/srv-dsh/src/interfaces/controllers/dsh-captain-alt.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/dls/captain/availability",
+        "method": "POST",
+        "serviceHint": "DSH",
+        "sourceFile": "services/srv-dsh/src/interfaces/controllers/dsh-captain-api.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/dls/captain/earnings",
+        "method": "GET",
+        "serviceHint": "DSH",
+        "sourceFile": "services/srv-dsh/src/interfaces/controllers/dsh-captain-api.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/dls/captain/location",
+        "method": "POST",
+        "serviceHint": "DSH",
+        "sourceFile": "services/srv-dsh/src/interfaces/controllers/dsh-captain-api.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/dls/captain/orders",
+        "method": "GET",
+        "serviceHint": "DSH",
+        "sourceFile": "services/srv-dsh/src/interfaces/controllers/dsh-captain-api.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/dls/captain/orders/{order_id}",
+        "method": "GET",
+        "serviceHint": "DSH",
+        "sourceFile": "services/srv-dsh/src/interfaces/controllers/dsh-captain-api.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/dls/captain/orders/{order_id}/accept",
+        "method": "POST",
+        "serviceHint": "DSH",
+        "sourceFile": "services/srv-dsh/src/interfaces/controllers/dsh-captain-api.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/dls/captain/orders/{order_id}/arrived-customer",
+        "method": "POST",
+        "serviceHint": "DSH",
+        "sourceFile": "services/srv-dsh/src/interfaces/controllers/dsh-captain-api.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/dls/captain/orders/{order_id}/arrived-store",
+        "method": "POST",
+        "serviceHint": "DSH",
+        "sourceFile": "services/srv-dsh/src/interfaces/controllers/dsh-captain-api.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      },
+      {
+        "operationId": null,
+        "path": "/api/dls/captain/orders/{order_id}/chat/messages",
+        "method": "GET",
+        "serviceHint": "DSH",
+        "sourceFile": "services/srv-dsh/src/interfaces/controllers/dsh-captain-api.controller.ts",
+        "sourceType": "nestjs-controller",
+        "hasApiOperation": false,
+        "normalized": true
+      }
+    ],
+    "missingInBackend": [
+      {
+        "operationId": "a",
+        "path": "/assets/assets",
+        "method": "POST",
+        "sourceFile": "contracts/master/Master_OpenAPI.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/assets/assets",
+        "method": "POST",
+        "sourceFile": "contracts/master/Master_OpenAPI.yaml"
+      },
+      {
+        "operationId": "p",
+        "path": "/assets/assets",
+        "method": "POST",
+        "sourceFile": "contracts/master/Master_OpenAPI.yaml"
+      },
+      {
+        "operationId": "p",
+        "path": "/assets/assets",
+        "method": "POST",
+        "sourceFile": "contracts/master/Master_OpenAPI.yaml"
+      },
+      {
+        "operationId": "p",
+        "path": "/assets/assets",
+        "method": "POST",
+        "sourceFile": "contracts/master/Master_OpenAPI.yaml"
+      },
+      {
+        "operationId": "p",
+        "path": "/assets/assets",
+        "method": "POST",
+        "sourceFile": "contracts/master/Master_OpenAPI.yaml"
+      },
+      {
+        "operationId": "p",
+        "path": "/assets/assets",
+        "method": "POST",
+        "sourceFile": "contracts/master/Master_OpenAPI.yaml"
+      },
+      {
+        "operationId": "p",
+        "path": "/assets/assets",
+        "method": "POST",
+        "sourceFile": "contracts/master/Master_OpenAPI.yaml"
+      },
+      {
+        "operationId": "p",
+        "path": "/assets/assets",
+        "method": "POST",
+        "sourceFile": "contracts/master/Master_OpenAPI.yaml"
+      },
+      {
+        "operationId": "p",
+        "path": "/assets/assets",
+        "method": "POST",
+        "sourceFile": "contracts/master/Master_OpenAPI.yaml"
+      },
+      {
+        "operationId": "p",
+        "path": "/assets/assets",
+        "method": "POST",
+        "sourceFile": "contracts/master/Master_OpenAPI.yaml"
+      },
+      {
+        "operationId": "p",
+        "path": "/assets/assets",
+        "method": "POST",
+        "sourceFile": "contracts/master/Master_OpenAPI.yaml"
+      },
+      {
+        "operationId": "p",
+        "path": "/assets/assets",
+        "method": "POST",
+        "sourceFile": "contracts/master/Master_OpenAPI.yaml"
+      },
+      {
+        "operationId": "p",
+        "path": "/assets/assets",
+        "method": "POST",
+        "sourceFile": "contracts/master/Master_OpenAPI.yaml"
+      },
+      {
+        "operationId": "p",
+        "path": "/assets/assets",
+        "method": "POST",
+        "sourceFile": "contracts/master/Master_OpenAPI.yaml"
+      },
+      {
+        "operationId": "p",
+        "path": "/assets/assets",
+        "method": "POST",
+        "sourceFile": "contracts/master/Master_OpenAPI.yaml"
+      },
+      {
+        "operationId": "p",
+        "path": "/assets/assets",
+        "method": "POST",
+        "sourceFile": "contracts/master/Master_OpenAPI.yaml"
+      },
+      {
+        "operationId": "p",
+        "path": "/assets/assets",
+        "method": "POST",
+        "sourceFile": "contracts/master/Master_OpenAPI.yaml"
+      },
+      {
+        "operationId": "p",
+        "path": "/assets/assets",
+        "method": "POST",
+        "sourceFile": "contracts/master/Master_OpenAPI.yaml"
+      },
+      {
+        "operationId": "p",
+        "path": "/assets/assets",
+        "method": "POST",
+        "sourceFile": "contracts/master/Master_OpenAPI.yaml"
+      },
+      {
+        "operationId": "p",
+        "path": "/assets/assets",
+        "method": "POST",
+        "sourceFile": "contracts/master/Master_OpenAPI.yaml"
+      },
+      {
+        "operationId": "p",
+        "path": "/assets/assets",
+        "method": "POST",
+        "sourceFile": "contracts/master/Master_OpenAPI.yaml"
+      },
+      {
+        "operationId": "p",
+        "path": "/assets/assets",
+        "method": "POST",
+        "sourceFile": "contracts/master/Master_OpenAPI.yaml"
+      },
+      {
+        "operationId": "p",
+        "path": "/assets/assets",
+        "method": "POST",
+        "sourceFile": "contracts/master/Master_OpenAPI.yaml"
+      },
+      {
+        "operationId": "p",
+        "path": "/assets/assets",
+        "method": "POST",
+        "sourceFile": "contracts/master/Master_OpenAPI.yaml"
+      },
+      {
+        "operationId": "s",
+        "path": "/assets/assets",
+        "method": "POST",
+        "sourceFile": "contracts/master/Master_OpenAPI.yaml"
+      },
+      {
+        "operationId": "s",
+        "path": "/assets/assets",
+        "method": "POST",
+        "sourceFile": "contracts/master/Master_OpenAPI.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/api/amn/quotes",
+        "method": "GET",
+        "sourceFile": "contracts/services/amn.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/api/amn/quotes",
+        "method": "GET",
+        "sourceFile": "contracts/services/amn.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/api/amn/quotes",
+        "method": "GET",
+        "sourceFile": "contracts/services/amn.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/api/amn/quotes",
+        "method": "GET",
+        "sourceFile": "contracts/services/amn.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/api/amn/quotes",
+        "method": "GET",
+        "sourceFile": "contracts/services/amn.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/api/amn/quotes",
+        "method": "GET",
+        "sourceFile": "contracts/services/amn.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/api/amn/quotes",
+        "method": "GET",
+        "sourceFile": "contracts/services/amn.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/api/amn/quotes",
+        "method": "GET",
+        "sourceFile": "contracts/services/amn.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/api/arb/offers",
+        "method": "GET",
+        "sourceFile": "contracts/services/arb.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/api/arb/offers",
+        "method": "GET",
+        "sourceFile": "contracts/services/arb.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/api/arb/offers",
+        "method": "GET",
+        "sourceFile": "contracts/services/arb.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/api/arb/offers",
+        "method": "GET",
+        "sourceFile": "contracts/services/arb.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/api/arb/offers",
+        "method": "POST",
+        "sourceFile": "contracts/services/arb.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/api/arb/offers",
+        "method": "POST",
+        "sourceFile": "contracts/services/arb.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/api/arb/offers",
+        "method": "POST",
+        "sourceFile": "contracts/services/arb.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/api/arb/offers",
+        "method": "GET",
+        "sourceFile": "contracts/services/arb.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/api/arb/offers",
+        "method": "POST",
+        "sourceFile": "contracts/services/arb.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/api/arb/offers",
+        "method": "GET",
+        "sourceFile": "contracts/services/arb.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/api/arb/offers",
+        "method": "GET",
+        "sourceFile": "contracts/services/arb.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/api/arb/offers",
+        "method": "POST",
+        "sourceFile": "contracts/services/arb.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/api/arb/offers",
+        "method": "POST",
+        "sourceFile": "contracts/services/arb.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/api/arb/offers",
+        "method": "GET",
+        "sourceFile": "contracts/services/arb.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/api/arb/offers",
+        "method": "GET",
+        "sourceFile": "contracts/services/arb.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/api/arb/offers",
+        "method": "POST",
+        "sourceFile": "contracts/services/arb.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/api/arb/offers",
+        "method": "POST",
+        "sourceFile": "contracts/services/arb.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/api/arb/offers",
+        "method": "GET",
+        "sourceFile": "contracts/services/arb.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/api/arb/offers",
+        "method": "GET",
+        "sourceFile": "contracts/services/arb.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/api/arb/offers",
+        "method": "GET",
+        "sourceFile": "contracts/services/arb.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/api/arb/offers",
+        "method": "GET",
+        "sourceFile": "contracts/services/arb.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/api/arb/offers",
+        "method": "POST",
+        "sourceFile": "contracts/services/arb.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/api/arb/offers",
+        "method": "GET",
+        "sourceFile": "contracts/services/arb.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/api/arb/offers",
+        "method": "POST",
+        "sourceFile": "contracts/services/arb.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/api/arb/offers",
+        "method": "GET",
+        "sourceFile": "contracts/services/arb.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/api/arb/offers",
+        "method": "GET",
+        "sourceFile": "contracts/services/arb.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/api/arb/offers",
+        "method": "PATCH",
+        "sourceFile": "contracts/services/arb.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/api/arb/offers",
+        "method": "GET",
+        "sourceFile": "contracts/services/arb.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/api/arb/offers",
+        "method": "GET",
+        "sourceFile": "contracts/services/arb.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/api/arb/offers",
+        "method": "GET",
+        "sourceFile": "contracts/services/arb.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/api/arb/offers",
+        "method": "GET",
+        "sourceFile": "contracts/services/arb.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/assets/assets",
+        "method": "POST",
+        "sourceFile": "contracts/services/assets.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/assets/assets",
+        "method": "DELETE",
+        "sourceFile": "contracts/services/assets.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/assets/assets",
+        "method": "DELETE",
+        "sourceFile": "contracts/services/assets.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/assets/assets",
+        "method": "POST",
+        "sourceFile": "contracts/services/assets.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/assets/assets",
+        "method": "DELETE",
+        "sourceFile": "contracts/services/assets.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/assets/assets",
+        "method": "POST",
+        "sourceFile": "contracts/services/assets.openapi.yaml"
+      },
+      {
+        "operationId": "c",
+        "path": "/api/control-plane/runtime-vars",
+        "method": "POST",
+        "sourceFile": "contracts/services/controlplane.openapi.yaml"
+      },
+      {
+        "operationId": "c",
+        "path": "/api/control-plane/runtime-vars",
+        "method": "DELETE",
+        "sourceFile": "contracts/services/controlplane.openapi.yaml"
+      },
+      {
+        "operationId": "c",
+        "path": "/api/control-plane/runtime-vars",
+        "method": "POST",
+        "sourceFile": "contracts/services/controlplane.openapi.yaml"
+      },
+      {
+        "operationId": "c",
+        "path": "/api/control-plane/runtime-vars",
+        "method": "PUT",
+        "sourceFile": "contracts/services/controlplane.openapi.yaml"
+      },
+      {
+        "operationId": "c",
+        "path": "/api/control-plane/runtime-vars",
+        "method": "POST",
+        "sourceFile": "contracts/services/controlplane.openapi.yaml"
+      },
+      {
+        "operationId": "d",
+        "path": "/admin/audit/logs",
+        "method": "GET",
+        "sourceFile": "contracts/services/dsh.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/admin/audit/logs",
+        "method": "GET",
+        "sourceFile": "contracts/services/dsh.openapi.yaml"
+      },
+      {
+        "operationId": "d",
+        "path": "/admin/audit/logs",
+        "method": "GET",
+        "sourceFile": "contracts/services/dsh.openapi.yaml"
+      },
+      {
+        "operationId": "d",
+        "path": "/admin/audit/logs",
+        "method": "GET",
+        "sourceFile": "contracts/services/dsh.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/admin/audit/logs",
+        "method": "GET",
+        "sourceFile": "contracts/services/dsh.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/admin/audit/logs",
+        "method": "POST",
+        "sourceFile": "contracts/services/dsh.openapi.yaml"
+      },
+      {
+        "operationId": "d",
+        "path": "/admin/audit/logs",
+        "method": "POST",
+        "sourceFile": "contracts/services/dsh.openapi.yaml"
+      },
+      {
+        "operationId": "d",
+        "path": "/admin/audit/logs",
+        "method": "POST",
+        "sourceFile": "contracts/services/dsh.openapi.yaml"
+      },
+      {
+        "operationId": "d",
+        "path": "/admin/audit/logs",
+        "method": "GET",
+        "sourceFile": "contracts/services/dsh.openapi.yaml"
+      },
+      {
+        "operationId": "d",
+        "path": "/admin/audit/logs",
+        "method": "GET",
+        "sourceFile": "contracts/services/dsh.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/admin/audit/logs",
+        "method": "GET",
+        "sourceFile": "contracts/services/dsh.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/admin/audit/logs",
+        "method": "POST",
+        "sourceFile": "contracts/services/dsh.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/admin/audit/logs",
+        "method": "POST",
+        "sourceFile": "contracts/services/dsh.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/admin/audit/logs",
+        "method": "GET",
+        "sourceFile": "contracts/services/dsh.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/admin/audit/logs",
+        "method": "PUT",
+        "sourceFile": "contracts/services/dsh.openapi.yaml"
+      },
+      {
+        "operationId": "d",
+        "path": "/admin/audit/logs",
+        "method": "POST",
+        "sourceFile": "contracts/services/dsh.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/admin/audit/logs",
+        "method": "GET",
+        "sourceFile": "contracts/services/dsh.openapi.yaml"
+      },
+      {
+        "operationId": "a",
+        "path": "/admin/audit/logs",
+        "method": "POST",
+        "sourceFile": "contracts/services/dsh.openapi.yaml"
+      },
+      {
+        "operationId": "b",
+        "path": "/admin/audit/logs",
+        "method": "GET",
+        "sourceFile": "contracts/services/dsh.openapi.yaml"
+      },
+      {
+        "operationId": "b",
+        "path": "/admin/audit/logs",
+        "method": "PATCH",
+        "sourceFile": "contracts/services/dsh.openapi.yaml"
+      },
+      {
+        "operationId": "b",
+        "path": "/admin/audit/logs",
+        "method": "GET",
+        "sourceFile": "contracts/services/dsh.openapi.yaml"
+      },
+      {
+        "operationId": "b",
+        "path": "/admin/audit/logs",
+        "method": "GET",
+        "sourceFile": "contracts/services/dsh.openapi.yaml"
+      },
+      {
+        "operationId": "b",
+        "path": "/admin/audit/logs",
+        "method": "POST",
+        "sourceFile": "contracts/services/dsh.openapi.yaml"
+      }
+    ],
+    "missingOperationIdCount": 440,
+    "missingInBackendCount": 500
+  },
+  "generatedAt": "2025-12-09T17:09:47.2943763Z",
+  "duplicationsCount": 19
+}

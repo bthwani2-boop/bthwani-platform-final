@@ -1,0 +1,59 @@
+{
+  "gaps": {
+    "missingInBackend": [
+      {
+        "service": "A",
+        "path": "/assets/assets",
+        "method": "POST",
+        "operationId": "a",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "A",
+        "path": "/assets/assets",
+        "method": "GET",
+        "operationId": "a",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "A",
+        "path": "/assets/assets",
+        "method": "DELETE",
+        "operationId": "a",
+        "source": "OpenAPI"
+      }
+    ],
+    "missingInOpenApi": [
+      {
+        "service": "A",
+        "path": null,
+        "method": null,
+        "operationId": null,
+        "source": "Backend"
+      }
+    ]
+  },
+  "statistics": {
+    "fuzzyMatchRate": 0.0,
+    "conflicts": {
+      "methodMismatch": 0,
+      "pathMismatch": 0
+    },
+    "missingInOpenApi": 1,
+    "matchRate": 0.0,
+    "exactMatches": 0,
+    "operationIdMatchRate": 0.0,
+    "missingInBackend": 3,
+    "totalOpenApiOperations": 3,
+    "totalBackendEndpoints": 1,
+    "exactMatchRate": 0.0,
+    "matched": 0
+  },
+  "conflicts": {
+    "methodMismatch": [],
+    "pathMismatch": []
+  },
+  "mappings": [],
+  "service": "A",
+  "generatedAt": "2025-12-09T21:54:31.5311706Z"
+}

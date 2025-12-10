@@ -1,0 +1,79 @@
+{
+  "duplicates": {
+    "openApi": [],
+    "crossSource": [],
+    "backend": [
+      {
+        "paths": [
+          "/api/control-plane/security/csp"
+        ],
+        "operationId": "controlplane_get_csp_header",
+        "methods": [
+          "GET",
+          "PUT"
+        ],
+        "count": 2
+      },
+      {
+        "paths": [
+          "/api/control-plane/providers/{id}"
+        ],
+        "operationId": "controlplane_get_provider",
+        "methods": [
+          "GET",
+          "PUT"
+        ],
+        "count": 2
+      }
+    ]
+  },
+  "consistent": [],
+  "inconsistencies": {
+    "path_mismatch": [],
+    "method_mismatch": [],
+    "missing_in_openapi": [
+      {
+        "operationId": "controlplane_get_security_headers"
+      },
+      {
+        "operationId": "controlplane_get_csp_header"
+      },
+      {
+        "operationId": "controlplane_create_provider"
+      },
+      {
+        "operationId": "controlplane_query_audit_logs"
+      },
+      {
+        "operationId": "controlplane_get_provider"
+      },
+      {
+        "operationId": "controlplane_list_providers"
+      },
+      {
+        "operationId": "controlplane_get_entity_history"
+      },
+      {
+        "operationId": "controlplane_get_provider_health"
+      },
+      {
+        "operationId": "controlplane_update_security_headers"
+      }
+    ],
+    "missing_in_backend": []
+  },
+  "statistics": {
+    "duplicates": 2,
+    "totalBackendOperationIds": 9,
+    "totalOpenApiOperationIds": 0,
+    "inconsistencies": 9,
+    "consistent": 0,
+    "bySeverity": {
+      "medium": 2,
+      "high": 0,
+      "low": 9
+    }
+  },
+  "service": "CONTROLPLANE",
+  "generatedAt": "2025-12-09T22:20:13.5268393Z"
+}

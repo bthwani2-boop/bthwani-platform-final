@@ -1,0 +1,1536 @@
+{
+  "gaps": {
+    "missingInBackend": [
+      {
+        "service": "DSH",
+        "path": "/admin/audit/logs",
+        "method": "GET",
+        "operationId": "a",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "DSH",
+        "path": "/admin/audit/logs",
+        "method": "POST",
+        "operationId": "a",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "DSH",
+        "path": "/admin/audit/logs",
+        "method": "PUT",
+        "operationId": "a",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "DSH",
+        "path": "/admin/audit/logs",
+        "method": "GET",
+        "operationId": "b",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "DSH",
+        "path": "/admin/audit/logs",
+        "method": "PATCH",
+        "operationId": "b",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "DSH",
+        "path": "/admin/audit/logs",
+        "method": "POST",
+        "operationId": "b",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "DSH",
+        "path": "/admin/audit/logs",
+        "method": "PATCH",
+        "operationId": "d",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "DSH",
+        "path": "/admin/audit/logs",
+        "method": "POST",
+        "operationId": "p",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "DSH",
+        "path": "/admin/audit/logs",
+        "method": "GET",
+        "operationId": "p",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "DSH",
+        "path": "/admin/audit/logs",
+        "method": "GET",
+        "operationId": "f",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "DSH",
+        "path": "/admin/audit/logs",
+        "method": "POST",
+        "operationId": "f",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "DSH",
+        "path": "/admin/audit/logs",
+        "method": "GET",
+        "operationId": "o",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "DSH",
+        "path": "/admin/audit/logs",
+        "method": "POST",
+        "operationId": "o",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "DSH",
+        "path": "/admin/audit/logs",
+        "method": "PATCH",
+        "operationId": "o",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "DSH",
+        "path": "/admin/audit/logs",
+        "method": "PUT",
+        "operationId": "p",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "DSH",
+        "path": "/admin/audit/logs",
+        "method": "PATCH",
+        "operationId": "f",
+        "source": "OpenAPI"
+      }
+    ],
+    "missingInOpenApi": [
+      {
+        "service": "DSH",
+        "path": "/api/dls/thwani/captain/requests",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/thwani/captain/requests/{request_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/thwani/captain/requests/{request_id}/accept",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/thwani/captain/requests/{request_id}/status",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/thwani/captain/requests/{request_id}/close-code",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/thwani/captain/requests/{request_id}/messages",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/thwani/captain/requests/{request_id}/messages",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/thwani/requests/)\n  @UseGuards(IdempotencyGuard)\n  @HttpCode(HttpStatus.CREATED",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/thwani/requests",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/thwani/requests/{request_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/thwani/requests/{request_id}/status",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/thwani/requests/{request_id}/close",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/thwani/requests/{request_id}/messages",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/thwani/requests/{request_id}/messages",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dsh/delivery/orders/{orderId}",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dsh/delivery/{deliveryId}/assign/{captainId}",
+        "method": "PUT",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dsh/delivery/{deliveryId}/status",
+        "method": "PUT",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dsh/delivery/{deliveryId}/location",
+        "method": "PUT",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dsh/delivery/{deliveryId}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dsh/delivery/captain/{captainId}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dsh/delivery/captain/{captainId}/performance",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dsh/delivery/calculate-fee",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/captains/orders/{order_id}",
+        "method": "PATCH",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/captain/availability",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/captain/earnings",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/captain/location",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/captain/orders",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/captain/orders/{order_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/captain/orders/{order_id}/accept",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/captain/orders/{order_id}/arrived-customer",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/captain/orders/{order_id}/arrived-store",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/captain/orders/{order_id}/chat/messages",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/captain/orders/{order_id}/chat/messages",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/captain/orders/{order_id}/chat/read-ack",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/captain/orders/{order_id}/delivered",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/captain/orders/{order_id}/picked-up",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/captain/orders/{order_id}/reject",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/captain/orders/{order_id}/timeline",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/captain/profile",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/captain/performance",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/captain/ratings",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/captain/ratings",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/captain/tiers/info",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/captain/tiers/upgrade-path",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/captain/admin/statistics",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/captains/me",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/captains/orders",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/captains/orders/{order_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/captains/orders/{order_id}/accept",
+        "method": "PATCH",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/captains/orders/{order_id}/pickup",
+        "method": "PATCH",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/captains/orders/{order_id}/deliver",
+        "method": "PATCH",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/captains/orders/{order_id}/change-wallet",
+        "method": "PATCH",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/categories",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/categories/featured",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/categories/{code}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/customers/me",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/customers/me",
+        "method": "PATCH",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/customers/addresses",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/customers/preferences",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/families",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/families/{familyId}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/families/{familyId}/members",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/families/invitations/{memberId}/accept",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/families/invitations/{memberId}/reject",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/families/{familyId}/members/{userId}",
+        "method": "DELETE",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/families/{familyId}/members/{userId}/role",
+        "method": "PUT",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/families/{familyId}/points",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/families/{familyId}/points/redeem",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/families/{familyId}/leave",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/families/invitations/pending",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/families/{familyId}/stats",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dsh/hr/employees",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dsh/hr/employees/)\n  @UseGuards(IdempotencyGuard",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dsh/hr/employees/{employee_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dsh/hr/employees/{employee_id}",
+        "method": "PATCH",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dsh/hr/employees/{employee_id}/deactivate",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/cancel-reasons",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/quotes",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/slots",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/stores/{store_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/stores/{store_id}",
+        "method": "PATCH",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/stores/{store_id}/commission",
+        "method": "PUT",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/stores/{store_id}/delivery-modes",
+        "method": "PUT",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/stores/{store_id}/zones",
+        "method": "PUT",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/inbound/messages",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/inbound/status",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/thwani/captain/requests/{request_id}",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/partner/orders/{order_id}/chat/messages",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/partner/orders/{order_id}/chat/messages",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/partner/orders/{order_id}/chat/read-ack",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/partner/orders/{order_id}/notes",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/partner/orders/{order_id}/notes",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/orders",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/orders/)\n  @UseGuards(IdempotencyGuard",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/orders/{order_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/orders/{order_id}",
+        "method": "PATCH",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/orders/{order_id}/cancel",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/orders/{order_id}/chat/messages",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/orders/{order_id}/chat/messages",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/orders/{order_id}/chat/read-ack",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/orders/{order_id}/eta",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/orders/{order_id}/feedback",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/orders/{order_id}/notes",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/orders/{order_id}/notes",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/orders/{order_id}/pickup/close",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/orders/{order_id}/pod/verify",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/orders/{order_id}/receipt",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/orders/{order_id}/reorder",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/orders/{order_id}/timeline",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/orders/{order_id}/tracking",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/orders/)\n  @UseGuards(IdempotencyGuard, WalletLedgerGuard)\n  @FinancialOperation(",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/orders/{order_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/orders",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/orders/{order_id}/cancel",
+        "method": "PATCH",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/partner/orders/{order_id}",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/ledger/stats",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/ledger/balance",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/ledger/entries",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/ledger/entries",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/ledger/entries/{entryId}",
+        "method": "PUT",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/ledger/entries/{entryId}",
+        "method": "DELETE",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/ledger/entries/{entryId}/payments",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/ledger/customer-debts",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/ledger/supplier-debts",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/ledger/rent-utilities",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/ledger/salaries",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/ledger/overdue",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/ledger/monthly-summary/{year}/{month}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/orders",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/orders/{order_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/orders/{order_id}/accept",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/orders/{order_id}/chat/messages",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/orders/{order_id}/chat/messages",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/orders/{order_id}/chat/read-ack",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/orders/{order_id}/handoff",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/orders/{order_id}/notes",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/orders/{order_id}/notes",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/orders/{order_id}/pickup/close",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/orders/{order_id}/ready",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/orders/{order_id}/receipt/issue",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/orders/{order_id}/reject",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partner/orders/{order_id}/timeline",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partners/intake",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partners/me/inventory/adjust",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partners/me/policies",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partners/me/policies",
+        "method": "PATCH",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partners/me/slots",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partners/me/slots",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partners/me/slots/{slot_id}",
+        "method": "DELETE",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partners/me/zones",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partners/me/zones",
+        "method": "PATCH",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partners/pending",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partners/{partner_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partners/{partner_id}/approve",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partners/{partner_id}/bank",
+        "method": "PUT",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partners/{partner_id}/documents",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partners/{partner_id}/identity",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partners/{partner_id}/notifications",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partners/{partner_id}/policies",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partners/{partner_id}/reject",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partners/{partner_id}/stores",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partners/{partner_id}/submit-review",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partners/{partner_id}/users/invite",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/partners/{partner_id}/zones",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/partner/profile",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/partner/orders",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/partner/orders/{order_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/partner/orders/{order_id}/accept",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/partner/orders/{order_id}/reject",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/partner/orders/{order_id}/prepare",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/partner/orders/{order_id}/ready",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/dls/partner/orders/{order_id}/handoff",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/rewards/balance",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/rewards/history",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/rewards/redeem",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/rewards/families/{familyId}/redeem",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/rewards/earn",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/rewards/expiring",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/rewards/stats",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/rewards/admin/expire-points",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/rewards/admin/global-stats",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/subscriptions/me",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/subscriptions/plans",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/subscriptions/upgrade",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/subscriptions/downgrade",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/subscriptions/cancel",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/subscriptions/preview",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/subscriptions/history",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/subscriptions/admin/stats",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/monitoring/health",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/monitoring/metrics",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/monitoring/cache/stats",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/monitoring/readiness",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/monitoring/liveness",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/shein/requests",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/shein/requests",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/shein/requests/{request_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/shein/requests/{request_id}/confirm",
+        "method": "PATCH",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "DSH",
+        "path": "/api/dls/shein/requests/{request_id}/cancel",
+        "method": "PATCH",
+        "operationId": "",
+        "source": "Backend"
+      }
+    ]
+  },
+  "statistics": {
+    "fuzzyMatchRate": 0.0,
+    "conflicts": {
+      "methodMismatch": 0,
+      "pathMismatch": 0
+    },
+    "missingInOpenApi": 199,
+    "matchRate": 0.0,
+    "exactMatches": 0,
+    "operationIdMatchRate": 0.0,
+    "missingInBackend": 16,
+    "totalOpenApiOperations": 16,
+    "totalBackendEndpoints": 199,
+    "exactMatchRate": 0.0,
+    "matched": 0
+  },
+  "conflicts": {
+    "methodMismatch": [],
+    "pathMismatch": []
+  },
+  "mappings": [],
+  "service": "DSH",
+  "generatedAt": "2025-12-09T21:54:31.4450540Z"
+}

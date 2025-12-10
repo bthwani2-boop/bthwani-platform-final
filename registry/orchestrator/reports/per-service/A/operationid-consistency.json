@@ -1,0 +1,45 @@
+{
+  "duplicates": {
+    "openApi": [
+      {
+        "paths": [
+          "/assets/assets"
+        ],
+        "operationId": "a",
+        "methods": [
+          "POST",
+          "GET",
+          "DELETE"
+        ],
+        "count": 3
+      }
+    ],
+    "crossSource": [],
+    "backend": []
+  },
+  "consistent": [],
+  "inconsistencies": {
+    "path_mismatch": [],
+    "method_mismatch": [],
+    "missing_in_openapi": [],
+    "missing_in_backend": [
+      {
+        "operationId": "a"
+      }
+    ]
+  },
+  "statistics": {
+    "duplicates": 1,
+    "totalBackendOperationIds": 0,
+    "totalOpenApiOperationIds": 1,
+    "inconsistencies": 1,
+    "consistent": 0,
+    "bySeverity": {
+      "medium": 1,
+      "high": 0,
+      "low": 1
+    }
+  },
+  "service": "A",
+  "generatedAt": "2025-12-09T22:20:13.7071534Z"
+}

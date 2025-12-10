@@ -15,7 +15,9 @@ function Invoke-ApplyPlanOperations {
         [Parameter(Mandatory = $true)]
         [bool]$DryRun,
         [Parameter(Mandatory = $true)]
-        [string]$SessionId
+        [string]$SessionId,
+        [Parameter(Mandatory = $false)]
+        [string[]]$ProtectedFiles = @()  # GOV-PHASE-01: Additional protected files (e.g., PROJECT_PHASES.json)
     )
     
     Write-Info "Executing plan operations (DryRun: $DryRun)"
@@ -104,7 +106,23 @@ function Invoke-ApplyPlanOperations {
         
         if ($targetFull) {
             $isProtected = $false
-            if ($protectedRoots -and $protectedRoots.Count -gt 0) {
+            
+            # GOV-PHASE-01: Check if target is in protected files list (e.g., PROJECT_PHASES.json)
+            if ($ProtectedFiles -and $ProtectedFiles.Count -gt 0) {
+                foreach ($protectedFile in $ProtectedFiles) {
+                    $normalizedTarget = $targetFull.Replace('\', '/')
+                    $normalizedProtected = $protectedFile.Replace('\', '/')
+                    
+                    if ($normalizedTarget -eq $normalizedProtected -or $normalizedTarget.StartsWith($normalizedProtected, [System.StringComparison]::OrdinalIgnoreCase)) {
+                        $isProtected = $true
+                        Write-Warn "GOV-PHASE-01: Operation blocked - target file is governance-protected: $targetRel"
+                        break
+                    }
+                }
+            }
+            
+            # Check protected paths from config
+            if (-not $isProtected -and $protectedRoots -and $protectedRoots.Count -gt 0) {
                 foreach ($protected in $protectedRoots) {
                     # Normalize paths for comparison
                     $normalizedTarget = $targetFull.Replace('\', '/')

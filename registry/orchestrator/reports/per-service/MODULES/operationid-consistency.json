@@ -1,0 +1,232 @@
+{
+  "duplicates": {
+    "openApi": [],
+    "crossSource": [],
+    "backend": [
+      {
+        "paths": [
+          "/api/amn/offers",
+          "/api/amn/trips/{id}/accept"
+        ],
+        "operationId": "captain_amn_offers",
+        "methods": [
+          "GET",
+          "POST"
+        ],
+        "count": 2
+      },
+      {
+        "paths": [
+          "/api/dls/jobs/offers",
+          "/api/dls/jobs/{id}/accept"
+        ],
+        "operationId": "captain_dls_jobs_offers",
+        "methods": [
+          "GET",
+          "POST"
+        ],
+        "count": 2
+      },
+      {
+        "paths": [
+          "/wallet/me/balance",
+          "/wallet/me/earnings"
+        ],
+        "operationId": "captain_wallet_balance",
+        "methods": [
+          "GET"
+        ],
+        "count": 2
+      },
+      {
+        "paths": [
+          "/auth/login",
+          "/auth/otp/verify"
+        ],
+        "operationId": "captain_auth_login",
+        "methods": [
+          "POST"
+        ],
+        "count": 2
+      }
+    ]
+  },
+  "consistent": [],
+  "inconsistencies": {
+    "path_mismatch": [],
+    "method_mismatch": [],
+    "missing_in_openapi": [
+      {
+        "operationId": "partner_wallet_exports"
+      },
+      {
+        "operationId": "get_ops_heatmap"
+      },
+      {
+        "operationId": "partner_bookings_reject"
+      },
+      {
+        "operationId": "captain_dls_jobs_pod_photo"
+      },
+      {
+        "operationId": "captain_wallet_payouts_list"
+      },
+      {
+        "operationId": "captain_amn_offers"
+      },
+      {
+        "operationId": "partner_chat_messages_list"
+      },
+      {
+        "operationId": "partner_wallet_ledger"
+      },
+      {
+        "operationId": "partner_orders_ready"
+      },
+      {
+        "operationId": "captain_dls_jobs_pod_code"
+      },
+      {
+        "operationId": "captain_dls_availability_update"
+      },
+      {
+        "operationId": "captain_dls_jobs_reject"
+      },
+      {
+        "operationId": "partner_branches_list"
+      },
+      {
+        "operationId": "partner_support_tickets_update"
+      },
+      {
+        "operationId": "captain_availability_status"
+      },
+      {
+        "operationId": "captain_dls_jobs_offers"
+      },
+      {
+        "operationId": "captain_amn_trips_status_update"
+      },
+      {
+        "operationId": "captain_wallet_balance"
+      },
+      {
+        "operationId": "partner_onboarding_documents_list"
+      },
+      {
+        "operationId": "partner_orders_reject"
+      },
+      {
+        "operationId": "partner_bookings_confirm"
+      },
+      {
+        "operationId": "partner_onboarding_history_get"
+      },
+      {
+        "operationId": "partner_bookings_list"
+      },
+      {
+        "operationId": "partner_orders_list"
+      },
+      {
+        "operationId": "captain_amn_trips_negotiate"
+      },
+      {
+        "operationId": "partner_support_tickets_get"
+      },
+      {
+        "operationId": "get_partner_heatmap"
+      },
+      {
+        "operationId": "partner_booking_chat_messages_create"
+      },
+      {
+        "operationId": "captain_amn_availability_update"
+      },
+      {
+        "operationId": "captain_wallet_payouts_create"
+      },
+      {
+        "operationId": "get_captain_heatmap"
+      },
+      {
+        "operationId": "captain_auth_login"
+      },
+      {
+        "operationId": "partner_orders_get"
+      },
+      {
+        "operationId": "captain_dls_location_update"
+      },
+      {
+        "operationId": "partner_bookings_get"
+      },
+      {
+        "operationId": "partner_wallet_settlements"
+      },
+      {
+        "operationId": "partner_store_toggle"
+      },
+      {
+        "operationId": "partner_support_tickets_list"
+      },
+      {
+        "operationId": "partner_subscriptions_plans"
+      },
+      {
+        "operationId": "partner_profile_get"
+      },
+      {
+        "operationId": "partner_subscriptions_status"
+      },
+      {
+        "operationId": "partner_wallet_settlement_get"
+      },
+      {
+        "operationId": "partner_booking_chat_messages_list"
+      },
+      {
+        "operationId": "partner_support_tickets_create"
+      },
+      {
+        "operationId": "partner_orders_accept"
+      },
+      {
+        "operationId": "captain_auth_refresh"
+      },
+      {
+        "operationId": "partner_chat_messages_create"
+      },
+      {
+        "operationId": "partner_subscriptions_checkout"
+      },
+      {
+        "operationId": "partner_orders_handoff"
+      },
+      {
+        "operationId": "captain_auth_logout"
+      },
+      {
+        "operationId": "captain_dls_jobs_status_update"
+      },
+      {
+        "operationId": "partner_wallet_finance_overview"
+      }
+    ],
+    "missing_in_backend": []
+  },
+  "statistics": {
+    "duplicates": 4,
+    "totalBackendOperationIds": 52,
+    "totalOpenApiOperationIds": 0,
+    "inconsistencies": 52,
+    "consistent": 0,
+    "bySeverity": {
+      "medium": 4,
+      "high": 0,
+      "low": 52
+    }
+  },
+  "service": "MODULES",
+  "generatedAt": "2025-12-09T22:20:13.5786588Z"
+}

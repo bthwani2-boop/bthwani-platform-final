@@ -1,0 +1,59 @@
+{
+  "duplicates": {
+    "openApi": [
+      {
+        "paths": [
+          "/fin/ledger/accounts"
+        ],
+        "operationId": "p",
+        "methods": [
+          "POST",
+          "GET"
+        ],
+        "count": 2
+      },
+      {
+        "paths": [
+          "/fin/ledger/accounts"
+        ],
+        "operationId": "f",
+        "methods": [
+          "POST",
+          "GET",
+          "PATCH"
+        ],
+        "count": 3
+      }
+    ],
+    "crossSource": [],
+    "backend": []
+  },
+  "consistent": [],
+  "inconsistencies": {
+    "path_mismatch": [],
+    "method_mismatch": [],
+    "missing_in_openapi": [],
+    "missing_in_backend": [
+      {
+        "operationId": "p"
+      },
+      {
+        "operationId": "f"
+      }
+    ]
+  },
+  "statistics": {
+    "duplicates": 2,
+    "totalBackendOperationIds": 0,
+    "totalOpenApiOperationIds": 2,
+    "inconsistencies": 2,
+    "consistent": 0,
+    "bySeverity": {
+      "medium": 2,
+      "high": 0,
+      "low": 2
+    }
+  },
+  "service": "F",
+  "generatedAt": "2025-12-09T22:20:13.5451484Z"
+}

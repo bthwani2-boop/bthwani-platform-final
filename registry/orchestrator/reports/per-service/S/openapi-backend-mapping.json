@@ -1,0 +1,115 @@
+{
+  "gaps": {
+    "missingInBackend": [
+      {
+        "service": "S",
+        "path": "/api/arb/offers",
+        "method": "GET",
+        "operationId": "a",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "S",
+        "path": "/api/arb/offers",
+        "method": "POST",
+        "operationId": "a",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "S",
+        "path": "/admin/audit/logs",
+        "method": "DELETE",
+        "operationId": "d",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "S",
+        "path": "/admin/audit/logs",
+        "method": "PUT",
+        "operationId": "d",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "S",
+        "path": "/admin/audit/logs",
+        "method": "GET",
+        "operationId": "s",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "S",
+        "path": "/admin/audit/logs",
+        "method": "POST",
+        "operationId": "s",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "S",
+        "path": "/admin/audit/logs",
+        "method": "POST",
+        "operationId": "w",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "S",
+        "path": "/admin/audit/logs",
+        "method": "GET",
+        "operationId": "w",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "S",
+        "path": "/esf/health",
+        "method": "POST",
+        "operationId": "e",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "S",
+        "path": "/esf/health",
+        "method": "PATCH",
+        "operationId": "e",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "S",
+        "path": "/api/mrf/health",
+        "method": "POST",
+        "operationId": "m",
+        "source": "OpenAPI"
+      }
+    ],
+    "missingInOpenApi": [
+      {
+        "service": "S",
+        "path": null,
+        "method": null,
+        "operationId": null,
+        "source": "Backend"
+      }
+    ]
+  },
+  "statistics": {
+    "fuzzyMatchRate": 0.0,
+    "conflicts": {
+      "methodMismatch": 0,
+      "pathMismatch": 0
+    },
+    "missingInOpenApi": 1,
+    "matchRate": 0.0,
+    "exactMatches": 0,
+    "operationIdMatchRate": 0.0,
+    "missingInBackend": 11,
+    "totalOpenApiOperations": 11,
+    "totalBackendEndpoints": 1,
+    "exactMatchRate": 0.0,
+    "matched": 0
+  },
+  "conflicts": {
+    "methodMismatch": [],
+    "pathMismatch": []
+  },
+  "mappings": [],
+  "service": "S",
+  "generatedAt": "2025-12-09T21:54:31.4126901Z"
+}

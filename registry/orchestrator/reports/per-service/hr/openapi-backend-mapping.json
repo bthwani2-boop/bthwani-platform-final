@@ -1,0 +1,254 @@
+{
+  "gaps": {
+    "missingInBackend": [],
+    "missingInOpenApi": [
+      {
+        "service": "HR",
+        "path": "/api/hr/attendance/record",
+        "method": "POST",
+        "operationId": "hr_record_attendance",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/attendance/{employee_id}/adjust",
+        "method": "POST",
+        "operationId": "hr_attendance_adjust",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/attendance",
+        "method": "GET",
+        "operationId": "hr_attendance_range_get",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/attendance/summary/{employeeId}",
+        "method": "GET",
+        "operationId": "hr_get_attendance_summary",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/benefits",
+        "method": "GET",
+        "operationId": "hr_benefits_list",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/benefits/{benefit_id}",
+        "method": "PATCH",
+        "operationId": "hr_benefit_update",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/contracts",
+        "method": "GET",
+        "operationId": "hr_contracts_list",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/contracts/)\n  @HttpCode(HttpStatus.CREATED)\n  @UseGuards(IdempotencyGuard",
+        "method": "POST",
+        "operationId": "hr_contract_create",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/contracts/{contract_id}",
+        "method": "PATCH",
+        "operationId": "hr_contract_update",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/employees/)\n  @HttpCode(HttpStatus.CREATED)\n  @UseGuards(IdempotencyGuard",
+        "method": "POST",
+        "operationId": "hr_create_employee",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/employees",
+        "method": "GET",
+        "operationId": "hr_list_employees",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/employees/{id}",
+        "method": "GET",
+        "operationId": "hr_get_employee",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/holidays",
+        "method": "GET",
+        "operationId": "hr_holidays_list",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/holidays/)\n  @HttpCode(HttpStatus.CREATED)\n  @UseGuards(IdempotencyGuard",
+        "method": "POST",
+        "operationId": "hr_holiday_create",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/incentives/configure",
+        "method": "POST",
+        "operationId": "hr_incentives_configure",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/leaves",
+        "method": "GET",
+        "operationId": "hr_leaves_list",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/leaves/request",
+        "method": "POST",
+        "operationId": "hr_create_leave_request",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/leaves/request/{id}/approve",
+        "method": "POST",
+        "operationId": "hr_approve_leave_request",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/leaves/{leave_id}/reject",
+        "method": "POST",
+        "operationId": "hr_leave_reject",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/metrics",
+        "method": "GET",
+        "operationId": "hr_metrics_get",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/payroll/build",
+        "method": "POST",
+        "operationId": "hr_payroll_build",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/payroll/calculate",
+        "method": "POST",
+        "operationId": "hr_calculate_payroll",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/payroll/runs",
+        "method": "GET",
+        "operationId": "hr_payroll_runs_list",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/payroll/{id}/approve",
+        "method": "POST",
+        "operationId": "hr_approve_payroll",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/payroll/{id}/lock",
+        "method": "POST",
+        "operationId": "hr_lock_payroll",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/payroll/runs/{run_id}/export",
+        "method": "POST",
+        "operationId": "hr_payroll_export",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/payroll/runs/{run_id}/payouts/queue",
+        "method": "POST",
+        "operationId": "hr_payroll_payouts_queue",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/shifts",
+        "method": "GET",
+        "operationId": "hr_shifts_list",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/shifts/{shift_id}/assign",
+        "method": "POST",
+        "operationId": "hr_shift_assign",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/timesheets",
+        "method": "GET",
+        "operationId": "hr_timesheets_list",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/timesheets/{timesheet_id}/approve",
+        "method": "POST",
+        "operationId": "hr_timesheet_approve",
+        "source": "Backend"
+      },
+      {
+        "service": "HR",
+        "path": "/api/hr/inbound/payroll-status",
+        "method": "POST",
+        "operationId": "hr_payroll_status_webhook",
+        "source": "Backend"
+      }
+    ]
+  },
+  "statistics": {
+    "fuzzyMatchRate": 0.0,
+    "conflicts": {
+      "methodMismatch": 0,
+      "pathMismatch": 0
+    },
+    "missingInOpenApi": 32,
+    "matchRate": 0.0,
+    "exactMatches": 0,
+    "operationIdMatchRate": 0.0,
+    "missingInBackend": 0,
+    "totalOpenApiOperations": 1,
+    "totalBackendEndpoints": 32,
+    "exactMatchRate": 0.0,
+    "matched": 0
+  },
+  "conflicts": {
+    "methodMismatch": [],
+    "pathMismatch": []
+  },
+  "mappings": [],
+  "service": "HR",
+  "generatedAt": "2025-12-09T21:54:31.4325792Z"
+}

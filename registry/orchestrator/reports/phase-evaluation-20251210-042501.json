@@ -1,0 +1,150 @@
+{
+  "phase": "PHASE_1",
+  "phaseStatus": "incomplete",
+  "phaseEvidence": {
+    "PHASE_1": {
+      "fullRootAnalysisComplete": {
+        "passed": true,
+        "value": true,
+        "evidence": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\reports\\active-report.json"
+      },
+      "pddrGenerated": {
+        "passed": true,
+        "value": true,
+        "evidence": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\diagnostics\\PDDR_SNAPSHOT.json"
+      },
+      "noGlobalGuardsErrors": {
+        "passed": true,
+        "value": true,
+        "evidence": null
+      },
+      "activeReportGenerated": {
+        "passed": true,
+        "value": true,
+        "evidence": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\reports\\active-report.json"
+      },
+      "platformMetricsCalculated": {
+        "passed": true,
+        "value": 1,
+        "required": 1,
+        "evidence": null
+      },
+      "noOrchestratorCoreErrors": {
+        "passed": true,
+        "value": 0.49382716049382713,
+        "evidence": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\reports\\component-audit-20251210-014951.json"
+      }
+    },
+    "PHASE_2": {
+      "componentHealthScore": {
+        "passed": false,
+        "value": 0.494,
+        "required": 0.95,
+        "evidence": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\reports\\component-audit-20251210-014951.json"
+      },
+      "heartbeatWorking": {
+        "passed": false,
+        "value": false,
+        "evidence": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\orchestrator-heartbeat.json"
+      },
+      "noOrchestratorDowngrades": {
+        "passed": true,
+        "value": true,
+        "evidence": null
+      },
+      "selfHealingStable": {
+        "passed": true,
+        "value": true,
+        "evidence": null
+      },
+      "stateFileAccessible": {
+        "passed": true,
+        "value": true,
+        "evidence": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\orchestrator-state.json"
+      },
+      "noOrchestratorComponentErrors": {
+        "passed": true,
+        "value": true,
+        "evidence": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\reports\\component-audit-20251210-014951.json"
+      }
+    },
+    "PHASE_0": {
+      "stateFileCreatable": {
+        "passed": true,
+        "value": true,
+        "evidence": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\orchestrator-state.json"
+      },
+      "preFlightPasses": {
+        "passed": true,
+        "value": true,
+        "evidence": null
+      },
+      "orchestratorDirectoriesExist": {
+        "passed": true,
+        "value": true,
+        "evidence": null
+      },
+      "noOrchestratorFatalErrors": {
+        "passed": true,
+        "value": true,
+        "evidence": null
+      },
+      "orchestratorScriptExists": {
+        "passed": true,
+        "value": true,
+        "evidence": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\scripts\\orchestrator\\universal-agent-orchestrator.ps1"
+      }
+    }
+  },
+  "nextPhase": "PHASE_2",
+  "nextPhaseMissing": [
+    "heartbeatWorking",
+    "componentHealthScore (required: True)"
+  ],
+  "requiredGuards": [
+    "G-ORC-ACTIVATION",
+    "G-ORC-PATH-VALIDATION",
+    "G-ORC-STATE-FILE",
+    "G-ORC-REALITY-SCAN",
+    "G-PDDR-GENERATION",
+    "G-ACTIVE-REPORT",
+    "G-COMPONENT-AUDIT",
+    "G-BASIC-SSOT-EXISTENCE",
+    "G-HEALTH-CHECK",
+    "G-PULSE-MONITORING",
+    "G-GIT-SAFETY",
+    "G-TERMINAL-GUARD-BASIC",
+    "G-ANALYSIS-ONLY",
+    "G-NO-APPLY",
+    "G-SESSION-TRACKING",
+    "G-AUDIT-TRAIL",
+    "G-HEARTBEAT",
+    "G-ERROR-LOGGING",
+    "G-METRICS-CALCULATION",
+    "G-FILE-INVENTORY"
+  ],
+  "activeGuards": [
+    "G-ORC-ACTIVATION",
+    "G-ORC-PATH-VALIDATION",
+    "G-ORC-STATE-FILE",
+    "G-ORC-REALITY-SCAN",
+    "G-PDDR-GENERATION",
+    "G-ACTIVE-REPORT",
+    "G-COMPONENT-AUDIT",
+    "G-BASIC-SSOT-EXISTENCE",
+    "G-HEALTH-CHECK",
+    "G-PULSE-MONITORING",
+    "G-GIT-SAFETY",
+    "G-TERMINAL-GUARD-BASIC",
+    "G-ANALYSIS-ONLY",
+    "G-NO-APPLY",
+    "G-SESSION-TRACKING",
+    "G-AUDIT-TRAIL",
+    "G-HEARTBEAT",
+    "G-ERROR-LOGGING",
+    "G-METRICS-CALCULATION",
+    "G-FILE-INVENTORY"
+  ],
+  "evaluatedAt": "2025-12-10T04:25:00.9623243+03:00",
+  "evaluationStrategy": "bottom-up-verification"
+}

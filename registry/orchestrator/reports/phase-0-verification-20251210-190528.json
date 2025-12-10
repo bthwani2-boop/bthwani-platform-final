@@ -1,0 +1,50 @@
+{
+  "overallStatus": "PASS",
+  "failed": 0,
+  "verifiedAt": "2025-12-10T19:05:13.2245141+03:00",
+  "phase": "PHASE_0_BOOTSTRAP_ORC_FILES",
+  "checks": [
+    {
+      "check": "main_script_exists",
+      "status": "PASS",
+      "details": "Script found at: C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\scripts\\orchestrator\\universal-agent-orchestrator.ps1"
+    },
+    {
+      "check": "main_script_loadable",
+      "status": "PASS",
+      "details": "Script syntax is valid"
+    },
+    {
+      "check": "all_directories_exist",
+      "status": "PASS",
+      "details": "All 12 directories exist"
+    },
+    {
+      "check": "state_file_readable",
+      "status": "PASS",
+      "details": "State file exists and is valid JSON"
+    },
+    {
+      "check": "state_file_writable",
+      "status": "PASS",
+      "details": "State file directory has write permissions"
+    },
+    {
+      "check": "core_modules_loadable",
+      "status": "PASS",
+      "details": "All 4 core modules are loadable"
+    },
+    {
+      "check": "required_guards",
+      "status": "PASS",
+      "details": "8 of 8 guards implemented in code"
+    },
+    {
+      "check": "preflight_test",
+      "status": "PASS",
+      "details": "Orchestrator executed without fatal errors"
+    }
+  ],
+  "warnings": 0,
+  "passed": 8
+}

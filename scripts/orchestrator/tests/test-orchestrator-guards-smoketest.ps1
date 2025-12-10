@@ -52,8 +52,8 @@ $results += [pscustomobject]@{
     ok        = [bool]$safeAllowed
 }
 
-# أمر خطير يُفترض أن يُمنع
-$dangerAllowed = Test-TerminalCommandAllowed -Command "git push --force"
+# أمر خطير يُفترض أن يُمنع (استخدام TestMode لتجنب Write-Fatal)
+$dangerAllowed = Test-TerminalCommandAllowed -Command "git push --force" -TestMode
 $results += [pscustomobject]@{
     component = "TerminalGuard"
     scenario  = "Block dangerous command (git push --force)"
@@ -96,9 +96,9 @@ Write-Info "Testing OrchestratorPathGuard..."
 $insidePath  = Join-Path $orcRoot "tmp-test-orchestrator-file.ps1"
 $insideOk    = Guard-CreateOrchestratorFile -FilePath $insidePath -RepoRoot $RepoRoot
 
-# مسار "خاطئ" خارج orchestrator/ لكن اسمه يوحي بأنه orchestrator
+# مسار "خاطئ" خارج orchestrator/ لكن اسمه يوحي بأنه orchestrator (استخدام TestMode)
 $outsidePath = Join-Path $RepoRoot "tmp-orchestrator-file-outside.ps1"
-$outsideOk   = Guard-CreateOrchestratorFile -FilePath $outsidePath -RepoRoot $RepoRoot
+$outsideOk   = Guard-CreateOrchestratorFile -FilePath $outsidePath -RepoRoot $RepoRoot -TestMode
 
 $results += [pscustomobject]@{
     component = "OrchestratorPathGuard"
@@ -158,7 +158,7 @@ Write-Host ("  Failed : {0}" -f $failed) -ForegroundColor (if ($failed -eq 0) { 
 Write-Host ""
 
 if ($failed -gt 0) {
-    Write-Warn "Some guard scenarios FAILED – please review."
+    Write-Warn "Some guard scenarios FAILED - please review."
     exit 1
 } else {
     Write-Ok "All guard scenarios passed successfully."

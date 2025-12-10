@@ -1,0 +1,44 @@
+{
+  "phase": "PHASE_0_BOOTSTRAP_ORC_FILES",
+  "failed": 0,
+  "scripts": [
+    {
+      "name": "Directory Structure Setup",
+      "script": "phase-0-directory-structure-setup.ps1",
+      "status": "PASS",
+      "exitCode": 0,
+      "duration": 1.1208043
+    },
+    {
+      "name": "Create Governance SSOT",
+      "script": "phase-0-create-governance-ssot.ps1",
+      "status": "PASS",
+      "exitCode": 0,
+      "duration": 17.8034708
+    },
+    {
+      "name": "Guard Verification",
+      "script": "phase-0-guard-verification.ps1",
+      "status": "PASS",
+      "exitCode": 0,
+      "duration": 0.81351
+    },
+    {
+      "name": "Core Modules Test",
+      "script": "phase-0-core-modules-test.ps1",
+      "status": "PASS",
+      "exitCode": 0,
+      "duration": 0.8749201
+    },
+    {
+      "name": "Complete Verification",
+      "script": "phase-0-complete-verification.ps1",
+      "status": "PASS",
+      "exitCode": 0,
+      "duration": 33.3640921
+    }
+  ],
+  "overallStatus": "PASS",
+  "passed": 5,
+  "executedAt": "2025-12-10T17:19:12.3942211+03:00"
+}

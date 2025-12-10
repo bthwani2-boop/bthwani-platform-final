@@ -1,0 +1,357 @@
+{
+  "gaps": {
+    "missingInBackend": [
+      {
+        "service": "KNZ",
+        "path": "/knz/home-feed",
+        "method": "POST",
+        "operationId": "k",
+        "source": "OpenAPI"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/home-feed",
+        "method": "PUT",
+        "operationId": "k",
+        "source": "OpenAPI"
+      }
+    ],
+    "missingInOpenApi": [
+      {
+        "service": "KNZ",
+        "path": "/knz/admin/abuse/reports",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/admin/abuse/reports/{id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/admin/abuse/listings/{id}/moderate",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/admin/abuse/reports/{id}/resolve",
+        "method": "PUT",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/admin/categories/)\n  @HttpCode(HttpStatus.CREATED",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/admin/categories/{category_id}",
+        "method": "PUT",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/admin/categories/{category_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/admin/categories",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/admin/categories/{category_id}/enable",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/admin/categories/{category_id}/disable",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/export/)\n  @HttpCode(HttpStatus.ACCEPTED",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/admin/fees/)\n  @HttpCode(HttpStatus.CREATED",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/admin/fees/{id}",
+        "method": "PUT",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/admin/fees/{id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/admin/fees",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/admin/fees/scope/{scope}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/search",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/categories",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/listings/{listing_id}/chat/messages",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/listings/{listing_id}/chat/messages",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/listings/{listing_id}/chat/messages/read",
+        "method": "PUT",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/listings/{listing_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/listings/{listing_id}/favorite",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/listings/favorites",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/orders/)\n  @HttpCode(HttpStatus.CREATED",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/orders/{id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/orders",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/orders/{id}/pay",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/orders/{id}/dispatch-dls",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/orders/{id}/cancel",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/reports/)\n  @HttpCode(HttpStatus.CREATED)\n  @Public(",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/reporting/listings",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/reporting/listings/{id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/reporting/orders",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/reporting/orders/{id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/reporting/abuse-reports",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/reporting/abuse-reports/{id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/reporting/metrics",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/admin/ssot/decisions",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/admin/ssot/parity/{artifact_type}/{artifact_id}",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/admin/ssot/guards",
+        "method": "GET",
+        "operationId": "",
+        "source": "Backend"
+      },
+      {
+        "service": "KNZ",
+        "path": "/knz/admin/ssot/decisions/{id}/approve",
+        "method": "POST",
+        "operationId": "",
+        "source": "Backend"
+      }
+    ]
+  },
+  "statistics": {
+    "fuzzyMatchRate": 0.0,
+    "conflicts": {
+      "methodMismatch": 0,
+      "pathMismatch": 0
+    },
+    "missingInOpenApi": 42,
+    "matchRate": 33.33,
+    "exactMatches": 1,
+    "operationIdMatchRate": 0.0,
+    "missingInBackend": 2,
+    "totalOpenApiOperations": 3,
+    "totalBackendEndpoints": 43,
+    "exactMatchRate": 33.33,
+    "matched": 1
+  },
+  "conflicts": {
+    "methodMismatch": [],
+    "pathMismatch": []
+  },
+  "mappings": [
+    {
+      "matchType": "path_method_operationid",
+      "matchConfidence": 100,
+      "openApiOperation": {
+        "operationId": "k",
+        "method": "GET",
+        "op_uid": "KNZ:GET:/knz/home-feed",
+        "path": "/knz/home-feed"
+      },
+      "backendEndpoint": {
+        "method": "GET",
+        "operationId": "",
+        "route_uid": "KNZ:GET:/knz/home-feed",
+        "path": "/knz/home-feed"
+      },
+      "distance": null
+    }
+  ],
+  "service": "KNZ",
+  "generatedAt": "2025-12-09T21:54:31.4683512Z"
+}
