@@ -1,0 +1,38 @@
+{
+  "description": "Scan for Master_ENDPOINT_OPENAPI_MAPPING.csv",
+  "microTask": "MT-3.2.1.11",
+  "verifiedAt": "2025-12-11T05:01:59.1383010+03:00",
+  "allPassed": true,
+  "evidence": {
+    "isValidCsv": true,
+    "fileExists": true,
+    "readable": true,
+    "lastModified": "2025-12-10T00:19:15.2662582+03:00",
+    "fileSize": 124139,
+    "filePath": "registry\\master\\Master_ENDPOINT_OPENAPI_MAPPING.csv",
+    "csvStructure": {
+      "columns": [
+        "mapping_uid",
+        "source",
+        "endpoint_uid",
+        "endpoint_path",
+        "endpoint_method",
+        "endpoint_operationId",
+        "matched",
+        "openApiOperationId",
+        "openApiPath",
+        "matchType",
+        "matchConfidence"
+      ],
+      "columnCount": 11,
+      "expectedColumnsFound": [],
+      "rowCount": 842,
+      "expectedColumnsCount": 0,
+      "hasRows": true
+    },
+    "hasContent": true,
+    "executionReportStatus": "PASS"
+  },
+  "targetPath": "registry/master/Master_ENDPOINT_OPENAPI_MAPPING.csv",
+  "overallStatus": "PASS"
+}

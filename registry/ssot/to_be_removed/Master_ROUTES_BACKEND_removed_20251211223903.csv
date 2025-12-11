@@ -1,0 +1,15 @@
+route_uid,operationId,path,pathLower,method,serviceHint,sourceFile,sourceType,hasApiOperation,apiTags,roles,guards,httpCode,normalized,record_status
+"SHARED:POST:/api/admin/banners/)
+SHARED:GET:/api/admin/banners,,/api/admin/banners,/api/admin/banners,GET,SHARED,src/shared/controllers/banners-admin.controller.ts,nestjs-controller,False,,,,,True,
+SHARED:GET:/api/admin/banners/{id},,/api/admin/banners/{id},/api/admin/banners/{id},GET,SHARED,src/shared/controllers/banners-admin.controller.ts,nestjs-controller,False,,,,,True,
+SHARED:PUT:/api/admin/banners/{id},,/api/admin/banners/{id},/api/admin/banners/{id},PUT,SHARED,src/shared/controllers/banners-admin.controller.ts,nestjs-controller,False,,,,,True,
+SHARED:DELETE:/api/admin/banners/{id},,/api/admin/banners/{id},/api/admin/banners/{id},DELETE,SHARED,src/shared/controllers/banners-admin.controller.ts,nestjs-controller,False,,,,,True,
+SHARED:GET:/api/banners,,/api/banners,/api/banners,GET,SHARED,src/shared/controllers/banners.controller.ts,nestjs-controller,False,,,JwtAuthGuard,,True,
+SHARED:GET:/api/banners/refresh-interval,,/api/banners/refresh-interval,/api/banners/refresh-interval,GET,SHARED,src/shared/controllers/banners.controller.ts,nestjs-controller,False,,,,,True,
+SHARED:GET:/health/metrics,health_metrics,/health/metrics,/health/metrics,GET,SHARED,src/shared/controllers/health.controller.ts,nestjs-controller,True,,,,,True,
+SHARED:GET:/health/deep,health_deep,/health/deep,/health/deep,GET,SHARED,src/shared/controllers/health.controller.ts,nestjs-controller,True,,,,,True,
+SHARED:GET:/api/search/suggestions,,/api/search/suggestions,/api/search/suggestions,GET,SHARED,src/shared/controllers/unified-search.controller.ts,nestjs-controller,False,,,JwtAuthGuard,,True,
+SHARED:GET:/api/search,,/api/search,/api/search,GET,SHARED,src/shared/controllers/unified-search.controller.ts,nestjs-controller,False,,,,,True,
+SHARED:POST:/api/search/voice,,/api/search/voice,/api/search/voice,POST,SHARED,src/shared/controllers/unified-search.controller.ts,nestjs-controller,False,,,,,True,
+SHARED:POST:/api/search/image,,/api/search/image,/api/search/image,POST,SHARED,src/shared/controllers/unified-search.controller.ts,nestjs-controller,False,,,,,True,
+",,,,,,,,,,,,,,

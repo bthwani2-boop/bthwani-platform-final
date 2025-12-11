@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.0.0",
+  "file": "Master_CONTROLLERS_BACKEND.csv",
+  "path": "registry/master/Master_CONTROLLERS_BACKEND.csv",
+  "description": "Schema definition for Master Backend Controllers CSV file",
+  "columns": {
+    "controller_uid": {
+      "required": true,
+      "type": "string",
+      "description": "Unique controller identifier"
+    },
+    "path": {
+      "required": false,
+      "type": "string",
+      "description": "Controller path"
+    },
+    "fullPath": {
+      "required": false,
+      "type": "string",
+      "description": "Full controller path"
+    },
+    "className": {
+      "required": false,
+      "type": "string",
+      "description": "Controller class name"
+    },
+    "basePath": {
+      "required": false,
+      "type": "string",
+      "description": "Base path for controller"
+    },
+    "serviceHint": {
+      "required": false,
+      "type": "string",
+      "description": "Service hint"
+    },
+    "apiTags": {
+      "required": false,
+      "type": "string",
+      "description": "API tags"
+    },
+    "httpMethodCount": {
+      "required": false,
+      "type": "number",
+      "description": "Number of HTTP methods"
+    },
+    "apiOperationCount": {
+      "required": false,
+      "type": "number",
+      "description": "Number of API operations"
+    },
+    "hasControllerDecorator": {
+      "required": false,
+      "type": "boolean",
+      "description": "Whether controller has @Controller decorator"
+    },
+    "hasApiOperation": {
+      "required": false,
+      "type": "boolean",
+      "description": "Whether controller has @ApiOperation decorator"
+    }
+  },
+  "requiredColumns": [
+    "controller_uid"
+  ],
+  "optionalColumns": [
+    "path",
+    "fullPath",
+    "className",
+    "basePath",
+    "serviceHint",
+    "apiTags",
+    "httpMethodCount",
+    "apiOperationCount",
+    "hasControllerDecorator",
+    "hasApiOperation"
+  ]
+}
+

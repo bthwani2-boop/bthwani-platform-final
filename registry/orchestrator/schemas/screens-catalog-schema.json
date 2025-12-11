@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.0.0",
+  "file": "Master_SCREENS_CATALOG.csv",
+  "path": "contracts/ui/Master_SCREENS_CATALOG.csv",
+  "description": "Schema definition for Master Screens Catalog CSV file",
+  "columns": {
+    "SourceFile": {
+      "required": false,
+      "type": "string",
+      "description": "Source file path where screen is defined"
+    },
+    "SurfaceId": {
+      "required": true,
+      "type": "string",
+      "description": "Surface identifier (APP-USER, APP-PARTNER, DASH-ADMIN, etc.)"
+    },
+    "ScreenId": {
+      "required": true,
+      "type": "string",
+      "description": "Unique screen identifier"
+    },
+    "ScreenTitle": {
+      "required": true,
+      "type": "string",
+      "description": "Human-readable screen title"
+    },
+    "RelatedService": {
+      "required": false,
+      "type": "string",
+      "description": "Related service code (DSH, WLT, AMN, etc.)"
+    },
+    "MainEndpoint": {
+      "required": false,
+      "type": "string",
+      "description": "Main API endpoint for this screen"
+    },
+    "Role": {
+      "required": false,
+      "type": "string",
+      "description": "Required role for accessing this screen"
+    },
+    "Status": {
+      "required": true,
+      "type": "string",
+      "description": "Screen status (ACTIVE, DEPRECATED, etc.)"
+    },
+    "SourceFile.1": {
+      "required": false,
+      "type": "string",
+      "description": "Alternative source file path"
+    },
+    "ScreenType": {
+      "required": false,
+      "type": "string",
+      "description": "Type of screen (ACTIVE, etc.)"
+    },
+    "Description": {
+      "required": false,
+      "type": "string",
+      "description": "Screen description"
+    },
+    "screen_type": {
+      "required": false,
+      "type": "string",
+      "description": "Screen type classification"
+    }
+  },
+  "requiredColumns": [
+    "SurfaceId",
+    "ScreenId",
+    "ScreenTitle",
+    "Status"
+  ],
+  "optionalColumns": [
+    "SourceFile",
+    "RelatedService",
+    "MainEndpoint",
+    "Role",
+    "SourceFile.1",
+    "ScreenType",
+    "Description",
+    "screen_type"
+  ]
+}
+

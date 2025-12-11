@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.0.0",
+  "file": "Master_ENDPOINT_OPENAPI_MAPPING.csv",
+  "path": "registry/master/Master_ENDPOINT_OPENAPI_MAPPING.csv",
+  "description": "Schema definition for Master Endpoint OpenAPI Mapping CSV file",
+  "columns": {
+    "mapping_uid": {
+      "required": true,
+      "type": "string",
+      "description": "Unique mapping identifier"
+    },
+    "source": {
+      "required": false,
+      "type": "string",
+      "description": "Source of the mapping"
+    },
+    "endpoint_uid": {
+      "required": false,
+      "type": "string",
+      "description": "Endpoint unique identifier"
+    },
+    "endpoint_path": {
+      "required": false,
+      "type": "string",
+      "description": "Endpoint path"
+    },
+    "endpoint_method": {
+      "required": false,
+      "type": "string",
+      "description": "Endpoint HTTP method"
+    },
+    "endpoint_operationId": {
+      "required": false,
+      "type": "string",
+      "description": "Endpoint operation ID"
+    },
+    "matched": {
+      "required": false,
+      "type": "boolean",
+      "description": "Whether endpoint was matched"
+    },
+    "openApiOperationId": {
+      "required": false,
+      "type": "string",
+      "description": "OpenAPI operation ID"
+    },
+    "openApiPath": {
+      "required": false,
+      "type": "string",
+      "description": "OpenAPI path"
+    },
+    "matchType": {
+      "required": false,
+      "type": "string",
+      "description": "Type of match (exact, fuzzy, etc.)"
+    },
+    "matchConfidence": {
+      "required": false,
+      "type": "number",
+      "description": "Match confidence score"
+    }
+  },
+  "requiredColumns": [
+    "mapping_uid"
+  ],
+  "optionalColumns": [
+    "source",
+    "endpoint_uid",
+    "endpoint_path",
+    "endpoint_method",
+    "endpoint_operationId",
+    "matched",
+    "openApiOperationId",
+    "openApiPath",
+    "matchType",
+    "matchConfidence"
+  ]
+}
+

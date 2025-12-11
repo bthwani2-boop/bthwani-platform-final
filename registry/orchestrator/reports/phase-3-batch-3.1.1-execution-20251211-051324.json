@@ -1,0 +1,83 @@
+{
+  "description": "Parse JSON SSOT Files",
+  "microTasks": {
+    "MT-3.3.1.3": {
+      "microTask": "MT-3.3.1.3",
+      "status": "PASS",
+      "description": "Parse IA_MAP.json",
+      "warnings": [],
+      "errors": [],
+      "result": {
+        "hasData": true,
+        "structure": {
+          "keys": [
+            "version",
+            "updated_at",
+            "structure",
+            "navigation_rules"
+          ],
+          "keyCount": 4
+        },
+        "fileSize": 34981,
+        "fileExists": true,
+        "parseSuccessful": true
+      },
+      "targetPath": "contracts/ia/IA_MAP.json"
+    },
+    "MT-3.3.1.2": {
+      "microTask": "MT-3.3.1.2",
+      "status": "PASS",
+      "description": "Parse Master_SERVICES_CLASSIFICATION_MATRIX.json",
+      "warnings": [],
+      "errors": [],
+      "result": {
+        "structure": {
+          "keys": [
+            "version",
+            "generated_at",
+            "platform_summary",
+            "services",
+            "classification",
+            "quality_gates"
+          ],
+          "keyCount": 6
+        },
+        "hasData": true,
+        "parseSuccessful": true,
+        "fileExists": true,
+        "fileSize": 4618,
+        "foundPath": "registry\\Master_SERVICES_CLASSIFICATION_MATRIX.json"
+      },
+      "targetPath": "registry/Master_SERVICES_CLASSIFICATION_MATRIX.json"
+    },
+    "MT-3.3.1.1": {
+      "microTask": "MT-3.3.1.1",
+      "status": "PASS",
+      "description": "Parse SSOT_INDEX.json",
+      "warnings": [],
+      "errors": [],
+      "result": {
+        "hasData": true,
+        "structure": {
+          "serviceCount": 19,
+          "hasServices": true,
+          "hasMetadata": true,
+          "hasVersion": true
+        },
+        "fileSize": 54586,
+        "fileExists": true,
+        "parseSuccessful": true
+      },
+      "targetPath": "registry/SSOT_INDEX.json"
+    }
+  },
+  "batch": "3.1.1",
+  "executedAt": "2025-12-11T05:13:24.1428749+03:00",
+  "summary": {
+    "failed": 0,
+    "passed": 3,
+    "total": 3,
+    "warnings": 0
+  },
+  "overallStatus": "PASS"
+}

@@ -1,0 +1,3 @@
+route_uid,operationId,path,pathLower,method,serviceHint,sourceFile,sourceType,hasApiOperation,apiTags,roles,guards,httpCode,normalized,record_status
+MODULES:GET:/partner/wallet/finance/overview,partner_wallet_finance_overview,/partner/wallet/finance/overview,/partner/wallet/finance/overview,GET,MODULES,src/modules/partner/controllers/partner-api.controller.ts,nestjs-controller,True,,partner,JwtAuthGuard,,True,
+@currentuser() user: jwtpayload,,ACTIVE,ACTIVE,ACTIVE,,,,,,,,,,

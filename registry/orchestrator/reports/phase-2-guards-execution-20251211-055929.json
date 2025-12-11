@@ -1,0 +1,280 @@
+{
+  "task": "Task_2.6_Guards_Verification",
+  "phase": "PHASE_2_ORCHESTRATOR_STABILITY",
+  "microTasks": {
+    "MT-2.6.3.1": {
+      "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\reports\\phase-2-guards-verification.json",
+      "fileSize": 9108,
+      "status": "PASS"
+    },
+    "MT-2.6.1.2": {
+      "guard": "G-ORC-SELF-HEALING",
+      "callable": true,
+      "found": true,
+      "status": "PASS"
+    },
+    "MT-2.6.1.1": {
+      "guard": "G-ORC-COMPONENT-STABILITY",
+      "callable": true,
+      "found": true,
+      "location": "scripts\\orchestrator\\phases\\PHASE_2\\phase-2-guards-verification.ps1",
+      "status": "PASS"
+    },
+    "MT-2.6.1.3": {
+      "guard": "G-ORC-STATE-PERSISTENCE",
+      "callable": false,
+      "found": true,
+      "status": "WARN"
+    },
+    "MT-2.6.1.4": {
+      "guard": "G-ORC-ERROR-HANDLING",
+      "callable": true,
+      "found": true,
+      "status": "PASS"
+    },
+    "MT-2.6.2.1": {
+      "guards": {
+        "G-NO-APPLY": {
+          "found": true,
+          "location": "scripts\\orchestrator\\phases\\PHASE_1\\phase-1-complete-verification.ps1",
+          "callable": false
+        },
+        "G-PHASE-0-GUARD-7": {
+          "found": true,
+          "location": "scripts\\orchestrator\\phases\\PHASE_2\\phase-2-guards-verification.ps1",
+          "callable": true
+        },
+        "G-PDDR-GENERATION": {
+          "found": true,
+          "location": "analysis/snapshot-generator.ps1",
+          "callable": true
+        },
+        "G-BASIC-SSOT-EXISTENCE": {
+          "found": true,
+          "location": "scripts\\orchestrator\\phases\\PHASE_1\\phase-1-complete-verification.ps1",
+          "callable": false
+        },
+        "G-PHASE-0-GUARD-1": {
+          "found": true,
+          "location": "scripts\\orchestrator\\phases\\PHASE_2\\phase-2-guards-verification.ps1",
+          "callable": true
+        },
+        "G-ORC-REALITY-SCAN": {
+          "found": true,
+          "location": "analysis/full-root-analysis.ps1",
+          "callable": true
+        },
+        "G-PHASE-0-GUARD-5": {
+          "found": true,
+          "location": "scripts\\orchestrator\\phases\\PHASE_2\\phase-2-guards-verification.ps1",
+          "callable": true
+        },
+        "G-GIT-SAFETY": {
+          "found": true,
+          "location": "scripts\\orchestrator\\phases\\PHASE_1\\phase-1-complete-verification.ps1",
+          "callable": false
+        },
+        "G-PHASE-0-GUARD-2": {
+          "found": true,
+          "location": "scripts\\orchestrator\\phases\\PHASE_2\\phase-2-guards-verification.ps1",
+          "callable": true
+        },
+        "G-PHASE-0-GUARD-6": {
+          "found": true,
+          "location": "scripts\\orchestrator\\phases\\PHASE_2\\phase-2-guards-verification.ps1",
+          "callable": true
+        },
+        "G-COMPONENT-AUDIT": {
+          "found": true,
+          "location": "scripts\\orchestrator\\phases\\PHASE_1\\phase-1-complete-verification.ps1",
+          "callable": false
+        },
+        "G-PHASE-0-GUARD-4": {
+          "found": true,
+          "location": "scripts\\orchestrator\\phases\\PHASE_2\\phase-2-guards-verification.ps1",
+          "callable": true
+        },
+        "G-HEALTH-CHECK": {
+          "found": true,
+          "location": "core/health-checker.ps1",
+          "callable": true
+        },
+        "G-PHASE-0-GUARD-8": {
+          "found": true,
+          "location": "scripts\\orchestrator\\phases\\PHASE_2\\phase-2-guards-verification.ps1",
+          "callable": true
+        },
+        "G-ACTIVE-REPORT": {
+          "found": true,
+          "location": "reports/report-manager.ps1",
+          "callable": true
+        },
+        "G-PULSE-MONITORING": {
+          "found": true,
+          "location": "monitoring/orc-pulse.ps1",
+          "callable": true
+        },
+        "G-ANALYSIS-ONLY": {
+          "found": true,
+          "location": "scripts\\orchestrator\\phases\\PHASE_1\\phase-1-complete-verification.ps1",
+          "callable": false
+        },
+        "G-TERMINAL-GUARD-BASIC": {
+          "found": true,
+          "location": "scripts\\orchestrator\\phases\\PHASE_1\\phase-1-complete-verification.ps1",
+          "callable": false
+        },
+        "G-PHASE-0-GUARD-3": {
+          "found": true,
+          "location": "scripts\\orchestrator\\phases\\PHASE_2\\phase-2-guards-verification.ps1",
+          "callable": true
+        }
+      },
+      "totalGuards": 19,
+      "foundCount": 19,
+      "callableCount": 13,
+      "status": "PASS"
+    },
+    "MT-2.6.1.5": {
+      "guard": "G-ORC-SESSION-MANAGEMENT",
+      "callable": true,
+      "found": true,
+      "status": "PASS"
+    }
+  },
+  "executedAt": "2025-12-11T03:34:21.9836069+03:00",
+  "guards": {
+    "phase2": {
+      "G-ORC-SELF-HEALING": {
+        "found": true,
+        "location": "scripts/orchestrator/core/self-healing.ps1",
+        "callable": true
+      },
+      "G-ORC-STATE-PERSISTENCE": {
+        "functionName": "Write-Info",
+        "found": true,
+        "location": "scripts\\orchestrator\\repo-orchestrator.ps1",
+        "callable": false
+      },
+      "G-ORC-COMPONENT-STABILITY": {
+        "functionName": "Search-GuardFunction",
+        "found": true,
+        "location": "scripts\\orchestrator\\phases\\PHASE_2\\phase-2-guards-verification.ps1",
+        "callable": true
+      },
+      "G-ORC-ERROR-HANDLING": {
+        "functionName": "Invoke-GenerateTestScenarios",
+        "found": true,
+        "location": "scripts\\orchestrator\\analysis\\generate-test-scenarios.ps1",
+        "callable": true
+      },
+      "G-ORC-SESSION-MANAGEMENT": {
+        "functionName": "Verify-Component",
+        "found": true,
+        "location": "scripts\\orchestrator\\phases\\PHASE_2\\phase-2-components-verification.ps1",
+        "callable": true
+      }
+    },
+    "callable": 17,
+    "found": 24,
+    "phase1": {
+      "G-NO-APPLY": {
+        "found": true,
+        "location": "scripts\\orchestrator\\phases\\PHASE_1\\phase-1-complete-verification.ps1",
+        "callable": false
+      },
+      "G-PHASE-0-GUARD-7": {
+        "found": true,
+        "location": "scripts\\orchestrator\\phases\\PHASE_2\\phase-2-guards-verification.ps1",
+        "callable": true
+      },
+      "G-PDDR-GENERATION": {
+        "found": true,
+        "location": "analysis/snapshot-generator.ps1",
+        "callable": true
+      },
+      "G-BASIC-SSOT-EXISTENCE": {
+        "found": true,
+        "location": "scripts\\orchestrator\\phases\\PHASE_1\\phase-1-complete-verification.ps1",
+        "callable": false
+      },
+      "G-PHASE-0-GUARD-1": {
+        "found": true,
+        "location": "scripts\\orchestrator\\phases\\PHASE_2\\phase-2-guards-verification.ps1",
+        "callable": true
+      },
+      "G-ORC-REALITY-SCAN": {
+        "found": true,
+        "location": "analysis/full-root-analysis.ps1",
+        "callable": true
+      },
+      "G-PHASE-0-GUARD-5": {
+        "found": true,
+        "location": "scripts\\orchestrator\\phases\\PHASE_2\\phase-2-guards-verification.ps1",
+        "callable": true
+      },
+      "G-GIT-SAFETY": {
+        "found": true,
+        "location": "scripts\\orchestrator\\phases\\PHASE_1\\phase-1-complete-verification.ps1",
+        "callable": false
+      },
+      "G-PHASE-0-GUARD-2": {
+        "found": true,
+        "location": "scripts\\orchestrator\\phases\\PHASE_2\\phase-2-guards-verification.ps1",
+        "callable": true
+      },
+      "G-PHASE-0-GUARD-6": {
+        "found": true,
+        "location": "scripts\\orchestrator\\phases\\PHASE_2\\phase-2-guards-verification.ps1",
+        "callable": true
+      },
+      "G-COMPONENT-AUDIT": {
+        "found": true,
+        "location": "scripts\\orchestrator\\phases\\PHASE_1\\phase-1-complete-verification.ps1",
+        "callable": false
+      },
+      "G-PHASE-0-GUARD-4": {
+        "found": true,
+        "location": "scripts\\orchestrator\\phases\\PHASE_2\\phase-2-guards-verification.ps1",
+        "callable": true
+      },
+      "G-HEALTH-CHECK": {
+        "found": true,
+        "location": "core/health-checker.ps1",
+        "callable": true
+      },
+      "G-PHASE-0-GUARD-8": {
+        "found": true,
+        "location": "scripts\\orchestrator\\phases\\PHASE_2\\phase-2-guards-verification.ps1",
+        "callable": true
+      },
+      "G-ACTIVE-REPORT": {
+        "found": true,
+        "location": "reports/report-manager.ps1",
+        "callable": true
+      },
+      "G-PULSE-MONITORING": {
+        "found": true,
+        "location": "monitoring/orc-pulse.ps1",
+        "callable": true
+      },
+      "G-ANALYSIS-ONLY": {
+        "found": true,
+        "location": "scripts\\orchestrator\\phases\\PHASE_1\\phase-1-complete-verification.ps1",
+        "callable": false
+      },
+      "G-TERMINAL-GUARD-BASIC": {
+        "found": true,
+        "location": "scripts\\orchestrator\\phases\\PHASE_1\\phase-1-complete-verification.ps1",
+        "callable": false
+      },
+      "G-PHASE-0-GUARD-3": {
+        "found": true,
+        "location": "scripts\\orchestrator\\phases\\PHASE_2\\phase-2-guards-verification.ps1",
+        "callable": true
+      }
+    },
+    "total": 24
+  },
+  "overallStatus": "PASS"
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.0.0",
+  "file": "Master_OAS_OPERATIONS.csv",
+  "path": "registry/master/Master_OAS_OPERATIONS.csv",
+  "description": "Schema definition for Master OAS Operations CSV file",
+  "columns": {
+    "operation_id": {
+      "required": false,
+      "type": "string",
+      "description": "Operation ID"
+    },
+    "method": {
+      "required": true,
+      "type": "string",
+      "description": "HTTP method"
+    },
+    "path": {
+      "required": true,
+      "type": "string",
+      "description": "API path"
+    },
+    "service_code": {
+      "required": false,
+      "type": "string",
+      "description": "Service code"
+    },
+    "summary": {
+      "required": false,
+      "type": "string",
+      "description": "Operation summary"
+    },
+    "service": {
+      "required": false,
+      "type": "string",
+      "description": "Service name"
+    },
+    "operationId": {
+      "required": false,
+      "type": "string",
+      "description": "OpenAPI operation ID"
+    },
+    "tags": {
+      "required": false,
+      "type": "string",
+      "description": "OpenAPI tags"
+    },
+    "deprecated": {
+      "required": false,
+      "type": "boolean",
+      "description": "Whether operation is deprecated"
+    },
+    "surface_id": {
+      "required": false,
+      "type": "string",
+      "description": "Surface identifier"
+    },
+    "description": {
+      "required": false,
+      "type": "string",
+      "description": "Operation description"
+    }
+  },
+  "requiredColumns": [
+    "method",
+    "path"
+  ],
+  "optionalColumns": [
+    "operation_id",
+    "service_code",
+    "summary",
+    "service",
+    "operationId",
+    "tags",
+    "deprecated",
+    "surface_id",
+    "description"
+  ]
+}
+

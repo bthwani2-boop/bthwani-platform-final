@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.0.0",
+  "file": "Master_ROUTES_BACKEND.csv",
+  "path": "registry/master/Master_ROUTES_BACKEND.csv",
+  "description": "Schema definition for Master Backend Routes CSV file",
+  "columns": {
+    "route_uid": {
+      "required": true,
+      "type": "string",
+      "description": "Unique route identifier"
+    },
+    "operationId": {
+      "required": false,
+      "type": "string",
+      "description": "Operation ID"
+    },
+    "path": {
+      "required": true,
+      "type": "string",
+      "description": "Route path"
+    },
+    "pathLower": {
+      "required": false,
+      "type": "string",
+      "description": "Lowercase path for matching"
+    },
+    "method": {
+      "required": true,
+      "type": "string",
+      "description": "HTTP method"
+    },
+    "serviceHint": {
+      "required": false,
+      "type": "string",
+      "description": "Service hint"
+    },
+    "sourceFile": {
+      "required": false,
+      "type": "string",
+      "description": "Source file path"
+    },
+    "sourceType": {
+      "required": false,
+      "type": "string",
+      "description": "Source type"
+    },
+    "hasApiOperation": {
+      "required": false,
+      "type": "boolean",
+      "description": "Whether route has @ApiOperation decorator"
+    },
+    "apiTags": {
+      "required": false,
+      "type": "string",
+      "description": "API tags"
+    },
+    "roles": {
+      "required": false,
+      "type": "string",
+      "description": "Required roles"
+    },
+    "guards": {
+      "required": false,
+      "type": "string",
+      "description": "Guards applied to route"
+    },
+    "httpCode": {
+      "required": false,
+      "type": "number",
+      "description": "HTTP status code"
+    },
+    "normalized": {
+      "required": false,
+      "type": "boolean",
+      "description": "Whether route is normalized"
+    }
+  },
+  "requiredColumns": [
+    "route_uid",
+    "path",
+    "method"
+  ],
+  "optionalColumns": [
+    "operationId",
+    "pathLower",
+    "serviceHint",
+    "sourceFile",
+    "sourceType",
+    "hasApiOperation",
+    "apiTags",
+    "roles",
+    "guards",
+    "httpCode",
+    "normalized"
+  ]
+}
+

@@ -1,0 +1,41 @@
+{
+  "overallStatus": "PASS",
+  "verifiedAt": "2025-12-11T05:05:46.2729730+03:00",
+  "targetPath": "registry/master/Master_ROUTES_FRONTEND_MOBILE.csv",
+  "microTask": "MT-3.2.1.13",
+  "allPassed": true,
+  "evidence": {
+    "hasContent": true,
+    "filePath": "registry\\master\\Master_ROUTES_FRONTEND_MOBILE.csv",
+    "executionReportStatus": "PASS",
+    "fileExists": true,
+    "fileSize": 39347,
+    "readable": true,
+    "csvStructure": {
+      "rowCount": 193,
+      "expectedColumnsFound": [
+        "path",
+        "app"
+      ],
+      "columnCount": 11,
+      "expectedColumnsCount": 2,
+      "columns": [
+        "call_uid",
+        "type",
+        "url",
+        "path",
+        "pathLower",
+        "method",
+        "app",
+        "sourceFile",
+        "serviceHint",
+        "operationId",
+        "normalized"
+      ],
+      "hasRows": true
+    },
+    "isValidCsv": true,
+    "lastModified": "2025-12-10T00:02:10.3213431+03:00"
+  },
+  "description": "Scan for Master_ROUTES_FRONTEND_MOBILE.csv"
+}

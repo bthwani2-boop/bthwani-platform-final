@@ -1,0 +1,150 @@
+{
+  "summary": {
+    "warnings": 0,
+    "passed": 2,
+    "total": 2,
+    "failed": 0
+  },
+  "batch": "3.1.2",
+  "microTasks": {
+    "MT-3.3.2.2": {
+      "microTask": "MT-3.3.2.2",
+      "targetPath": "contracts/services/*.yaml",
+      "status": "PASS",
+      "description": "Parse all service OpenAPI YAML files",
+      "warnings": [],
+      "errors": [],
+      "result": {
+        "files": [
+          {
+            "lineCount": 2057,
+            "filePath": "contracts\\services\\amn.openapi.yaml",
+            "fileName": "amn.openapi.yaml",
+            "error": null,
+            "parseSuccessful": true,
+            "fileSize": 58701
+          },
+          {
+            "lineCount": 2512,
+            "filePath": "contracts\\services\\arb.openapi.yaml",
+            "fileName": "arb.openapi.yaml",
+            "error": null,
+            "parseSuccessful": true,
+            "fileSize": 71702
+          },
+          {
+            "lineCount": 990,
+            "filePath": "contracts\\services\\assets.openapi.yaml",
+            "fileName": "assets.openapi.yaml",
+            "error": null,
+            "parseSuccessful": true,
+            "fileSize": 24781
+          },
+          {
+            "lineCount": 982,
+            "filePath": "contracts\\services\\controlplane.openapi.yaml",
+            "fileName": "controlplane.openapi.yaml",
+            "error": null,
+            "parseSuccessful": true,
+            "fileSize": 25429
+          },
+          {
+            "lineCount": 15681,
+            "filePath": "contracts\\services\\dsh.openapi.yaml",
+            "fileName": "dsh.openapi.yaml",
+            "error": null,
+            "parseSuccessful": true,
+            "fileSize": 451975
+          },
+          {
+            "lineCount": 1334,
+            "filePath": "contracts\\services\\esf.openapi.yaml",
+            "fileName": "esf.openapi.yaml",
+            "error": null,
+            "parseSuccessful": true,
+            "fileSize": 36667
+          },
+          {
+            "lineCount": 2482,
+            "filePath": "contracts\\services\\fin.openapi.yaml",
+            "fileName": "fin.openapi.yaml",
+            "error": null,
+            "parseSuccessful": true,
+            "fileSize": 69391
+          },
+          {
+            "lineCount": 2559,
+            "filePath": "contracts\\services\\hr.openapi.yaml",
+            "fileName": "hr.openapi.yaml",
+            "error": null,
+            "parseSuccessful": true,
+            "fileSize": 67726
+          },
+          {
+            "lineCount": 3203,
+            "filePath": "contracts\\services\\knz.openapi.yaml",
+            "fileName": "knz.openapi.yaml",
+            "error": null,
+            "parseSuccessful": true,
+            "fileSize": 88413
+          },
+          {
+            "lineCount": 1829,
+            "filePath": "contracts\\services\\kwd.openapi.yaml",
+            "fileName": "kwd.openapi.yaml",
+            "error": null,
+            "parseSuccessful": true,
+            "fileSize": 49934
+          },
+          {
+            "lineCount": 1280,
+            "filePath": "contracts\\services\\mrf.openapi.yaml",
+            "fileName": "mrf.openapi.yaml",
+            "error": null,
+            "parseSuccessful": true,
+            "fileSize": 36241
+          },
+          {
+            "lineCount": 1447,
+            "filePath": "contracts\\services\\snd.openapi.yaml",
+            "fileName": "snd.openapi.yaml",
+            "error": null,
+            "parseSuccessful": true,
+            "fileSize": 41639
+          },
+          {
+            "lineCount": 3228,
+            "filePath": "contracts\\services\\wlt.openapi.yaml",
+            "fileName": "wlt.openapi.yaml",
+            "error": null,
+            "parseSuccessful": true,
+            "fileSize": 98696
+          }
+        ],
+        "expectedCount": 13,
+        "parsedCount": 13,
+        "foundCount": 13
+      }
+    },
+    "MT-3.3.2.1": {
+      "microTask": "MT-3.3.2.1",
+      "targetPath": "contracts/master/Master_OpenAPI.yaml",
+      "status": "PASS",
+      "description": "Parse Master_OpenAPI.yaml",
+      "warnings": [],
+      "errors": [],
+      "result": {
+        "lineCount": 2669,
+        "estimatedOperationCount": 79,
+        "foundPath": "contracts\\master\\Master_OpenAPI.yaml",
+        "fileExists": true,
+        "parseSuccessful": true,
+        "fileSize": 81109,
+        "hasContent": true
+      }
+    }
+  },
+  "overallStatus": "PASS",
+  "description": "Parse YAML SSOT Files",
+  "executedAt": "2025-12-11T05:16:43.9902137+03:00"
+}

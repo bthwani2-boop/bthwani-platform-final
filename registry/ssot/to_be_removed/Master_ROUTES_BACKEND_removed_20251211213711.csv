@@ -1,0 +1,245 @@
+route_uid,operationId,path,pathLower,method,serviceHint,sourceFile,sourceType,hasApiOperation,apiTags,roles,guards,httpCode,normalized,record_status
+@UseGuards(JwtAuthGuard,IdempotencyGuard),ACTIVE,ACTIVE,,,,,,,,,,,DUPLICATE_NORMALIZED
+@HttpCode(HttpStatus.CREATED),,,,,,,,,,,,,,DUPLICATE_NORMALIZED
+@httpcode(httpstatus.created),,,,,,,,,,,,,,DUPLICATE_NORMALIZED
+@UseGuards(JwtAuthGuard),,,,,,,,,,,,,,ACTIVE
+async listBookings(,,,,,,,,,,,,,,DUPLICATE_NORMALIZED
+@Query() query: ListBookingsDto,,,,,,,,,,,,,,DUPLICATE_NORMALIZED
+@useguards(jwtauthguard),,,,,,,,,,,,,,
+async listbookings(,,,,,,,,,,,,,,
+@query() query: listbookingsdto,,,,,,,,,,,,,,
+@Query() query: ListBookingsDto,,,,,,,,,,,,,,DUPLICATE_NORMALIZED
+@UseGuards(JwtAuthGuard),,,,,,,,,,,,,,DUPLICATE_NORMALIZED
+async listPartnerBookings(,,,,,,,,,,,,,,DUPLICATE_NORMALIZED
+@Query() query: ListBookingsDto,,,,,,,,,,,,,,DUPLICATE_NORMALIZED
+@useguards(jwtauthguard),,,,,,,,,,,,,,
+async listpartnerbookings(,,,,,,,,,,,,,,
+@query() query: listbookingsdto,,,,,,,,,,,,,,
+@currentuser() user: jwtpayload,,,,,,,,,,,,,,
+"return this.offerService.search(query""","/api/arb/offers/),ACTIVE
+  @httpcode(httpstatus.created)
+ARB:PATCH:/api/arb/offers/{offer_id}""",,/api/arb/offers/{offer_id},/api/arb/offers/{offer_id},PATCH,ARB,services/srv-arb/src/interfaces/controllers/arb-offers.controller.ts,nestjs-controller,False,,,JwtAuthGuard;IdempotencyGuard,,True
+"ASSETS:POST:/assets/assets/)
+  @HttpCode(HttpStatus.CREATED)
+  @UseGuards(IdempotencyGuard",assets_create_asset,"/assets/assets/)
+  @HttpCode(HttpStatus.CREATED)
+ASSETS:GET:/assets/assets,assets_list_assets,/assets/assets,/assets/assets,GET,ASSETS,services/srv-assets/src/interfaces/controllers/assets-asset.controller.ts,nestjs-controller,True,,admin,,,True,
+ASSETS:GET:/assets/assets/search,assets_search_assets,/assets/assets/search,/assets/assets/search,GET,ASSETS,services/srv-assets/src/interfaces/controllers/assets-asset.controller.ts,nestjs-controller,True,,admin,,,True,
+ASSETS:GET:/assets/assets/{id},assets_get_asset,/assets/assets/{id},/assets/assets/{id},GET,ASSETS,services/srv-assets/src/interfaces/controllers/assets-asset.controller.ts,nestjs-controller,True,,admin,,,True,
+ASSETS:PATCH:/assets/assets/{id},assets_update_asset,/assets/assets/{id},/assets/assets/{id},PATCH,ASSETS,services/srv-assets/src/interfaces/controllers/assets-asset.controller.ts,nestjs-controller,True,,admin,IdempotencyGuard,,True,ACTIVE
+ASSETS:DELETE:/assets/assets/{id}/dispose,assets_archive_asset,/assets/assets/{id}/dispose,/assets/assets/{id}/dispose,DELETE,ASSETS,services/srv-assets/src/interfaces/controllers/assets-asset.controller.ts,nestjs-controller,True,,admin,IdempotencyGuard,,True,
+ASSETS:POST:/assets/assignments/)",,,,,,,,,,,,
+@HttpCode(HttpStatus.CREATED),,,,,,,,,,,,,,
+@Body() createDto: CreateFeatureFlagDto,,ACTIVE,,,,,,,,,,,,DUPLICATE_NORMALIZED
+"@Request() req: any""",,"/api/control-plane/feature-flags/)
+  async create(
+@Body() createDto: CreateFeatureFlagDto,,ACTIVE,ACTIVE,ACTIVE
+@Request() req: any","/api/control-plane/feature-flags/),ACTIVE,ACTIVE
+CONTROLPLANE:GET:/api/control-plane/feature-flags,,/api/control-plane/feature-flags,/api/control-plane/feature-flags,GET,CONTROLPLANE,services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts,nestjs-controller,False,,,,,True,
+CONTROLPLANE:GET:/api/control-plane/feature-flags/{id},,/api/control-plane/feature-flags/{id},/api/control-plane/feature-flags/{id},GET,CONTROLPLANE,services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts,nestjs-controller,False,,,,,True,
+CONTROLPLANE:GET:/api/control-plane/feature-flags/key/{key},,/api/control-plane/feature-flags/key/{key},/api/control-plane/feature-flags/key/{key},GET,CONTROLPLANE,services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts,nestjs-controller,False,,,,,True,
+CONTROLPLANE:PUT:/api/control-plane/feature-flags/{id},,/api/control-plane/feature-flags/{id},/api/control-plane/feature-flags/{id},PUT,CONTROLPLANE,services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts,nestjs-controller,False,,,,,True,
+CONTROLPLANE:PATCH:/api/control-plane/feature-flags/{id}/toggle,,/api/control-plane/feature-flags/{id}/toggle,/api/control-plane/feature-flags/{id}/toggle,PATCH,CONTROLPLANE,services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts,nestjs-controller,False,,,,,True,
+CONTROLPLANE:PATCH:/api/control-plane/feature-flags/{id}/rollout,,/api/control-plane/feature-flags/{id}/rollout,/api/control-plane/feature-flags/{id}/rollout,PATCH,CONTROLPLANE,services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts,nestjs-controller,False,,,,,True,
+CONTROLPLANE:GET:/api/control-plane/feature-flags/key/{key}/check,,/api/control-plane/feature-flags/key/{key}/check,/api/control-plane/feature-flags/key/{key}/check,GET,CONTROLPLANE,services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts,nestjs-controller,False,,,,,True,
+CONTROLPLANE:GET:/api/control-plane/feature-flags/{key}/history,,/api/control-plane/feature-flags/{key}/history,/api/control-plane/feature-flags/{key}/history,GET,CONTROLPLANE,services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts,nestjs-controller,False,,,,,True,
+CONTROLPLANE:POST:/api/control-plane/providers/)",,,,,,,,,,,
+@Body() createDto: CreateRuntimeVariableDto,,ACTIVE,,,,,,,,,,,,DUPLICATE_NORMALIZED
+"@Request() req: any""",,"/api/control-plane/runtime-vars/)
+  async create(
+@Body() createDto: CreateRuntimeVariableDto,,ACTIVE,ACTIVE,ACTIVE
+@Request() req: any","/api/control-plane/runtime-vars/),ACTIVE,ACTIVE
+  async create(
+CONTROLPLANE:GET:/api/control-plane/runtime-vars""",,/api/control-plane/runtime-vars,/api/control-plane/runtime-vars,GET,CONTROLPLANE,services/srv-controlplane/src/interfaces/controllers/runtime-variables.controller.ts,nestjs-controller,False,,,
+"@HttpCode(HttpStatus.CREATED""",,"/api/dls/thwani/requests/)
+  @UseGuards(IdempotencyGuard)
+DSH:GET:/api/dls/thwani/requests,,/api/dls/thwani/requests,/api/dls/thwani/requests,GET,DSH,services/srv-dsh/src/application/thwani/controllers/thwani-user.controller.ts,nestjs-controller,False,,,,,True,
+DSH:GET:/api/dls/thwani/requests/{request_id},,/api/dls/thwani/requests/{request_id},/api/dls/thwani/requests/{request_id},GET,DSH,services/srv-dsh/src/application/thwani/controllers/thwani-user.controller.ts,nestjs-controller,False,,,,,True,
+DSH:POST:/api/dls/thwani/requests/{request_id}/status,,/api/dls/thwani/requests/{request_id}/status,/api/dls/thwani/requests/{request_id}/status,POST,DSH,services/srv-dsh/src/application/thwani/controllers/thwani-user.controller.ts,nestjs-controller,False,,,IdempotencyGuard,,True,
+DSH:POST:/api/dls/thwani/requests/{request_id}/close,,/api/dls/thwani/requests/{request_id}/close,/api/dls/thwani/requests/{request_id}/close,POST,DSH,services/srv-dsh/src/application/thwani/controllers/thwani-user.controller.ts,nestjs-controller,False,,,IdempotencyGuard,,True,
+DSH:GET:/api/dls/thwani/requests/{request_id}/messages,,/api/dls/thwani/requests/{request_id}/messages,/api/dls/thwani/requests/{request_id}/messages,GET,DSH,services/srv-dsh/src/application/thwani/controllers/thwani-user.controller.ts,nestjs-controller,False,,,,,True,
+DSH:POST:/api/dls/thwani/requests/{request_id}/messages,,/api/dls/thwani/requests/{request_id}/messages,/api/dls/thwani/requests/{request_id}/messages,POST,DSH,services/srv-dsh/src/application/thwani/controllers/thwani-user.controller.ts,nestjs-controller,False,,,IdempotencyGuard,,True,
+DSH:POST:/dsh/delivery/orders/{orderId},,/dsh/delivery/orders/{orderId},/dsh/delivery/orders/{orderid},POST,DSH,services/srv-dsh/src/interfaces/controllers/delivery.controller.ts,nestjs-controller,False,,,,,True,
+DSH:PUT:/dsh/delivery/{deliveryId}/assign/{captainId},,/dsh/delivery/{deliveryId}/assign/{captainId},/dsh/delivery/{deliveryid}/assign/{captainid},PUT,DSH,services/srv-dsh/src/interfaces/controllers/delivery.controller.ts,nestjs-controller,False,,,,,True,
+DSH:PUT:/dsh/delivery/{deliveryId}/status,,/dsh/delivery/{deliveryId}/status,/dsh/delivery/{deliveryid}/status,PUT,DSH,services/srv-dsh/src/interfaces/controllers/delivery.controller.ts,nestjs-controller,False,,,,,True,
+DSH:PUT:/dsh/delivery/{deliveryId}/location,,/dsh/delivery/{deliveryId}/location,/dsh/delivery/{deliveryid}/location,PUT,DSH,services/srv-dsh/src/interfaces/controllers/delivery.controller.ts,nestjs-controller,False,,,,,True,
+DSH:GET:/dsh/delivery/{deliveryId},,/dsh/delivery/{deliveryId},/dsh/delivery/{deliveryid},GET,DSH,services/srv-dsh/src/interfaces/controllers/delivery.controller.ts,nestjs-controller,False,,,,,True,
+DSH:GET:/dsh/delivery/captain/{captainId},,/dsh/delivery/captain/{captainId},/dsh/delivery/captain/{captainid},GET,DSH,services/srv-dsh/src/interfaces/controllers/delivery.controller.ts,nestjs-controller,False,,,,,True,
+DSH:GET:/dsh/delivery/captain/{captainId}/performance,,/dsh/delivery/captain/{captainId}/performance,/dsh/delivery/captain/{captainid}/performance,GET,DSH,services/srv-dsh/src/interfaces/controllers/delivery.controller.ts,nestjs-controller,False,,,,,True,
+DSH:POST:/dsh/delivery/calculate-fee,,/dsh/delivery/calculate-fee,/dsh/delivery/calculate-fee,POST,DSH,services/srv-dsh/src/interfaces/controllers/delivery.controller.ts,nestjs-controller,False,,,,,True,
+DSH:PATCH:/dls/captains/orders/{order_id},,/dls/captains/orders/{order_id},/dls/captains/orders/{order_id},PATCH,DSH,services/srv-dsh/src/interfaces/controllers/dsh-captain-alt.controller.ts,nestjs-controller,False,,captain,JwtAuthGuard,,True,
+DSH:POST:/api/dls/captain/availability,,/api/dls/captain/availability,/api/dls/captain/availability,POST,DSH,services/srv-dsh/src/interfaces/controllers/dsh-captain-api.controller.ts,nestjs-controller,False,,captain,JwtAuthGuard,,True,
+DSH:GET:/api/dls/captain/earnings,,/api/dls/captain/earnings,/api/dls/captain/earnings,GET,DSH,services/srv-dsh/src/interfaces/controllers/dsh-captain-api.controller.ts,nestjs-controller,False,,,IdempotencyGuard,,True,
+DSH:POST:/api/dls/captain/location,,/api/dls/captain/location,/api/dls/captain/location,POST,DSH,services/srv-dsh/src/interfaces/controllers/dsh-captain-api.controller.ts,nestjs-controller,False,,,IdempotencyGuard,,True,
+DSH:GET:/api/dls/captain/orders,,/api/dls/captain/orders,/api/dls/captain/orders,GET,DSH,services/srv-dsh/src/interfaces/controllers/dsh-captain-api.controller.ts,nestjs-controller,False,,,,,True,
+DSH:GET:/api/dls/captain/orders/{order_id},,/api/dls/captain/orders/{order_id},/api/dls/captain/orders/{order_id},GET,DSH,services/srv-dsh/src/interfaces/controllers/dsh-captain-api.controller.ts,nestjs-controller,False,,,,,True,
+DSH:POST:/api/dls/captain/orders/{order_id}/accept,,/api/dls/captain/orders/{order_id}/accept,/api/dls/captain/orders/{order_id}/accept,POST,DSH,services/srv-dsh/src/interfaces/controllers/dsh-captain-api.controller.ts,nestjs-controller,False,,,IdempotencyGuard,,True,
+DSH:POST:/api/dls/captain/orders/{order_id}/arrived-customer,,/api/dls/captain/orders/{order_id}/arrived-customer,/api/dls/captain/orders/{order_id}/arrived-customer,POST,DSH,services/srv-dsh/src/interfaces/controllers/dsh-captain-api.controller.ts,nestjs-controller,False,,,IdempotencyGuard,,True,
+DSH:POST:/api/dls/captain/orders/{order_id}/arrived-store,,/api/dls/captain/orders/{order_id}/arrived-store,/api/dls/captain/orders/{order_id}/arrived-store,POST,DSH,services/srv-dsh/src/interfaces/controllers/dsh-captain-api.controller.ts,nestjs-controller,False,,,IdempotencyGuard,,True,
+DSH:GET:/api/dls/captain/orders/{order_id}/chat/messages,,/api/dls/captain/orders/{order_id}/chat/messages,/api/dls/captain/orders/{order_id}/chat/messages,GET,DSH,services/srv-dsh/src/interfaces/controllers/dsh-captain-api.controller.ts,nestjs-controller,False,,,,,True,
+DSH:POST:/api/dls/captain/orders/{order_id}/chat/messages,,/api/dls/captain/orders/{order_id}/chat/messages,/api/dls/captain/orders/{order_id}/chat/messages,POST,DSH,services/srv-dsh/src/interfaces/controllers/dsh-captain-api.controller.ts,nestjs-controller,False,,,IdempotencyGuard,,True,
+DSH:POST:/api/dls/captain/orders/{order_id}/chat/read-ack,,/api/dls/captain/orders/{order_id}/chat/read-ack,/api/dls/captain/orders/{order_id}/chat/read-ack,POST,DSH,services/srv-dsh/src/interfaces/controllers/dsh-captain-api.controller.ts,nestjs-controller,False,,,IdempotencyGuard,,True,
+DSH:POST:/api/dls/captain/orders/{order_id}/delivered,,/api/dls/captain/orders/{order_id}/delivered,/api/dls/captain/orders/{order_id}/delivered,POST,DSH,services/srv-dsh/src/interfaces/controllers/dsh-captain-api.controller.ts,nestjs-controller,False,,,IdempotencyGuard,,True,
+DSH:POST:/api/dls/captain/orders/{order_id}/picked-up,,/api/dls/captain/orders/{order_id}/picked-up,/api/dls/captain/orders/{order_id}/picked-up,POST,DSH,services/srv-dsh/src/interfaces/controllers/dsh-captain-api.controller.ts,nestjs-controller,False,,,IdempotencyGuard,,True,
+DSH:POST:/api/dls/captain/orders/{order_id}/reject,,/api/dls/captain/orders/{order_id}/reject,/api/dls/captain/orders/{order_id}/reject,POST,DSH,services/srv-dsh/src/interfaces/controllers/dsh-captain-api.controller.ts,nestjs-controller,False,,,IdempotencyGuard,,True,
+DSH:GET:/api/dls/captain/orders/{order_id}/timeline,,/api/dls/captain/orders/{order_id}/timeline,/api/dls/captain/orders/{order_id}/timeline,GET,DSH,services/srv-dsh/src/interfaces/controllers/dsh-captain-api.controller.ts,nestjs-controller,False,,,,,True,
+DSH:GET:/api/captain/profile,,/api/captain/profile,/api/captain/profile,GET,DSH,services/srv-dsh/src/interfaces/controllers/dsh-captain-tiers.controller.ts,nestjs-controller,False,,,JwtAuthGuard,,True,
+DSH:GET:/api/captain/performance,,/api/captain/performance,/api/captain/performance,GET,DSH,services/srv-dsh/src/interfaces/controllers/dsh-captain-tiers.controller.ts,nestjs-controller,False,,,,,True,
+DSH:GET:/api/captain/ratings,,/api/captain/ratings,/api/captain/ratings,GET,DSH,services/srv-dsh/src/interfaces/controllers/dsh-captain-tiers.controller.ts,nestjs-controller,False,,,,,True,
+DSH:POST:/api/captain/ratings,,/api/captain/ratings,/api/captain/ratings,POST,DSH,services/srv-dsh/src/interfaces/controllers/dsh-captain-tiers.controller.ts,nestjs-controller,False,,,,,True,
+DSH:GET:/api/captain/tiers/info,,/api/captain/tiers/info,/api/captain/tiers/info,GET,DSH,services/srv-dsh/src/interfaces/controllers/dsh-captain-tiers.controller.ts,nestjs-controller,False,,,,,True,
+DSH:GET:/api/captain/tiers/upgrade-path,,/api/captain/tiers/upgrade-path,/api/captain/tiers/upgrade-path,GET,DSH,services/srv-dsh/src/interfaces/controllers/dsh-captain-tiers.controller.ts,nestjs-controller,False,,,,,True,
+DSH:GET:/api/captain/admin/statistics,,/api/captain/admin/statistics,/api/captain/admin/statistics,GET,DSH,services/srv-dsh/src/interfaces/controllers/dsh-captain-tiers.controller.ts,nestjs-controller,False,,,,,True,
+DSH:GET:/dls/captains/me,,/dls/captains/me,/dls/captains/me,GET,DSH,services/srv-dsh/src/interfaces/controllers/dsh-captains.controller.ts,nestjs-controller,False,,captain,,,True,
+DSH:GET:/dls/captains/orders,,/dls/captains/orders,/dls/captains/orders,GET,DSH,services/srv-dsh/src/interfaces/controllers/dsh-captains.controller.ts,nestjs-controller,False,,,,,True,
+DSH:GET:/dls/captains/orders/{order_id},,/dls/captains/orders/{order_id},/dls/captains/orders/{order_id},GET,DSH,services/srv-dsh/src/interfaces/controllers/dsh-captains.controller.ts,nestjs-controller,False,,,,,True,
+DSH:PATCH:/dls/captains/orders/{order_id}/accept,,/dls/captains/orders/{order_id}/accept,/dls/captains/orders/{order_id}/accept,PATCH,DSH,services/srv-dsh/src/interfaces/controllers/dsh-captains.controller.ts,nestjs-controller,False,,,,,True,
+DSH:PATCH:/dls/captains/orders/{order_id}/pickup,,/dls/captains/orders/{order_id}/pickup,/dls/captains/orders/{order_id}/pickup,PATCH,DSH,services/srv-dsh/src/interfaces/controllers/dsh-captains.controller.ts,nestjs-controller,False,,,,,True,
+DSH:PATCH:/dls/captains/orders/{order_id}/deliver,,/dls/captains/orders/{order_id}/deliver,/dls/captains/orders/{order_id}/deliver,PATCH,DSH,services/srv-dsh/src/interfaces/controllers/dsh-captains.controller.ts,nestjs-controller,False,,,,,True,
+DSH:PATCH:/dls/captains/orders/{order_id}/change-wallet,,/dls/captains/orders/{order_id}/change-wallet,/dls/captains/orders/{order_id}/change-wallet,PATCH,DSH,services/srv-dsh/src/interfaces/controllers/dsh-captains.controller.ts,nestjs-controller,False,,,,,True,
+DSH:GET:/api/dls/categories,,/api/dls/categories,/api/dls/categories,GET,DSH,services/srv-dsh/src/interfaces/controllers/dsh-categories.controller.ts,nestjs-controller,False,,,JwtAuthGuard,,True,
+DSH:GET:/api/dls/categories/featured,,/api/dls/categories/featured,/api/dls/categories/featured,GET,DSH,services/srv-dsh/src/interfaces/controllers/dsh-categories.controller.ts,nestjs-controller,False,,,,,True,
+DSH:GET:/api/dls/categories/{code},,/api/dls/categories/{code},/api/dls/categories/{code},GET,DSH,services/srv-dsh/src/interfaces/controllers/dsh-categories.controller.ts,nestjs-controller,False,,,,,True,
+DSH:GET:/dls/customers/me,,/dls/customers/me,/dls/customers/me,GET,DSH,services/srv-dsh/src/interfaces/controllers/dsh-customers.controller.ts,nestjs-controller,False,,user;customer,,,True,
+DSH:PATCH:/dls/customers/me,,/dls/customers/me,/dls/customers/me,PATCH,DSH,services/srv-dsh/src/interfaces/controllers/dsh-customers.controller.ts,nestjs-controller,False,,,,,True,
+DSH:GET:/dls/customers/addresses,,/dls/customers/addresses,/dls/customers/addresses,GET,DSH,services/srv-dsh/src/interfaces/controllers/dsh-customers.controller.ts,nestjs-controller,False,,,,,True,
+DSH:GET:/dls/customers/preferences,,/dls/customers/preferences,/dls/customers/preferences,GET,DSH,services/srv-dsh/src/interfaces/controllers/dsh-customers.controller.ts,nestjs-controller,False,,,,,True,
+DSH:POST:/api/dls/families,,/api/dls/families,/api/dls/families,POST,DSH,services/srv-dsh/src/interfaces/controllers/dsh-family.controller.ts,nestjs-controller,False,,,JwtAuthGuard,,True,
+DSH:GET:/api/dls/families/{familyId},,/api/dls/families/{familyId},/api/dls/families/{familyid},GET,DSH,services/srv-dsh/src/interfaces/controllers/dsh-family.controller.ts,nestjs-controller,False,,,,,True,
+DSH:POST:/api/dls/families/{familyId}/members,,/api/dls/families/{familyId}/members,/api/dls/families/{familyid}/members,POST,DSH,services/srv-dsh/src/interfaces/controllers/dsh-family.controller.ts,nestjs-controller,False,,,,,True,
+DSH:POST:/api/dls/families/invitations/{memberId}/accept,,/api/dls/families/invitations/{memberId}/accept,/api/dls/families/invitations/{memberid}/accept,POST,DSH,services/srv-dsh/src/interfaces/controllers/dsh-family.controller.ts,nestjs-controller,False,,,,,True,
+DSH:POST:/api/dls/families/invitations/{memberId}/reject,,/api/dls/families/invitations/{memberId}/reject,/api/dls/families/invitations/{memberid}/reject,POST,DSH,services/srv-dsh/src/interfaces/controllers/dsh-family.controller.ts,nestjs-controller,False,,,,,True,
+DSH:DELETE:/api/dls/families/{familyId}/members/{userId},,/api/dls/families/{familyId}/members/{userId},/api/dls/families/{familyid}/members/{userid},DELETE,DSH,services/srv-dsh/src/interfaces/controllers/dsh-family.controller.ts,nestjs-controller,False,,,,,True,
+DSH:PUT:/api/dls/families/{familyId}/members/{userId}/role,,/api/dls/families/{familyId}/members/{userId}/role,/api/dls/families/{familyid}/members/{userid}/role,PUT,DSH,services/srv-dsh/src/interfaces/controllers/dsh-family.controller.ts,nestjs-controller,False,,,,,True,
+DSH:GET:/api/dls/families/{familyId}/points,,/api/dls/families/{familyId}/points,/api/dls/families/{familyid}/points,GET,DSH,services/srv-dsh/src/interfaces/controllers/dsh-family.controller.ts,nestjs-controller,False,,,,,True,
+DSH:POST:/api/dls/families/{familyId}/points/redeem,,/api/dls/families/{familyId}/points/redeem,/api/dls/families/{familyid}/points/redeem,POST,DSH,services/srv-dsh/src/interfaces/controllers/dsh-family.controller.ts,nestjs-controller,False,,,,,True,
+DSH:POST:/api/dls/families/{familyId}/leave,,/api/dls/families/{familyId}/leave,/api/dls/families/{familyid}/leave,POST,DSH,services/srv-dsh/src/interfaces/controllers/dsh-family.controller.ts,nestjs-controller,False,,,,,True,
+DSH:GET:/api/dls/families/invitations/pending,,/api/dls/families/invitations/pending,/api/dls/families/invitations/pending,GET,DSH,services/srv-dsh/src/interfaces/controllers/dsh-family.controller.ts,nestjs-controller,False,,,,,True,
+DSH:GET:/api/dls/families/{familyId}/stats,,/api/dls/families/{familyId}/stats,/api/dls/families/{familyid}/stats,GET,DSH,services/srv-dsh/src/interfaces/controllers/dsh-family.controller.ts,nestjs-controller,False,,,,,True,
+DSH:GET:/api/dsh/hr/employees,,/api/dsh/hr/employees,/api/dsh/hr/employees,GET,DSH,services/srv-dsh/src/interfaces/controllers/dsh-hr-api.controller.ts,nestjs-controller,False,,admin,JwtAuthGuard,,True,
+DSH:POST:/api/dsh/hr/employees/)",,,,,,,,,,,,
+@UseGuards(IdempotencyGuard,WalletLedgerGuard),,,,,,,,,,,,,
+"FIN:POST:/fin/journal/)
+FIN:GET:/fin/journal/{id},fin_get_journal_entry,/fin/journal/{id},/fin/journal/{id},GET,FIN,services/srv-fin/src/interfaces/controllers/fin-journal.controller.ts,nestjs-controller,True,,,,,True,
+FIN:POST:/fin/journal/{id},fin_post_journal_entry,/fin/journal/{id},/fin/journal/{id},POST,FIN,services/srv-fin/src/interfaces/controllers/fin-journal.controller.ts,nestjs-controller,True,,,,,True,
+FIN:POST:/fin/journal/{id}/reverse,fin_reverse_journal_entry,/fin/journal/{id}/reverse,/fin/journal/{id}/reverse,POST,FIN,services/srv-fin/src/interfaces/controllers/fin-journal.controller.ts,nestjs-controller,True,,,,,True,
+FIN:POST:/fin/ledger/accounts,fin_create_ledger_account,/fin/ledger/accounts,/fin/ledger/accounts,POST,FIN,services/srv-fin/src/interfaces/controllers/fin-ledger.controller.ts,nestjs-controller,True,,,,,True,
+FIN:GET:/fin/ledger/accounts,fin_list_ledger_accounts,/fin/ledger/accounts,/fin/ledger/accounts,GET,FIN,services/srv-fin/src/interfaces/controllers/fin-ledger.controller.ts,nestjs-controller,True,,,,,True,
+FIN:GET:/fin/ledger/accounts/tree,fin_get_chart_of_accounts_tree,/fin/ledger/accounts/tree,/fin/ledger/accounts/tree,GET,FIN,services/srv-fin/src/interfaces/controllers/fin-ledger.controller.ts,nestjs-controller,True,,,,,True,
+FIN:GET:/fin/ledger/accounts/{id},fin_get_ledger_account,/fin/ledger/accounts/{id},/fin/ledger/accounts/{id},GET,FIN,services/srv-fin/src/interfaces/controllers/fin-ledger.controller.ts,nestjs-controller,True,,,,,True,
+FIN:POST:/fin/parties/)",,,,,,,,,,,,,,
+"HR:POST:/api/hr/contracts/)
+  @HttpCode(HttpStatus.CREATED)
+  @UseGuards(IdempotencyGuard",hr_contract_create,"/api/hr/contracts/)
+  @HttpCode(HttpStatus.CREATED)
+HR:PATCH:/api/hr/contracts/{contract_id},hr_contract_update,/api/hr/contracts/{contract_id},/api/hr/contracts/{contract_id},PATCH,HR,services/srv-hr/src/interfaces/controllers/hr-contracts.controller.ts,nestjs-controller,True,,admin,IdempotencyGuard,,True,
+HR:POST:/api/hr/employees/)",,,,,,,,,,,,
+@HttpCode(HttpStatus.CREATED),,,,,,,,,,,,,,
+"KNZ:POST:/knz/admin/categories/)
+KNZ:PUT:/knz/admin/categories/{category_id},,/knz/admin/categories/{category_id},/knz/admin/categories/{category_id},PUT,KNZ,services/srv-knz/src/interfaces/controllers/categories-admin.controller.ts,nestjs-controller,False,,admin,,,True,
+KNZ:GET:/knz/admin/categories/{category_id},,/knz/admin/categories/{category_id},/knz/admin/categories/{category_id},GET,KNZ,services/srv-knz/src/interfaces/controllers/categories-admin.controller.ts,nestjs-controller,False,,admin;ops;support,,,True,
+KNZ:GET:/knz/admin/categories,,/knz/admin/categories,/knz/admin/categories,GET,KNZ,services/srv-knz/src/interfaces/controllers/categories-admin.controller.ts,nestjs-controller,False,,admin;ops;support,,,True,
+KNZ:POST:/knz/admin/categories/{category_id}/enable,,/knz/admin/categories/{category_id}/enable,/knz/admin/categories/{category_id}/enable,POST,KNZ,services/srv-knz/src/interfaces/controllers/categories-admin.controller.ts,nestjs-controller,False,,admin,,,True,
+KNZ:POST:/knz/admin/categories/{category_id}/disable,,/knz/admin/categories/{category_id}/disable,/knz/admin/categories/{category_id}/disable,POST,KNZ,services/srv-knz/src/interfaces/controllers/categories-admin.controller.ts,nestjs-controller,False,,admin,,,True,
+KNZ:POST:/knz/export/)",,,,,,,,,,,,,,
+"@HttpCode(HttpStatus.ACCEPTED""",,"/knz/export/)
+KNZ:POST:/knz/admin/fees/)",,,,,,,,,,,,
+"KNZ:POST:/knz/reports/)
+@Public(",,"/knz/reports/),ACTIVE
+  @HttpCode(HttpStatus.CREATED)
+  @Public(","/knz/reports/)
+KNZ:GET:/knz/reporting/listings""",,/knz/reporting/listings,/knz/reporting/listings,GET,KNZ,services/srv-knz/src/interfaces/controllers/reporting-query.controller.ts,nestjs-controller,False,,admin;ops;support,
+"KWD:POST:/api/kawader/)
+  @HttpCode(HttpStatus.CREATED)
+  @ApiBearerAuth(",kwd_listing_create,"/api/kawader/)
+  @HttpCode(HttpStatus.CREATED)
+KWD:PATCH:/api/kawader/{id},kwd_listing_update,/api/kawader/{id},/api/kawader/{id},PATCH,KWD,services/srv-kwd/src/interfaces/controllers/kwd-public.controller.ts,nestjs-controller,True,,,,,True,
+KWD:DELETE:/api/kawader/{id},kwd_listing_delete,/api/kawader/{id},/api/kawader/{id},DELETE,KWD,services/srv-kwd/src/interfaces/controllers/kwd-public.controller.ts,nestjs-controller,True,,,,,True,
+KWD:POST:/api/kawader/{id}/report,kwd_listing_report,/api/kawader/{id}/report,/api/kawader/{id}/report,POST,KWD,services/srv-kwd/src/interfaces/controllers/kwd-public.controller.ts,nestjs-controller,True,,,,,True,
+KWD:GET:/api/kawader/support/reports,kwd_support_reports_inbox,/api/kawader/support/reports,/api/kawader/support/reports,GET,KWD,services/srv-kwd/src/interfaces/controllers/kwd-support.controller.ts,nestjs-controller,True,,,,,True,
+KWD:GET:/api/kawader/support/listings/{id},kwd_support_listing_detail,/api/kawader/support/listings/{id},/api/kawader/support/listings/{id},GET,KWD,services/srv-kwd/src/interfaces/controllers/kwd-support.controller.ts,nestjs-controller,True,,,,,True,
+KWD:POST:/api/kawader/support/actions,kwd_support_action_apply,/api/kawader/support/actions,/api/kawader/support/actions,POST,KWD,services/srv-kwd/src/interfaces/controllers/kwd-support.controller.ts,nestjs-controller,True,,,,,True,
+MRF:GET:/api/mrf/admin/reports,,/api/mrf/admin/reports,/api/mrf/admin/reports,GET,MRF,services/srv-mrf/src/interfaces/controllers/mrf-admin.controller.ts,nestjs-controller,False,,,,,True,
+MRF:GET:/api/mrf/admin/reports/{id},,/api/mrf/admin/reports/{id},/api/mrf/admin/reports/{id},GET,MRF,services/srv-mrf/src/interfaces/controllers/mrf-admin.controller.ts,nestjs-controller,False,,,,,True,
+MRF:POST:/api/mrf/admin/reports/{id}/status,,/api/mrf/admin/reports/{id}/status,/api/mrf/admin/reports/{id}/status,POST,MRF,services/srv-mrf/src/interfaces/controllers/mrf-admin.controller.ts,nestjs-controller,False,,,IdempotencyGuard;StepUpGuard,,True,
+MRF:GET:/api/mrf/admin/claims,,/api/mrf/admin/claims,/api/mrf/admin/claims,GET,MRF,services/srv-mrf/src/interfaces/controllers/mrf-admin.controller.ts,nestjs-controller,False,,,,,True,
+MRF:GET:/api/mrf/admin/claims/{id},,/api/mrf/admin/claims/{id},/api/mrf/admin/claims/{id},GET,MRF,services/srv-mrf/src/interfaces/controllers/mrf-admin.controller.ts,nestjs-controller,False,,,,,True,
+MRF:POST:/api/mrf/admin/claims/{id}/approve,,/api/mrf/admin/claims/{id}/approve,/api/mrf/admin/claims/{id}/approve,POST,MRF,services/srv-mrf/src/interfaces/controllers/mrf-admin.controller.ts,nestjs-controller,False,,,IdempotencyGuard;StepUpGuard,,True,
+MRF:POST:/api/mrf/admin/claims/{id}/reject,,/api/mrf/admin/claims/{id}/reject,/api/mrf/admin/claims/{id}/reject,POST,MRF,services/srv-mrf/src/interfaces/controllers/mrf-admin.controller.ts,nestjs-controller,False,,,IdempotencyGuard;StepUpGuard,,True,
+MRF:GET:/api/mrf/health,mrf_health,/api/mrf/health,/api/mrf/health,GET,MRF,services/srv-mrf/src/interfaces/controllers/mrf-health.controller.ts,nestjs-controller,True,,,,,True,
+MRF:GET:/api/mrf/support/reports,,/api/mrf/support/reports,/api/mrf/support/reports,GET,MRF,services/srv-mrf/src/interfaces/controllers/mrf-support.controller.ts,nestjs-controller,False,,support,JwtAuthGuard;RolesGuard,,True,
+MRF:GET:/api/mrf/support/reports/{id},,/api/mrf/support/reports/{id},/api/mrf/support/reports/{id},GET,MRF,services/srv-mrf/src/interfaces/controllers/mrf-support.controller.ts,nestjs-controller,False,,,,,True,
+MRF:GET:/api/mrf/support/matches/{id},,/api/mrf/support/matches/{id},/api/mrf/support/matches/{id},GET,MRF,services/srv-mrf/src/interfaces/controllers/mrf-support.controller.ts,nestjs-controller,False,,,,,True,
+MRF:GET:/api/mrf/support/claims/{id},,/api/mrf/support/claims/{id},/api/mrf/support/claims/{id},GET,MRF,services/srv-mrf/src/interfaces/controllers/mrf-support.controller.ts,nestjs-controller,False,,,,,True,
+MRF:POST:/api/mrf/reports,,/api/mrf/reports,/api/mrf/reports,POST,MRF,services/srv-mrf/src/interfaces/controllers/mrf-user.controller.ts,nestjs-controller,False,,,JwtAuthGuard;IdempotencyGuard;RateLimitGuard,,True,
+MRF:GET:/api/mrf/reports/{id},,/api/mrf/reports/{id},/api/mrf/reports/{id},GET,MRF,services/srv-mrf/src/interfaces/controllers/mrf-user.controller.ts,nestjs-controller,False,,,JwtAuthGuard,,True,
+MRF:GET:/api/mrf/reports,,/api/mrf/reports,/api/mrf/reports,GET,MRF,services/srv-mrf/src/interfaces/controllers/mrf-user.controller.ts,nestjs-controller,False,,,JwtAuthGuard,,True,
+MRF:GET:/api/mrf/reports/{id}/matches,,/api/mrf/reports/{id}/matches,/api/mrf/reports/{id}/matches,GET,MRF,services/srv-mrf/src/interfaces/controllers/mrf-user.controller.ts,nestjs-controller,False,,,JwtAuthGuard,,True,
+MRF:POST:/api/mrf/matches/{id}/respond,,/api/mrf/matches/{id}/respond,/api/mrf/matches/{id}/respond,POST,MRF,services/srv-mrf/src/interfaces/controllers/mrf-user.controller.ts,nestjs-controller,False,,,JwtAuthGuard,,True,
+MRF:POST:/api/mrf/matches/{id}/claims,,/api/mrf/matches/{id}/claims,/api/mrf/matches/{id}/claims,POST,MRF,services/srv-mrf/src/interfaces/controllers/mrf-user.controller.ts,nestjs-controller,False,,,JwtAuthGuard;IdempotencyGuard,,True,
+MRF:POST:/api/mrf/matches/{id}/messages,,/api/mrf/matches/{id}/messages,/api/mrf/matches/{id}/messages,POST,MRF,services/srv-mrf/src/interfaces/controllers/mrf-user.controller.ts,nestjs-controller,False,,,JwtAuthGuard;IdempotencyGuard;RateLimitGuard,,True,
+MRF:GET:/api/mrf/matches/{id}/messages,,/api/mrf/matches/{id}/messages,/api/mrf/matches/{id}/messages,GET,MRF,services/srv-mrf/src/interfaces/controllers/mrf-user.controller.ts,nestjs-controller,False,,,JwtAuthGuard,,True,
+SND:GET:/api/snd/admin/config,snd_admin_config_get,/api/snd/admin/config,/api/snd/admin/config,GET,SND,services/srv-snd/src/interfaces/controllers/snd-admin.controller.ts,nestjs-controller,True,,,JwtAuthGuard;RbacGuard,,True,
+SND:PATCH:/api/snd/admin/config,snd_admin_config_update,/api/snd/admin/config,/api/snd/admin/config,PATCH,SND,services/srv-snd/src/interfaces/controllers/snd-admin.controller.ts,nestjs-controller,True,,,IdempotencyGuard;StepUpGuard,,True,
+SND:GET:/api/snd/admin/kpis,snd_admin_kpis,/api/snd/admin/kpis,/api/snd/admin/kpis,GET,SND,services/srv-snd/src/interfaces/controllers/snd-admin.controller.ts,nestjs-controller,True,,,,,True,
+SND:GET:/api/snd/provider/requests,,/api/snd/provider/requests,/api/snd/provider/requests,GET,SND,services/srv-snd/src/interfaces/controllers/snd-provider.controller.ts,nestjs-controller,False,,,,,True,
+SND:GET:/api/snd/provider/requests/{request_id},,/api/snd/provider/requests/{request_id},/api/snd/provider/requests/{request_id},GET,SND,services/srv-snd/src/interfaces/controllers/snd-provider.controller.ts,nestjs-controller,False,,,,,True,
+SND:POST:/api/snd/provider/requests/{request_id}/accept,,/api/snd/provider/requests/{request_id}/accept,/api/snd/provider/requests/{request_id}/accept,POST,SND,services/srv-snd/src/interfaces/controllers/snd-provider.controller.ts,nestjs-controller,False,,,IdempotencyGuard,,True,
+SND:PATCH:/api/snd/provider/requests/{request_id}/status,,/api/snd/provider/requests/{request_id}/status,/api/snd/provider/requests/{request_id}/status,PATCH,SND,services/srv-snd/src/interfaces/controllers/snd-provider.controller.ts,nestjs-controller,False,,,IdempotencyGuard,,True,
+SND:GET:/api/snd/provider/requests/{request_id}/messages,,/api/snd/provider/requests/{request_id}/messages,/api/snd/provider/requests/{request_id}/messages,GET,SND,services/srv-snd/src/interfaces/controllers/snd-provider.controller.ts,nestjs-controller,False,,,,,True,
+SND:POST:/api/snd/provider/requests/{request_id}/messages,,/api/snd/provider/requests/{request_id}/messages,/api/snd/provider/requests/{request_id}/messages,POST,SND,services/srv-snd/src/interfaces/controllers/snd-provider.controller.ts,nestjs-controller,False,,,IdempotencyGuard,,True,
+SND:POST:/api/snd/provider/requests/{request_id}/complete,,/api/snd/provider/requests/{request_id}/complete,/api/snd/provider/requests/{request_id}/complete,POST,SND,services/srv-snd/src/interfaces/controllers/snd-provider.controller.ts,nestjs-controller,False,,,IdempotencyGuard,,True,ACTIVE
+SND:GET:/api/snd/support/cases/{case_id},snd_support_cases_list,/api/snd/support/cases/{case_id},/api/snd/support/cases/{case_id},GET,SND,services/srv-snd/src/interfaces/controllers/snd-support.controller.ts,nestjs-controller,True,,,,,True,
+SND:POST:/api/snd/support/actions,snd_support_action_apply,/api/snd/support/actions,/api/snd/support/actions,POST,SND,services/srv-snd/src/interfaces/controllers/snd-support.controller.ts,nestjs-controller,True,,,IdempotencyGuard;StepUpGuard,,True,
+SND:POST:/api/snd/requests/)",,,,,,,,,,,,
+@UseGuards(IdempotencyGuard),,,,,,,,,,,,,,
+"@HttpCode(HttpStatus.CREATED""",snd_requests_create,"/api/snd/requests/)
+  @UseGuards(IdempotencyGuard)
+SND:GET:/api/snd/requests,snd_requests_list_user,/api/snd/requests,/api/snd/requests,GET,SND,services/srv-snd/src/interfaces/controllers/snd-user.controller.ts,nestjs-controller,True,,,,,True,
+SND:GET:/api/snd/requests/{request_id},snd_request_get_user,/api/snd/requests/{request_id},/api/snd/requests/{request_id},GET,SND,services/srv-snd/src/interfaces/controllers/snd-user.controller.ts,nestjs-controller,True,,,,,True,
+SND:POST:/api/snd/requests/{request_id},snd_request_status_update,/api/snd/requests/{request_id},/api/snd/requests/{request_id},POST,SND,services/srv-snd/src/interfaces/controllers/snd-user.controller.ts,nestjs-controller,True,,,IdempotencyGuard,,True,
+SND:GET:/api/snd/requests/{request_id}/messages,snd_messages_list,/api/snd/requests/{request_id}/messages,/api/snd/requests/{request_id}/messages,GET,SND,services/srv-snd/src/interfaces/controllers/snd-user.controller.ts,nestjs-controller,True,,,,,True,
+SND:POST:/api/snd/requests/{request_id}/messages,snd_message_create,/api/snd/requests/{request_id}/messages,/api/snd/requests/{request_id}/messages,POST,SND,services/srv-snd/src/interfaces/controllers/snd-user.controller.ts,nestjs-controller,True,,,IdempotencyGuard,,True,
+WLT:GET:/wallet/accounts/{account_id}/balance,wlt_accounts_balance,/wallet/accounts/{account_id}/balance,/wallet/accounts/{account_id}/balance,GET,WLT,services/srv-wlt/src/interfaces/controllers/wlt-accounts.controller.ts,nestjs-controller,True,,,JwtAuthGuard,,True,
+WLT:GET:/wallet/accounts/{account_id}/transactions,wlt_accounts_transactions,/wallet/accounts/{account_id}/transactions,/wallet/accounts/{account_id}/transactions,GET,WLT,services/srv-wlt/src/interfaces/controllers/wlt-accounts.controller.ts,nestjs-controller,True,,,,,True,
+WLT:GET:/wallet/cod/captains/{captain_id}/limits,wlt_cod_captains_limits,/wallet/cod/captains/{captain_id}/limits,/wallet/cod/captains/{captain_id}/limits,GET,WLT,services/srv-wlt/src/interfaces/controllers/wlt-cod.controller.ts,nestjs-controller,True,,,JwtAuthGuard,,True,
+WLT:GET:/wallet/admin/config,wlt_config_get,/wallet/admin/config,/wallet/admin/config,GET,WLT,services/srv-wlt/src/interfaces/controllers/wlt-config.controller.ts,nestjs-controller,True,,,JwtAuthGuard,,True,
+WLT:PATCH:/wallet/admin/config/)",,,,,,,,,,,,
+@Query() query: ListPartnersDto,,ACTIVE,,,,,,,,,,,,ACTIVE
+"}""",,"/field/partners/),ACTIVE
+  async listPartners(
+    @Query() query: ListPartnersDto,
+      ...(query.cursor !== undefined && { cursor: query.cursor }),
+      ...(query.limit !== undefined && { limit: query.limit }),
+      ...(query.status !== undefined && { status: query.status }),
+      ...(query.search !== undefined && { search: query.search }),
+    }","/field/partners/)
+  async listpartners(
+    @query() query: listpartnersdto,
+      ...(query.cursor !== undefined && { cursor: query.cursor }),
+      ...(query.limit !== undefined && { limit: query.limit }),
+      ...(query.status !== undefined && { status: query.status }),
+MODULES:GET:/field/partners/{partner_id}""",,/field/partners/{partner_id},/field/partners/{partner_id},GET,MODULES,src/modules/field/controllers/field-partners.controller.ts,nestjs-controller,False,,,
+...(query.cursor !== undefined && { cursor: query.cursor }),,,,,,,,,,,,,,DUPLICATE_NORMALIZED
+...(query.limit !== undefined && { limit: query.limit }),,,,,,,,,,,,,,DUPLICATE_NORMALIZED
+...(query.status !== undefined && { status: query.status }),,ACTIVE,ACTIVE,,,,,,,,,,,DUPLICATE_NORMALIZED
+...(query.cursor !== undefined && { cursor: query.cursor }),,,,,,,,,,,,,,DUPLICATE_NORMALIZED
+...(query.limit !== undefined && { limit: query.limit }),,,,,,,,,,,,,,DUPLICATE_NORMALIZED
+...(query.status !== undefined && { status: query.status }),,,,,,,,,,,,,,DUPLICATE_NORMALIZED
+...(query.cursor !== undefined && { cursor: query.cursor }),,,,,,,,,,,,,,DUPLICATE_NORMALIZED
+...(query.limit !== undefined && { limit: query.limit }),,,,,,,,,,,,,,DUPLICATE_NORMALIZED
+...(query.status !== undefined && { status: query.status }),,,,,,,,,,,,,,DUPLICATE_NORMALIZED
+"SHARED:POST:/api/admin/banners/)
+SHARED:GET:/api/admin/banners,,/api/admin/banners,/api/admin/banners,GET,SHARED,src/shared/controllers/banners-admin.controller.ts,nestjs-controller,False,,,,,True,
+SHARED:GET:/api/admin/banners/{id},,/api/admin/banners/{id},/api/admin/banners/{id},GET,SHARED,src/shared/controllers/banners-admin.controller.ts,nestjs-controller,False,,,,,True,
+SHARED:PUT:/api/admin/banners/{id},,/api/admin/banners/{id},/api/admin/banners/{id},PUT,SHARED,src/shared/controllers/banners-admin.controller.ts,nestjs-controller,False,,,,,True,
+SHARED:DELETE:/api/admin/banners/{id},,/api/admin/banners/{id},/api/admin/banners/{id},DELETE,SHARED,src/shared/controllers/banners-admin.controller.ts,nestjs-controller,False,,,,,True,
+SHARED:GET:/api/banners,,/api/banners,/api/banners,GET,SHARED,src/shared/controllers/banners.controller.ts,nestjs-controller,False,,,JwtAuthGuard,,True,
+SHARED:GET:/api/banners/refresh-interval,,/api/banners/refresh-interval,/api/banners/refresh-interval,GET,SHARED,src/shared/controllers/banners.controller.ts,nestjs-controller,False,,,,,True,
+SHARED:GET:/health/metrics,health_metrics,/health/metrics,/health/metrics,GET,SHARED,src/shared/controllers/health.controller.ts,nestjs-controller,True,,,,,True,
+SHARED:GET:/health/deep,health_deep,/health/deep,/health/deep,GET,SHARED,src/shared/controllers/health.controller.ts,nestjs-controller,True,,,,,True,
+SHARED:GET:/api/search/suggestions,,/api/search/suggestions,/api/search/suggestions,GET,SHARED,src/shared/controllers/unified-search.controller.ts,nestjs-controller,False,,,JwtAuthGuard,,True,
+SHARED:GET:/api/search,,/api/search,/api/search,GET,SHARED,src/shared/controllers/unified-search.controller.ts,nestjs-controller,False,,,,,True,
+SHARED:POST:/api/search/voice,,/api/search/voice,/api/search/voice,POST,SHARED,src/shared/controllers/unified-search.controller.ts,nestjs-controller,False,,,,,True,
+SHARED:POST:/api/search/image,,/api/search/image,/api/search/image,POST,SHARED,src/shared/controllers/unified-search.controller.ts,nestjs-controller,False,,,,,True,
+",,,,,,,,,,,,,,

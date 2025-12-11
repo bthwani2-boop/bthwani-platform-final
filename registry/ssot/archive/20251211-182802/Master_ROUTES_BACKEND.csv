@@ -1,0 +1,909 @@
+"route_uid","operationId","path","pathLower","method","serviceHint","sourceFile","sourceType","hasApiOperation","apiTags","roles","guards","httpCode","normalized"
+"AMN:GET:/api/amn/captain/offers","","/api/amn/captain/offers","/api/amn/captain/offers","GET","AMN","services/srv-amn/src/interfaces/controllers/amn-captain.controller.ts","nestjs-controller","False","","","","","True"
+"AMN:POST:/api/amn/captain/offers/{id}/accept","","/api/amn/captain/offers/{id}/accept","/api/amn/captain/offers/{id}/accept","POST","AMN","services/srv-amn/src/interfaces/controllers/amn-captain.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"AMN:GET:/api/amn/captain/trips","","/api/amn/captain/trips","/api/amn/captain/trips","GET","AMN","services/srv-amn/src/interfaces/controllers/amn-captain.controller.ts","nestjs-controller","False","","","","","True"
+"AMN:POST:/api/amn/captain/trips/{id}/status","","/api/amn/captain/trips/{id}/status","/api/amn/captain/trips/{id}/status","POST","AMN","services/srv-amn/src/interfaces/controllers/amn-captain.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"AMN:POST:/api/amn/captain/negotiations/{id}/respond","","/api/amn/captain/negotiations/{id}/respond","/api/amn/captain/negotiations/{id}/respond","POST","AMN","services/srv-amn/src/interfaces/controllers/amn-captain.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"AMN:GET:/api/amn/captain/negotiations","","/api/amn/captain/negotiations","/api/amn/captain/negotiations","GET","AMN","services/srv-amn/src/interfaces/controllers/amn-captain.controller.ts","nestjs-controller","False","","","JwtAuthGuard","","True"
+"AMN:GET:/api/amn/driver/trips/{id}","","/api/amn/driver/trips/{id}","/api/amn/driver/trips/{id}","GET","AMN","services/srv-amn/src/interfaces/controllers/amn-driver.controller.ts","nestjs-controller","False","","","","","True"
+"AMN:POST:/api/amn/driver/trips/{id}/accept","","/api/amn/driver/trips/{id}/accept","/api/amn/driver/trips/{id}/accept","POST","AMN","services/srv-amn/src/interfaces/controllers/amn-driver.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"AMN:POST:/api/amn/driver/trips/{id}/status","","/api/amn/driver/trips/{id}/status","/api/amn/driver/trips/{id}/status","POST","AMN","services/srv-amn/src/interfaces/controllers/amn-driver.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"AMN:POST:/api/amn/driver/trips/{id}/payment-confirm","","/api/amn/driver/trips/{id}/payment-confirm","/api/amn/driver/trips/{id}/payment-confirm","POST","AMN","services/srv-amn/src/interfaces/controllers/amn-driver.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"AMN:POST:/api/amn/driver/trips/{id}/sos","","/api/amn/driver/trips/{id}/sos","/api/amn/driver/trips/{id}/sos","POST","AMN","services/srv-amn/src/interfaces/controllers/amn-driver.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"AMN:POST:/api/amn/driver/trips/{id}/offers/{offer_id}/respond","","/api/amn/driver/trips/{id}/offers/{offer_id}/respond","/api/amn/driver/trips/{id}/offers/{offer_id}/respond","POST","AMN","services/srv-amn/src/interfaces/controllers/amn-driver.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"AMN:POST:/api/amn/quotes","","/api/amn/quotes","/api/amn/quotes","POST","AMN","services/srv-amn/src/interfaces/controllers/amn-passenger.controller.ts","nestjs-controller","False","","","JwtAuthGuard;IdempotencyGuard;RegionRestrictionGuard","","True"
+"AMN:POST:/api/amn/trips","","/api/amn/trips","/api/amn/trips","POST","AMN","services/srv-amn/src/interfaces/controllers/amn-passenger.controller.ts","nestjs-controller","False","","","JwtAuthGuard;IdempotencyGuard;RegionRestrictionGuard","","True"
+"AMN:GET:/api/amn/trips/{id}","","/api/amn/trips/{id}","/api/amn/trips/{id}","GET","AMN","services/srv-amn/src/interfaces/controllers/amn-passenger.controller.ts","nestjs-controller","False","","","JwtAuthGuard;IdempotencyGuard;RegionRestrictionGuard","","True"
+"AMN:GET:/api/amn/trips","","/api/amn/trips","/api/amn/trips","GET","AMN","services/srv-amn/src/interfaces/controllers/amn-passenger.controller.ts","nestjs-controller","False","","","JwtAuthGuard","","True"
+"AMN:POST:/api/amn/trips/{id}/cancel","","/api/amn/trips/{id}/cancel","/api/amn/trips/{id}/cancel","POST","AMN","services/srv-amn/src/interfaces/controllers/amn-passenger.controller.ts","nestjs-controller","False","","","JwtAuthGuard;IdempotencyGuard","","True"
+"AMN:POST:/api/amn/trips/{id}/rating","","/api/amn/trips/{id}/rating","/api/amn/trips/{id}/rating","POST","AMN","services/srv-amn/src/interfaces/controllers/amn-passenger.controller.ts","nestjs-controller","False","","","JwtAuthGuard;IdempotencyGuard","","True"
+"AMN:POST:/api/amn/trips/{id}/sos","","/api/amn/trips/{id}/sos","/api/amn/trips/{id}/sos","POST","AMN","services/srv-amn/src/interfaces/controllers/amn-passenger.controller.ts","nestjs-controller","False","","","JwtAuthGuard;IdempotencyGuard","","True"
+"AMN:POST:/api/amn/trips/{id}/offers","","/api/amn/trips/{id}/offers","/api/amn/trips/{id}/offers","POST","AMN","services/srv-amn/src/interfaces/controllers/amn-passenger.controller.ts","nestjs-controller","False","","","JwtAuthGuard;IdempotencyGuard","","True"
+"AMN:POST:/api/amn/trips/{id}/offers/{offer_id}/accept","","/api/amn/trips/{id}/offers/{offer_id}/accept","/api/amn/trips/{id}/offers/{offer_id}/accept","POST","AMN","services/srv-amn/src/interfaces/controllers/amn-passenger.controller.ts","nestjs-controller","False","","","JwtAuthGuard;IdempotencyGuard","","True"
+"AMN:GET:/api/amn/places/suggestions","","/api/amn/places/suggestions","/api/amn/places/suggestions","GET","AMN","services/srv-amn/src/interfaces/controllers/amn-passenger.controller.ts","nestjs-controller","False","","","JwtAuthGuard","","True"
+"AMN:POST:/api/amn/negotiations","","/api/amn/negotiations","/api/amn/negotiations","POST","AMN","services/srv-amn/src/interfaces/controllers/amn-passenger.controller.ts","nestjs-controller","False","","","JwtAuthGuard;IdempotencyGuard","","True"
+"AMN:GET:/api/amn/negotiations/{id}","","/api/amn/negotiations/{id}","/api/amn/negotiations/{id}","GET","AMN","services/srv-amn/src/interfaces/controllers/amn-passenger.controller.ts","nestjs-controller","False","","","JwtAuthGuard","","True"
+"AMN:POST:/api/amn/negotiations/{id}/propose","","/api/amn/negotiations/{id}/propose","/api/amn/negotiations/{id}/propose","POST","AMN","services/srv-amn/src/interfaces/controllers/amn-passenger.controller.ts","nestjs-controller","False","","","JwtAuthGuard","","True"
+"ARB:GET:/api/arb/admin/config","","/api/arb/admin/config","/api/arb/admin/config","GET","ARB","services/srv-arb/src/interfaces/controllers/arb-admin.controller.ts","nestjs-controller","False","","","JwtAuthGuard","","True"
+"ARB:PATCH:/api/arb/admin/config","","/api/arb/admin/config","/api/arb/admin/config","PATCH","ARB","services/srv-arb/src/interfaces/controllers/arb-admin.controller.ts","nestjs-controller","False","","","JwtAuthGuard;StepUpGuard;IdempotencyGuard","","True"
+"ARB:GET:/api/arb/admin/kpis","","/api/arb/admin/kpis","/api/arb/admin/kpis","GET","ARB","services/srv-arb/src/interfaces/controllers/arb-admin.controller.ts","nestjs-controller","False","","","JwtAuthGuard","","True"
+"ARB:POST:/api/arb/bookings/{booking_id}/amendments/)
+  @UseGuards(JwtAuthGuard, IdempotencyGuard)
+  @HttpCode(HttpStatus.CREATED","","/api/arb/bookings/{booking_id}/amendments/)
+  @UseGuards(JwtAuthGuard, IdempotencyGuard)
+  @HttpCode(HttpStatus.CREATED","/api/arb/bookings/{booking_id}/amendments/)
+  @useguards(jwtauthguard, idempotencyguard)
+  @httpcode(httpstatus.created","POST","ARB","services/srv-arb/src/interfaces/controllers/arb-amendments.controller.ts","nestjs-controller","False","","","JwtAuthGuard;IdempotencyGuard","","True"
+"ARB:GET:/api/arb/bookings/{booking_id}/amendments/)
+  @UseGuards(JwtAuthGuard","","/api/arb/bookings/{booking_id}/amendments/)
+  @UseGuards(JwtAuthGuard","/api/arb/bookings/{booking_id}/amendments/)
+  @useguards(jwtauthguard","GET","ARB","services/srv-arb/src/interfaces/controllers/arb-amendments.controller.ts","nestjs-controller","False","","","JwtAuthGuard","","True"
+"ARB:POST:/api/arb/bookings/{booking_id}/amendments/{amendment_id}/accept","","/api/arb/bookings/{booking_id}/amendments/{amendment_id}/accept","/api/arb/bookings/{booking_id}/amendments/{amendment_id}/accept","POST","ARB","services/srv-arb/src/interfaces/controllers/arb-amendments.controller.ts","nestjs-controller","False","","","JwtAuthGuard;IdempotencyGuard","","True"
+"ARB:POST:/api/arb/bookings/{booking_id}/amendments/{amendment_id}/reject","","/api/arb/bookings/{booking_id}/amendments/{amendment_id}/reject","/api/arb/bookings/{booking_id}/amendments/{amendment_id}/reject","POST","ARB","services/srv-arb/src/interfaces/controllers/arb-amendments.controller.ts","nestjs-controller","False","","","JwtAuthGuard;IdempotencyGuard","","True"
+"ARB:POST:/api/arb/bookings/)
+  @UseGuards(JwtAuthGuard, IdempotencyGuard)
+  @HttpCode(HttpStatus.CREATED)
+  async createBooking(
+    @Body(","","/api/arb/bookings/)
+  @UseGuards(JwtAuthGuard, IdempotencyGuard)
+  @HttpCode(HttpStatus.CREATED)
+  async createBooking(
+    @Body(","/api/arb/bookings/)
+  @useguards(jwtauthguard, idempotencyguard)
+  @httpcode(httpstatus.created)
+  async createbooking(
+    @body(","POST","ARB","services/srv-arb/src/interfaces/controllers/arb-bookings.controller.ts","nestjs-controller","False","","","JwtAuthGuard;IdempotencyGuard","","True"
+"ARB:GET:/api/arb/bookings/{booking_id}","","/api/arb/bookings/{booking_id}","/api/arb/bookings/{booking_id}","GET","ARB","services/srv-arb/src/interfaces/controllers/arb-bookings.controller.ts","nestjs-controller","False","","","JwtAuthGuard","","True"
+"ARB:GET:/api/arb/bookings/)
+  @UseGuards(JwtAuthGuard)
+  async listBookings(
+    @Query() query: ListBookingsDto,
+    @CurrentUser() user: JwtPayload,
+  ): Promise<unknown> {
+    return this.bookingQueryService.findByCustomer(user.sub, query","","/api/arb/bookings/)
+  @UseGuards(JwtAuthGuard)
+  async listBookings(
+    @Query() query: ListBookingsDto,
+    @CurrentUser() user: JwtPayload,
+  ): Promise<unknown> {
+    return this.bookingQueryService.findByCustomer(user.sub, query","/api/arb/bookings/)
+  @useguards(jwtauthguard)
+  async listbookings(
+    @query() query: listbookingsdto,
+    @currentuser() user: jwtpayload,
+  ): promise<unknown> {
+    return this.bookingqueryservice.findbycustomer(user.sub, query","GET","ARB","services/srv-arb/src/interfaces/controllers/arb-bookings.controller.ts","nestjs-controller","False","","","JwtAuthGuard","","True"
+"ARB:POST:/api/arb/bookings/{booking_id}/status","","/api/arb/bookings/{booking_id}/status","/api/arb/bookings/{booking_id}/status","POST","ARB","services/srv-arb/src/interfaces/controllers/arb-bookings.controller.ts","nestjs-controller","False","","","JwtAuthGuard","","True"
+"ARB:GET:/api/arb/bookings/)
+  @UseGuards(JwtAuthGuard)
+  async listPartnerBookings(
+    @Query() query: ListBookingsDto,
+    @CurrentUser() user: JwtPayload,
+  ): Promise<unknown> {
+    return this.bookingQueryService.findByPartner(user.sub, query","","/api/arb/bookings/)
+  @UseGuards(JwtAuthGuard)
+  async listPartnerBookings(
+    @Query() query: ListBookingsDto,
+    @CurrentUser() user: JwtPayload,
+  ): Promise<unknown> {
+    return this.bookingQueryService.findByPartner(user.sub, query","/api/arb/bookings/)
+  @useguards(jwtauthguard)
+  async listpartnerbookings(
+    @query() query: listbookingsdto,
+    @currentuser() user: jwtpayload,
+  ): promise<unknown> {
+    return this.bookingqueryservice.findbypartner(user.sub, query","GET","ARB","services/srv-arb/src/interfaces/controllers/arb-bookings.controller.ts","nestjs-controller","False","","","JwtAuthGuard","","True"
+"ARB:POST:/api/arb/bookings/{booking_id}/confirm","","/api/arb/bookings/{booking_id}/confirm","/api/arb/bookings/{booking_id}/confirm","POST","ARB","services/srv-arb/src/interfaces/controllers/arb-bookings.controller.ts","nestjs-controller","False","","","JwtAuthGuard","","True"
+"ARB:POST:/api/arb/bookings/{booking_id}/reject","","/api/arb/bookings/{booking_id}/reject","/api/arb/bookings/{booking_id}/reject","POST","ARB","services/srv-arb/src/interfaces/controllers/arb-bookings.controller.ts","nestjs-controller","False","","","JwtAuthGuard;IdempotencyGuard","","True"
+"ARB:GET:/api/arb/bookings/{booking_id}/chat/messages","","/api/arb/bookings/{booking_id}/chat/messages","/api/arb/bookings/{booking_id}/chat/messages","GET","ARB","services/srv-arb/src/interfaces/controllers/arb-chat.controller.ts","nestjs-controller","False","","","JwtAuthGuard","","True"
+"ARB:POST:/api/arb/bookings/{booking_id}/chat/messages","","/api/arb/bookings/{booking_id}/chat/messages","/api/arb/bookings/{booking_id}/chat/messages","POST","ARB","services/srv-arb/src/interfaces/controllers/arb-chat.controller.ts","nestjs-controller","False","","","JwtAuthGuard","","True"
+"ARB:POST:/api/arb/bookings/{booking_id}/chat/escalate","","/api/arb/bookings/{booking_id}/chat/escalate","/api/arb/bookings/{booking_id}/chat/escalate","POST","ARB","services/srv-arb/src/interfaces/controllers/arb-chat.controller.ts","nestjs-controller","False","","","JwtAuthGuard;IdempotencyGuard","","True"
+"ARB:GET:/api/arb/bookings/{booking_id}/chat/audit","","/api/arb/bookings/{booking_id}/chat/audit","/api/arb/bookings/{booking_id}/chat/audit","GET","ARB","services/srv-arb/src/interfaces/controllers/arb-chat.controller.ts","nestjs-controller","False","","","JwtAuthGuard","","True"
+"ARB:GET:/api/arb/offers/)
+  async searchOffers(@Query() query: SearchOffersDto): Promise<unknown> {
+    return this.offerService.search(query","","/api/arb/offers/)
+  async searchOffers(@Query() query: SearchOffersDto): Promise<unknown> {
+    return this.offerService.search(query","/api/arb/offers/)
+  async searchoffers(@query() query: searchoffersdto): promise<unknown> {
+    return this.offerservice.search(query","GET","ARB","services/srv-arb/src/interfaces/controllers/arb-offers.controller.ts","nestjs-controller","False","","","JwtAuthGuard;IdempotencyGuard","","True"
+"ARB:GET:/api/arb/offers/{offer_id}","","/api/arb/offers/{offer_id}","/api/arb/offers/{offer_id}","GET","ARB","services/srv-arb/src/interfaces/controllers/arb-offers.controller.ts","nestjs-controller","False","","","JwtAuthGuard;IdempotencyGuard","","True"
+"ARB:POST:/api/arb/offers/)
+  @UseGuards(JwtAuthGuard, IdempotencyGuard)
+  @HttpCode(HttpStatus.CREATED)
+  async createOffer(
+    @Body(","","/api/arb/offers/)
+  @UseGuards(JwtAuthGuard, IdempotencyGuard)
+  @HttpCode(HttpStatus.CREATED)
+  async createOffer(
+    @Body(","/api/arb/offers/)
+  @useguards(jwtauthguard, idempotencyguard)
+  @httpcode(httpstatus.created)
+  async createoffer(
+    @body(","POST","ARB","services/srv-arb/src/interfaces/controllers/arb-offers.controller.ts","nestjs-controller","False","","","JwtAuthGuard;IdempotencyGuard","","True"
+"ARB:PATCH:/api/arb/offers/{offer_id}","","/api/arb/offers/{offer_id}","/api/arb/offers/{offer_id}","PATCH","ARB","services/srv-arb/src/interfaces/controllers/arb-offers.controller.ts","nestjs-controller","False","","","JwtAuthGuard;IdempotencyGuard","","True"
+"ARB:GET:/api/arb/support/disputes","","/api/arb/support/disputes","/api/arb/support/disputes","GET","ARB","services/srv-arb/src/interfaces/controllers/arb-support.controller.ts","nestjs-controller","False","","","JwtAuthGuard","","True"
+"ARB:GET:/api/arb/support/bookings/{booking_id}","","/api/arb/support/bookings/{booking_id}","/api/arb/support/bookings/{booking_id}","GET","ARB","services/srv-arb/src/interfaces/controllers/arb-support.controller.ts","nestjs-controller","False","","","JwtAuthGuard","","True"
+"ARB:POST:/api/arb/support/resolutions","","/api/arb/support/resolutions","/api/arb/support/resolutions","POST","ARB","services/srv-arb/src/interfaces/controllers/arb-support.controller.ts","nestjs-controller","False","","","JwtAuthGuard;StepUpGuard;IdempotencyGuard","","True"
+"ASSETS:POST:/assets/assets/)
+  @HttpCode(HttpStatus.CREATED)
+  @UseGuards(IdempotencyGuard","assets_create_asset","/assets/assets/)
+  @HttpCode(HttpStatus.CREATED)
+  @UseGuards(IdempotencyGuard","/assets/assets/)
+  @httpcode(httpstatus.created)
+  @useguards(idempotencyguard","POST","ASSETS","services/srv-assets/src/interfaces/controllers/assets-asset.controller.ts","nestjs-controller","True","","admin","JwtAuthGuard;RbacGuard","","True"
+"ASSETS:GET:/assets/assets","assets_list_assets","/assets/assets","/assets/assets","GET","ASSETS","services/srv-assets/src/interfaces/controllers/assets-asset.controller.ts","nestjs-controller","True","","admin","","","True"
+"ASSETS:GET:/assets/assets/search","assets_search_assets","/assets/assets/search","/assets/assets/search","GET","ASSETS","services/srv-assets/src/interfaces/controllers/assets-asset.controller.ts","nestjs-controller","True","","admin","","","True"
+"ASSETS:GET:/assets/assets/{id}","assets_get_asset","/assets/assets/{id}","/assets/assets/{id}","GET","ASSETS","services/srv-assets/src/interfaces/controllers/assets-asset.controller.ts","nestjs-controller","True","","admin","","","True"
+"ASSETS:PATCH:/assets/assets/{id}","assets_update_asset","/assets/assets/{id}","/assets/assets/{id}","PATCH","ASSETS","services/srv-assets/src/interfaces/controllers/assets-asset.controller.ts","nestjs-controller","True","","admin","IdempotencyGuard","","True"
+"ASSETS:DELETE:/assets/assets/{id}/archive","assets_archive_asset","/assets/assets/{id}/archive","/assets/assets/{id}/archive","DELETE","ASSETS","services/srv-assets/src/interfaces/controllers/assets-asset.controller.ts","nestjs-controller","True","","admin","IdempotencyGuard","","True"
+"ASSETS:DELETE:/assets/assets/{id}/dispose","assets_archive_asset","/assets/assets/{id}/dispose","/assets/assets/{id}/dispose","DELETE","ASSETS","services/srv-assets/src/interfaces/controllers/assets-asset.controller.ts","nestjs-controller","True","","admin","IdempotencyGuard","","True"
+"ASSETS:POST:/assets/assignments/)
+  @HttpCode(HttpStatus.CREATED)
+  @UseGuards(IdempotencyGuard","assets_assign_asset","/assets/assignments/)
+  @HttpCode(HttpStatus.CREATED)
+  @UseGuards(IdempotencyGuard","/assets/assignments/)
+  @httpcode(httpstatus.created)
+  @useguards(idempotencyguard","POST","ASSETS","services/srv-assets/src/interfaces/controllers/assets-assignment.controller.ts","nestjs-controller","True","","admin;hr","JwtAuthGuard;RbacGuard","","True"
+"ASSETS:GET:/assets/assignments","assets_list_assignments","/assets/assignments","/assets/assignments","GET","ASSETS","services/srv-assets/src/interfaces/controllers/assets-assignment.controller.ts","nestjs-controller","True","","admin;hr","","","True"
+"ASSETS:GET:/assets/assignments/{id}","assets_get_assignment","/assets/assignments/{id}","/assets/assignments/{id}","GET","ASSETS","services/srv-assets/src/interfaces/controllers/assets-assignment.controller.ts","nestjs-controller","True","","admin;hr","","","True"
+"ASSETS:PATCH:/assets/assignments/{id}","assets_get_assignment","/assets/assignments/{id}","/assets/assignments/{id}","PATCH","ASSETS","services/srv-assets/src/interfaces/controllers/assets-assignment.controller.ts","nestjs-controller","True","","admin;hr","IdempotencyGuard","","True"
+"ASSETS:DELETE:/assets/assignments/{id}/return","assets_return_asset","/assets/assignments/{id}/return","/assets/assignments/{id}/return","DELETE","ASSETS","services/srv-assets/src/interfaces/controllers/assets-assignment.controller.ts","nestjs-controller","True","","admin;hr","IdempotencyGuard","","True"
+"ASSETS:GET:/assets/assignments/assets/{asset_id}/history","assets_get_assignment_history","/assets/assignments/assets/{asset_id}/history","/assets/assignments/assets/{asset_id}/history","GET","ASSETS","services/srv-assets/src/interfaces/controllers/assets-assignment.controller.ts","nestjs-controller","True","","admin;hr","","","True"
+"ASSETS:POST:/assets/depreciation/calculate","assets_calculate_depreciation","/assets/depreciation/calculate","/assets/depreciation/calculate","POST","ASSETS","services/srv-assets/src/interfaces/controllers/assets-depreciation.controller.ts","nestjs-controller","True","","admin","JwtAuthGuard;RbacGuard","","True"
+"ASSETS:GET:/health","assets_health_check","/health","/health","GET","ASSETS","services/srv-assets/src/interfaces/controllers/assets-health.controller.ts","nestjs-controller","True","","","","","True"
+"ASSETS:GET:/health/ready","assets_health_check","/health/ready","/health/ready","GET","ASSETS","services/srv-assets/src/interfaces/controllers/assets-health.controller.ts","nestjs-controller","True","","","","","True"
+"CONTROLPLANE:GET:/api/control-plane/audit/logs","controlplane_query_audit_logs","/api/control-plane/audit/logs","/api/control-plane/audit/logs","GET","CONTROLPLANE","services/srv-controlplane/src/interfaces/controllers/audit.controller.ts","nestjs-controller","True","","admin;ops","JwtAuthGuard;RbacGuard","","True"
+"CONTROLPLANE:GET:/api/control-plane/audit/logs/{entityType}/{entityId}","controlplane_get_entity_history","/api/control-plane/audit/logs/{entityType}/{entityId}","/api/control-plane/audit/logs/{entitytype}/{entityid}","GET","CONTROLPLANE","services/srv-controlplane/src/interfaces/controllers/audit.controller.ts","nestjs-controller","True","","admin;ops","","","True"
+"CONTROLPLANE:POST:/api/control-plane/feature-flags/)
+  async create(
+    @Body() createDto: CreateFeatureFlagDto,
+    @Request() req: any","","/api/control-plane/feature-flags/)
+  async create(
+    @Body() createDto: CreateFeatureFlagDto,
+    @Request() req: any","/api/control-plane/feature-flags/)
+  async create(
+    @body() createdto: createfeatureflagdto,
+    @request() req: any","POST","CONTROLPLANE","services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts","nestjs-controller","False","","","","","True"
+"CONTROLPLANE:GET:/api/control-plane/feature-flags","","/api/control-plane/feature-flags","/api/control-plane/feature-flags","GET","CONTROLPLANE","services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts","nestjs-controller","False","","","","","True"
+"CONTROLPLANE:GET:/api/control-plane/feature-flags/{id}","","/api/control-plane/feature-flags/{id}","/api/control-plane/feature-flags/{id}","GET","CONTROLPLANE","services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts","nestjs-controller","False","","","","","True"
+"CONTROLPLANE:GET:/api/control-plane/feature-flags/key/{key}","","/api/control-plane/feature-flags/key/{key}","/api/control-plane/feature-flags/key/{key}","GET","CONTROLPLANE","services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts","nestjs-controller","False","","","","","True"
+"CONTROLPLANE:PUT:/api/control-plane/feature-flags/{id}","","/api/control-plane/feature-flags/{id}","/api/control-plane/feature-flags/{id}","PUT","CONTROLPLANE","services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts","nestjs-controller","False","","","","","True"
+"CONTROLPLANE:PATCH:/api/control-plane/feature-flags/{id}/toggle","","/api/control-plane/feature-flags/{id}/toggle","/api/control-plane/feature-flags/{id}/toggle","PATCH","CONTROLPLANE","services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts","nestjs-controller","False","","","","","True"
+"CONTROLPLANE:PATCH:/api/control-plane/feature-flags/{id}/rollout","","/api/control-plane/feature-flags/{id}/rollout","/api/control-plane/feature-flags/{id}/rollout","PATCH","CONTROLPLANE","services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts","nestjs-controller","False","","","","","True"
+"CONTROLPLANE:GET:/api/control-plane/feature-flags/key/{key}/check","","/api/control-plane/feature-flags/key/{key}/check","/api/control-plane/feature-flags/key/{key}/check","GET","CONTROLPLANE","services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts","nestjs-controller","False","","","","","True"
+"CONTROLPLANE:GET:/api/control-plane/feature-flags/{key}/history","","/api/control-plane/feature-flags/{key}/history","/api/control-plane/feature-flags/{key}/history","GET","CONTROLPLANE","services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts","nestjs-controller","False","","","","","True"
+"CONTROLPLANE:POST:/api/control-plane/providers/)
+  @UseGuards(IdempotencyGuard","controlplane_create_provider","/api/control-plane/providers/)
+  @UseGuards(IdempotencyGuard","/api/control-plane/providers/)
+  @useguards(idempotencyguard","POST","CONTROLPLANE","services/srv-controlplane/src/interfaces/controllers/providers.controller.ts","nestjs-controller","True","","admin;ops","JwtAuthGuard;RbacGuard","","True"
+"CONTROLPLANE:GET:/api/control-plane/providers","controlplane_list_providers","/api/control-plane/providers","/api/control-plane/providers","GET","CONTROLPLANE","services/srv-controlplane/src/interfaces/controllers/providers.controller.ts","nestjs-controller","True","","admin;ops","","","True"
+"CONTROLPLANE:GET:/api/control-plane/providers/{id}","controlplane_get_provider","/api/control-plane/providers/{id}","/api/control-plane/providers/{id}","GET","CONTROLPLANE","services/srv-controlplane/src/interfaces/controllers/providers.controller.ts","nestjs-controller","True","","admin;ops","","","True"
+"CONTROLPLANE:PUT:/api/control-plane/providers/{id}","controlplane_get_provider","/api/control-plane/providers/{id}","/api/control-plane/providers/{id}","PUT","CONTROLPLANE","services/srv-controlplane/src/interfaces/controllers/providers.controller.ts","nestjs-controller","True","","admin;ops","IdempotencyGuard","","True"
+"CONTROLPLANE:GET:/api/control-plane/providers/{id}/health","controlplane_get_provider_health","/api/control-plane/providers/{id}/health","/api/control-plane/providers/{id}/health","GET","CONTROLPLANE","services/srv-controlplane/src/interfaces/controllers/providers.controller.ts","nestjs-controller","True","","admin;ops","","","True"
+"CONTROLPLANE:POST:/api/control-plane/runtime-vars/)
+  async create(
+    @Body() createDto: CreateRuntimeVariableDto,
+    @Request() req: any","","/api/control-plane/runtime-vars/)
+  async create(
+    @Body() createDto: CreateRuntimeVariableDto,
+    @Request() req: any","/api/control-plane/runtime-vars/)
+  async create(
+    @body() createdto: createruntimevariabledto,
+    @request() req: any","POST","CONTROLPLANE","services/srv-controlplane/src/interfaces/controllers/runtime-variables.controller.ts","nestjs-controller","False","","","","","True"
+"CONTROLPLANE:GET:/api/control-plane/runtime-vars","","/api/control-plane/runtime-vars","/api/control-plane/runtime-vars","GET","CONTROLPLANE","services/srv-controlplane/src/interfaces/controllers/runtime-variables.controller.ts","nestjs-controller","False","","","","","True"
+"CONTROLPLANE:GET:/api/control-plane/runtime-vars/{id}","","/api/control-plane/runtime-vars/{id}","/api/control-plane/runtime-vars/{id}","GET","CONTROLPLANE","services/srv-controlplane/src/interfaces/controllers/runtime-variables.controller.ts","nestjs-controller","False","","","","","True"
+"CONTROLPLANE:GET:/api/control-plane/runtime-vars/key/{key}","","/api/control-plane/runtime-vars/key/{key}","/api/control-plane/runtime-vars/key/{key}","GET","CONTROLPLANE","services/srv-controlplane/src/interfaces/controllers/runtime-variables.controller.ts","nestjs-controller","False","","","","","True"
+"CONTROLPLANE:PUT:/api/control-plane/runtime-vars/{id}","","/api/control-plane/runtime-vars/{id}","/api/control-plane/runtime-vars/{id}","PUT","CONTROLPLANE","services/srv-controlplane/src/interfaces/controllers/runtime-variables.controller.ts","nestjs-controller","False","","","","","True"
+"CONTROLPLANE:DELETE:/api/control-plane/runtime-vars/{id}/deprecate","","/api/control-plane/runtime-vars/{id}/deprecate","/api/control-plane/runtime-vars/{id}/deprecate","DELETE","CONTROLPLANE","services/srv-controlplane/src/interfaces/controllers/runtime-variables.controller.ts","nestjs-controller","False","","","","","True"
+"CONTROLPLANE:GET:/api/control-plane/runtime-vars/{key}/resolve","","/api/control-plane/runtime-vars/{key}/resolve","/api/control-plane/runtime-vars/{key}/resolve","GET","CONTROLPLANE","services/srv-controlplane/src/interfaces/controllers/runtime-variables.controller.ts","nestjs-controller","False","","","","","True"
+"CONTROLPLANE:GET:/api/control-plane/runtime-vars/{key}/history","","/api/control-plane/runtime-vars/{key}/history","/api/control-plane/runtime-vars/{key}/history","GET","CONTROLPLANE","services/srv-controlplane/src/interfaces/controllers/runtime-variables.controller.ts","nestjs-controller","False","","","","","True"
+"CONTROLPLANE:GET:/api/control-plane/security/headers","controlplane_get_security_headers","/api/control-plane/security/headers","/api/control-plane/security/headers","GET","CONTROLPLANE","services/srv-controlplane/src/interfaces/controllers/security.controller.ts","nestjs-controller","True","","admin;ops;security","JwtAuthGuard;RbacGuard","","True"
+"CONTROLPLANE:PUT:/api/control-plane/security/headers","controlplane_update_security_headers","/api/control-plane/security/headers","/api/control-plane/security/headers","PUT","CONTROLPLANE","services/srv-controlplane/src/interfaces/controllers/security.controller.ts","nestjs-controller","True","","admin;security","IdempotencyGuard","","True"
+"CONTROLPLANE:GET:/api/control-plane/security/csp","controlplane_get_csp_header","/api/control-plane/security/csp","/api/control-plane/security/csp","GET","CONTROLPLANE","services/srv-controlplane/src/interfaces/controllers/security.controller.ts","nestjs-controller","True","","admin;ops;security","","","True"
+"CONTROLPLANE:PUT:/api/control-plane/security/csp","controlplane_get_csp_header","/api/control-plane/security/csp","/api/control-plane/security/csp","PUT","CONTROLPLANE","services/srv-controlplane/src/interfaces/controllers/security.controller.ts","nestjs-controller","True","","admin;security","IdempotencyGuard","","True"
+"DSH:GET:/api/dls/thwani/captain/requests","","/api/dls/thwani/captain/requests","/api/dls/thwani/captain/requests","GET","DSH","services/srv-dsh/src/application/thwani/controllers/thwani-captain.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/api/dls/thwani/captain/requests/{request_id}","","/api/dls/thwani/captain/requests/{request_id}","/api/dls/thwani/captain/requests/{request_id}","GET","DSH","services/srv-dsh/src/application/thwani/controllers/thwani-captain.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:POST:/api/dls/thwani/captain/requests/{request_id}/accept","","/api/dls/thwani/captain/requests/{request_id}/accept","/api/dls/thwani/captain/requests/{request_id}/accept","POST","DSH","services/srv-dsh/src/application/thwani/controllers/thwani-captain.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:POST:/api/dls/thwani/captain/requests/{request_id}/status","","/api/dls/thwani/captain/requests/{request_id}/status","/api/dls/thwani/captain/requests/{request_id}/status","POST","DSH","services/srv-dsh/src/application/thwani/controllers/thwani-captain.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:POST:/api/dls/thwani/captain/requests/{request_id}/close-code","","/api/dls/thwani/captain/requests/{request_id}/close-code","/api/dls/thwani/captain/requests/{request_id}/close-code","POST","DSH","services/srv-dsh/src/application/thwani/controllers/thwani-captain.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:GET:/api/dls/thwani/captain/requests/{request_id}/messages","","/api/dls/thwani/captain/requests/{request_id}/messages","/api/dls/thwani/captain/requests/{request_id}/messages","GET","DSH","services/srv-dsh/src/application/thwani/controllers/thwani-captain.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:POST:/api/dls/thwani/captain/requests/{request_id}/messages","","/api/dls/thwani/captain/requests/{request_id}/messages","/api/dls/thwani/captain/requests/{request_id}/messages","POST","DSH","services/srv-dsh/src/application/thwani/controllers/thwani-captain.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:POST:/api/dls/thwani/requests/)
+  @UseGuards(IdempotencyGuard)
+  @HttpCode(HttpStatus.CREATED","","/api/dls/thwani/requests/)
+  @UseGuards(IdempotencyGuard)
+  @HttpCode(HttpStatus.CREATED","/api/dls/thwani/requests/)
+  @useguards(idempotencyguard)
+  @httpcode(httpstatus.created","POST","DSH","services/srv-dsh/src/application/thwani/controllers/thwani-user.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:GET:/api/dls/thwani/requests","","/api/dls/thwani/requests","/api/dls/thwani/requests","GET","DSH","services/srv-dsh/src/application/thwani/controllers/thwani-user.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/api/dls/thwani/requests/{request_id}","","/api/dls/thwani/requests/{request_id}","/api/dls/thwani/requests/{request_id}","GET","DSH","services/srv-dsh/src/application/thwani/controllers/thwani-user.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:POST:/api/dls/thwani/requests/{request_id}/status","","/api/dls/thwani/requests/{request_id}/status","/api/dls/thwani/requests/{request_id}/status","POST","DSH","services/srv-dsh/src/application/thwani/controllers/thwani-user.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:POST:/api/dls/thwani/requests/{request_id}/close","","/api/dls/thwani/requests/{request_id}/close","/api/dls/thwani/requests/{request_id}/close","POST","DSH","services/srv-dsh/src/application/thwani/controllers/thwani-user.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:GET:/api/dls/thwani/requests/{request_id}/messages","","/api/dls/thwani/requests/{request_id}/messages","/api/dls/thwani/requests/{request_id}/messages","GET","DSH","services/srv-dsh/src/application/thwani/controllers/thwani-user.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:POST:/api/dls/thwani/requests/{request_id}/messages","","/api/dls/thwani/requests/{request_id}/messages","/api/dls/thwani/requests/{request_id}/messages","POST","DSH","services/srv-dsh/src/application/thwani/controllers/thwani-user.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:POST:/dsh/delivery/orders/{orderId}","","/dsh/delivery/orders/{orderId}","/dsh/delivery/orders/{orderid}","POST","DSH","services/srv-dsh/src/interfaces/controllers/delivery.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:PUT:/dsh/delivery/{deliveryId}/assign/{captainId}","","/dsh/delivery/{deliveryId}/assign/{captainId}","/dsh/delivery/{deliveryid}/assign/{captainid}","PUT","DSH","services/srv-dsh/src/interfaces/controllers/delivery.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:PUT:/dsh/delivery/{deliveryId}/status","","/dsh/delivery/{deliveryId}/status","/dsh/delivery/{deliveryid}/status","PUT","DSH","services/srv-dsh/src/interfaces/controllers/delivery.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:PUT:/dsh/delivery/{deliveryId}/location","","/dsh/delivery/{deliveryId}/location","/dsh/delivery/{deliveryid}/location","PUT","DSH","services/srv-dsh/src/interfaces/controllers/delivery.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/dsh/delivery/{deliveryId}","","/dsh/delivery/{deliveryId}","/dsh/delivery/{deliveryid}","GET","DSH","services/srv-dsh/src/interfaces/controllers/delivery.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/dsh/delivery/captain/{captainId}","","/dsh/delivery/captain/{captainId}","/dsh/delivery/captain/{captainid}","GET","DSH","services/srv-dsh/src/interfaces/controllers/delivery.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/dsh/delivery/captain/{captainId}/performance","","/dsh/delivery/captain/{captainId}/performance","/dsh/delivery/captain/{captainid}/performance","GET","DSH","services/srv-dsh/src/interfaces/controllers/delivery.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:POST:/dsh/delivery/calculate-fee","","/dsh/delivery/calculate-fee","/dsh/delivery/calculate-fee","POST","DSH","services/srv-dsh/src/interfaces/controllers/delivery.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:PATCH:/dls/captains/orders/{order_id}","","/dls/captains/orders/{order_id}","/dls/captains/orders/{order_id}","PATCH","DSH","services/srv-dsh/src/interfaces/controllers/dsh-captain-alt.controller.ts","nestjs-controller","False","","captain","JwtAuthGuard","","True"
+"DSH:POST:/api/dls/captain/availability","","/api/dls/captain/availability","/api/dls/captain/availability","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-captain-api.controller.ts","nestjs-controller","False","","captain","JwtAuthGuard","","True"
+"DSH:GET:/api/dls/captain/earnings","","/api/dls/captain/earnings","/api/dls/captain/earnings","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-captain-api.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:POST:/api/dls/captain/location","","/api/dls/captain/location","/api/dls/captain/location","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-captain-api.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:GET:/api/dls/captain/orders","","/api/dls/captain/orders","/api/dls/captain/orders","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-captain-api.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/api/dls/captain/orders/{order_id}","","/api/dls/captain/orders/{order_id}","/api/dls/captain/orders/{order_id}","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-captain-api.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:POST:/api/dls/captain/orders/{order_id}/accept","","/api/dls/captain/orders/{order_id}/accept","/api/dls/captain/orders/{order_id}/accept","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-captain-api.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:POST:/api/dls/captain/orders/{order_id}/arrived-customer","","/api/dls/captain/orders/{order_id}/arrived-customer","/api/dls/captain/orders/{order_id}/arrived-customer","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-captain-api.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:POST:/api/dls/captain/orders/{order_id}/arrived-store","","/api/dls/captain/orders/{order_id}/arrived-store","/api/dls/captain/orders/{order_id}/arrived-store","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-captain-api.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:GET:/api/dls/captain/orders/{order_id}/chat/messages","","/api/dls/captain/orders/{order_id}/chat/messages","/api/dls/captain/orders/{order_id}/chat/messages","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-captain-api.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:POST:/api/dls/captain/orders/{order_id}/chat/messages","","/api/dls/captain/orders/{order_id}/chat/messages","/api/dls/captain/orders/{order_id}/chat/messages","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-captain-api.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:POST:/api/dls/captain/orders/{order_id}/chat/read-ack","","/api/dls/captain/orders/{order_id}/chat/read-ack","/api/dls/captain/orders/{order_id}/chat/read-ack","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-captain-api.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:POST:/api/dls/captain/orders/{order_id}/delivered","","/api/dls/captain/orders/{order_id}/delivered","/api/dls/captain/orders/{order_id}/delivered","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-captain-api.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:POST:/api/dls/captain/orders/{order_id}/picked-up","","/api/dls/captain/orders/{order_id}/picked-up","/api/dls/captain/orders/{order_id}/picked-up","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-captain-api.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:POST:/api/dls/captain/orders/{order_id}/reject","","/api/dls/captain/orders/{order_id}/reject","/api/dls/captain/orders/{order_id}/reject","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-captain-api.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:GET:/api/dls/captain/orders/{order_id}/timeline","","/api/dls/captain/orders/{order_id}/timeline","/api/dls/captain/orders/{order_id}/timeline","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-captain-api.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/api/captain/profile","","/api/captain/profile","/api/captain/profile","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-captain-tiers.controller.ts","nestjs-controller","False","","","JwtAuthGuard","","True"
+"DSH:GET:/api/captain/performance","","/api/captain/performance","/api/captain/performance","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-captain-tiers.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/api/captain/ratings","","/api/captain/ratings","/api/captain/ratings","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-captain-tiers.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:POST:/api/captain/ratings","","/api/captain/ratings","/api/captain/ratings","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-captain-tiers.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/api/captain/tiers/info","","/api/captain/tiers/info","/api/captain/tiers/info","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-captain-tiers.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/api/captain/tiers/upgrade-path","","/api/captain/tiers/upgrade-path","/api/captain/tiers/upgrade-path","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-captain-tiers.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/api/captain/admin/statistics","","/api/captain/admin/statistics","/api/captain/admin/statistics","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-captain-tiers.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/dls/captains/me","","/dls/captains/me","/dls/captains/me","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-captains.controller.ts","nestjs-controller","False","","captain","","","True"
+"DSH:GET:/dls/captains/orders","","/dls/captains/orders","/dls/captains/orders","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-captains.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/dls/captains/orders/{order_id}","","/dls/captains/orders/{order_id}","/dls/captains/orders/{order_id}","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-captains.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:PATCH:/dls/captains/orders/{order_id}/accept","","/dls/captains/orders/{order_id}/accept","/dls/captains/orders/{order_id}/accept","PATCH","DSH","services/srv-dsh/src/interfaces/controllers/dsh-captains.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:PATCH:/dls/captains/orders/{order_id}/pickup","","/dls/captains/orders/{order_id}/pickup","/dls/captains/orders/{order_id}/pickup","PATCH","DSH","services/srv-dsh/src/interfaces/controllers/dsh-captains.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:PATCH:/dls/captains/orders/{order_id}/deliver","","/dls/captains/orders/{order_id}/deliver","/dls/captains/orders/{order_id}/deliver","PATCH","DSH","services/srv-dsh/src/interfaces/controllers/dsh-captains.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:PATCH:/dls/captains/orders/{order_id}/change-wallet","","/dls/captains/orders/{order_id}/change-wallet","/dls/captains/orders/{order_id}/change-wallet","PATCH","DSH","services/srv-dsh/src/interfaces/controllers/dsh-captains.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/api/dls/categories","","/api/dls/categories","/api/dls/categories","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-categories.controller.ts","nestjs-controller","False","","","JwtAuthGuard","","True"
+"DSH:GET:/api/dls/categories/featured","","/api/dls/categories/featured","/api/dls/categories/featured","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-categories.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/api/dls/categories/{code}","","/api/dls/categories/{code}","/api/dls/categories/{code}","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-categories.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/dls/customers/me","","/dls/customers/me","/dls/customers/me","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-customers.controller.ts","nestjs-controller","False","","user;customer","","","True"
+"DSH:PATCH:/dls/customers/me","","/dls/customers/me","/dls/customers/me","PATCH","DSH","services/srv-dsh/src/interfaces/controllers/dsh-customers.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/dls/customers/addresses","","/dls/customers/addresses","/dls/customers/addresses","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-customers.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/dls/customers/preferences","","/dls/customers/preferences","/dls/customers/preferences","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-customers.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:POST:/api/dls/families","","/api/dls/families","/api/dls/families","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-family.controller.ts","nestjs-controller","False","","","JwtAuthGuard","","True"
+"DSH:GET:/api/dls/families/{familyId}","","/api/dls/families/{familyId}","/api/dls/families/{familyid}","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-family.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:POST:/api/dls/families/{familyId}/members","","/api/dls/families/{familyId}/members","/api/dls/families/{familyid}/members","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-family.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:POST:/api/dls/families/invitations/{memberId}/accept","","/api/dls/families/invitations/{memberId}/accept","/api/dls/families/invitations/{memberid}/accept","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-family.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:POST:/api/dls/families/invitations/{memberId}/reject","","/api/dls/families/invitations/{memberId}/reject","/api/dls/families/invitations/{memberid}/reject","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-family.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:DELETE:/api/dls/families/{familyId}/members/{userId}","","/api/dls/families/{familyId}/members/{userId}","/api/dls/families/{familyid}/members/{userid}","DELETE","DSH","services/srv-dsh/src/interfaces/controllers/dsh-family.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:PUT:/api/dls/families/{familyId}/members/{userId}/role","","/api/dls/families/{familyId}/members/{userId}/role","/api/dls/families/{familyid}/members/{userid}/role","PUT","DSH","services/srv-dsh/src/interfaces/controllers/dsh-family.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/api/dls/families/{familyId}/points","","/api/dls/families/{familyId}/points","/api/dls/families/{familyid}/points","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-family.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:POST:/api/dls/families/{familyId}/points/redeem","","/api/dls/families/{familyId}/points/redeem","/api/dls/families/{familyid}/points/redeem","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-family.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:POST:/api/dls/families/{familyId}/leave","","/api/dls/families/{familyId}/leave","/api/dls/families/{familyid}/leave","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-family.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/api/dls/families/invitations/pending","","/api/dls/families/invitations/pending","/api/dls/families/invitations/pending","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-family.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/api/dls/families/{familyId}/stats","","/api/dls/families/{familyId}/stats","/api/dls/families/{familyid}/stats","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-family.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/api/dsh/hr/employees","","/api/dsh/hr/employees","/api/dsh/hr/employees","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-hr-api.controller.ts","nestjs-controller","False","","admin","JwtAuthGuard","","True"
+"DSH:POST:/api/dsh/hr/employees/)
+  @UseGuards(IdempotencyGuard","","/api/dsh/hr/employees/)
+  @UseGuards(IdempotencyGuard","/api/dsh/hr/employees/)
+  @useguards(idempotencyguard","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-hr-api.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:GET:/api/dsh/hr/employees/{employee_id}","","/api/dsh/hr/employees/{employee_id}","/api/dsh/hr/employees/{employee_id}","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-hr-api.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:PATCH:/api/dsh/hr/employees/{employee_id}","","/api/dsh/hr/employees/{employee_id}","/api/dsh/hr/employees/{employee_id}","PATCH","DSH","services/srv-dsh/src/interfaces/controllers/dsh-hr-api.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:POST:/api/dsh/hr/employees/{employee_id}/deactivate","","/api/dsh/hr/employees/{employee_id}/deactivate","/api/dsh/hr/employees/{employee_id}/deactivate","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-hr-api.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:GET:/api/dls/cancel-reasons","","/api/dls/cancel-reasons","/api/dls/cancel-reasons","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-misc-api.controller.ts","nestjs-controller","False","","user;partner;captain","JwtAuthGuard","","True"
+"DSH:POST:/api/dls/quotes","","/api/dls/quotes","/api/dls/quotes","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-misc-api.controller.ts","nestjs-controller","False","","user","IdempotencyGuard","","True"
+"DSH:GET:/api/dls/slots","","/api/dls/slots","/api/dls/slots","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-misc-api.controller.ts","nestjs-controller","False","","user","","","True"
+"DSH:GET:/api/dls/stores/{store_id}","","/api/dls/stores/{store_id}","/api/dls/stores/{store_id}","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-misc-api.controller.ts","nestjs-controller","False","","user","IdempotencyGuard","","True"
+"DSH:PATCH:/api/dls/stores/{store_id}","","/api/dls/stores/{store_id}","/api/dls/stores/{store_id}","PATCH","DSH","services/srv-dsh/src/interfaces/controllers/dsh-misc-api.controller.ts","nestjs-controller","False","","user;partner;admin","IdempotencyGuard","","True"
+"DSH:PUT:/api/dls/stores/{store_id}/commission","","/api/dls/stores/{store_id}/commission","/api/dls/stores/{store_id}/commission","PUT","DSH","services/srv-dsh/src/interfaces/controllers/dsh-misc-api.controller.ts","nestjs-controller","False","","partner;admin","IdempotencyGuard","","True"
+"DSH:PUT:/api/dls/stores/{store_id}/delivery-modes","","/api/dls/stores/{store_id}/delivery-modes","/api/dls/stores/{store_id}/delivery-modes","PUT","DSH","services/srv-dsh/src/interfaces/controllers/dsh-misc-api.controller.ts","nestjs-controller","False","","admin","IdempotencyGuard","","True"
+"DSH:PUT:/api/dls/stores/{store_id}/zones","","/api/dls/stores/{store_id}/zones","/api/dls/stores/{store_id}/zones","PUT","DSH","services/srv-dsh/src/interfaces/controllers/dsh-misc-api.controller.ts","nestjs-controller","False","","admin;partner","IdempotencyGuard","","True"
+"DSH:POST:/api/dls/inbound/messages","","/api/dls/inbound/messages","/api/dls/inbound/messages","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-misc-api.controller.ts","nestjs-controller","False","","admin;partner","IdempotencyGuard","","True"
+"DSH:POST:/api/dls/partner/inbound/status","","/api/dls/partner/inbound/status","/api/dls/partner/inbound/status","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-misc-api.controller.ts","nestjs-controller","False","","system","IdempotencyGuard","","True"
+"DSH:POST:/api/dls/thwani/captain/requests/{request_id}","","/api/dls/thwani/captain/requests/{request_id}","/api/dls/thwani/captain/requests/{request_id}","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-misc-api.controller.ts","nestjs-controller","False","","system","IdempotencyGuard","","True"
+"DSH:GET:/dls/partner/orders/{order_id}/chat/messages","","/dls/partner/orders/{order_id}/chat/messages","/dls/partner/orders/{order_id}/chat/messages","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-order-chat.controller.ts","nestjs-controller","False","","partner","JwtAuthGuard","","True"
+"DSH:POST:/dls/partner/orders/{order_id}/chat/messages","","/dls/partner/orders/{order_id}/chat/messages","/dls/partner/orders/{order_id}/chat/messages","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-order-chat.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:POST:/dls/partner/orders/{order_id}/chat/read-ack","","/dls/partner/orders/{order_id}/chat/read-ack","/dls/partner/orders/{order_id}/chat/read-ack","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-order-chat.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:GET:/dls/partner/orders/{order_id}/notes","","/dls/partner/orders/{order_id}/notes","/dls/partner/orders/{order_id}/notes","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-order-notes.controller.ts","nestjs-controller","False","","partner","JwtAuthGuard","","True"
+"DSH:POST:/dls/partner/orders/{order_id}/notes","","/dls/partner/orders/{order_id}/notes","/dls/partner/orders/{order_id}/notes","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-order-notes.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/api/dls/orders","","/api/dls/orders","/api/dls/orders","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-orders-api.controller.ts","nestjs-controller","False","","user","JwtAuthGuard","","True"
+"DSH:POST:/api/dls/orders/)
+  @UseGuards(IdempotencyGuard","","/api/dls/orders/)
+  @UseGuards(IdempotencyGuard","/api/dls/orders/)
+  @useguards(idempotencyguard","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-orders-api.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:GET:/api/dls/orders/{order_id}","","/api/dls/orders/{order_id}","/api/dls/orders/{order_id}","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-orders-api.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:PATCH:/api/dls/orders/{order_id}","","/api/dls/orders/{order_id}","/api/dls/orders/{order_id}","PATCH","DSH","services/srv-dsh/src/interfaces/controllers/dsh-orders-api.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:POST:/api/dls/orders/{order_id}/cancel","","/api/dls/orders/{order_id}/cancel","/api/dls/orders/{order_id}/cancel","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-orders-api.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:GET:/api/dls/orders/{order_id}/chat/messages","","/api/dls/orders/{order_id}/chat/messages","/api/dls/orders/{order_id}/chat/messages","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-orders-api.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:POST:/api/dls/orders/{order_id}/chat/messages","","/api/dls/orders/{order_id}/chat/messages","/api/dls/orders/{order_id}/chat/messages","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-orders-api.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:POST:/api/dls/orders/{order_id}/chat/read-ack","","/api/dls/orders/{order_id}/chat/read-ack","/api/dls/orders/{order_id}/chat/read-ack","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-orders-api.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:GET:/api/dls/orders/{order_id}/eta","","/api/dls/orders/{order_id}/eta","/api/dls/orders/{order_id}/eta","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-orders-api.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:POST:/api/dls/orders/{order_id}/feedback","","/api/dls/orders/{order_id}/feedback","/api/dls/orders/{order_id}/feedback","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-orders-api.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:GET:/api/dls/orders/{order_id}/notes","","/api/dls/orders/{order_id}/notes","/api/dls/orders/{order_id}/notes","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-orders-api.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:POST:/api/dls/orders/{order_id}/notes","","/api/dls/orders/{order_id}/notes","/api/dls/orders/{order_id}/notes","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-orders-api.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:POST:/api/dls/orders/{order_id}/pickup/close","","/api/dls/orders/{order_id}/pickup/close","/api/dls/orders/{order_id}/pickup/close","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-orders-api.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:POST:/api/dls/orders/{order_id}/pod/verify","","/api/dls/orders/{order_id}/pod/verify","/api/dls/orders/{order_id}/pod/verify","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-orders-api.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:GET:/api/dls/orders/{order_id}/receipt","","/api/dls/orders/{order_id}/receipt","/api/dls/orders/{order_id}/receipt","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-orders-api.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:POST:/api/dls/orders/{order_id}/reorder","","/api/dls/orders/{order_id}/reorder","/api/dls/orders/{order_id}/reorder","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-orders-api.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:GET:/api/dls/orders/{order_id}/timeline","","/api/dls/orders/{order_id}/timeline","/api/dls/orders/{order_id}/timeline","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-orders-api.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/api/dls/orders/{order_id}/tracking","","/api/dls/orders/{order_id}/tracking","/api/dls/orders/{order_id}/tracking","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-orders-api.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:POST:/dls/orders/)
+  @UseGuards(IdempotencyGuard, WalletLedgerGuard)
+  @FinancialOperation(","","/dls/orders/)
+  @UseGuards(IdempotencyGuard, WalletLedgerGuard)
+  @FinancialOperation(","/dls/orders/)
+  @useguards(idempotencyguard, walletledgerguard)
+  @financialoperation(","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-orders.controller.ts","nestjs-controller","False","","customer;partner","RbacGuard;RateLimitGuard","","True"
+"DSH:GET:/dls/orders/{order_id}","","/dls/orders/{order_id}","/dls/orders/{order_id}","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-orders.controller.ts","nestjs-controller","False","","customer;captain;partner;admin","","","True"
+"DSH:GET:/dls/orders","","/dls/orders","/dls/orders","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-orders.controller.ts","nestjs-controller","False","","customer;captain;partner;admin","","","True"
+"DSH:PATCH:/dls/orders/{order_id}/cancel","","/dls/orders/{order_id}/cancel","/dls/orders/{order_id}/cancel","PATCH","DSH","services/srv-dsh/src/interfaces/controllers/dsh-orders.controller.ts","nestjs-controller","False","","customer;captain;partner;admin","WalletLedgerGuard","","True"
+"DSH:POST:/dls/partner/orders/{order_id}","","/dls/partner/orders/{order_id}","/dls/partner/orders/{order_id}","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partner-alt.controller.ts","nestjs-controller","False","","partner","JwtAuthGuard","","True"
+"DSH:GET:/api/dls/partner/ledger/stats","","/api/dls/partner/ledger/stats","/api/dls/partner/ledger/stats","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partner-ledger.controller.ts","nestjs-controller","False","","","JwtAuthGuard","","True"
+"DSH:GET:/api/dls/partner/ledger/balance","","/api/dls/partner/ledger/balance","/api/dls/partner/ledger/balance","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partner-ledger.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/api/dls/partner/ledger/entries","","/api/dls/partner/ledger/entries","/api/dls/partner/ledger/entries","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partner-ledger.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:POST:/api/dls/partner/ledger/entries","","/api/dls/partner/ledger/entries","/api/dls/partner/ledger/entries","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partner-ledger.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:PUT:/api/dls/partner/ledger/entries/{entryId}","","/api/dls/partner/ledger/entries/{entryId}","/api/dls/partner/ledger/entries/{entryid}","PUT","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partner-ledger.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:DELETE:/api/dls/partner/ledger/entries/{entryId}","","/api/dls/partner/ledger/entries/{entryId}","/api/dls/partner/ledger/entries/{entryid}","DELETE","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partner-ledger.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:POST:/api/dls/partner/ledger/entries/{entryId}/payments","","/api/dls/partner/ledger/entries/{entryId}/payments","/api/dls/partner/ledger/entries/{entryid}/payments","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partner-ledger.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/api/dls/partner/ledger/customer-debts","","/api/dls/partner/ledger/customer-debts","/api/dls/partner/ledger/customer-debts","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partner-ledger.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/api/dls/partner/ledger/supplier-debts","","/api/dls/partner/ledger/supplier-debts","/api/dls/partner/ledger/supplier-debts","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partner-ledger.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/api/dls/partner/ledger/rent-utilities","","/api/dls/partner/ledger/rent-utilities","/api/dls/partner/ledger/rent-utilities","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partner-ledger.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/api/dls/partner/ledger/salaries","","/api/dls/partner/ledger/salaries","/api/dls/partner/ledger/salaries","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partner-ledger.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/api/dls/partner/ledger/overdue","","/api/dls/partner/ledger/overdue","/api/dls/partner/ledger/overdue","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partner-ledger.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/api/dls/partner/ledger/monthly-summary/{year}/{month}","","/api/dls/partner/ledger/monthly-summary/{year}/{month}","/api/dls/partner/ledger/monthly-summary/{year}/{month}","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partner-ledger.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/api/dls/partner/orders","","/api/dls/partner/orders","/api/dls/partner/orders","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partner-orders-api.controller.ts","nestjs-controller","False","","partner","JwtAuthGuard","","True"
+"DSH:GET:/api/dls/partner/orders/{order_id}","","/api/dls/partner/orders/{order_id}","/api/dls/partner/orders/{order_id}","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partner-orders-api.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:POST:/api/dls/partner/orders/{order_id}/accept","","/api/dls/partner/orders/{order_id}/accept","/api/dls/partner/orders/{order_id}/accept","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partner-orders-api.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:GET:/api/dls/partner/orders/{order_id}/chat/messages","","/api/dls/partner/orders/{order_id}/chat/messages","/api/dls/partner/orders/{order_id}/chat/messages","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partner-orders-api.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:POST:/api/dls/partner/orders/{order_id}/chat/messages","","/api/dls/partner/orders/{order_id}/chat/messages","/api/dls/partner/orders/{order_id}/chat/messages","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partner-orders-api.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:POST:/api/dls/partner/orders/{order_id}/chat/read-ack","","/api/dls/partner/orders/{order_id}/chat/read-ack","/api/dls/partner/orders/{order_id}/chat/read-ack","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partner-orders-api.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:POST:/api/dls/partner/orders/{order_id}/handoff","","/api/dls/partner/orders/{order_id}/handoff","/api/dls/partner/orders/{order_id}/handoff","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partner-orders-api.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:GET:/api/dls/partner/orders/{order_id}/notes","","/api/dls/partner/orders/{order_id}/notes","/api/dls/partner/orders/{order_id}/notes","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partner-orders-api.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:POST:/api/dls/partner/orders/{order_id}/notes","","/api/dls/partner/orders/{order_id}/notes","/api/dls/partner/orders/{order_id}/notes","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partner-orders-api.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:POST:/api/dls/partner/orders/{order_id}/pickup/close","","/api/dls/partner/orders/{order_id}/pickup/close","/api/dls/partner/orders/{order_id}/pickup/close","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partner-orders-api.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:POST:/api/dls/partner/orders/{order_id}/ready","","/api/dls/partner/orders/{order_id}/ready","/api/dls/partner/orders/{order_id}/ready","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partner-orders-api.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:POST:/api/dls/partner/orders/{order_id}/receipt/issue","","/api/dls/partner/orders/{order_id}/receipt/issue","/api/dls/partner/orders/{order_id}/receipt/issue","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partner-orders-api.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:POST:/api/dls/partner/orders/{order_id}/reject","","/api/dls/partner/orders/{order_id}/reject","/api/dls/partner/orders/{order_id}/reject","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partner-orders-api.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:GET:/api/dls/partner/orders/{order_id}/timeline","","/api/dls/partner/orders/{order_id}/timeline","/api/dls/partner/orders/{order_id}/timeline","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partner-orders-api.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:POST:/api/dls/partners/intake","","/api/dls/partners/intake","/api/dls/partners/intake","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partners-api.controller.ts","nestjs-controller","False","","","JwtAuthGuard","","True"
+"DSH:POST:/api/dls/partners/me/inventory/adjust","","/api/dls/partners/me/inventory/adjust","/api/dls/partners/me/inventory/adjust","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partners-api.controller.ts","nestjs-controller","False","","partner","IdempotencyGuard","","True"
+"DSH:GET:/api/dls/partners/me/policies","","/api/dls/partners/me/policies","/api/dls/partners/me/policies","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partners-api.controller.ts","nestjs-controller","False","","partner","","","True"
+"DSH:PATCH:/api/dls/partners/me/policies","","/api/dls/partners/me/policies","/api/dls/partners/me/policies","PATCH","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partners-api.controller.ts","nestjs-controller","False","","partner","IdempotencyGuard","","True"
+"DSH:GET:/api/dls/partners/me/slots","","/api/dls/partners/me/slots","/api/dls/partners/me/slots","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partners-api.controller.ts","nestjs-controller","False","","partner","","","True"
+"DSH:POST:/api/dls/partners/me/slots","","/api/dls/partners/me/slots","/api/dls/partners/me/slots","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partners-api.controller.ts","nestjs-controller","False","","partner","IdempotencyGuard","","True"
+"DSH:DELETE:/api/dls/partners/me/slots/{slot_id}","","/api/dls/partners/me/slots/{slot_id}","/api/dls/partners/me/slots/{slot_id}","DELETE","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partners-api.controller.ts","nestjs-controller","False","","partner","IdempotencyGuard","","True"
+"DSH:GET:/api/dls/partners/me/zones","","/api/dls/partners/me/zones","/api/dls/partners/me/zones","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partners-api.controller.ts","nestjs-controller","False","","partner","IdempotencyGuard","","True"
+"DSH:PATCH:/api/dls/partners/me/zones","","/api/dls/partners/me/zones","/api/dls/partners/me/zones","PATCH","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partners-api.controller.ts","nestjs-controller","False","","partner","IdempotencyGuard","","True"
+"DSH:GET:/api/dls/partners/pending","","/api/dls/partners/pending","/api/dls/partners/pending","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partners-api.controller.ts","nestjs-controller","False","","partner","","","True"
+"DSH:GET:/api/dls/partners/{partner_id}","","/api/dls/partners/{partner_id}","/api/dls/partners/{partner_id}","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partners-api.controller.ts","nestjs-controller","False","","admin","IdempotencyGuard","","True"
+"DSH:POST:/api/dls/partners/{partner_id}/approve","","/api/dls/partners/{partner_id}/approve","/api/dls/partners/{partner_id}/approve","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partners-api.controller.ts","nestjs-controller","False","","admin","IdempotencyGuard","","True"
+"DSH:PUT:/api/dls/partners/{partner_id}/bank","","/api/dls/partners/{partner_id}/bank","/api/dls/partners/{partner_id}/bank","PUT","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partners-api.controller.ts","nestjs-controller","False","","admin","IdempotencyGuard","","True"
+"DSH:POST:/api/dls/partners/{partner_id}/documents","","/api/dls/partners/{partner_id}/documents","/api/dls/partners/{partner_id}/documents","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partners-api.controller.ts","nestjs-controller","False","","partner;admin","IdempotencyGuard","","True"
+"DSH:POST:/api/dls/partners/{partner_id}/identity","","/api/dls/partners/{partner_id}/identity","/api/dls/partners/{partner_id}/identity","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partners-api.controller.ts","nestjs-controller","False","","partner;admin","IdempotencyGuard","","True"
+"DSH:POST:/api/dls/partners/{partner_id}/notifications","","/api/dls/partners/{partner_id}/notifications","/api/dls/partners/{partner_id}/notifications","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partners-api.controller.ts","nestjs-controller","False","","partner;admin","IdempotencyGuard","","True"
+"DSH:GET:/api/dls/partners/{partner_id}/policies","","/api/dls/partners/{partner_id}/policies","/api/dls/partners/{partner_id}/policies","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partners-api.controller.ts","nestjs-controller","False","","admin","","","True"
+"DSH:POST:/api/dls/partners/{partner_id}/reject","","/api/dls/partners/{partner_id}/reject","/api/dls/partners/{partner_id}/reject","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partners-api.controller.ts","nestjs-controller","False","","admin;partner","IdempotencyGuard","","True"
+"DSH:POST:/api/dls/partners/{partner_id}/stores","","/api/dls/partners/{partner_id}/stores","/api/dls/partners/{partner_id}/stores","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partners-api.controller.ts","nestjs-controller","False","","admin","IdempotencyGuard","","True"
+"DSH:POST:/api/dls/partners/{partner_id}/submit-review","","/api/dls/partners/{partner_id}/submit-review","/api/dls/partners/{partner_id}/submit-review","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partners-api.controller.ts","nestjs-controller","False","","admin;partner","IdempotencyGuard","","True"
+"DSH:POST:/api/dls/partners/{partner_id}/users/invite","","/api/dls/partners/{partner_id}/users/invite","/api/dls/partners/{partner_id}/users/invite","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partners-api.controller.ts","nestjs-controller","False","","admin;partner","IdempotencyGuard","","True"
+"DSH:GET:/api/dls/partners/{partner_id}/zones","","/api/dls/partners/{partner_id}/zones","/api/dls/partners/{partner_id}/zones","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partners-api.controller.ts","nestjs-controller","False","","admin;partner","","","True"
+"DSH:GET:/dls/partner/profile","","/dls/partner/profile","/dls/partner/profile","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partners.controller.ts","nestjs-controller","False","","partner","JwtAuthGuard","","True"
+"DSH:GET:/dls/partner/orders","","/dls/partner/orders","/dls/partner/orders","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partners.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/dls/partner/orders/{order_id}","","/dls/partner/orders/{order_id}","/dls/partner/orders/{order_id}","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partners.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:POST:/dls/partner/orders/{order_id}/accept","","/dls/partner/orders/{order_id}/accept","/dls/partner/orders/{order_id}/accept","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partners.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:POST:/dls/partner/orders/{order_id}/reject","","/dls/partner/orders/{order_id}/reject","/dls/partner/orders/{order_id}/reject","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partners.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:POST:/dls/partner/orders/{order_id}/prepare","","/dls/partner/orders/{order_id}/prepare","/dls/partner/orders/{order_id}/prepare","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partners.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:POST:/dls/partner/orders/{order_id}/ready","","/dls/partner/orders/{order_id}/ready","/dls/partner/orders/{order_id}/ready","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partners.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:POST:/dls/partner/orders/{order_id}/handoff","","/dls/partner/orders/{order_id}/handoff","/dls/partner/orders/{order_id}/handoff","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-partners.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"DSH:GET:/api/dls/rewards/balance","","/api/dls/rewards/balance","/api/dls/rewards/balance","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-rewards.controller.ts","nestjs-controller","False","","","JwtAuthGuard","","True"
+"DSH:GET:/api/dls/rewards/history","","/api/dls/rewards/history","/api/dls/rewards/history","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-rewards.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:POST:/api/dls/rewards/redeem","","/api/dls/rewards/redeem","/api/dls/rewards/redeem","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-rewards.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:POST:/api/dls/rewards/families/{familyId}/redeem","","/api/dls/rewards/families/{familyId}/redeem","/api/dls/rewards/families/{familyid}/redeem","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-rewards.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:POST:/api/dls/rewards/earn","","/api/dls/rewards/earn","/api/dls/rewards/earn","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-rewards.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/api/dls/rewards/expiring","","/api/dls/rewards/expiring","/api/dls/rewards/expiring","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-rewards.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/api/dls/rewards/stats","","/api/dls/rewards/stats","/api/dls/rewards/stats","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-rewards.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:POST:/api/dls/rewards/admin/expire-points","","/api/dls/rewards/admin/expire-points","/api/dls/rewards/admin/expire-points","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-rewards.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/api/dls/rewards/admin/global-stats","","/api/dls/rewards/admin/global-stats","/api/dls/rewards/admin/global-stats","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-rewards.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/api/dls/subscriptions/me","","/api/dls/subscriptions/me","/api/dls/subscriptions/me","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-subscription.controller.ts","nestjs-controller","False","","","JwtAuthGuard","","True"
+"DSH:GET:/api/dls/subscriptions/plans","","/api/dls/subscriptions/plans","/api/dls/subscriptions/plans","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-subscription.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:POST:/api/dls/subscriptions/upgrade","","/api/dls/subscriptions/upgrade","/api/dls/subscriptions/upgrade","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-subscription.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:POST:/api/dls/subscriptions/downgrade","","/api/dls/subscriptions/downgrade","/api/dls/subscriptions/downgrade","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-subscription.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:POST:/api/dls/subscriptions/cancel","","/api/dls/subscriptions/cancel","/api/dls/subscriptions/cancel","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-subscription.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:POST:/api/dls/subscriptions/preview","","/api/dls/subscriptions/preview","/api/dls/subscriptions/preview","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-subscription.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/api/dls/subscriptions/history","","/api/dls/subscriptions/history","/api/dls/subscriptions/history","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-subscription.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/api/dls/subscriptions/admin/stats","","/api/dls/subscriptions/admin/stats","/api/dls/subscriptions/admin/stats","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-subscription.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/monitoring/health","","/monitoring/health","/monitoring/health","GET","DSH","services/srv-dsh/src/interfaces/controllers/monitoring.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/monitoring/metrics","","/monitoring/metrics","/monitoring/metrics","GET","DSH","services/srv-dsh/src/interfaces/controllers/monitoring.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/monitoring/cache/stats","","/monitoring/cache/stats","/monitoring/cache/stats","GET","DSH","services/srv-dsh/src/interfaces/controllers/monitoring.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/monitoring/readiness","","/monitoring/readiness","/monitoring/readiness","GET","DSH","services/srv-dsh/src/interfaces/controllers/monitoring.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/monitoring/liveness","","/monitoring/liveness","/monitoring/liveness","GET","DSH","services/srv-dsh/src/interfaces/controllers/monitoring.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:POST:/api/dls/shein/requests","","/api/dls/shein/requests","/api/dls/shein/requests","POST","DSH","services/srv-dsh/src/interfaces/controllers/shein-request.controller.ts","nestjs-controller","False","","","JwtAuthGuard","","True"
+"DSH:GET:/api/dls/shein/requests","","/api/dls/shein/requests","/api/dls/shein/requests","GET","DSH","services/srv-dsh/src/interfaces/controllers/shein-request.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:GET:/api/dls/shein/requests/{request_id}","","/api/dls/shein/requests/{request_id}","/api/dls/shein/requests/{request_id}","GET","DSH","services/srv-dsh/src/interfaces/controllers/shein-request.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:PATCH:/api/dls/shein/requests/{request_id}/confirm","","/api/dls/shein/requests/{request_id}/confirm","/api/dls/shein/requests/{request_id}/confirm","PATCH","DSH","services/srv-dsh/src/interfaces/controllers/shein-request.controller.ts","nestjs-controller","False","","","","","True"
+"DSH:PATCH:/api/dls/shein/requests/{request_id}/cancel","","/api/dls/shein/requests/{request_id}/cancel","/api/dls/shein/requests/{request_id}/cancel","PATCH","DSH","services/srv-dsh/src/interfaces/controllers/shein-request.controller.ts","nestjs-controller","False","","","","","True"
+"ESF:GET:/esf/admin/requests","esf_admin_requests_search","/esf/admin/requests","/esf/admin/requests","GET","ESF","services/srv-esf/src/interfaces/controllers/esf-admin.controller.ts","nestjs-controller","True","","admin_operator","","","True"
+"ESF:GET:/esf/admin/config","esf_admin_config_get","/esf/admin/config","/esf/admin/config","GET","ESF","services/srv-esf/src/interfaces/controllers/esf-admin.controller.ts","nestjs-controller","True","","","","","True"
+"ESF:PATCH:/esf/admin/config","esf_admin_config_update","/esf/admin/config","/esf/admin/config","PATCH","ESF","services/srv-esf/src/interfaces/controllers/esf-admin.controller.ts","nestjs-controller","True","","","","","True"
+"ESF:GET:/esf/admin/metrics","esf_admin_metrics_get","/esf/admin/metrics","/esf/admin/metrics","GET","ESF","services/srv-esf/src/interfaces/controllers/esf-admin.controller.ts","nestjs-controller","True","","","","","True"
+"ESF:GET:/esf/admin/alerts","esf_admin_alerts_get","/esf/admin/alerts","/esf/admin/alerts","GET","ESF","services/srv-esf/src/interfaces/controllers/esf-admin.controller.ts","nestjs-controller","True","","","","","True"
+"ESF:GET:/esf/health","esf_health","/esf/health","/esf/health","GET","ESF","services/srv-esf/src/interfaces/controllers/esf-health.controller.ts","nestjs-controller","True","","","","","True"
+"ESF:GET:/esf/support/requests/{request_id}","esf_support_request_detail","/esf/support/requests/{request_id}","/esf/support/requests/{request_id}","GET","ESF","services/srv-esf/src/interfaces/controllers/esf-support.controller.ts","nestjs-controller","True","","support_agent","","","True"
+"ESF:GET:/esf/support/requests/{request_id}/messages","esf_support_messages_list","/esf/support/requests/{request_id}/messages","/esf/support/requests/{request_id}/messages","GET","ESF","services/srv-esf/src/interfaces/controllers/esf-support.controller.ts","nestjs-controller","True","","","","","True"
+"ESF:POST:/esf/support/actions","esf_support_action_apply","/esf/support/actions","/esf/support/actions","POST","ESF","services/srv-esf/src/interfaces/controllers/esf-support.controller.ts","nestjs-controller","True","","","","","True"
+"ESF:POST:/esf/requests","esf_request_create","/esf/requests","/esf/requests","POST","ESF","services/srv-esf/src/interfaces/controllers/esf-user.controller.ts","nestjs-controller","True","","","","","True"
+"ESF:GET:/esf/requests/{request_id}","esf_request_get","/esf/requests/{request_id}","/esf/requests/{request_id}","GET","ESF","services/srv-esf/src/interfaces/controllers/esf-user.controller.ts","nestjs-controller","True","","","","","True"
+"ESF:GET:/esf/requests","esf_requests_list","/esf/requests","/esf/requests","GET","ESF","services/srv-esf/src/interfaces/controllers/esf-user.controller.ts","nestjs-controller","True","","","","","True"
+"ESF:GET:/esf/matches/inbox","esf_donor_matches_inbox","/esf/matches/inbox","/esf/matches/inbox","GET","ESF","services/srv-esf/src/interfaces/controllers/esf-user.controller.ts","nestjs-controller","True","","","","","True"
+"ESF:PATCH:/esf/me/availability","esf_donor_availability_update","/esf/me/availability","/esf/me/availability","PATCH","ESF","services/srv-esf/src/interfaces/controllers/esf-user.controller.ts","nestjs-controller","True","","","","","True"
+"ESF:GET:/esf/me/profile","esf_me_profile_get","/esf/me/profile","/esf/me/profile","GET","ESF","services/srv-esf/src/interfaces/controllers/esf-user.controller.ts","nestjs-controller","True","","","","","True"
+"ESF:GET:/esf/requests/{request_id}/messages","esf_me_profile_get","/esf/requests/{request_id}/messages","/esf/requests/{request_id}/messages","GET","ESF","services/srv-esf/src/interfaces/controllers/esf-user.controller.ts","nestjs-controller","True","","","","","True"
+"ESF:POST:/esf/requests/{request_id}/messages","esf_request_message_create","/esf/requests/{request_id}/messages","/esf/requests/{request_id}/messages","POST","ESF","services/srv-esf/src/interfaces/controllers/esf-user.controller.ts","nestjs-controller","True","","","","","True"
+"ESF:PATCH:/esf/matches/{match_id}/accept","esf_match_accept","/esf/matches/{match_id}/accept","/esf/matches/{match_id}/accept","PATCH","ESF","services/srv-esf/src/interfaces/controllers/esf-user.controller.ts","nestjs-controller","True","","","","","True"
+"ESF:PATCH:/esf/matches/{match_id}/decline","esf_match_decline","/esf/matches/{match_id}/decline","/esf/matches/{match_id}/decline","PATCH","ESF","services/srv-esf/src/interfaces/controllers/esf-user.controller.ts","nestjs-controller","True","","","","","True"
+"FIN:POST:/fin/export/payroll","fin_export_payroll","/fin/export/payroll","/fin/export/payroll","POST","FIN","services/srv-fin/src/interfaces/controllers/fin-export.controller.ts","nestjs-controller","True","","","","","True"
+"FIN:POST:/fin/export/settlement","fin_export_settlement","/fin/export/settlement","/fin/export/settlement","POST","FIN","services/srv-fin/src/interfaces/controllers/fin-export.controller.ts","nestjs-controller","True","","","","","True"
+"FIN:POST:/fin/journal/)
+  @HttpCode(HttpStatus.CREATED","fin_create_journal_entry","/fin/journal/)
+  @HttpCode(HttpStatus.CREATED","/fin/journal/)
+  @httpcode(httpstatus.created","POST","FIN","services/srv-fin/src/interfaces/controllers/fin-journal.controller.ts","nestjs-controller","True","","","","","True"
+"FIN:GET:/fin/journal/{id}","fin_get_journal_entry","/fin/journal/{id}","/fin/journal/{id}","GET","FIN","services/srv-fin/src/interfaces/controllers/fin-journal.controller.ts","nestjs-controller","True","","","","","True"
+"FIN:POST:/fin/journal/{id}","fin_post_journal_entry","/fin/journal/{id}","/fin/journal/{id}","POST","FIN","services/srv-fin/src/interfaces/controllers/fin-journal.controller.ts","nestjs-controller","True","","","","","True"
+"FIN:POST:/fin/journal/{id}/reverse","fin_reverse_journal_entry","/fin/journal/{id}/reverse","/fin/journal/{id}/reverse","POST","FIN","services/srv-fin/src/interfaces/controllers/fin-journal.controller.ts","nestjs-controller","True","","","","","True"
+"FIN:POST:/fin/ledger/accounts","fin_create_ledger_account","/fin/ledger/accounts","/fin/ledger/accounts","POST","FIN","services/srv-fin/src/interfaces/controllers/fin-ledger.controller.ts","nestjs-controller","True","","","","","True"
+"FIN:GET:/fin/ledger/accounts","fin_list_ledger_accounts","/fin/ledger/accounts","/fin/ledger/accounts","GET","FIN","services/srv-fin/src/interfaces/controllers/fin-ledger.controller.ts","nestjs-controller","True","","","","","True"
+"FIN:GET:/fin/ledger/accounts/tree","fin_get_chart_of_accounts_tree","/fin/ledger/accounts/tree","/fin/ledger/accounts/tree","GET","FIN","services/srv-fin/src/interfaces/controllers/fin-ledger.controller.ts","nestjs-controller","True","","","","","True"
+"FIN:GET:/fin/ledger/accounts/{id}","fin_get_ledger_account","/fin/ledger/accounts/{id}","/fin/ledger/accounts/{id}","GET","FIN","services/srv-fin/src/interfaces/controllers/fin-ledger.controller.ts","nestjs-controller","True","","","","","True"
+"FIN:POST:/fin/parties/)
+  @HttpCode(HttpStatus.CREATED","fin_create_party","/fin/parties/)
+  @HttpCode(HttpStatus.CREATED","/fin/parties/)
+  @httpcode(httpstatus.created","POST","FIN","services/srv-fin/src/interfaces/controllers/fin-party.controller.ts","nestjs-controller","True","","","","","True"
+"FIN:GET:/fin/parties","fin_list_parties","/fin/parties","/fin/parties","GET","FIN","services/srv-fin/src/interfaces/controllers/fin-party.controller.ts","nestjs-controller","True","","","","","True"
+"FIN:GET:/fin/parties/{id}","fin_get_party","/fin/parties/{id}","/fin/parties/{id}","GET","FIN","services/srv-fin/src/interfaces/controllers/fin-party.controller.ts","nestjs-controller","True","","","","","True"
+"HR:POST:/api/hr/attendance/record","hr_record_attendance","/api/hr/attendance/record","/api/hr/attendance/record","POST","HR","services/srv-hr/src/interfaces/controllers/hr-attendance.controller.ts","nestjs-controller","True","","admin","JwtAuthGuard;RbacGuard","","True"
+"HR:POST:/api/hr/attendance/{employee_id}/adjust","hr_attendance_adjust","/api/hr/attendance/{employee_id}/adjust","/api/hr/attendance/{employee_id}/adjust","POST","HR","services/srv-hr/src/interfaces/controllers/hr-attendance.controller.ts","nestjs-controller","True","","admin","IdempotencyGuard","","True"
+"HR:GET:/api/hr/attendance","hr_attendance_range_get","/api/hr/attendance","/api/hr/attendance","GET","HR","services/srv-hr/src/interfaces/controllers/hr-attendance.controller.ts","nestjs-controller","True","","admin","","","True"
+"HR:GET:/api/hr/attendance/summary/{employeeId}","hr_get_attendance_summary","/api/hr/attendance/summary/{employeeId}","/api/hr/attendance/summary/{employeeid}","GET","HR","services/srv-hr/src/interfaces/controllers/hr-attendance.controller.ts","nestjs-controller","True","","admin","","","True"
+"HR:GET:/api/hr/benefits","hr_benefits_list","/api/hr/benefits","/api/hr/benefits","GET","HR","services/srv-hr/src/interfaces/controllers/hr-benefits.controller.ts","nestjs-controller","True","","admin","JwtAuthGuard;RbacGuard","","True"
+"HR:PATCH:/api/hr/benefits/{benefit_id}","hr_benefit_update","/api/hr/benefits/{benefit_id}","/api/hr/benefits/{benefit_id}","PATCH","HR","services/srv-hr/src/interfaces/controllers/hr-benefits.controller.ts","nestjs-controller","True","","admin","IdempotencyGuard","","True"
+"HR:GET:/api/hr/contracts","hr_contracts_list","/api/hr/contracts","/api/hr/contracts","GET","HR","services/srv-hr/src/interfaces/controllers/hr-contracts.controller.ts","nestjs-controller","True","","admin","","","True"
+"HR:POST:/api/hr/contracts/)
+  @HttpCode(HttpStatus.CREATED)
+  @UseGuards(IdempotencyGuard","hr_contract_create","/api/hr/contracts/)
+  @HttpCode(HttpStatus.CREATED)
+  @UseGuards(IdempotencyGuard","/api/hr/contracts/)
+  @httpcode(httpstatus.created)
+  @useguards(idempotencyguard","POST","HR","services/srv-hr/src/interfaces/controllers/hr-contracts.controller.ts","nestjs-controller","True","","admin","IdempotencyGuard","","True"
+"HR:PATCH:/api/hr/contracts/{contract_id}","hr_contract_update","/api/hr/contracts/{contract_id}","/api/hr/contracts/{contract_id}","PATCH","HR","services/srv-hr/src/interfaces/controllers/hr-contracts.controller.ts","nestjs-controller","True","","admin","IdempotencyGuard","","True"
+"HR:POST:/api/hr/employees/)
+  @HttpCode(HttpStatus.CREATED)
+  @UseGuards(IdempotencyGuard","hr_create_employee","/api/hr/employees/)
+  @HttpCode(HttpStatus.CREATED)
+  @UseGuards(IdempotencyGuard","/api/hr/employees/)
+  @httpcode(httpstatus.created)
+  @useguards(idempotencyguard","POST","HR","services/srv-hr/src/interfaces/controllers/hr-employee.controller.ts","nestjs-controller","True","","admin","JwtAuthGuard;RbacGuard","","True"
+"HR:GET:/api/hr/employees","hr_list_employees","/api/hr/employees","/api/hr/employees","GET","HR","services/srv-hr/src/interfaces/controllers/hr-employee.controller.ts","nestjs-controller","True","","admin","","","True"
+"HR:GET:/api/hr/employees/{id}","hr_get_employee","/api/hr/employees/{id}","/api/hr/employees/{id}","GET","HR","services/srv-hr/src/interfaces/controllers/hr-employee.controller.ts","nestjs-controller","True","","admin","","","True"
+"HR:GET:/api/hr/holidays","hr_holidays_list","/api/hr/holidays","/api/hr/holidays","GET","HR","services/srv-hr/src/interfaces/controllers/hr-holidays.controller.ts","nestjs-controller","True","","admin","JwtAuthGuard;RbacGuard","","True"
+"HR:POST:/api/hr/holidays/)
+  @HttpCode(HttpStatus.CREATED)
+  @UseGuards(IdempotencyGuard","hr_holiday_create","/api/hr/holidays/)
+  @HttpCode(HttpStatus.CREATED)
+  @UseGuards(IdempotencyGuard","/api/hr/holidays/)
+  @httpcode(httpstatus.created)
+  @useguards(idempotencyguard","POST","HR","services/srv-hr/src/interfaces/controllers/hr-holidays.controller.ts","nestjs-controller","True","","admin","IdempotencyGuard","","True"
+"HR:POST:/api/hr/incentives/configure","hr_incentives_configure","/api/hr/incentives/configure","/api/hr/incentives/configure","POST","HR","services/srv-hr/src/interfaces/controllers/hr-incentives.controller.ts","nestjs-controller","True","","admin","JwtAuthGuard;RbacGuard","","True"
+"HR:GET:/api/hr/leaves","hr_leaves_list","/api/hr/leaves","/api/hr/leaves","GET","HR","services/srv-hr/src/interfaces/controllers/hr-leave.controller.ts","nestjs-controller","True","","admin","JwtAuthGuard;RbacGuard","","True"
+"HR:POST:/api/hr/leaves/request","hr_create_leave_request","/api/hr/leaves/request","/api/hr/leaves/request","POST","HR","services/srv-hr/src/interfaces/controllers/hr-leave.controller.ts","nestjs-controller","True","","admin","IdempotencyGuard","","True"
+"HR:POST:/api/hr/leaves/request/{id}/approve","hr_approve_leave_request","/api/hr/leaves/request/{id}/approve","/api/hr/leaves/request/{id}/approve","POST","HR","services/srv-hr/src/interfaces/controllers/hr-leave.controller.ts","nestjs-controller","True","","admin","IdempotencyGuard","","True"
+"HR:POST:/api/hr/leaves/{leave_id}/reject","hr_leave_reject","/api/hr/leaves/{leave_id}/reject","/api/hr/leaves/{leave_id}/reject","POST","HR","services/srv-hr/src/interfaces/controllers/hr-leave.controller.ts","nestjs-controller","True","","admin","IdempotencyGuard","","True"
+"HR:GET:/api/hr/metrics","hr_metrics_get","/api/hr/metrics","/api/hr/metrics","GET","HR","services/srv-hr/src/interfaces/controllers/hr-metrics.controller.ts","nestjs-controller","True","","admin","","","True"
+"HR:POST:/api/hr/payroll/build","hr_payroll_build","/api/hr/payroll/build","/api/hr/payroll/build","POST","HR","services/srv-hr/src/interfaces/controllers/hr-payroll.controller.ts","nestjs-controller","True","","admin","JwtAuthGuard;RbacGuard","","True"
+"HR:POST:/api/hr/payroll/calculate","hr_calculate_payroll","/api/hr/payroll/calculate","/api/hr/payroll/calculate","POST","HR","services/srv-hr/src/interfaces/controllers/hr-payroll.controller.ts","nestjs-controller","True","","admin","IdempotencyGuard","","True"
+"HR:GET:/api/hr/payroll/runs","hr_payroll_runs_list","/api/hr/payroll/runs","/api/hr/payroll/runs","GET","HR","services/srv-hr/src/interfaces/controllers/hr-payroll.controller.ts","nestjs-controller","True","","admin","","","True"
+"HR:POST:/api/hr/payroll/{id}/approve","hr_approve_payroll","/api/hr/payroll/{id}/approve","/api/hr/payroll/{id}/approve","POST","HR","services/srv-hr/src/interfaces/controllers/hr-payroll.controller.ts","nestjs-controller","True","","admin","IdempotencyGuard","","True"
+"HR:POST:/api/hr/payroll/{id}/lock","hr_lock_payroll","/api/hr/payroll/{id}/lock","/api/hr/payroll/{id}/lock","POST","HR","services/srv-hr/src/interfaces/controllers/hr-payroll.controller.ts","nestjs-controller","True","","admin","IdempotencyGuard","","True"
+"HR:POST:/api/hr/payroll/runs/{run_id}/export","hr_payroll_export","/api/hr/payroll/runs/{run_id}/export","/api/hr/payroll/runs/{run_id}/export","POST","HR","services/srv-hr/src/interfaces/controllers/hr-payroll.controller.ts","nestjs-controller","True","","admin","IdempotencyGuard","","True"
+"HR:POST:/api/hr/payroll/runs/{run_id}/payouts/queue","hr_payroll_payouts_queue","/api/hr/payroll/runs/{run_id}/payouts/queue","/api/hr/payroll/runs/{run_id}/payouts/queue","POST","HR","services/srv-hr/src/interfaces/controllers/hr-payroll.controller.ts","nestjs-controller","True","","admin","IdempotencyGuard","","True"
+"HR:GET:/api/hr/shifts","hr_shifts_list","/api/hr/shifts","/api/hr/shifts","GET","HR","services/srv-hr/src/interfaces/controllers/hr-shifts.controller.ts","nestjs-controller","True","","admin","","","True"
+"HR:POST:/api/hr/shifts/{shift_id}/assign","hr_shift_assign","/api/hr/shifts/{shift_id}/assign","/api/hr/shifts/{shift_id}/assign","POST","HR","services/srv-hr/src/interfaces/controllers/hr-shifts.controller.ts","nestjs-controller","True","","admin","IdempotencyGuard","","True"
+"HR:GET:/api/hr/timesheets","hr_timesheets_list","/api/hr/timesheets","/api/hr/timesheets","GET","HR","services/srv-hr/src/interfaces/controllers/hr-timesheets.controller.ts","nestjs-controller","True","","admin","JwtAuthGuard;RbacGuard","","True"
+"HR:POST:/api/hr/timesheets/{timesheet_id}/approve","hr_timesheet_approve","/api/hr/timesheets/{timesheet_id}/approve","/api/hr/timesheets/{timesheet_id}/approve","POST","HR","services/srv-hr/src/interfaces/controllers/hr-timesheets.controller.ts","nestjs-controller","True","","admin","IdempotencyGuard","","True"
+"HR:POST:/api/hr/inbound/payroll-status","hr_payroll_status_webhook","/api/hr/inbound/payroll-status","/api/hr/inbound/payroll-status","POST","HR","services/srv-hr/src/interfaces/controllers/hr-webhook.controller.ts","nestjs-controller","True","","","","","True"
+"KNZ:GET:/knz/admin/abuse/reports","","/knz/admin/abuse/reports","/knz/admin/abuse/reports","GET","KNZ","services/srv-knz/src/interfaces/controllers/abuse-moderation.controller.ts","nestjs-controller","False","","admin;ops;support","","","True"
+"KNZ:GET:/knz/admin/abuse/reports/{id}","","/knz/admin/abuse/reports/{id}","/knz/admin/abuse/reports/{id}","GET","KNZ","services/srv-knz/src/interfaces/controllers/abuse-moderation.controller.ts","nestjs-controller","False","","admin;ops;support","","","True"
+"KNZ:POST:/knz/admin/abuse/listings/{id}/moderate","","/knz/admin/abuse/listings/{id}/moderate","/knz/admin/abuse/listings/{id}/moderate","POST","KNZ","services/srv-knz/src/interfaces/controllers/abuse-moderation.controller.ts","nestjs-controller","False","","admin;ops;support","","","True"
+"KNZ:PUT:/knz/admin/abuse/reports/{id}/resolve","","/knz/admin/abuse/reports/{id}/resolve","/knz/admin/abuse/reports/{id}/resolve","PUT","KNZ","services/srv-knz/src/interfaces/controllers/abuse-moderation.controller.ts","nestjs-controller","False","","admin;ops;support","","","True"
+"KNZ:POST:/knz/admin/categories/)
+  @HttpCode(HttpStatus.CREATED","","/knz/admin/categories/)
+  @HttpCode(HttpStatus.CREATED","/knz/admin/categories/)
+  @httpcode(httpstatus.created","POST","KNZ","services/srv-knz/src/interfaces/controllers/categories-admin.controller.ts","nestjs-controller","False","","admin","","","True"
+"KNZ:PUT:/knz/admin/categories/{category_id}","","/knz/admin/categories/{category_id}","/knz/admin/categories/{category_id}","PUT","KNZ","services/srv-knz/src/interfaces/controllers/categories-admin.controller.ts","nestjs-controller","False","","admin","","","True"
+"KNZ:GET:/knz/admin/categories/{category_id}","","/knz/admin/categories/{category_id}","/knz/admin/categories/{category_id}","GET","KNZ","services/srv-knz/src/interfaces/controllers/categories-admin.controller.ts","nestjs-controller","False","","admin;ops;support","","","True"
+"KNZ:GET:/knz/admin/categories","","/knz/admin/categories","/knz/admin/categories","GET","KNZ","services/srv-knz/src/interfaces/controllers/categories-admin.controller.ts","nestjs-controller","False","","admin;ops;support","","","True"
+"KNZ:POST:/knz/admin/categories/{category_id}/enable","","/knz/admin/categories/{category_id}/enable","/knz/admin/categories/{category_id}/enable","POST","KNZ","services/srv-knz/src/interfaces/controllers/categories-admin.controller.ts","nestjs-controller","False","","admin","","","True"
+"KNZ:POST:/knz/admin/categories/{category_id}/disable","","/knz/admin/categories/{category_id}/disable","/knz/admin/categories/{category_id}/disable","POST","KNZ","services/srv-knz/src/interfaces/controllers/categories-admin.controller.ts","nestjs-controller","False","","admin","","","True"
+"KNZ:POST:/knz/export/)
+  @HttpCode(HttpStatus.ACCEPTED","","/knz/export/)
+  @HttpCode(HttpStatus.ACCEPTED","/knz/export/)
+  @httpcode(httpstatus.accepted","POST","KNZ","services/srv-knz/src/interfaces/controllers/export.controller.ts","nestjs-controller","False","","admin;finance;ops","","","True"
+"KNZ:POST:/knz/admin/fees/)
+  @HttpCode(HttpStatus.CREATED","","/knz/admin/fees/)
+  @HttpCode(HttpStatus.CREATED","/knz/admin/fees/)
+  @httpcode(httpstatus.created","POST","KNZ","services/srv-knz/src/interfaces/controllers/fees-admin.controller.ts","nestjs-controller","False","","admin","","","True"
+"KNZ:PUT:/knz/admin/fees/{id}","","/knz/admin/fees/{id}","/knz/admin/fees/{id}","PUT","KNZ","services/srv-knz/src/interfaces/controllers/fees-admin.controller.ts","nestjs-controller","False","","admin","","","True"
+"KNZ:GET:/knz/admin/fees/{id}","","/knz/admin/fees/{id}","/knz/admin/fees/{id}","GET","KNZ","services/srv-knz/src/interfaces/controllers/fees-admin.controller.ts","nestjs-controller","False","","admin;finance","","","True"
+"KNZ:GET:/knz/admin/fees","","/knz/admin/fees","/knz/admin/fees","GET","KNZ","services/srv-knz/src/interfaces/controllers/fees-admin.controller.ts","nestjs-controller","False","","admin;finance;ops","","","True"
+"KNZ:GET:/knz/admin/fees/scope/{scope}","","/knz/admin/fees/scope/{scope}","/knz/admin/fees/scope/{scope}","GET","KNZ","services/srv-knz/src/interfaces/controllers/fees-admin.controller.ts","nestjs-controller","False","","admin;finance","","","True"
+"KNZ:GET:/knz/home-feed","","/knz/home-feed","/knz/home-feed","GET","KNZ","services/srv-knz/src/interfaces/controllers/public-browse.controller.ts","nestjs-controller","False","","","","","True"
+"KNZ:GET:/knz/search","","/knz/search","/knz/search","GET","KNZ","services/srv-knz/src/interfaces/controllers/public-browse.controller.ts","nestjs-controller","False","","","","","True"
+"KNZ:GET:/knz/categories","","/knz/categories","/knz/categories","GET","KNZ","services/srv-knz/src/interfaces/controllers/public-browse.controller.ts","nestjs-controller","False","","","","","True"
+"KNZ:GET:/knz/listings/{listing_id}/chat/messages","","/knz/listings/{listing_id}/chat/messages","/knz/listings/{listing_id}/chat/messages","GET","KNZ","services/srv-knz/src/interfaces/controllers/public-chat.controller.ts","nestjs-controller","False","","","","","True"
+"KNZ:POST:/knz/listings/{listing_id}/chat/messages","","/knz/listings/{listing_id}/chat/messages","/knz/listings/{listing_id}/chat/messages","POST","KNZ","services/srv-knz/src/interfaces/controllers/public-chat.controller.ts","nestjs-controller","False","","","","","True"
+"KNZ:PUT:/knz/listings/{listing_id}/chat/messages/read","","/knz/listings/{listing_id}/chat/messages/read","/knz/listings/{listing_id}/chat/messages/read","PUT","KNZ","services/srv-knz/src/interfaces/controllers/public-chat.controller.ts","nestjs-controller","False","","","","","True"
+"KNZ:GET:/knz/listings/{listing_id}","","/knz/listings/{listing_id}","/knz/listings/{listing_id}","GET","KNZ","services/srv-knz/src/interfaces/controllers/public-listing.controller.ts","nestjs-controller","False","","","","","True"
+"KNZ:POST:/knz/listings/{listing_id}/favorite","","/knz/listings/{listing_id}/favorite","/knz/listings/{listing_id}/favorite","POST","KNZ","services/srv-knz/src/interfaces/controllers/public-listing.controller.ts","nestjs-controller","False","","","","","True"
+"KNZ:GET:/knz/listings/favorites","","/knz/listings/favorites","/knz/listings/favorites","GET","KNZ","services/srv-knz/src/interfaces/controllers/public-listing.controller.ts","nestjs-controller","False","","","","","True"
+"KNZ:POST:/knz/orders/)
+  @HttpCode(HttpStatus.CREATED","","/knz/orders/)
+  @HttpCode(HttpStatus.CREATED","/knz/orders/)
+  @httpcode(httpstatus.created","POST","KNZ","services/srv-knz/src/interfaces/controllers/public-order.controller.ts","nestjs-controller","False","","","","","True"
+"KNZ:GET:/knz/orders/{id}","","/knz/orders/{id}","/knz/orders/{id}","GET","KNZ","services/srv-knz/src/interfaces/controllers/public-order.controller.ts","nestjs-controller","False","","","","","True"
+"KNZ:GET:/knz/orders","","/knz/orders","/knz/orders","GET","KNZ","services/srv-knz/src/interfaces/controllers/public-order.controller.ts","nestjs-controller","False","","","","","True"
+"KNZ:POST:/knz/orders/{id}/pay","","/knz/orders/{id}/pay","/knz/orders/{id}/pay","POST","KNZ","services/srv-knz/src/interfaces/controllers/public-order.controller.ts","nestjs-controller","False","","","","","True"
+"KNZ:POST:/knz/orders/{id}/dispatch-dls","","/knz/orders/{id}/dispatch-dls","/knz/orders/{id}/dispatch-dls","POST","KNZ","services/srv-knz/src/interfaces/controllers/public-order.controller.ts","nestjs-controller","False","","","","","True"
+"KNZ:POST:/knz/orders/{id}/cancel","","/knz/orders/{id}/cancel","/knz/orders/{id}/cancel","POST","KNZ","services/srv-knz/src/interfaces/controllers/public-order.controller.ts","nestjs-controller","False","","","","","True"
+"KNZ:POST:/knz/reports/)
+  @HttpCode(HttpStatus.CREATED)
+  @Public(","","/knz/reports/)
+  @HttpCode(HttpStatus.CREATED)
+  @Public(","/knz/reports/)
+  @httpcode(httpstatus.created)
+  @public(","POST","KNZ","services/srv-knz/src/interfaces/controllers/public-reporting.controller.ts","nestjs-controller","False","","","","","True"
+"KNZ:GET:/knz/reporting/listings","","/knz/reporting/listings","/knz/reporting/listings","GET","KNZ","services/srv-knz/src/interfaces/controllers/reporting-query.controller.ts","nestjs-controller","False","","admin;ops;support","","","True"
+"KNZ:GET:/knz/reporting/listings/{id}","","/knz/reporting/listings/{id}","/knz/reporting/listings/{id}","GET","KNZ","services/srv-knz/src/interfaces/controllers/reporting-query.controller.ts","nestjs-controller","False","","admin;ops;support","","","True"
+"KNZ:GET:/knz/reporting/orders","","/knz/reporting/orders","/knz/reporting/orders","GET","KNZ","services/srv-knz/src/interfaces/controllers/reporting-query.controller.ts","nestjs-controller","False","","admin;ops;support;finance","","","True"
+"KNZ:GET:/knz/reporting/orders/{id}","","/knz/reporting/orders/{id}","/knz/reporting/orders/{id}","GET","KNZ","services/srv-knz/src/interfaces/controllers/reporting-query.controller.ts","nestjs-controller","False","","admin;ops;support;finance","","","True"
+"KNZ:GET:/knz/reporting/abuse-reports","","/knz/reporting/abuse-reports","/knz/reporting/abuse-reports","GET","KNZ","services/srv-knz/src/interfaces/controllers/reporting-query.controller.ts","nestjs-controller","False","","admin;ops;support","","","True"
+"KNZ:GET:/knz/reporting/abuse-reports/{id}","","/knz/reporting/abuse-reports/{id}","/knz/reporting/abuse-reports/{id}","GET","KNZ","services/srv-knz/src/interfaces/controllers/reporting-query.controller.ts","nestjs-controller","False","","admin;ops;support","","","True"
+"KNZ:GET:/knz/reporting/metrics","","/knz/reporting/metrics","/knz/reporting/metrics","GET","KNZ","services/srv-knz/src/interfaces/controllers/reporting-query.controller.ts","nestjs-controller","False","","admin;ops;finance;marketing","","","True"
+"KNZ:GET:/knz/admin/ssot/decisions","","/knz/admin/ssot/decisions","/knz/admin/ssot/decisions","GET","KNZ","services/srv-knz/src/interfaces/controllers/ssot-bridge.controller.ts","nestjs-controller","False","","admin;ssot_governor","","","True"
+"KNZ:GET:/knz/admin/ssot/parity/{artifact_type}/{artifact_id}","","/knz/admin/ssot/parity/{artifact_type}/{artifact_id}","/knz/admin/ssot/parity/{artifact_type}/{artifact_id}","GET","KNZ","services/srv-knz/src/interfaces/controllers/ssot-bridge.controller.ts","nestjs-controller","False","","admin;ssot_governor","","","True"
+"KNZ:GET:/knz/admin/ssot/guards","","/knz/admin/ssot/guards","/knz/admin/ssot/guards","GET","KNZ","services/srv-knz/src/interfaces/controllers/ssot-bridge.controller.ts","nestjs-controller","False","","admin;ssot_governor;security","","","True"
+"KNZ:POST:/knz/admin/ssot/decisions/{id}/approve","","/knz/admin/ssot/decisions/{id}/approve","/knz/admin/ssot/decisions/{id}/approve","POST","KNZ","services/srv-knz/src/interfaces/controllers/ssot-bridge.controller.ts","nestjs-controller","False","","ssot_governor","","","True"
+"KWD:GET:/api/kawader/admin/listings","kwd_admin_listings_review","/api/kawader/admin/listings","/api/kawader/admin/listings","GET","KWD","services/srv-kwd/src/interfaces/controllers/kwd-admin.controller.ts","nestjs-controller","True","","","","","True"
+"KWD:POST:/api/kawader/admin/listings/{id}/decision","kwd_admin_listing_decision","/api/kawader/admin/listings/{id}/decision","/api/kawader/admin/listings/{id}/decision","POST","KWD","services/srv-kwd/src/interfaces/controllers/kwd-admin.controller.ts","nestjs-controller","True","","","","","True"
+"KWD:GET:/api/kawader/admin/catalog/skills","kwd_admin_catalog","/api/kawader/admin/catalog/skills","/api/kawader/admin/catalog/skills","GET","KWD","services/srv-kwd/src/interfaces/controllers/kwd-admin.controller.ts","nestjs-controller","True","","","","","True"
+"KWD:PATCH:/api/kawader/admin/catalog/skills","kwd_admin_catalog_update","/api/kawader/admin/catalog/skills","/api/kawader/admin/catalog/skills","PATCH","KWD","services/srv-kwd/src/interfaces/controllers/kwd-admin.controller.ts","nestjs-controller","True","","","","","True"
+"KWD:GET:/api/kawader/admin/ranking/config","kwd_admin_ranking_config","/api/kawader/admin/ranking/config","/api/kawader/admin/ranking/config","GET","KWD","services/srv-kwd/src/interfaces/controllers/kwd-admin.controller.ts","nestjs-controller","True","","","","","True"
+"KWD:PATCH:/api/kawader/admin/ranking/config","kwd_admin_ranking_update","/api/kawader/admin/ranking/config","/api/kawader/admin/ranking/config","PATCH","KWD","services/srv-kwd/src/interfaces/controllers/kwd-admin.controller.ts","nestjs-controller","True","","","","","True"
+"KWD:GET:/api/kawader/search","kwd_listings_search","/api/kawader/search","/api/kawader/search","GET","KWD","services/srv-kwd/src/interfaces/controllers/kwd-public.controller.ts","nestjs-controller","True","","","","","True"
+"KWD:GET:/api/kawader/{id}","kwd_listing_get","/api/kawader/{id}","/api/kawader/{id}","GET","KWD","services/srv-kwd/src/interfaces/controllers/kwd-public.controller.ts","nestjs-controller","True","","","","","True"
+"KWD:POST:/api/kawader/)
+  @HttpCode(HttpStatus.CREATED)
+  @ApiBearerAuth(","kwd_listing_create","/api/kawader/)
+  @HttpCode(HttpStatus.CREATED)
+  @ApiBearerAuth(","/api/kawader/)
+  @httpcode(httpstatus.created)
+  @apibearerauth(","POST","KWD","services/srv-kwd/src/interfaces/controllers/kwd-public.controller.ts","nestjs-controller","True","","","","","True"
+"KWD:PATCH:/api/kawader/{id}","kwd_listing_update","/api/kawader/{id}","/api/kawader/{id}","PATCH","KWD","services/srv-kwd/src/interfaces/controllers/kwd-public.controller.ts","nestjs-controller","True","","","","","True"
+"KWD:DELETE:/api/kawader/{id}","kwd_listing_delete","/api/kawader/{id}","/api/kawader/{id}","DELETE","KWD","services/srv-kwd/src/interfaces/controllers/kwd-public.controller.ts","nestjs-controller","True","","","","","True"
+"KWD:POST:/api/kawader/{id}/report","kwd_listing_report","/api/kawader/{id}/report","/api/kawader/{id}/report","POST","KWD","services/srv-kwd/src/interfaces/controllers/kwd-public.controller.ts","nestjs-controller","True","","","","","True"
+"KWD:GET:/api/kawader/support/reports","kwd_support_reports_inbox","/api/kawader/support/reports","/api/kawader/support/reports","GET","KWD","services/srv-kwd/src/interfaces/controllers/kwd-support.controller.ts","nestjs-controller","True","","","","","True"
+"KWD:GET:/api/kawader/support/listings/{id}","kwd_support_listing_detail","/api/kawader/support/listings/{id}","/api/kawader/support/listings/{id}","GET","KWD","services/srv-kwd/src/interfaces/controllers/kwd-support.controller.ts","nestjs-controller","True","","","","","True"
+"KWD:POST:/api/kawader/support/actions","kwd_support_action_apply","/api/kawader/support/actions","/api/kawader/support/actions","POST","KWD","services/srv-kwd/src/interfaces/controllers/kwd-support.controller.ts","nestjs-controller","True","","","","","True"
+"MRF:GET:/api/mrf/admin/reports","","/api/mrf/admin/reports","/api/mrf/admin/reports","GET","MRF","services/srv-mrf/src/interfaces/controllers/mrf-admin.controller.ts","nestjs-controller","False","","","","","True"
+"MRF:GET:/api/mrf/admin/reports/{id}","","/api/mrf/admin/reports/{id}","/api/mrf/admin/reports/{id}","GET","MRF","services/srv-mrf/src/interfaces/controllers/mrf-admin.controller.ts","nestjs-controller","False","","","","","True"
+"MRF:POST:/api/mrf/admin/reports/{id}/status","","/api/mrf/admin/reports/{id}/status","/api/mrf/admin/reports/{id}/status","POST","MRF","services/srv-mrf/src/interfaces/controllers/mrf-admin.controller.ts","nestjs-controller","False","","","IdempotencyGuard;StepUpGuard","","True"
+"MRF:GET:/api/mrf/admin/claims","","/api/mrf/admin/claims","/api/mrf/admin/claims","GET","MRF","services/srv-mrf/src/interfaces/controllers/mrf-admin.controller.ts","nestjs-controller","False","","","","","True"
+"MRF:GET:/api/mrf/admin/claims/{id}","","/api/mrf/admin/claims/{id}","/api/mrf/admin/claims/{id}","GET","MRF","services/srv-mrf/src/interfaces/controllers/mrf-admin.controller.ts","nestjs-controller","False","","","","","True"
+"MRF:POST:/api/mrf/admin/claims/{id}/approve","","/api/mrf/admin/claims/{id}/approve","/api/mrf/admin/claims/{id}/approve","POST","MRF","services/srv-mrf/src/interfaces/controllers/mrf-admin.controller.ts","nestjs-controller","False","","","IdempotencyGuard;StepUpGuard","","True"
+"MRF:POST:/api/mrf/admin/claims/{id}/reject","","/api/mrf/admin/claims/{id}/reject","/api/mrf/admin/claims/{id}/reject","POST","MRF","services/srv-mrf/src/interfaces/controllers/mrf-admin.controller.ts","nestjs-controller","False","","","IdempotencyGuard;StepUpGuard","","True"
+"MRF:GET:/api/mrf/health","mrf_health","/api/mrf/health","/api/mrf/health","GET","MRF","services/srv-mrf/src/interfaces/controllers/mrf-health.controller.ts","nestjs-controller","True","","","","","True"
+"MRF:GET:/api/mrf/support/reports","","/api/mrf/support/reports","/api/mrf/support/reports","GET","MRF","services/srv-mrf/src/interfaces/controllers/mrf-support.controller.ts","nestjs-controller","False","","support","JwtAuthGuard;RolesGuard","","True"
+"MRF:GET:/api/mrf/support/reports/{id}","","/api/mrf/support/reports/{id}","/api/mrf/support/reports/{id}","GET","MRF","services/srv-mrf/src/interfaces/controllers/mrf-support.controller.ts","nestjs-controller","False","","","","","True"
+"MRF:GET:/api/mrf/support/matches/{id}","","/api/mrf/support/matches/{id}","/api/mrf/support/matches/{id}","GET","MRF","services/srv-mrf/src/interfaces/controllers/mrf-support.controller.ts","nestjs-controller","False","","","","","True"
+"MRF:GET:/api/mrf/support/claims/{id}","","/api/mrf/support/claims/{id}","/api/mrf/support/claims/{id}","GET","MRF","services/srv-mrf/src/interfaces/controllers/mrf-support.controller.ts","nestjs-controller","False","","","","","True"
+"MRF:POST:/api/mrf/reports","","/api/mrf/reports","/api/mrf/reports","POST","MRF","services/srv-mrf/src/interfaces/controllers/mrf-user.controller.ts","nestjs-controller","False","","","JwtAuthGuard;IdempotencyGuard;RateLimitGuard","","True"
+"MRF:GET:/api/mrf/reports/{id}","","/api/mrf/reports/{id}","/api/mrf/reports/{id}","GET","MRF","services/srv-mrf/src/interfaces/controllers/mrf-user.controller.ts","nestjs-controller","False","","","JwtAuthGuard","","True"
+"MRF:GET:/api/mrf/reports","","/api/mrf/reports","/api/mrf/reports","GET","MRF","services/srv-mrf/src/interfaces/controllers/mrf-user.controller.ts","nestjs-controller","False","","","JwtAuthGuard","","True"
+"MRF:GET:/api/mrf/reports/{id}/matches","","/api/mrf/reports/{id}/matches","/api/mrf/reports/{id}/matches","GET","MRF","services/srv-mrf/src/interfaces/controllers/mrf-user.controller.ts","nestjs-controller","False","","","JwtAuthGuard","","True"
+"MRF:POST:/api/mrf/matches/{id}/respond","","/api/mrf/matches/{id}/respond","/api/mrf/matches/{id}/respond","POST","MRF","services/srv-mrf/src/interfaces/controllers/mrf-user.controller.ts","nestjs-controller","False","","","JwtAuthGuard","","True"
+"MRF:POST:/api/mrf/matches/{id}/claims","","/api/mrf/matches/{id}/claims","/api/mrf/matches/{id}/claims","POST","MRF","services/srv-mrf/src/interfaces/controllers/mrf-user.controller.ts","nestjs-controller","False","","","JwtAuthGuard;IdempotencyGuard","","True"
+"MRF:POST:/api/mrf/matches/{id}/messages","","/api/mrf/matches/{id}/messages","/api/mrf/matches/{id}/messages","POST","MRF","services/srv-mrf/src/interfaces/controllers/mrf-user.controller.ts","nestjs-controller","False","","","JwtAuthGuard;IdempotencyGuard;RateLimitGuard","","True"
+"MRF:GET:/api/mrf/matches/{id}/messages","","/api/mrf/matches/{id}/messages","/api/mrf/matches/{id}/messages","GET","MRF","services/srv-mrf/src/interfaces/controllers/mrf-user.controller.ts","nestjs-controller","False","","","JwtAuthGuard","","True"
+"SND:GET:/api/snd/admin/config","snd_admin_config_get","/api/snd/admin/config","/api/snd/admin/config","GET","SND","services/srv-snd/src/interfaces/controllers/snd-admin.controller.ts","nestjs-controller","True","","","JwtAuthGuard;RbacGuard","","True"
+"SND:PATCH:/api/snd/admin/config","snd_admin_config_update","/api/snd/admin/config","/api/snd/admin/config","PATCH","SND","services/srv-snd/src/interfaces/controllers/snd-admin.controller.ts","nestjs-controller","True","","","IdempotencyGuard;StepUpGuard","","True"
+"SND:GET:/api/snd/admin/kpis","snd_admin_kpis","/api/snd/admin/kpis","/api/snd/admin/kpis","GET","SND","services/srv-snd/src/interfaces/controllers/snd-admin.controller.ts","nestjs-controller","True","","","","","True"
+"SND:GET:/api/snd/provider/requests","","/api/snd/provider/requests","/api/snd/provider/requests","GET","SND","services/srv-snd/src/interfaces/controllers/snd-provider.controller.ts","nestjs-controller","False","","","","","True"
+"SND:GET:/api/snd/provider/requests/{request_id}","","/api/snd/provider/requests/{request_id}","/api/snd/provider/requests/{request_id}","GET","SND","services/srv-snd/src/interfaces/controllers/snd-provider.controller.ts","nestjs-controller","False","","","","","True"
+"SND:POST:/api/snd/provider/requests/{request_id}/accept","","/api/snd/provider/requests/{request_id}/accept","/api/snd/provider/requests/{request_id}/accept","POST","SND","services/srv-snd/src/interfaces/controllers/snd-provider.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"SND:PATCH:/api/snd/provider/requests/{request_id}/status","","/api/snd/provider/requests/{request_id}/status","/api/snd/provider/requests/{request_id}/status","PATCH","SND","services/srv-snd/src/interfaces/controllers/snd-provider.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"SND:GET:/api/snd/provider/requests/{request_id}/messages","","/api/snd/provider/requests/{request_id}/messages","/api/snd/provider/requests/{request_id}/messages","GET","SND","services/srv-snd/src/interfaces/controllers/snd-provider.controller.ts","nestjs-controller","False","","","","","True"
+"SND:POST:/api/snd/provider/requests/{request_id}/messages","","/api/snd/provider/requests/{request_id}/messages","/api/snd/provider/requests/{request_id}/messages","POST","SND","services/srv-snd/src/interfaces/controllers/snd-provider.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"SND:POST:/api/snd/provider/requests/{request_id}/complete","","/api/snd/provider/requests/{request_id}/complete","/api/snd/provider/requests/{request_id}/complete","POST","SND","services/srv-snd/src/interfaces/controllers/snd-provider.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"SND:GET:/api/snd/support/cases","snd_support_cases_list","/api/snd/support/cases","/api/snd/support/cases","GET","SND","services/srv-snd/src/interfaces/controllers/snd-support.controller.ts","nestjs-controller","True","","","JwtAuthGuard;RbacGuard","","True"
+"SND:GET:/api/snd/support/cases/{case_id}","snd_support_cases_list","/api/snd/support/cases/{case_id}","/api/snd/support/cases/{case_id}","GET","SND","services/srv-snd/src/interfaces/controllers/snd-support.controller.ts","nestjs-controller","True","","","","","True"
+"SND:POST:/api/snd/support/actions","snd_support_action_apply","/api/snd/support/actions","/api/snd/support/actions","POST","SND","services/srv-snd/src/interfaces/controllers/snd-support.controller.ts","nestjs-controller","True","","","IdempotencyGuard;StepUpGuard","","True"
+"SND:POST:/api/snd/requests/)
+  @UseGuards(IdempotencyGuard)
+  @HttpCode(HttpStatus.CREATED","snd_requests_create","/api/snd/requests/)
+  @UseGuards(IdempotencyGuard)
+  @HttpCode(HttpStatus.CREATED","/api/snd/requests/)
+  @useguards(idempotencyguard)
+  @httpcode(httpstatus.created","POST","SND","services/srv-snd/src/interfaces/controllers/snd-user.controller.ts","nestjs-controller","True","","","JwtAuthGuard","","True"
+"SND:GET:/api/snd/requests","snd_requests_list_user","/api/snd/requests","/api/snd/requests","GET","SND","services/srv-snd/src/interfaces/controllers/snd-user.controller.ts","nestjs-controller","True","","","","","True"
+"SND:GET:/api/snd/requests/{request_id}","snd_request_get_user","/api/snd/requests/{request_id}","/api/snd/requests/{request_id}","GET","SND","services/srv-snd/src/interfaces/controllers/snd-user.controller.ts","nestjs-controller","True","","","","","True"
+"SND:POST:/api/snd/requests/{request_id}","snd_request_status_update","/api/snd/requests/{request_id}","/api/snd/requests/{request_id}","POST","SND","services/srv-snd/src/interfaces/controllers/snd-user.controller.ts","nestjs-controller","True","","","IdempotencyGuard","","True"
+"SND:GET:/api/snd/requests/{request_id}/messages","snd_messages_list","/api/snd/requests/{request_id}/messages","/api/snd/requests/{request_id}/messages","GET","SND","services/srv-snd/src/interfaces/controllers/snd-user.controller.ts","nestjs-controller","True","","","","","True"
+"SND:POST:/api/snd/requests/{request_id}/messages","snd_message_create","/api/snd/requests/{request_id}/messages","/api/snd/requests/{request_id}/messages","POST","SND","services/srv-snd/src/interfaces/controllers/snd-user.controller.ts","nestjs-controller","True","","","IdempotencyGuard","","True"
+"WLT:GET:/wallet/accounts/{account_id}/balance","wlt_accounts_balance","/wallet/accounts/{account_id}/balance","/wallet/accounts/{account_id}/balance","GET","WLT","services/srv-wlt/src/interfaces/controllers/wlt-accounts.controller.ts","nestjs-controller","True","","","JwtAuthGuard","","True"
+"WLT:GET:/wallet/accounts/{account_id}/transactions","wlt_accounts_transactions","/wallet/accounts/{account_id}/transactions","/wallet/accounts/{account_id}/transactions","GET","WLT","services/srv-wlt/src/interfaces/controllers/wlt-accounts.controller.ts","nestjs-controller","True","","","","","True"
+"WLT:GET:/wallet/cod/captains/{captain_id}/limits","wlt_cod_captains_limits","/wallet/cod/captains/{captain_id}/limits","/wallet/cod/captains/{captain_id}/limits","GET","WLT","services/srv-wlt/src/interfaces/controllers/wlt-cod.controller.ts","nestjs-controller","True","","","JwtAuthGuard","","True"
+"WLT:GET:/wallet/admin/config","wlt_config_get","/wallet/admin/config","/wallet/admin/config","GET","WLT","services/srv-wlt/src/interfaces/controllers/wlt-config.controller.ts","nestjs-controller","True","","","JwtAuthGuard","","True"
+"WLT:PATCH:/wallet/admin/config/)
+  @UseGuards(StepUpGuard","wlt_config_update","/wallet/admin/config/)
+  @UseGuards(StepUpGuard","/wallet/admin/config/)
+  @useguards(stepupguard","PATCH","WLT","services/srv-wlt/src/interfaces/controllers/wlt-config.controller.ts","nestjs-controller","True","","","StepUpGuard","","True"
+"WLT:POST:/wallet/admin/config/publish","wlt_config_publish","/wallet/admin/config/publish","/wallet/admin/config/publish","POST","WLT","services/srv-wlt/src/interfaces/controllers/wlt-config.controller.ts","nestjs-controller","True","","","StepUpGuard","","True"
+"WLT:POST:/wallet/admin/config/rollback","wlt_config_rollback","/wallet/admin/config/rollback","/wallet/admin/config/rollback","POST","WLT","services/srv-wlt/src/interfaces/controllers/wlt-config.controller.ts","nestjs-controller","True","","","StepUpGuard","","True"
+"WLT:POST:/wallet/exports/statements","wlt_exports_statements","/wallet/exports/statements","/wallet/exports/statements","POST","WLT","services/srv-wlt/src/interfaces/controllers/wlt-exports.controller.ts","nestjs-controller","True","","","JwtAuthGuard","","True"
+"WLT:GET:/wallet/partner/finance/overview","wlt_partner_finance_overview","/wallet/partner/finance/overview","/wallet/partner/finance/overview","GET","WLT","services/srv-wlt/src/interfaces/controllers/wlt-partners.controller.ts","nestjs-controller","True","","","","","True"
+"WLT:GET:/wallet/partner/ledger","wlt_partner_ledger","/wallet/partner/ledger","/wallet/partner/ledger","GET","WLT","services/srv-wlt/src/interfaces/controllers/wlt-partners.controller.ts","nestjs-controller","True","","","","","True"
+"WLT:GET:/wallet/partner/settlements","wlt_partner_settlements_list","/wallet/partner/settlements","/wallet/partner/settlements","GET","WLT","services/srv-wlt/src/interfaces/controllers/wlt-partners.controller.ts","nestjs-controller","True","","","","","True"
+"WLT:GET:/wallet/partner/settlements/{settlement_id}","wlt_partner_settlements_get","/wallet/partner/settlements/{settlement_id}","/wallet/partner/settlements/{settlement_id}","GET","WLT","services/srv-wlt/src/interfaces/controllers/wlt-partners.controller.ts","nestjs-controller","True","","","","","True"
+"WLT:POST:/wallet/partner/exports","wlt_partner_exports","/wallet/partner/exports","/wallet/partner/exports","POST","WLT","services/srv-wlt/src/interfaces/controllers/wlt-partners.controller.ts","nestjs-controller","True","","","IdempotencyGuard","","True"
+"WLT:POST:/api/wlt/intents","wlt_intents_create","/api/wlt/intents","/api/wlt/intents","POST","WLT","services/srv-wlt/src/interfaces/controllers/wlt-payment-intents.controller.ts","nestjs-controller","True","","","JwtAuthGuard","","True"
+"WLT:GET:/api/wlt/intents/{intent_id}","wlt_intents_get","/api/wlt/intents/{intent_id}","/api/wlt/intents/{intent_id}","GET","WLT","services/srv-wlt/src/interfaces/controllers/wlt-payment-intents.controller.ts","nestjs-controller","True","","","JwtAuthGuard","","True"
+"WLT:POST:/api/wlt/intents/{intent_id}/confirm","wlt_intents_confirm","/api/wlt/intents/{intent_id}/confirm","/api/wlt/intents/{intent_id}/confirm","POST","WLT","services/srv-wlt/src/interfaces/controllers/wlt-payment-intents.controller.ts","nestjs-controller","True","","","JwtAuthGuard","","True"
+"WLT:POST:/api/wlt/intents/{intent_id}/capture-adjust","wlt_capture_adjust","/api/wlt/intents/{intent_id}/capture-adjust","/api/wlt/intents/{intent_id}/capture-adjust","POST","WLT","services/srv-wlt/src/interfaces/controllers/wlt-payment-intents.controller.ts","nestjs-controller","True","","","JwtAuthGuard","","True"
+"WLT:POST:/api/wlt/inbound/refunds","wlt_refunds_inbound","/api/wlt/inbound/refunds","/api/wlt/inbound/refunds","POST","WLT","services/srv-wlt/src/interfaces/controllers/wlt-payment-intents.controller.ts","nestjs-controller","True","","","","","True"
+"WLT:GET:/wallet/settlements","wlt_settlements_list","/wallet/settlements","/wallet/settlements","GET","WLT","services/srv-wlt/src/interfaces/controllers/wlt-settlements.controller.ts","nestjs-controller","True","","","JwtAuthGuard","","True"
+"WLT:POST:/wallet/settlements/)
+  @UseGuards(StepUpGuard","wlt_settlements_create","/wallet/settlements/)
+  @UseGuards(StepUpGuard","/wallet/settlements/)
+  @useguards(stepupguard","POST","WLT","services/srv-wlt/src/interfaces/controllers/wlt-settlements.controller.ts","nestjs-controller","True","","","StepUpGuard","","True"
+"WLT:POST:/wallet/settlements/{batch_id}/approve","wlt_settlements_approve","/wallet/settlements/{batch_id}/approve","/wallet/settlements/{batch_id}/approve","POST","WLT","services/srv-wlt/src/interfaces/controllers/wlt-settlements.controller.ts","nestjs-controller","True","","","StepUpGuard","","True"
+"WLT:GET:/subscriptions/status","wlt_subscriptions_status","/subscriptions/status","/subscriptions/status","GET","WLT","services/srv-wlt/src/interfaces/controllers/wlt-subscriptions.controller.ts","nestjs-controller","True","","partner","JwtAuthGuard","","True"
+"WLT:GET:/subscriptions/plans","wlt_subscriptions_plans","/subscriptions/plans","/subscriptions/plans","GET","WLT","services/srv-wlt/src/interfaces/controllers/wlt-subscriptions.controller.ts","nestjs-controller","True","","","","","True"
+"WLT:POST:/subscriptions/checkout","wlt_subscriptions_checkout","/subscriptions/checkout","/subscriptions/checkout","POST","WLT","services/srv-wlt/src/interfaces/controllers/wlt-subscriptions.controller.ts","nestjs-controller","True","","","IdempotencyGuard","","True"
+"WLT:GET:/subscriptions/invoices","","/subscriptions/invoices","/subscriptions/invoices","GET","WLT","services/srv-wlt/src/interfaces/controllers/wlt-subscriptions.controller.ts","nestjs-controller","False","","","","","True"
+"WLT:GET:/subscriptions/invoices/{invoice_id}","","/subscriptions/invoices/{invoice_id}","/subscriptions/invoices/{invoice_id}","GET","WLT","services/srv-wlt/src/interfaces/controllers/wlt-subscriptions.controller.ts","nestjs-controller","False","","","","","True"
+"WLT:POST:/subscriptions/cancel","","/subscriptions/cancel","/subscriptions/cancel","POST","WLT","services/srv-wlt/src/interfaces/controllers/wlt-subscriptions.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"WLT:GET:/wallet/support/accounts/{account_id}/snapshot","wlt_support_account_snapshot","/wallet/support/accounts/{account_id}/snapshot","/wallet/support/accounts/{account_id}/snapshot","GET","WLT","services/srv-wlt/src/interfaces/controllers/wlt-support.controller.ts","nestjs-controller","True","","","JwtAuthGuard","","True"
+"CONFIG:GET:/admin/config","","/admin/config","/admin/config","GET","CONFIG","src/config/controllers/config.controller.ts","nestjs-controller","False","","","JwtAuthGuard;RbacGuard","","True"
+"CONFIG:GET:/admin/config/placeholders","","/admin/config/placeholders","/admin/config/placeholders","GET","CONFIG","src/config/controllers/config.controller.ts","nestjs-controller","False","","","","","True"
+"CONFIG:GET:/admin/config/validation","","/admin/config/validation","/admin/config/validation","GET","CONFIG","src/config/controllers/config.controller.ts","nestjs-controller","False","","","","","True"
+"CONFIG:GET:/admin/config/{key}","","/admin/config/{key}","/admin/config/{key}","GET","CONFIG","src/config/controllers/config.controller.ts","nestjs-controller","False","","","","","True"
+"CONFIG:POST:/admin/config/)
+  @HttpCode(HttpStatus.CREATED","","/admin/config/)
+  @HttpCode(HttpStatus.CREATED","/admin/config/)
+  @httpcode(httpstatus.created","POST","CONFIG","src/config/controllers/config.controller.ts","nestjs-controller","False","","","","","True"
+"CONFIG:PUT:/admin/config/{key}","","/admin/config/{key}","/admin/config/{key}","PUT","CONFIG","src/config/controllers/config.controller.ts","nestjs-controller","False","","","","","True"
+"CONFIG:DELETE:/admin/config/{key}","","/admin/config/{key}","/admin/config/{key}","DELETE","CONFIG","src/config/controllers/config.controller.ts","nestjs-controller","False","","","","","True"
+"CONFIG:GET:/api/admin/service-flags","admin_service_flags_list","/api/admin/service-flags","/api/admin/service-flags","GET","CONFIG","src/config/controllers/service-flags.controller.ts","nestjs-controller","True","","","","","True"
+"CONFIG:GET:/api/admin/service-flags/{service}","admin_service_flags_get","/api/admin/service-flags/{service}","/api/admin/service-flags/{service}","GET","CONFIG","src/config/controllers/service-flags.controller.ts","nestjs-controller","True","","","","","True"
+"CONFIG:PATCH:/api/admin/service-flags/{service}","admin_service_flags_update","/api/admin/service-flags/{service}","/api/admin/service-flags/{service}","PATCH","CONFIG","src/config/controllers/service-flags.controller.ts","nestjs-controller","True","","","","","True"
+"CONFIG:POST:/api/admin/service-flags/reset","admin_service_flags_reset","/api/admin/service-flags/reset","/api/admin/service-flags/reset","POST","CONFIG","src/config/controllers/service-flags.controller.ts","nestjs-controller","True","","","","","True"
+"CORE:GET:/health/live","","/health/live","/health/live","GET","CORE","src/core/controllers/health.controller.ts","nestjs-controller","False","","","","","True"
+"CORE:GET:/metrics","","/metrics","/metrics","GET","CORE","src/core/controllers/metrics.controller.ts","nestjs-controller","False","","","","","True"
+"CORE:POST:/auth/step-up/initiate","","/auth/step-up/initiate","/auth/step-up/initiate","POST","CORE","src/core/controllers/step-up.controller.ts","nestjs-controller","False","","","JwtAuthGuard","","True"
+"CORE:POST:/auth/step-up/verify","","/auth/step-up/verify","/auth/step-up/verify","POST","CORE","src/core/controllers/step-up.controller.ts","nestjs-controller","False","","","","","True"
+"CORE:POST:/auth/step-up/check","","/auth/step-up/check","/auth/step-up/check","POST","CORE","src/core/controllers/step-up.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:POST:/auth/login","captain_auth_login","/auth/login","/auth/login","POST","MODULES","src/modules/captain/controllers/captain-auth.controller.ts","nestjs-controller","True","","","","","True"
+"MODULES:POST:/auth/otp/verify","captain_auth_login","/auth/otp/verify","/auth/otp/verify","POST","MODULES","src/modules/captain/controllers/captain-auth.controller.ts","nestjs-controller","True","","","IdempotencyGuard","","True"
+"MODULES:POST:/auth/refresh","captain_auth_refresh","/auth/refresh","/auth/refresh","POST","MODULES","src/modules/captain/controllers/captain-auth.controller.ts","nestjs-controller","True","","","IdempotencyGuard","","True"
+"MODULES:POST:/auth/logout","captain_auth_logout","/auth/logout","/auth/logout","POST","MODULES","src/modules/captain/controllers/captain-auth.controller.ts","nestjs-controller","True","","","JwtAuthGuard","","True"
+"MODULES:PATCH:/api/dls/availability","captain_dls_availability_update","/api/dls/availability","/api/dls/availability","PATCH","MODULES","src/modules/captain/controllers/captain-availability.controller.ts","nestjs-controller","True","","captain","JwtAuthGuard","","True"
+"MODULES:PATCH:/api/amn/availability","captain_amn_availability_update","/api/amn/availability","/api/amn/availability","PATCH","MODULES","src/modules/captain/controllers/captain-availability.controller.ts","nestjs-controller","True","","","IdempotencyGuard","","True"
+"MODULES:GET:/api/availability/status","captain_availability_status","/api/availability/status","/api/availability/status","GET","MODULES","src/modules/captain/controllers/captain-availability.controller.ts","nestjs-controller","True","","","","","True"
+"MODULES:GET:/wallet/me/balance","captain_wallet_balance","/wallet/me/balance","/wallet/me/balance","GET","MODULES","src/modules/captain/controllers/captain-earnings.controller.ts","nestjs-controller","True","","captain","JwtAuthGuard","","True"
+"MODULES:GET:/wallet/me/earnings","captain_wallet_balance","/wallet/me/earnings","/wallet/me/earnings","GET","MODULES","src/modules/captain/controllers/captain-earnings.controller.ts","nestjs-controller","True","","","","","True"
+"MODULES:POST:/wallet/payouts","captain_wallet_payouts_create","/wallet/payouts","/wallet/payouts","POST","MODULES","src/modules/captain/controllers/captain-earnings.controller.ts","nestjs-controller","True","","","IdempotencyGuard;StepUpGuard","","True"
+"MODULES:GET:/wallet/payouts","captain_wallet_payouts_list","/wallet/payouts","/wallet/payouts","GET","MODULES","src/modules/captain/controllers/captain-earnings.controller.ts","nestjs-controller","True","","","","","True"
+"MODULES:GET:/api/dls/jobs/offers","captain_dls_jobs_offers","/api/dls/jobs/offers","/api/dls/jobs/offers","GET","MODULES","src/modules/captain/controllers/captain-jobs.controller.ts","nestjs-controller","True","","captain","JwtAuthGuard","","True"
+"MODULES:POST:/api/dls/jobs/{id}/accept","captain_dls_jobs_offers","/api/dls/jobs/{id}/accept","/api/dls/jobs/{id}/accept","POST","MODULES","src/modules/captain/controllers/captain-jobs.controller.ts","nestjs-controller","True","","","IdempotencyGuard","","True"
+"MODULES:POST:/api/dls/jobs/{id}/reject","captain_dls_jobs_reject","/api/dls/jobs/{id}/reject","/api/dls/jobs/{id}/reject","POST","MODULES","src/modules/captain/controllers/captain-jobs.controller.ts","nestjs-controller","True","","","IdempotencyGuard","","True"
+"MODULES:PATCH:/api/dls/jobs/{id}/status","captain_dls_jobs_status_update","/api/dls/jobs/{id}/status","/api/dls/jobs/{id}/status","PATCH","MODULES","src/modules/captain/controllers/captain-jobs.controller.ts","nestjs-controller","True","","","IdempotencyGuard","","True"
+"MODULES:GET:/api/amn/offers","captain_amn_offers","/api/amn/offers","/api/amn/offers","GET","MODULES","src/modules/captain/controllers/captain-jobs.controller.ts","nestjs-controller","True","","","","","True"
+"MODULES:POST:/api/amn/trips/{id}/accept","captain_amn_offers","/api/amn/trips/{id}/accept","/api/amn/trips/{id}/accept","POST","MODULES","src/modules/captain/controllers/captain-jobs.controller.ts","nestjs-controller","True","","","IdempotencyGuard","","True"
+"MODULES:PATCH:/api/amn/trips/{id}/status","captain_amn_trips_status_update","/api/amn/trips/{id}/status","/api/amn/trips/{id}/status","PATCH","MODULES","src/modules/captain/controllers/captain-jobs.controller.ts","nestjs-controller","True","","","IdempotencyGuard","","True"
+"MODULES:POST:/api/amn/trips/{id}/negotiate","captain_amn_trips_negotiate","/api/amn/trips/{id}/negotiate","/api/amn/trips/{id}/negotiate","POST","MODULES","src/modules/captain/controllers/captain-jobs.controller.ts","nestjs-controller","True","","","IdempotencyGuard","","True"
+"MODULES:POST:/api/dls/location","captain_dls_location_update","/api/dls/location","/api/dls/location","POST","MODULES","src/modules/captain/controllers/captain-jobs.controller.ts","nestjs-controller","True","","","IdempotencyGuard","","True"
+"MODULES:POST:/api/dls/jobs/{id}/pod/code","captain_dls_jobs_pod_code","/api/dls/jobs/{id}/pod/code","/api/dls/jobs/{id}/pod/code","POST","MODULES","src/modules/captain/controllers/captain-pod.controller.ts","nestjs-controller","True","","captain","JwtAuthGuard","","True"
+"MODULES:POST:/api/dls/jobs/{id}/pod/photo","captain_dls_jobs_pod_photo","/api/dls/jobs/{id}/pod/photo","/api/dls/jobs/{id}/pod/photo","POST","MODULES","src/modules/captain/controllers/captain-pod.controller.ts","nestjs-controller","True","","","IdempotencyGuard","","True"
+"MODULES:POST:/api/control-plane/feature-flags/)
+  @RequirePermissions(Permission.FEATURE_FLAG_CREATE)
+  @RequireStepup(SensitivityLevel.MEDIUM)
+  @RequireApproval(ChangeType.CREATE)
+  async create(
+    @Body() createDto: CreateFeatureFlagDto,
+    @Request() req: any","","/api/control-plane/feature-flags/)
+  @RequirePermissions(Permission.FEATURE_FLAG_CREATE)
+  @RequireStepup(SensitivityLevel.MEDIUM)
+  @RequireApproval(ChangeType.CREATE)
+  async create(
+    @Body() createDto: CreateFeatureFlagDto,
+    @Request() req: any","/api/control-plane/feature-flags/)
+  @requirepermissions(permission.feature_flag_create)
+  @requirestepup(sensitivitylevel.medium)
+  @requireapproval(changetype.create)
+  async create(
+    @body() createdto: createfeatureflagdto,
+    @request() req: any","POST","MODULES","src/modules/controlplane/controllers/feature-flags.controller.ts","nestjs-controller","False","","","RbacGuard;StepupAuthGuard;DualApprovalGuard","","True"
+"MODULES:POST:/api/control-plane/runtime-vars/)
+  @RequirePermissions(Permission.RUNTIME_VAR_CREATE)
+  @RequireStepup(SensitivityLevel.MEDIUM)
+  @RequireApproval(ChangeType.CREATE)
+  async create(
+    @Body() createDto: CreateRuntimeVariableDto,
+    @Request() req: any","","/api/control-plane/runtime-vars/)
+  @RequirePermissions(Permission.RUNTIME_VAR_CREATE)
+  @RequireStepup(SensitivityLevel.MEDIUM)
+  @RequireApproval(ChangeType.CREATE)
+  async create(
+    @Body() createDto: CreateRuntimeVariableDto,
+    @Request() req: any","/api/control-plane/runtime-vars/)
+  @requirepermissions(permission.runtime_var_create)
+  @requirestepup(sensitivitylevel.medium)
+  @requireapproval(changetype.create)
+  async create(
+    @body() createdto: createruntimevariabledto,
+    @request() req: any","POST","MODULES","src/modules/controlplane/controllers/runtime-variables.controller.ts","nestjs-controller","False","","","RbacGuard;StepupAuthGuard;DualApprovalGuard","","True"
+"MODULES:POST:/field/auth/login","","/field/auth/login","/field/auth/login","POST","MODULES","src/modules/field/controllers/field-auth.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:POST:/field/auth/verify","","/field/auth/verify","/field/auth/verify","POST","MODULES","src/modules/field/controllers/field-auth.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:GET:/field/auth/me","","/field/auth/me","/field/auth/me","GET","MODULES","src/modules/field/controllers/field-auth.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:GET:/field/auth/zones","","/field/auth/zones","/field/auth/zones","GET","MODULES","src/modules/field/controllers/field-auth.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:POST:/field/auth/tutorial/complete","","/field/auth/tutorial/complete","/field/auth/tutorial/complete","POST","MODULES","src/modules/field/controllers/field-auth.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:POST:/field/media/presigned-url","","/field/media/presigned-url","/field/media/presigned-url","POST","MODULES","src/modules/field/controllers/field-media.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:POST:/field/media/{media_id}/verify","","/field/media/{media_id}/verify","/field/media/{media_id}/verify","POST","MODULES","src/modules/field/controllers/field-media.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:GET:/field/media/partners/{partner_id}","","/field/media/partners/{partner_id}","/field/media/partners/{partner_id}","GET","MODULES","src/modules/field/controllers/field-media.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:POST:/field/partners/leads","","/field/partners/leads","/field/partners/leads","POST","MODULES","src/modules/field/controllers/field-partners.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:PATCH:/field/partners/leads/{partner_id}","","/field/partners/leads/{partner_id}","/field/partners/leads/{partner_id}","PATCH","MODULES","src/modules/field/controllers/field-partners.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:POST:/field/partners/{partner_id}/site-survey","","/field/partners/{partner_id}/site-survey","/field/partners/{partner_id}/site-survey","POST","MODULES","src/modules/field/controllers/field-partners.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:POST:/field/partners/{partner_id}/kyc-docs","","/field/partners/{partner_id}/kyc-docs","/field/partners/{partner_id}/kyc-docs","POST","MODULES","src/modules/field/controllers/field-partners.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:POST:/field/partners/{partner_id}/consent","","/field/partners/{partner_id}/consent","/field/partners/{partner_id}/consent","POST","MODULES","src/modules/field/controllers/field-partners.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:POST:/field/partners/{partner_id}/readiness","","/field/partners/{partner_id}/readiness","/field/partners/{partner_id}/readiness","POST","MODULES","src/modules/field/controllers/field-partners.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:GET:/field/partners/)
+  async listPartners(
+    @Query() query: ListPartnersDto,
+    @CurrentUser() user: JwtPayload,
+  ): Promise<unknown> {
+    return this.partnersService.listPartners(user.sub, {
+      ...(query.cursor !== undefined && { cursor: query.cursor }),
+      ...(query.limit !== undefined && { limit: query.limit }),
+      ...(query.status !== undefined && { status: query.status }),
+      ...(query.search !== undefined && { search: query.search }),
+    }","","/field/partners/)
+  async listPartners(
+    @Query() query: ListPartnersDto,
+    @CurrentUser() user: JwtPayload,
+  ): Promise<unknown> {
+    return this.partnersService.listPartners(user.sub, {
+      ...(query.cursor !== undefined && { cursor: query.cursor }),
+      ...(query.limit !== undefined && { limit: query.limit }),
+      ...(query.status !== undefined && { status: query.status }),
+      ...(query.search !== undefined && { search: query.search }),
+    }","/field/partners/)
+  async listpartners(
+    @query() query: listpartnersdto,
+    @currentuser() user: jwtpayload,
+  ): promise<unknown> {
+    return this.partnersservice.listpartners(user.sub, {
+      ...(query.cursor !== undefined && { cursor: query.cursor }),
+      ...(query.limit !== undefined && { limit: query.limit }),
+      ...(query.status !== undefined && { status: query.status }),
+      ...(query.search !== undefined && { search: query.search }),
+    }","GET","MODULES","src/modules/field/controllers/field-partners.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:GET:/field/partners/{partner_id}","","/field/partners/{partner_id}","/field/partners/{partner_id}","GET","MODULES","src/modules/field/controllers/field-partners.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:POST:/field/partners/{partner_id}/visits","","/field/partners/{partner_id}/visits","/field/partners/{partner_id}/visits","POST","MODULES","src/modules/field/controllers/field-partners.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:POST:/field/partners/{partner_id}/identity","","/field/partners/{partner_id}/identity","/field/partners/{partner_id}/identity","POST","MODULES","src/modules/field/controllers/field-partners.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:POST:/field/partners/{partner_id}/documents","","/field/partners/{partner_id}/documents","/field/partners/{partner_id}/documents","POST","MODULES","src/modules/field/controllers/field-partners.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:POST:/field/partners/{partner_id}/stores","","/field/partners/{partner_id}/stores","/field/partners/{partner_id}/stores","POST","MODULES","src/modules/field/controllers/field-partners.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:PATCH:/field/partners/stores/{store_id}","","/field/partners/stores/{store_id}","/field/partners/stores/{store_id}","PATCH","MODULES","src/modules/field/controllers/field-partners.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:GET:/field/partners/stores/{store_id}","","/field/partners/stores/{store_id}","/field/partners/stores/{store_id}","GET","MODULES","src/modules/field/controllers/field-partners.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:PUT:/field/partners/stores/{store_id}/zones","","/field/partners/stores/{store_id}/zones","/field/partners/stores/{store_id}/zones","PUT","MODULES","src/modules/field/controllers/field-partners.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:PUT:/field/partners/stores/{store_id}/delivery-modes","","/field/partners/stores/{store_id}/delivery-modes","/field/partners/stores/{store_id}/delivery-modes","PUT","MODULES","src/modules/field/controllers/field-partners.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:PUT:/field/partners/stores/{store_id}/commission","","/field/partners/stores/{store_id}/commission","/field/partners/stores/{store_id}/commission","PUT","MODULES","src/modules/field/controllers/field-partners.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:PUT:/field/partners/{partner_id}/bank","","/field/partners/{partner_id}/bank","/field/partners/{partner_id}/bank","PUT","MODULES","src/modules/field/controllers/field-partners.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:POST:/field/partners/{partner_id}/users/invite","","/field/partners/{partner_id}/users/invite","/field/partners/{partner_id}/users/invite","POST","MODULES","src/modules/field/controllers/field-partners.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:POST:/field/partners/{partner_id}/submit-review","","/field/partners/{partner_id}/submit-review","/field/partners/{partner_id}/submit-review","POST","MODULES","src/modules/field/controllers/field-partners.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:GET:/field/partners/pending","","/field/partners/pending","/field/partners/pending","GET","MODULES","src/modules/field/controllers/field-partners.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:POST:/field/partners/{partner_id}/approve","","/field/partners/{partner_id}/approve","/field/partners/{partner_id}/approve","POST","MODULES","src/modules/field/controllers/field-partners.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:POST:/field/partners/{partner_id}/reject","","/field/partners/{partner_id}/reject","/field/partners/{partner_id}/reject","POST","MODULES","src/modules/field/controllers/field-partners.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:GET:/field/tasks/)
+  async listTasks(@Query() query: ListTasksDto, @CurrentUser() user: JwtPayload): Promise<unknown> {
+    return this.tasksService.listTasks(user.sub, {
+      ...(query.cursor !== undefined && { cursor: query.cursor }),
+      ...(query.limit !== undefined && { limit: query.limit }),
+      ...(query.status !== undefined && { status: query.status }),
+      ...(query.priority !== undefined && { priority: query.priority }),
+    }","","/field/tasks/)
+  async listTasks(@Query() query: ListTasksDto, @CurrentUser() user: JwtPayload): Promise<unknown> {
+    return this.tasksService.listTasks(user.sub, {
+      ...(query.cursor !== undefined && { cursor: query.cursor }),
+      ...(query.limit !== undefined && { limit: query.limit }),
+      ...(query.status !== undefined && { status: query.status }),
+      ...(query.priority !== undefined && { priority: query.priority }),
+    }","/field/tasks/)
+  async listtasks(@query() query: listtasksdto, @currentuser() user: jwtpayload): promise<unknown> {
+    return this.tasksservice.listtasks(user.sub, {
+      ...(query.cursor !== undefined && { cursor: query.cursor }),
+      ...(query.limit !== undefined && { limit: query.limit }),
+      ...(query.status !== undefined && { status: query.status }),
+      ...(query.priority !== undefined && { priority: query.priority }),
+    }","GET","MODULES","src/modules/field/controllers/field-tasks.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:GET:/field/tasks/today","","/field/tasks/today","/field/tasks/today","GET","MODULES","src/modules/field/controllers/field-tasks.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:GET:/field/tasks/{task_id}","","/field/tasks/{task_id}","/field/tasks/{task_id}","GET","MODULES","src/modules/field/controllers/field-tasks.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:PATCH:/field/tasks/{task_id}/status","","/field/tasks/{task_id}/status","/field/tasks/{task_id}/status","PATCH","MODULES","src/modules/field/controllers/field-tasks.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:POST:/field/tasks/{task_id}/visit/start","","/field/tasks/{task_id}/visit/start","/field/tasks/{task_id}/visit/start","POST","MODULES","src/modules/field/controllers/field-tasks.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:POST:/field/tasks/{task_id}/visit/finish","","/field/tasks/{task_id}/visit/finish","/field/tasks/{task_id}/visit/finish","POST","MODULES","src/modules/field/controllers/field-tasks.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:GET:/field/tasks/route/optimize","","/field/tasks/route/optimize","/field/tasks/route/optimize","GET","MODULES","src/modules/field/controllers/field-tasks.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:GET:/api/ops/heatmap","get_ops_heatmap","/api/ops/heatmap","/api/ops/heatmap","GET","MODULES","src/modules/heatmap/controllers/heatmap.controller.ts","nestjs-controller","True","","ops;fleet","JwtAuthGuard","","True"
+"MODULES:GET:/api/captain/heatmap","get_captain_heatmap","/api/captain/heatmap","/api/captain/heatmap","GET","MODULES","src/modules/heatmap/controllers/heatmap.controller.ts","nestjs-controller","True","","captain","JwtAuthGuard","","True"
+"MODULES:GET:/api/partner/heatmap/pro","get_partner_heatmap","/api/partner/heatmap/pro","/api/partner/heatmap/pro","GET","MODULES","src/modules/heatmap/controllers/heatmap.controller.ts","nestjs-controller","True","","partner","JwtAuthGuard","","True"
+"MODULES:GET:/partner/profile","partner_profile_get","/partner/profile","/partner/profile","GET","MODULES","src/modules/partner/controllers/partner-api.controller.ts","nestjs-controller","True","","partner","JwtAuthGuard","","True"
+"MODULES:GET:/partner/orders","partner_orders_list","/partner/orders","/partner/orders","GET","MODULES","src/modules/partner/controllers/partner-api.controller.ts","nestjs-controller","True","","partner","JwtAuthGuard","","True"
+"MODULES:GET:/partner/orders/{order_id}","partner_orders_get","/partner/orders/{order_id}","/partner/orders/{order_id}","GET","MODULES","src/modules/partner/controllers/partner-api.controller.ts","nestjs-controller","True","","partner","JwtAuthGuard","","True"
+"MODULES:POST:/partner/orders/{order_id}/accept","partner_orders_accept","/partner/orders/{order_id}/accept","/partner/orders/{order_id}/accept","POST","MODULES","src/modules/partner/controllers/partner-api.controller.ts","nestjs-controller","True","","partner","JwtAuthGuard;IdempotencyGuard","","True"
+"MODULES:POST:/partner/orders/{order_id}/reject","partner_orders_reject","/partner/orders/{order_id}/reject","/partner/orders/{order_id}/reject","POST","MODULES","src/modules/partner/controllers/partner-api.controller.ts","nestjs-controller","True","","partner","JwtAuthGuard;IdempotencyGuard","","True"
+"MODULES:POST:/partner/orders/{order_id}/ready","partner_orders_ready","/partner/orders/{order_id}/ready","/partner/orders/{order_id}/ready","POST","MODULES","src/modules/partner/controllers/partner-api.controller.ts","nestjs-controller","True","","partner","JwtAuthGuard;IdempotencyGuard","","True"
+"MODULES:POST:/partner/orders/{order_id}/handoff","partner_orders_handoff","/partner/orders/{order_id}/handoff","/partner/orders/{order_id}/handoff","POST","MODULES","src/modules/partner/controllers/partner-api.controller.ts","nestjs-controller","True","","partner","JwtAuthGuard;IdempotencyGuard","","True"
+"MODULES:GET:/partner/orders/{order_id}/chat/messages","partner_chat_messages_list","/partner/orders/{order_id}/chat/messages","/partner/orders/{order_id}/chat/messages","GET","MODULES","src/modules/partner/controllers/partner-api.controller.ts","nestjs-controller","True","","partner","JwtAuthGuard","","True"
+"MODULES:POST:/partner/orders/{order_id}/chat/messages","partner_chat_messages_create","/partner/orders/{order_id}/chat/messages","/partner/orders/{order_id}/chat/messages","POST","MODULES","src/modules/partner/controllers/partner-api.controller.ts","nestjs-controller","True","","partner","JwtAuthGuard;IdempotencyGuard","","True"
+"MODULES:GET:/partner/bookings","partner_bookings_list","/partner/bookings","/partner/bookings","GET","MODULES","src/modules/partner/controllers/partner-api.controller.ts","nestjs-controller","True","","partner","JwtAuthGuard","","True"
+"MODULES:GET:/partner/bookings/{booking_id}","partner_bookings_get","/partner/bookings/{booking_id}","/partner/bookings/{booking_id}","GET","MODULES","src/modules/partner/controllers/partner-api.controller.ts","nestjs-controller","True","","partner","JwtAuthGuard","","True"
+"MODULES:POST:/partner/bookings/{booking_id}/confirm","partner_bookings_confirm","/partner/bookings/{booking_id}/confirm","/partner/bookings/{booking_id}/confirm","POST","MODULES","src/modules/partner/controllers/partner-api.controller.ts","nestjs-controller","True","","partner","JwtAuthGuard;IdempotencyGuard","","True"
+"MODULES:POST:/partner/bookings/{booking_id}/reject","partner_bookings_reject","/partner/bookings/{booking_id}/reject","/partner/bookings/{booking_id}/reject","POST","MODULES","src/modules/partner/controllers/partner-api.controller.ts","nestjs-controller","True","","partner","JwtAuthGuard;IdempotencyGuard","","True"
+"MODULES:GET:/partner/bookings/{booking_id}/chat/messages","partner_booking_chat_messages_list","/partner/bookings/{booking_id}/chat/messages","/partner/bookings/{booking_id}/chat/messages","GET","MODULES","src/modules/partner/controllers/partner-api.controller.ts","nestjs-controller","True","","partner","JwtAuthGuard","","True"
+"MODULES:POST:/partner/bookings/{booking_id}/chat/messages","partner_booking_chat_messages_create","/partner/bookings/{booking_id}/chat/messages","/partner/bookings/{booking_id}/chat/messages","POST","MODULES","src/modules/partner/controllers/partner-api.controller.ts","nestjs-controller","True","","partner","JwtAuthGuard;IdempotencyGuard","","True"
+"MODULES:GET:/partner/wallet/ledger","partner_wallet_ledger","/partner/wallet/ledger","/partner/wallet/ledger","GET","MODULES","src/modules/partner/controllers/partner-api.controller.ts","nestjs-controller","True","","partner","JwtAuthGuard","","True"
+"MODULES:GET:/partner/wallet/settlements","partner_wallet_settlements","/partner/wallet/settlements","/partner/wallet/settlements","GET","MODULES","src/modules/partner/controllers/partner-api.controller.ts","nestjs-controller","True","","partner","JwtAuthGuard","","True"
+"MODULES:GET:/partner/wallet/settlements/{settlement_id}","partner_wallet_settlement_get","/partner/wallet/settlements/{settlement_id}","/partner/wallet/settlements/{settlement_id}","GET","MODULES","src/modules/partner/controllers/partner-api.controller.ts","nestjs-controller","True","","partner","JwtAuthGuard","","True"
+"MODULES:POST:/partner/wallet/exports","partner_wallet_exports","/partner/wallet/exports","/partner/wallet/exports","POST","MODULES","src/modules/partner/controllers/partner-api.controller.ts","nestjs-controller","True","","partner","JwtAuthGuard;IdempotencyGuard","","True"
+"MODULES:GET:/partner/wallet/finance/overview","partner_wallet_finance_overview","/partner/wallet/finance/overview","/partner/wallet/finance/overview","GET","MODULES","src/modules/partner/controllers/partner-api.controller.ts","nestjs-controller","True","","partner","JwtAuthGuard","","True"
+"MODULES:GET:/partner/subscriptions/status","partner_subscriptions_status","/partner/subscriptions/status","/partner/subscriptions/status","GET","MODULES","src/modules/partner/controllers/partner-api.controller.ts","nestjs-controller","True","","partner","JwtAuthGuard","","True"
+"MODULES:GET:/partner/subscriptions/plans","partner_subscriptions_plans","/partner/subscriptions/plans","/partner/subscriptions/plans","GET","MODULES","src/modules/partner/controllers/partner-api.controller.ts","nestjs-controller","True","","partner","JwtAuthGuard","","True"
+"MODULES:POST:/partner/subscriptions/checkout","partner_subscriptions_checkout","/partner/subscriptions/checkout","/partner/subscriptions/checkout","POST","MODULES","src/modules/partner/controllers/partner-api.controller.ts","nestjs-controller","True","","partner","JwtAuthGuard;IdempotencyGuard","","True"
+"MODULES:POST:/partner/store/toggle","partner_store_toggle","/partner/store/toggle","/partner/store/toggle","POST","MODULES","src/modules/partner/controllers/partner-api.controller.ts","nestjs-controller","True","","partner","JwtAuthGuard;IdempotencyGuard","","True"
+"MODULES:GET:/partner/branches","partner_branches_list","/partner/branches","/partner/branches","GET","MODULES","src/modules/partner/controllers/partner-api.controller.ts","nestjs-controller","True","","partner","JwtAuthGuard","","True"
+"MODULES:GET:/partner/support/tickets","partner_support_tickets_list","/partner/support/tickets","/partner/support/tickets","GET","MODULES","src/modules/partner/controllers/partner-api.controller.ts","nestjs-controller","True","","partner","JwtAuthGuard","","True"
+"MODULES:POST:/partner/support/tickets","partner_support_tickets_create","/partner/support/tickets","/partner/support/tickets","POST","MODULES","src/modules/partner/controllers/partner-api.controller.ts","nestjs-controller","True","","partner","JwtAuthGuard;IdempotencyGuard","","True"
+"MODULES:GET:/partner/support/tickets/{ticket_id}","partner_support_tickets_get","/partner/support/tickets/{ticket_id}","/partner/support/tickets/{ticket_id}","GET","MODULES","src/modules/partner/controllers/partner-api.controller.ts","nestjs-controller","True","","partner","JwtAuthGuard","","True"
+"MODULES:PATCH:/partner/support/tickets/{ticket_id}","partner_support_tickets_update","/partner/support/tickets/{ticket_id}","/partner/support/tickets/{ticket_id}","PATCH","MODULES","src/modules/partner/controllers/partner-api.controller.ts","nestjs-controller","True","","partner","JwtAuthGuard;IdempotencyGuard","","True"
+"MODULES:GET:/partner/onboarding-history","partner_onboarding_history_get","/partner/onboarding-history","/partner/onboarding-history","GET","MODULES","src/modules/partner/controllers/partner-api.controller.ts","nestjs-controller","True","","partner","JwtAuthGuard","","True"
+"MODULES:GET:/partner/onboarding-documents","partner_onboarding_documents_list","/partner/onboarding-documents","/partner/onboarding-documents","GET","MODULES","src/modules/partner/controllers/partner-api.controller.ts","nestjs-controller","True","","partner","JwtAuthGuard","","True"
+"MODULES:POST:/partner/auth/login","","/partner/auth/login","/partner/auth/login","POST","MODULES","src/modules/partner/controllers/partner-auth.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:POST:/partner/auth/refresh","","/partner/auth/refresh","/partner/auth/refresh","POST","MODULES","src/modules/partner/controllers/partner-auth.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:GET:/partner/portal/dashboard","","/partner/portal/dashboard","/partner/portal/dashboard","GET","MODULES","src/modules/partner/controllers/partner-portal.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:GET:/partner/portal/orders","","/partner/portal/orders","/partner/portal/orders","GET","MODULES","src/modules/partner/controllers/partner-portal.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:GET:/partner/portal/orders/{order_id}","","/partner/portal/orders/{order_id}","/partner/portal/orders/{order_id}","GET","MODULES","src/modules/partner/controllers/partner-portal.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:POST:/partner/portal/orders/{order_id}/accept","","/partner/portal/orders/{order_id}/accept","/partner/portal/orders/{order_id}/accept","POST","MODULES","src/modules/partner/controllers/partner-portal.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"MODULES:POST:/partner/portal/orders/{order_id}/reject","","/partner/portal/orders/{order_id}/reject","/partner/portal/orders/{order_id}/reject","POST","MODULES","src/modules/partner/controllers/partner-portal.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"MODULES:POST:/partner/portal/orders/{order_id}/ready","","/partner/portal/orders/{order_id}/ready","/partner/portal/orders/{order_id}/ready","POST","MODULES","src/modules/partner/controllers/partner-portal.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"MODULES:POST:/partner/portal/orders/{order_id}/handoff","","/partner/portal/orders/{order_id}/handoff","/partner/portal/orders/{order_id}/handoff","POST","MODULES","src/modules/partner/controllers/partner-portal.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"MODULES:GET:/partner/portal/bookings","","/partner/portal/bookings","/partner/portal/bookings","GET","MODULES","src/modules/partner/controllers/partner-portal.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:GET:/partner/portal/bookings/{booking_id}","","/partner/portal/bookings/{booking_id}","/partner/portal/bookings/{booking_id}","GET","MODULES","src/modules/partner/controllers/partner-portal.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:POST:/partner/portal/bookings/{booking_id}/confirm","","/partner/portal/bookings/{booking_id}/confirm","/partner/portal/bookings/{booking_id}/confirm","POST","MODULES","src/modules/partner/controllers/partner-portal.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"MODULES:POST:/partner/portal/bookings/{booking_id}/reject","","/partner/portal/bookings/{booking_id}/reject","/partner/portal/bookings/{booking_id}/reject","POST","MODULES","src/modules/partner/controllers/partner-portal.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"MODULES:GET:/partner/portal/finance/overview","","/partner/portal/finance/overview","/partner/portal/finance/overview","GET","MODULES","src/modules/partner/controllers/partner-portal.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:GET:/partner/portal/finance/ledger","","/partner/portal/finance/ledger","/partner/portal/finance/ledger","GET","MODULES","src/modules/partner/controllers/partner-portal.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:GET:/partner/portal/finance/settlements","","/partner/portal/finance/settlements","/partner/portal/finance/settlements","GET","MODULES","src/modules/partner/controllers/partner-portal.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:POST:/partner/portal/finance/exports","","/partner/portal/finance/exports","/partner/portal/finance/exports","POST","MODULES","src/modules/partner/controllers/partner-portal.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"MODULES:GET:/partner/portal/subscriptions/status","","/partner/portal/subscriptions/status","/partner/portal/subscriptions/status","GET","MODULES","src/modules/partner/controllers/partner-portal.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:GET:/partner/portal/subscriptions/plans","","/partner/portal/subscriptions/plans","/partner/portal/subscriptions/plans","GET","MODULES","src/modules/partner/controllers/partner-portal.controller.ts","nestjs-controller","False","","","","","True"
+"MODULES:POST:/partner/portal/subscriptions/checkout","","/partner/portal/subscriptions/checkout","/partner/portal/subscriptions/checkout","POST","MODULES","src/modules/partner/controllers/partner-portal.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"MODULES:POST:/partner/portal/store/toggle","","/partner/portal/store/toggle","/partner/portal/store/toggle","POST","MODULES","src/modules/partner/controllers/partner-portal.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"MODULES:GET:/partner/portal/branches","","/partner/portal/branches","/partner/portal/branches","GET","MODULES","src/modules/partner/controllers/partner-portal.controller.ts","nestjs-controller","False","","","","","True"
+"SHARED:POST:/api/admin/banners/)
+  @HttpCode(HttpStatus.CREATED","","/api/admin/banners/)
+  @HttpCode(HttpStatus.CREATED","/api/admin/banners/)
+  @httpcode(httpstatus.created","POST","SHARED","src/shared/controllers/banners-admin.controller.ts","nestjs-controller","False","","admin;ops","JwtAuthGuard;RbacGuard","","True"
+"SHARED:GET:/api/admin/banners","","/api/admin/banners","/api/admin/banners","GET","SHARED","src/shared/controllers/banners-admin.controller.ts","nestjs-controller","False","","","","","True"
+"SHARED:GET:/api/admin/banners/{id}","","/api/admin/banners/{id}","/api/admin/banners/{id}","GET","SHARED","src/shared/controllers/banners-admin.controller.ts","nestjs-controller","False","","","","","True"
+"SHARED:PUT:/api/admin/banners/{id}","","/api/admin/banners/{id}","/api/admin/banners/{id}","PUT","SHARED","src/shared/controllers/banners-admin.controller.ts","nestjs-controller","False","","","","","True"
+"SHARED:DELETE:/api/admin/banners/{id}","","/api/admin/banners/{id}","/api/admin/banners/{id}","DELETE","SHARED","src/shared/controllers/banners-admin.controller.ts","nestjs-controller","False","","","","","True"
+"SHARED:GET:/api/banners","","/api/banners","/api/banners","GET","SHARED","src/shared/controllers/banners.controller.ts","nestjs-controller","False","","","JwtAuthGuard","","True"
+"SHARED:GET:/api/banners/refresh-interval","","/api/banners/refresh-interval","/api/banners/refresh-interval","GET","SHARED","src/shared/controllers/banners.controller.ts","nestjs-controller","False","","","","","True"
+"SHARED:GET:/health/metrics","health_metrics","/health/metrics","/health/metrics","GET","SHARED","src/shared/controllers/health.controller.ts","nestjs-controller","True","","","","","True"
+"SHARED:GET:/health/deep","health_deep","/health/deep","/health/deep","GET","SHARED","src/shared/controllers/health.controller.ts","nestjs-controller","True","","","","","True"
+"SHARED:GET:/api/search/suggestions","","/api/search/suggestions","/api/search/suggestions","GET","SHARED","src/shared/controllers/unified-search.controller.ts","nestjs-controller","False","","","JwtAuthGuard","","True"
+"SHARED:GET:/api/search","","/api/search","/api/search","GET","SHARED","src/shared/controllers/unified-search.controller.ts","nestjs-controller","False","","","","","True"
+"SHARED:POST:/api/search/voice","","/api/search/voice","/api/search/voice","POST","SHARED","src/shared/controllers/unified-search.controller.ts","nestjs-controller","False","","","","","True"
+"SHARED:POST:/api/search/image","","/api/search/image","/api/search/image","POST","SHARED","src/shared/controllers/unified-search.controller.ts","nestjs-controller","False","","","","","True"

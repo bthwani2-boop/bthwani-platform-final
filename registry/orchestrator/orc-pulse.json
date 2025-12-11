@@ -1,102 +1,102 @@
 {
-  "version": "1.0",
-  "lastUpdated": "2025-12-11T04:49:28.4360579+03:00",
   "components": {
-    "SelfHealingWorkflow": {
+    "PreSessionHook": {
       "reasonIdle": "",
       "lastResult": "PASS",
-      "lastRun": "2025-12-11T04:49:28.4612158+03:00",
+      "lastRun": "2025-12-11T11:43:21.7793662+03:00",
       "status": "ACTIVE"
     },
-    "ModeSelector": {
+    "GlobalGuards": {
       "lastResult": "PASS",
-      "lastRun": "2025-12-11T04:49:12.9898849+03:00",
-      "status": "ACTIVE",
-      "reasonIdle": ""
-    },
-    "TaskOrganizer": {
-      "lastRun": "2025-12-11T04:48:15.1268462+03:00",
       "status": "ACTIVE",
       "reasonIdle": "",
-      "lastResult": "PASS"
-    },
-    "ImmutableLock": {
-      "lastResult": "PASS",
-      "lastRun": "2025-12-11T04:49:07.2013992+03:00",
-      "status": "ACTIVE",
-      "reasonIdle": ""
-    },
-    "CHAOTIC_ANALYZE_ONLY": {
-      "lastResult": "PASS",
-      "lastRun": "2025-12-11T04:49:13.0217144+03:00",
-      "status": "ENFORCED",
-      "reasonIdle": ""
-    },
-    "OrchestratorCore": {
-      "lastResult": "PASS",
-      "lastRun": "2025-12-11T04:49:06.9755392+03:00",
-      "status": "ACTIVE",
-      "reasonIdle": ""
-    },
-    "AuditTrailWriter": {
-      "lastRun": "2025-12-11T04:48:15.4304957+03:00",
-      "status": "ACTIVE",
-      "reasonIdle": "",
-      "lastResult": "PASS"
-    },
-    "ActivationManager": {
-      "lastRun": "2025-12-11T04:48:15.3078842+03:00",
-      "status": "ACTIVE",
-      "reasonIdle": "",
-      "lastResult": "PASS"
-    },
-    "ContinuousTaskEnforcement": {
-      "lastRun": "2025-12-11T04:47:42.9394174+03:00",
-      "reasonIdle": "",
-      "lastResult": "PASS",
-      "status": "ACTIVE"
+      "lastRun": "2025-12-11T11:43:25.0486909+03:00"
     },
     "SelfHealing": {
       "reasonIdle": "",
       "lastResult": "PASS",
-      "lastRun": "2025-12-11T04:49:28.4310976+03:00",
+      "lastRun": "2025-12-11T11:43:21.1597627+03:00",
       "status": "ACTIVE"
-    },
-    "ExecutionFirstEnforcer": {
-      "lastRun": "2025-12-11T04:47:42.9172994+03:00",
-      "reasonIdle": "",
-      "lastResult": "PASS",
-      "status": "ACTIVE"
-    },
-    "HIIL": {
-      "lastRun": "2025-12-11T04:48:15.1793406+03:00",
-      "status": "ACTIVE",
-      "reasonIdle": "",
-      "lastResult": "PASS"
-    },
-    "PreSessionHook": {
-      "lastRun": "2025-12-11T04:48:15.4656341+03:00",
-      "status": "ACTIVE",
-      "reasonIdle": "",
-      "lastResult": "PASS"
     },
     "RepoStateAssessor": {
       "lastResult": "PASS",
-      "lastRun": "2025-12-11T04:49:07.5054332+03:00",
       "status": "ACTIVE",
-      "reasonIdle": ""
+      "reasonIdle": "",
+      "lastRun": "2025-12-11T11:43:25.0678373+03:00"
     },
-    "GlobalGuards": {
+    "AuditTrailWriter": {
+      "reasonIdle": "",
       "lastResult": "PASS",
-      "lastRun": "2025-12-11T04:49:07.4692735+03:00",
-      "status": "ACTIVE",
-      "reasonIdle": ""
+      "lastRun": "2025-12-11T11:43:21.7666576+03:00",
+      "status": "ACTIVE"
     },
     "ConfigLoader": {
       "lastResult": "PASS",
-      "lastRun": "2025-12-11T04:49:07.2403751+03:00",
       "status": "ACTIVE",
-      "reasonIdle": ""
+      "reasonIdle": "",
+      "lastRun": "2025-12-11T11:43:24.9847177+03:00"
+    },
+    "HIIL": {
+      "reasonIdle": "",
+      "lastResult": "PASS",
+      "lastRun": "2025-12-11T11:43:21.7053733+03:00",
+      "status": "ACTIVE"
+    },
+    "CHAOTIC_ANALYZE_ONLY": {
+      "lastResult": "PASS",
+      "lastRun": "2025-12-11T11:43:21.28317+03:00",
+      "reasonIdle": "",
+      "status": "ENFORCED"
+    },
+    "ExecutionFirstEnforcer": {
+      "reasonIdle": "",
+      "lastResult": "PASS",
+      "lastRun": "2025-12-11T11:43:21.7943264+03:00",
+      "status": "ACTIVE"
+    },
+    "ActivationManager": {
+      "reasonIdle": "",
+      "lastResult": "PASS",
+      "lastRun": "2025-12-11T11:43:21.7243539+03:00",
+      "status": "ACTIVE"
+    },
+    "ImmutableLock": {
+      "lastResult": "PASS",
+      "status": "ACTIVE",
+      "reasonIdle": "",
+      "lastRun": "2025-12-11T11:43:24.9707883+03:00"
+    },
+    "SelfHealingWorkflow": {
+      "reasonIdle": "",
+      "lastResult": "PASS",
+      "lastRun": "2025-12-11T11:43:21.1723315+03:00",
+      "status": "ACTIVE"
+    },
+    "ContinuousTaskEnforcement": {
+      "reasonIdle": "",
+      "lastResult": "PASS",
+      "lastRun": "2025-12-11T11:43:21.8078661+03:00",
+      "status": "ACTIVE"
+    },
+    "OrchestratorCore": {
+      "lastResult": "PASS",
+      "status": "ACTIVE",
+      "reasonIdle": "",
+      "lastRun": "2025-12-11T11:43:24.9363673+03:00"
+    },
+    "ModeSelector": {
+      "lastResult": "PASS",
+      "lastRun": "2025-12-11T11:43:21.2671467+03:00",
+      "reasonIdle": "",
+      "status": "ACTIVE"
+    },
+    "TaskOrganizer": {
+      "reasonIdle": "",
+      "lastResult": "PASS",
+      "lastRun": "2025-12-11T11:43:21.6914526+03:00",
+      "status": "ACTIVE"
     }
-  }
+  },
+  "lastUpdated": "2025-12-11T11:43:25.0531893+03:00",
+  "version": "1.0"
 }

@@ -1,0 +1,319 @@
+{
+  "summary": {
+    "warnings": 0,
+    "total": 11,
+    "passed": 10,
+    "failed": 1
+  },
+  "overallStatus": "FAIL",
+  "microTasks": {
+    "MT-3.3.3.8": {
+      "microTask": "MT-3.3.3.8",
+      "description": "Parse Master_ROUTES_FRONTEND_MOBILE.csv",
+      "status": "PASS",
+      "errors": [],
+      "warnings": [],
+      "targetPath": "registry/master/Master_ROUTES_FRONTEND_MOBILE.csv",
+      "result": {
+        "rowCount": 193,
+        "parseSuccessful": true,
+        "fileSize": 39347,
+        "columnCount": 11,
+        "foundPath": "registry\\master\\Master_ROUTES_FRONTEND_MOBILE.csv",
+        "fileExists": true,
+        "columns": [
+          "call_uid",
+          "type",
+          "url",
+          "path",
+          "pathLower",
+          "method",
+          "app",
+          "sourceFile",
+          "serviceHint",
+          "operationId",
+          "normalized"
+        ]
+      }
+    },
+    "MT-3.3.3.7": {
+      "microTask": "MT-3.3.3.7",
+      "description": "Parse Master_ROUTES_FRONTEND_WEB.csv",
+      "status": "PASS",
+      "errors": [],
+      "warnings": [],
+      "targetPath": "registry/master/Master_ROUTES_FRONTEND_WEB.csv",
+      "result": {
+        "rowCount": 20,
+        "parseSuccessful": true,
+        "fileSize": 4585,
+        "columnCount": 12,
+        "foundPath": "registry\\master\\Master_ROUTES_FRONTEND_WEB.csv",
+        "fileExists": true,
+        "columns": [
+          "call_uid",
+          "type",
+          "url",
+          "path",
+          "pathLower",
+          "method",
+          "surface",
+          "sourceFile",
+          "serviceHint",
+          "operationId",
+          "hubName",
+          "normalized"
+        ]
+      }
+    },
+    "MT-3.3.3.4": {
+      "microTask": "MT-3.3.3.4",
+      "description": "Parse Master_TRACEABILITY.csv",
+      "status": "FAIL",
+      "errors": [
+        "The member \"SurfaceId\" is already present."
+      ],
+      "warnings": [],
+      "targetPath": "contracts/trace/Master_TRACEABILITY.csv",
+      "result": {
+        "rowCount": 0,
+        "parseSuccessful": false,
+        "fileSize": 1010732,
+        "columnCount": 0,
+        "foundPath": "contracts\\trace\\Master_TRACEABILITY.csv",
+        "fileExists": true,
+        "columns": []
+      }
+    },
+    "MT-3.3.3.1": {
+      "microTask": "MT-3.3.3.1",
+      "description": "Parse Master_OPERATIONS_UNIVERSE_normalized.csv",
+      "status": "PASS",
+      "errors": [],
+      "warnings": [],
+      "targetPath": "registry/master/Master_OPERATIONS_UNIVERSE_normalized.csv",
+      "result": {
+        "rowCount": 76,
+        "parseSuccessful": true,
+        "fileSize": 7541,
+        "columnCount": 7,
+        "foundPath": "registry\\master\\Master_OPERATIONS_UNIVERSE_normalized.csv",
+        "fileExists": true,
+        "columns": [
+          "op_uid",
+          "operationId",
+          "path",
+          "method",
+          "service",
+          "sourceFile",
+          "normalized"
+        ]
+      }
+    },
+    "MT-3.3.3.9": {
+      "microTask": "MT-3.3.3.9",
+      "description": "Parse Master_CONTROLLERS_BACKEND.csv",
+      "status": "PASS",
+      "errors": [],
+      "warnings": [],
+      "targetPath": "registry/master/Master_CONTROLLERS_BACKEND.csv",
+      "result": {
+        "rowCount": 119,
+        "parseSuccessful": true,
+        "fileSize": 40172,
+        "columnCount": 11,
+        "foundPath": "registry\\master\\Master_CONTROLLERS_BACKEND.csv",
+        "fileExists": true,
+        "columns": [
+          "controller_uid",
+          "path",
+          "fullPath",
+          "className",
+          "basePath",
+          "serviceHint",
+          "apiTags",
+          "httpMethodCount",
+          "apiOperationCount",
+          "hasControllerDecorator",
+          "hasApiOperation"
+        ]
+      }
+    },
+    "MT-3.3.3.3": {
+      "microTask": "MT-3.3.3.3",
+      "description": "Parse Master_SCREENS_CATALOG.csv",
+      "status": "PASS",
+      "errors": [],
+      "warnings": [],
+      "targetPath": "contracts/ui/Master_SCREENS_CATALOG.csv",
+      "result": {
+        "rowCount": 1660,
+        "parseSuccessful": true,
+        "fileSize": 274518,
+        "columnCount": 12,
+        "foundPath": "contracts\\ui\\Master_SCREENS_CATALOG.csv",
+        "fileExists": true,
+        "columns": [
+          "SourceFile",
+          "SurfaceId",
+          "ScreenId",
+          "ScreenTitle",
+          "RelatedService",
+          "MainEndpoint",
+          "Role",
+          "Status",
+          "SourceFile.1",
+          "ScreenType",
+          "Description",
+          "screen_type"
+        ]
+      }
+    },
+    "MT-3.3.3.6": {
+      "microTask": "MT-3.3.3.6",
+      "description": "Parse Master_ENDPOINT_OPENAPI_MAPPING.csv",
+      "status": "PASS",
+      "errors": [],
+      "warnings": [],
+      "targetPath": "registry/master/Master_ENDPOINT_OPENAPI_MAPPING.csv",
+      "result": {
+        "rowCount": 842,
+        "parseSuccessful": true,
+        "fileSize": 124139,
+        "columnCount": 11,
+        "foundPath": "registry\\master\\Master_ENDPOINT_OPENAPI_MAPPING.csv",
+        "fileExists": true,
+        "columns": [
+          "mapping_uid",
+          "source",
+          "endpoint_uid",
+          "endpoint_path",
+          "endpoint_method",
+          "endpoint_operationId",
+          "matched",
+          "openApiOperationId",
+          "openApiPath",
+          "matchType",
+          "matchConfidence"
+        ]
+      }
+    },
+    "MT-3.3.3.5": {
+      "microTask": "MT-3.3.3.5",
+      "description": "Parse Master_RUNTIME_VARS_CATALOG.csv",
+      "status": "PASS",
+      "errors": [],
+      "warnings": [],
+      "targetPath": "contracts/runtime/Master_RUNTIME_VARS_CATALOG.csv",
+      "result": {
+        "rowCount": 744,
+        "parseSuccessful": true,
+        "fileSize": 111140,
+        "columnCount": 7,
+        "foundPath": "contracts\\runtime\\Master_RUNTIME_VARS_CATALOG.csv",
+        "fileExists": true,
+        "columns": [
+          "key",
+          "description",
+          "service",
+          "type",
+          "default_value",
+          "required",
+          "source_file"
+        ]
+      }
+    },
+    "MT-3.3.3.10": {
+      "microTask": "MT-3.3.3.10",
+      "description": "Parse Master_ROUTES_BACKEND.csv",
+      "status": "PASS",
+      "errors": [],
+      "warnings": [],
+      "targetPath": "registry/master/Master_ROUTES_BACKEND.csv",
+      "result": {
+        "rowCount": 629,
+        "parseSuccessful": true,
+        "fileSize": 174074,
+        "columnCount": 14,
+        "foundPath": "registry\\master\\Master_ROUTES_BACKEND.csv",
+        "fileExists": true,
+        "columns": [
+          "route_uid",
+          "operationId",
+          "path",
+          "pathLower",
+          "method",
+          "serviceHint",
+          "sourceFile",
+          "sourceType",
+          "hasApiOperation",
+          "apiTags",
+          "roles",
+          "guards",
+          "httpCode",
+          "normalized"
+        ]
+      }
+    },
+    "MT-3.3.3.11": {
+      "microTask": "MT-3.3.3.11",
+      "description": "Parse Master_DASH_ACTIONS.csv",
+      "status": "PASS",
+      "errors": [],
+      "warnings": [],
+      "targetPath": "registry/master/Master_DASH_ACTIONS.csv",
+      "result": {
+        "rowCount": 43271,
+        "parseSuccessful": true,
+        "fileSize": 8934926,
+        "columnCount": 10,
+        "foundPath": "registry\\master\\Master_DASH_ACTIONS.csv",
+        "fileExists": true,
+        "columns": [
+          "op_uid",
+          "hub_id",
+          "tab_id",
+          "action_id",
+          "label",
+          "type",
+          "related_service",
+          "source_file",
+          "is_from_ui",
+          "extracted_at"
+        ]
+      }
+    },
+    "MT-3.3.3.2": {
+      "microTask": "MT-3.3.3.2",
+      "description": "Parse Master_OAS_OPERATIONS.csv",
+      "status": "PASS",
+      "errors": [],
+      "warnings": [],
+      "targetPath": "registry/master/Master_OAS_OPERATIONS.csv",
+      "result": {
+        "rowCount": 3475,
+        "parseSuccessful": true,
+        "fileSize": 456949,
+        "columnCount": 11,
+        "foundPath": "registry\\master\\Master_OAS_OPERATIONS.csv",
+        "fileExists": true,
+        "columns": [
+          "operation_id",
+          "method",
+          "path",
+          "service_code",
+          "summary",
+          "service",
+          "operationId",
+          "tags",
+          "deprecated",
+          "surface_id",
+          "description"
+        ]
+      }
+    }
+  },
+  "batch": "3.1.3",
+  "executedAt": "2025-12-11T05:17:42.6856995+03:00",
+  "description": "Parse CSV SSOT Files"
+}

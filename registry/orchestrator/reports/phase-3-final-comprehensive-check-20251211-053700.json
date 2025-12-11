@@ -1,0 +1,46 @@
+{
+  "files": {
+    "phase-3-task-3.3-ssot-loadability.json": {
+      "path": "registry/orchestrator/reports/phase-3-task-3.3-ssot-loadability.json",
+      "exists": true
+    },
+    "FILE_INVENTORY_COMPLETE.json": {
+      "path": "registry/FILE_INVENTORY_COMPLETE.json",
+      "exists": true
+    },
+    "FILE_INVENTORY_COMPLETE.txt": {
+      "path": "registry/FILE_INVENTORY_COMPLETE.txt",
+      "exists": true
+    },
+    "phase-3-task-3.2-ssot-existence.json": {
+      "path": "registry/orchestrator/reports/phase-3-task-3.2-ssot-existence.json",
+      "exists": true
+    }
+  },
+  "phase": "PHASE_3",
+  "checkedAt": "2025-12-11T05:37:00.0816085+03:00",
+  "keyMetrics": {
+    "gitFileCount": 4828,
+    "inventoryAccuracy": 100.0,
+    "ssotFilesLoadability": 100.0,
+    "ssotFilesFound": 16,
+    "inventoryFileCount": 4828
+  },
+  "overallStatus": "PASS",
+  "phaseName": "SSOT Inventory Bootstrap",
+  "acceptanceCriteria": {
+    "AC1_FILE_INVENTORY_EXISTS": true,
+    "AC2_INVENTORY_ACCURACY_100": true,
+    "AC4_ALL_SSOT_LOADABLE": true,
+    "AC3_ALL_SSOT_EXIST": true
+  },
+  "reports": {
+    "exists": true,
+    "count": 43
+  },
+  "allPassed": true,
+  "scripts": {
+    "exists": true,
+    "count": 31
+  }
+}

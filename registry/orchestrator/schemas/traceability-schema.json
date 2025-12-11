@@ -1,0 +1,152 @@
+{
+  "schemaVersion": "1.0.0",
+  "file": "Master_TRACEABILITY.csv",
+  "path": "contracts/trace/Master_TRACEABILITY.csv",
+  "description": "Schema definition for Master Traceability CSV file - Note: Contains duplicate column names with different casing",
+  "columns": {
+    "SourceFile_BOM": {
+      "required": false,
+      "type": "string",
+      "description": "Source file path (first occurrence with BOM character)",
+      "csvColumnName": "﻿SourceFile"
+    },
+    "SourceType": {
+      "required": false,
+      "type": "string",
+      "description": "Type of source (CSV, CODE, etc.)"
+    },
+    "Surface": {
+      "required": false,
+      "type": "string",
+      "description": "Surface identifier"
+    },
+    "ScreenId": {
+      "required": false,
+      "type": "string",
+      "description": "Screen identifier"
+    },
+    "OperationId": {
+      "required": false,
+      "type": "string",
+      "description": "Operation identifier"
+    },
+    "Method": {
+      "required": false,
+      "type": "string",
+      "description": "HTTP method (GET, POST, etc.)"
+    },
+    "Path": {
+      "required": false,
+      "type": "string",
+      "description": "API path"
+    },
+    "Interaction": {
+      "required": false,
+      "type": "string",
+      "description": "Interaction type"
+    },
+    "surfaceId_camelCase": {
+      "required": false,
+      "type": "string",
+      "description": "Surface ID (camelCase variant)",
+      "csvColumnName": "surfaceId"
+    },
+    "SourceFile_duplicate": {
+      "required": false,
+      "type": "string",
+      "description": "Source file path (duplicate column)",
+      "csvColumnName": "SourceFile"
+    },
+    "SourceFile_alt": {
+      "required": false,
+      "type": "string",
+      "description": "Source file path (alternative)",
+      "csvColumnName": "SourceFile.1"
+    },
+    "surface_id_snake": {
+      "required": false,
+      "type": "string",
+      "description": "Surface ID (snake_case variant)",
+      "csvColumnName": "surface_id"
+    },
+    "RelatedService": {
+      "required": false,
+      "type": "string",
+      "description": "Related service code"
+    },
+    "TraceType": {
+      "required": false,
+      "type": "string",
+      "description": "Type of trace"
+    },
+    "Priority": {
+      "required": false,
+      "type": "string",
+      "description": "Priority level"
+    },
+    "Status": {
+      "required": false,
+      "type": "string",
+      "description": "Status"
+    },
+    "CreatedAt": {
+      "required": false,
+      "type": "string",
+      "description": "Creation timestamp"
+    },
+    "UpdatedAt": {
+      "required": false,
+      "type": "string",
+      "description": "Update timestamp"
+    },
+    "ScreenName": {
+      "required": false,
+      "type": "string",
+      "description": "Screen name"
+    },
+    "SurfaceId_PascalCase": {
+      "required": false,
+      "type": "string",
+      "description": "Surface ID (PascalCase variant)",
+      "csvColumnName": "SurfaceId"
+    },
+    "ServiceCode_PascalCase": {
+      "required": false,
+      "type": "string",
+      "description": "Service code (PascalCase)",
+      "csvColumnName": "ServiceCode"
+    },
+    "service_code_snake": {
+      "required": false,
+      "type": "string",
+      "description": "Service code (snake_case)",
+      "csvColumnName": "service_code"
+    }
+  },
+  "requiredColumns": [],
+  "optionalColumns": [
+    "SourceFile_BOM",
+    "SourceType",
+    "Surface",
+    "ScreenId",
+    "OperationId",
+    "Method",
+    "Path",
+    "Interaction",
+    "surfaceId_camelCase",
+    "SourceFile_duplicate",
+    "SourceFile_alt",
+    "surface_id_snake",
+    "RelatedService",
+    "TraceType",
+    "Priority",
+    "Status",
+    "CreatedAt",
+    "UpdatedAt",
+    "ScreenName",
+    "SurfaceId_PascalCase",
+    "ServiceCode_PascalCase",
+    "service_code_snake"
+  ],
+  "note": "This file contains duplicate column names with different casing. Schema uses unique keys with csvColumnName mapping."
+}

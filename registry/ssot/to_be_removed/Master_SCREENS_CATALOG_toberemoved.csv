@@ -1,0 +1,5 @@
+SourceFile,SurfaceId,ScreenId,ScreenTitle,RelatedService,MainEndpoint,Role,Status,SourceFile.1,ScreenType,Description,screen_type,record_status
+,APP-FIELD,APP_FIELD_DASHBOARDSCREEN,Dashboard,MULTIPLE,POST:/api/field/app/updates/download,field_agent,ACTIVE,apps\app-field\src\screens\dashboard\DashboardScreen.tsx,,,ACTIVE
+apps/app-captain/src/screens/earnings/WalletScreen.tsx,APP-CAPTAIN,WALLET,Wallet,WLT,/wallet/accounts/:account_id/balance,user,ACTIVE,,,,ACTIVE
+apps/app-captain/src/screens/auth/VerifyScreen.tsx,APP-CAPTAIN,VERIFY,Verify,AMN,,user,ACTIVE,,,,ACTIVE
+apps/app-captain/src/screens/profile/VehicleScreen.tsx,APP-CAPTAIN,VEHICLE,Vehicle,AMN,,user,ACTIVE,,,,ACTIVE

@@ -1,0 +1,51 @@
+{
+  "acceptanceCriteria": {
+    "AC2_INVENTORY_ACCURACY_100": false,
+    "AC3_ALL_SSOT_EXIST": false,
+    "FILE_INVENTORY_COMPLETE_exists": true,
+    "AC4_ALL_SSOT_LOADABLE": true,
+    "AC1_FILE_INVENTORY_EXISTS": true
+  },
+  "pillars": {
+    "Pillar 2": {
+      "failedBatches": 0,
+      "status": "PASS",
+      "passedBatches": 0,
+      "failedMicroTasks": 0,
+      "passedMicroTasks": 0
+    },
+    "Pillar 1": {
+      "failedBatches": 0,
+      "status": "PASS_WITH_WARNINGS",
+      "passedBatches": 0,
+      "failedMicroTasks": 0,
+      "passedMicroTasks": 0
+    },
+    "Pillar 3": {
+      "failedBatches": 0,
+      "status": "PASS",
+      "passedBatches": 4,
+      "failedMicroTasks": 0,
+      "passedMicroTasks": 19
+    }
+  },
+  "phase": "PHASE_3",
+  "keyMetrics": {
+    "inventoryFileCount": 3689,
+    "ssotFilesLoadability": 100.0
+  },
+  "overallStatus": "FAIL",
+  "summary": {
+    "totalPillars": 3,
+    "passedMicroTasks": 19,
+    "failedBatches": 0,
+    "totalBatches": 4,
+    "passedPillars": 2,
+    "failedPillars": 1,
+    "passedBatches": 4,
+    "totalMicroTasks": 19,
+    "failedMicroTasks": 0
+  },
+  "verifiedAt": "2025-12-11T05:29:54.7063469+03:00",
+  "phaseName": "SSOT Inventory Bootstrap"
+}

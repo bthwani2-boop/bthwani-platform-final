@@ -1,0 +1,75 @@
+﻿{
+  "timestamp": "2025-12-11T20:13:13.8882588+03:00",
+  "phase": "PHASE_4",
+  "reportType": "SSOT_QUALITY_REPORT",
+  "repoRoot": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform",
+  "overallQualityScore": 57.27,
+  "qualityGates": {
+    "columnCoverage": {
+      "passed": true,
+      "threshold": 100.0,
+      "actual": 100.0,
+      "status": "PASS"
+    },
+    "zeroCriticalDuplicates": {
+      "passed": false,
+      "threshold": 0,
+      "actual": 274,
+      "status": "FAIL"
+    },
+    "allDuplicatesClassified": {
+      "passed": true,
+      "threshold": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    "schemaCompliance": {
+      "passed": false,
+      "threshold": 100.0,
+      "actual": 90.9090909090909,
+      "status": "FAIL"
+    }
+  },
+  "allGatesPassed": false,
+  "columnCoverage": {
+    "score": 100.0,
+    "summary": {
+      "filesCompliant": 11,
+      "totalFiles": 11,
+      "overallCoveragePercentage": 100.0,
+      "totalRequiredColumns": 18,
+      "filesProcessed": 11,
+      "totalPresentRequired": 18,
+      "filesNonCompliant": 0
+    },
+    "reportPath": "registry\\orchestrator\\reports\\phase-4-task-4.1-column-coverage.json"
+  },
+  "duplicates": {
+    "score": 0.0,
+    "summary": {
+      "totalFilesProcessed": 11,
+      "totalFilesSkipped": 0,
+      "totalDuplicates": 1316,
+      "criticalDuplicates": 274,
+      "nonCriticalDuplicates": 1042,
+      "zeroCriticalUnclassified": false,
+      "allDuplicatesClassified": true
+    },
+    "reportPath": "registry\\orchestrator\\reports\\phase-4-task-4.2-duplicates.json"
+  },
+  "schemaCompliance": {
+    "score": 90.91,
+    "summary": {
+      "totalFiles": 11,
+      "validFiles": 10,
+      "invalidFiles": 1,
+      "totalErrors": 5.0,
+      "totalWarnings": 0.0
+    }
+  },
+  "recommendations": [
+    "Overall quality score is below 80%. Review and fix issues in column coverage, duplicates, and schema compliance.",
+    "Critical duplicates found. Resolve all critical duplicates before proceeding.",
+    "Schema compliance is below 100%. Fix schema violations in SSOT files."
+  ]
+}

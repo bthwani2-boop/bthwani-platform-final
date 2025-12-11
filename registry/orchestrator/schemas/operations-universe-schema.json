@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0.0",
+  "file": "Master_OPERATIONS_UNIVERSE_normalized.csv",
+  "path": "registry/master/Master_OPERATIONS_UNIVERSE_normalized.csv",
+  "description": "Schema definition for Master Operations Universe normalized CSV file",
+  "columns": {
+    "op_uid": {
+      "required": true,
+      "type": "string",
+      "description": "Unique operation identifier"
+    },
+    "operationId": {
+      "required": false,
+      "type": "string",
+      "description": "Operation ID"
+    },
+    "path": {
+      "required": true,
+      "type": "string",
+      "description": "API path"
+    },
+    "method": {
+      "required": true,
+      "type": "string",
+      "description": "HTTP method (GET, POST, PUT, DELETE, PATCH)"
+    },
+    "service": {
+      "required": false,
+      "type": "string",
+      "description": "Service code"
+    },
+    "sourceFile": {
+      "required": false,
+      "type": "string",
+      "description": "Source file path"
+    },
+    "normalized": {
+      "required": false,
+      "type": "boolean",
+      "description": "Whether this operation is normalized"
+    }
+  },
+  "requiredColumns": [
+    "op_uid",
+    "path",
+    "method"
+  ],
+  "optionalColumns": [
+    "operationId",
+    "service",
+    "sourceFile",
+    "normalized"
+  ]
+}
+

@@ -1,0 +1,51 @@
+{
+  "acceptanceCriteria": {
+    "FILE_INVENTORY_COMPLETE_exists": true,
+    "AC1_FILE_INVENTORY_EXISTS": true,
+    "AC4_ALL_SSOT_LOADABLE": true,
+    "AC3_ALL_SSOT_EXIST": false,
+    "AC2_INVENTORY_ACCURACY_100": false
+  },
+  "verifiedAt": "2025-12-11T05:28:43.2753195+03:00",
+  "phase": "PHASE_3",
+  "summary": {
+    "failedPillars": 3,
+    "passedBatches": 4,
+    "passedMicroTasks": 19,
+    "failedMicroTasks": 0,
+    "failedBatches": 0,
+    "passedPillars": 2,
+    "totalPillars": 3,
+    "totalMicroTasks": 19,
+    "totalBatches": 4
+  },
+  "pillars": {
+    "Pillar 2": {
+      "passedMicroTasks": null,
+      "failedBatches": null,
+      "passedBatches": null,
+      "status": "PASS",
+      "failedMicroTasks": null
+    },
+    "Pillar 1": {
+      "passedMicroTasks": null,
+      "failedBatches": null,
+      "passedBatches": null,
+      "status": "PASS_WITH_WARNINGS",
+      "failedMicroTasks": null
+    },
+    "Pillar 3": {
+      "passedMicroTasks": 19,
+      "failedBatches": 0,
+      "passedBatches": 4,
+      "status": "PASS",
+      "failedMicroTasks": 0
+    }
+  },
+  "keyMetrics": {
+    "inventoryFileCount": 3689,
+    "ssotFilesLoadability": 100.0
+  },
+  "overallStatus": "FAIL",
+  "phaseName": "SSOT Inventory Bootstrap"
+}

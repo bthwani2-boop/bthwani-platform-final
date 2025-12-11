@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0.0",
+  "file": "Master_RUNTIME_VARS_CATALOG.csv",
+  "path": "contracts/runtime/Master_RUNTIME_VARS_CATALOG.csv",
+  "description": "Schema definition for Master Runtime Variables Catalog CSV file",
+  "columns": {
+    "key": {
+      "required": true,
+      "type": "string",
+      "description": "Runtime variable key/name"
+    },
+    "description": {
+      "required": false,
+      "type": "string",
+      "description": "Variable description"
+    },
+    "service": {
+      "required": false,
+      "type": "string",
+      "description": "Service code this variable belongs to"
+    },
+    "type": {
+      "required": false,
+      "type": "string",
+      "description": "Variable type (string, number, array, boolean, etc.)"
+    },
+    "default_value": {
+      "required": false,
+      "type": "string",
+      "description": "Default value for the variable"
+    },
+    "required": {
+      "required": false,
+      "type": "boolean",
+      "description": "Whether this variable is required"
+    },
+    "source_file": {
+      "required": false,
+      "type": "string",
+      "description": "Source file where variable is defined"
+    }
+  },
+  "requiredColumns": [
+    "key"
+  ],
+  "optionalColumns": [
+    "description",
+    "service",
+    "type",
+    "default_value",
+    "required",
+    "source_file"
+  ]
+}
+

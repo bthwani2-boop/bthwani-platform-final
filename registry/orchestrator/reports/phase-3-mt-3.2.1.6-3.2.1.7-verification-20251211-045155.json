@@ -1,0 +1,183 @@
+{
+  "verifiedAt": "2025-12-11T04:51:33.8321647+03:00",
+  "overallStatus": "PASS",
+  "mt_3_2_1_7": {
+    "status": "PASS",
+    "possibleLocations": [
+      "contracts/runtime/Master_RUNTIME_VARS_CATALOG.csv",
+      "artifacts/final-build/registry/Master_RUNTIME_VARS_CATALOG.csv",
+      "artifacts/final-build/Master_RUNTIME_VARS_CATALOG.csv"
+    ],
+    "description": "Scan for Master_RUNTIME_VARS_CATALOG.csv",
+    "evidence": {
+      "canonicalExists": true,
+      "foundLocations": [
+        {
+          "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\runtime\\Master_RUNTIME_VARS_CATALOG.csv",
+          "columns": [
+            "key",
+            "description",
+            "service",
+            "type",
+            "default_value",
+            "required",
+            "source_file"
+          ],
+          "columnCount": 7,
+          "rowCount": 744,
+          "lastModified": "2025-12-04T03:17:16.5883834+03:00",
+          "readable": true,
+          "size": 111140,
+          "location": "contracts/runtime/Master_RUNTIME_VARS_CATALOG.csv",
+          "hasContent": true,
+          "isValidCsv": true,
+          "exists": true
+        },
+        {
+          "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\artifacts\\final-build\\registry\\Master_RUNTIME_VARS_CATALOG.csv",
+          "columns": [
+            "key",
+            "description",
+            "service",
+            "type",
+            "default_value",
+            "required",
+            "source_file"
+          ],
+          "columnCount": 7,
+          "rowCount": 744,
+          "lastModified": "2025-12-04T03:17:16.5883834+03:00",
+          "readable": true,
+          "size": 111140,
+          "location": "artifacts/final-build/registry/Master_RUNTIME_VARS_CATALOG.csv",
+          "hasContent": true,
+          "isValidCsv": true,
+          "exists": true
+        },
+        {
+          "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\artifacts\\final-build\\Master_RUNTIME_VARS_CATALOG.csv",
+          "columns": [
+            "key",
+            "status",
+            "usage_context"
+          ],
+          "columnCount": 3,
+          "rowCount": 636,
+          "lastModified": "2025-12-02T04:07:19.5260873+03:00",
+          "readable": true,
+          "size": 58922,
+          "location": "artifacts/final-build/Master_RUNTIME_VARS_CATALOG.csv",
+          "hasContent": true,
+          "isValidCsv": true,
+          "exists": true
+        }
+      ],
+      "primaryFile": {
+        "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\runtime\\Master_RUNTIME_VARS_CATALOG.csv",
+        "columns": [
+          "key",
+          "description",
+          "service",
+          "type",
+          "default_value",
+          "required",
+          "source_file"
+        ],
+        "columnCount": 7,
+        "rowCount": 744,
+        "lastModified": "2025-12-04T03:17:16.5883834+03:00",
+        "readable": true,
+        "size": 111140,
+        "location": "contracts/runtime/Master_RUNTIME_VARS_CATALOG.csv",
+        "hasContent": true,
+        "isValidCsv": true,
+        "exists": true
+      },
+      "primaryLocation": "contracts/runtime/Master_RUNTIME_VARS_CATALOG.csv",
+      "anyLocationExists": true
+    },
+    "microTask": "MT-3.2.1.7",
+    "canonicalPath": "contracts/runtime/Master_RUNTIME_VARS_CATALOG.csv"
+  },
+  "mt_3_2_1_6": {
+    "status": "PASS",
+    "possibleLocations": [
+      "contracts/trace/Master_TRACEABILITY.csv",
+      "artifacts/final-build/registry/Master_TRACEABILITY.csv",
+      "artifacts/final-build/Master_TRACEABILITY.csv"
+    ],
+    "description": "Scan for Master_TRACEABILITY.csv",
+    "evidence": {
+      "canonicalExists": true,
+      "foundLocations": [
+        {
+          "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\trace\\Master_TRACEABILITY.csv",
+          "csvError": "The member \"SurfaceId\" is already present.",
+          "columnCount": 0,
+          "rowCount": 0,
+          "lastModified": "2025-12-04T06:45:18.4621764+03:00",
+          "readable": true,
+          "size": 1010732,
+          "location": "contracts/trace/Master_TRACEABILITY.csv",
+          "hasContent": true,
+          "isValidCsv": false,
+          "exists": true
+        },
+        {
+          "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\artifacts\\final-build\\registry\\Master_TRACEABILITY.csv",
+          "csvError": "The member \"SurfaceId\" is already present.",
+          "columnCount": 0,
+          "rowCount": 0,
+          "lastModified": "2025-12-04T06:45:18.4621764+03:00",
+          "readable": true,
+          "size": 1010732,
+          "location": "artifacts/final-build/registry/Master_TRACEABILITY.csv",
+          "hasContent": true,
+          "isValidCsv": false,
+          "exists": true
+        },
+        {
+          "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\artifacts\\final-build\\Master_TRACEABILITY.csv",
+          "columns": [
+            "﻿\"SourceFile",
+            "SourceType",
+            "Surface",
+            "ScreenId",
+            "OperationId",
+            "Method",
+            "Path",
+            "Interaction",
+            "surfaceId"
+          ],
+          "columnCount": 9,
+          "rowCount": 55819,
+          "lastModified": "2025-12-02T04:07:19.5530984+03:00",
+          "readable": true,
+          "size": 2285479,
+          "location": "artifacts/final-build/Master_TRACEABILITY.csv",
+          "hasContent": true,
+          "isValidCsv": true,
+          "exists": true
+        }
+      ],
+      "primaryFile": {
+        "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\trace\\Master_TRACEABILITY.csv",
+        "csvError": "The member \"SurfaceId\" is already present.",
+        "columnCount": 0,
+        "rowCount": 0,
+        "lastModified": "2025-12-04T06:45:18.4621764+03:00",
+        "readable": true,
+        "size": 1010732,
+        "location": "contracts/trace/Master_TRACEABILITY.csv",
+        "hasContent": true,
+        "isValidCsv": false,
+        "exists": true
+      },
+      "primaryLocation": "contracts/trace/Master_TRACEABILITY.csv",
+      "anyLocationExists": true
+    },
+    "microTask": "MT-3.2.1.6",
+    "canonicalPath": "contracts/trace/Master_TRACEABILITY.csv"
+  },
+  "allPassed": true
+}

@@ -1,0 +1,40 @@
+{
+  "description": "Scan for Master_CONTROLLERS_BACKEND.csv",
+  "evidence": {
+    "executionReportStatus": "PASS",
+    "hasContent": true,
+    "readable": true,
+    "fileExists": true,
+    "csvStructure": {
+      "columnCount": 11,
+      "hasRows": true,
+      "expectedColumnsCount": 1,
+      "expectedColumnsFound": [
+        "path"
+      ],
+      "columns": [
+        "controller_uid",
+        "path",
+        "fullPath",
+        "className",
+        "basePath",
+        "serviceHint",
+        "apiTags",
+        "httpMethodCount",
+        "apiOperationCount",
+        "hasControllerDecorator",
+        "hasApiOperation"
+      ],
+      "rowCount": 119
+    },
+    "isValidCsv": true,
+    "lastModified": "2025-12-09T23:34:08.0442147+03:00",
+    "fileSize": 40172,
+    "filePath": "registry\\master\\Master_CONTROLLERS_BACKEND.csv"
+  },
+  "targetPath": "registry/master/Master_CONTROLLERS_BACKEND.csv",
+  "microTask": "MT-3.2.1.14",
+  "overallStatus": "PASS",
+  "verifiedAt": "2025-12-11T05:07:38.6986872+03:00",
+  "allPassed": true
+}

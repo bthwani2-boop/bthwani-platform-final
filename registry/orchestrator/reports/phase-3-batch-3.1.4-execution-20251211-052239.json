@@ -1,0 +1,261 @@
+{
+  "overallStatus": "PASS",
+  "summary": {
+    "failed": 0,
+    "warnings": 0,
+    "passed": 3,
+    "total": 3
+  },
+  "description": "Compile SSOT Loadability Report",
+  "executedAt": "2025-12-11T05:22:38.8818197+03:00",
+  "microTasks": {
+    "MT-3.3.4.3": {
+      "status": "PASS",
+      "description": "Save SSOT loadability report",
+      "warnings": [],
+      "result": {
+        "fileExists": true,
+        "reportPath": "registry\\orchestrator\\reports\\phase-3-task-3.3-ssot-loadability.json",
+        "jsonValid": true,
+        "containsAllData": true
+      },
+      "microTask": "MT-3.3.4.3",
+      "errors": []
+    },
+    "MT-3.3.4.1": {
+      "status": "PASS",
+      "description": "Compile SSOT loadability data",
+      "warnings": [],
+      "result": {
+        "totalFiles": 28,
+        "jsonFiles": [
+          {
+            "parseSuccessful": true,
+            "filePath": null,
+            "microTask": "MT-3.3.1.1",
+            "status": "PASS"
+          },
+          {
+            "parseSuccessful": true,
+            "filePath": null,
+            "microTask": "MT-3.3.1.2",
+            "status": "PASS"
+          },
+          {
+            "parseSuccessful": true,
+            "filePath": null,
+            "microTask": "MT-3.3.1.3",
+            "status": "PASS"
+          }
+        ],
+        "yamlFiles": [
+          {
+            "parseSuccessful": true,
+            "filePath": "contracts\\master\\Master_OpenAPI.yaml",
+            "microTask": "MT-3.3.2.1",
+            "status": "PASS"
+          },
+          {
+            "parseSuccessful": true,
+            "filePath": "contracts\\services\\amn.openapi.yaml",
+            "fileName": "amn.openapi.yaml",
+            "microTask": "MT-3.3.2.2",
+            "status": "PASS"
+          },
+          {
+            "parseSuccessful": true,
+            "filePath": "contracts\\services\\arb.openapi.yaml",
+            "fileName": "arb.openapi.yaml",
+            "microTask": "MT-3.3.2.2",
+            "status": "PASS"
+          },
+          {
+            "parseSuccessful": true,
+            "filePath": "contracts\\services\\assets.openapi.yaml",
+            "fileName": "assets.openapi.yaml",
+            "microTask": "MT-3.3.2.2",
+            "status": "PASS"
+          },
+          {
+            "parseSuccessful": true,
+            "filePath": "contracts\\services\\controlplane.openapi.yaml",
+            "fileName": "controlplane.openapi.yaml",
+            "microTask": "MT-3.3.2.2",
+            "status": "PASS"
+          },
+          {
+            "parseSuccessful": true,
+            "filePath": "contracts\\services\\dsh.openapi.yaml",
+            "fileName": "dsh.openapi.yaml",
+            "microTask": "MT-3.3.2.2",
+            "status": "PASS"
+          },
+          {
+            "parseSuccessful": true,
+            "filePath": "contracts\\services\\esf.openapi.yaml",
+            "fileName": "esf.openapi.yaml",
+            "microTask": "MT-3.3.2.2",
+            "status": "PASS"
+          },
+          {
+            "parseSuccessful": true,
+            "filePath": "contracts\\services\\fin.openapi.yaml",
+            "fileName": "fin.openapi.yaml",
+            "microTask": "MT-3.3.2.2",
+            "status": "PASS"
+          },
+          {
+            "parseSuccessful": true,
+            "filePath": "contracts\\services\\hr.openapi.yaml",
+            "fileName": "hr.openapi.yaml",
+            "microTask": "MT-3.3.2.2",
+            "status": "PASS"
+          },
+          {
+            "parseSuccessful": true,
+            "filePath": "contracts\\services\\knz.openapi.yaml",
+            "fileName": "knz.openapi.yaml",
+            "microTask": "MT-3.3.2.2",
+            "status": "PASS"
+          },
+          {
+            "parseSuccessful": true,
+            "filePath": "contracts\\services\\kwd.openapi.yaml",
+            "fileName": "kwd.openapi.yaml",
+            "microTask": "MT-3.3.2.2",
+            "status": "PASS"
+          },
+          {
+            "parseSuccessful": true,
+            "filePath": "contracts\\services\\mrf.openapi.yaml",
+            "fileName": "mrf.openapi.yaml",
+            "microTask": "MT-3.3.2.2",
+            "status": "PASS"
+          },
+          {
+            "parseSuccessful": true,
+            "filePath": "contracts\\services\\snd.openapi.yaml",
+            "fileName": "snd.openapi.yaml",
+            "microTask": "MT-3.3.2.2",
+            "status": "PASS"
+          },
+          {
+            "parseSuccessful": true,
+            "filePath": "contracts\\services\\wlt.openapi.yaml",
+            "fileName": "wlt.openapi.yaml",
+            "microTask": "MT-3.3.2.2",
+            "status": "PASS"
+          }
+        ],
+        "loadableFiles": 28,
+        "csvFiles": [
+          {
+            "status": "PASS",
+            "parseSuccessful": true,
+            "filePath": "registry\\master\\Master_OPERATIONS_UNIVERSE_normalized.csv",
+            "columnCount": 7,
+            "microTask": "MT-3.3.3.1",
+            "rowCount": 76
+          },
+          {
+            "status": "PASS",
+            "parseSuccessful": true,
+            "filePath": "registry\\master\\Master_OAS_OPERATIONS.csv",
+            "columnCount": 11,
+            "microTask": "MT-3.3.3.2",
+            "rowCount": 3475
+          },
+          {
+            "status": "PASS",
+            "parseSuccessful": true,
+            "filePath": "contracts\\ui\\Master_SCREENS_CATALOG.csv",
+            "columnCount": 12,
+            "microTask": "MT-3.3.3.3",
+            "rowCount": 1660
+          },
+          {
+            "status": "PASS",
+            "parseSuccessful": true,
+            "filePath": "contracts\\trace\\Master_TRACEABILITY.csv",
+            "columnCount": 22,
+            "microTask": "MT-3.3.3.4",
+            "rowCount": 8251
+          },
+          {
+            "status": "PASS",
+            "parseSuccessful": true,
+            "filePath": "contracts\\runtime\\Master_RUNTIME_VARS_CATALOG.csv",
+            "columnCount": 7,
+            "microTask": "MT-3.3.3.5",
+            "rowCount": 744
+          },
+          {
+            "status": "PASS",
+            "parseSuccessful": true,
+            "filePath": "registry\\master\\Master_ENDPOINT_OPENAPI_MAPPING.csv",
+            "columnCount": 11,
+            "microTask": "MT-3.3.3.6",
+            "rowCount": 842
+          },
+          {
+            "status": "PASS",
+            "parseSuccessful": true,
+            "filePath": "registry\\master\\Master_ROUTES_FRONTEND_WEB.csv",
+            "columnCount": 12,
+            "microTask": "MT-3.3.3.7",
+            "rowCount": 20
+          },
+          {
+            "status": "PASS",
+            "parseSuccessful": true,
+            "filePath": "registry\\master\\Master_ROUTES_FRONTEND_MOBILE.csv",
+            "columnCount": 11,
+            "microTask": "MT-3.3.3.8",
+            "rowCount": 193
+          },
+          {
+            "status": "PASS",
+            "parseSuccessful": true,
+            "filePath": "registry\\master\\Master_CONTROLLERS_BACKEND.csv",
+            "columnCount": 11,
+            "microTask": "MT-3.3.3.9",
+            "rowCount": 119
+          },
+          {
+            "status": "PASS",
+            "parseSuccessful": true,
+            "filePath": "registry\\master\\Master_ROUTES_BACKEND.csv",
+            "columnCount": 14,
+            "microTask": "MT-3.3.3.10",
+            "rowCount": 629
+          },
+          {
+            "status": "PASS",
+            "parseSuccessful": true,
+            "filePath": "registry\\master\\Master_DASH_ACTIONS.csv",
+            "columnCount": 10,
+            "microTask": "MT-3.3.3.11",
+            "rowCount": 43271
+          }
+        ],
+        "failedFiles": 0
+      },
+      "microTask": "MT-3.3.4.1",
+      "errors": []
+    },
+    "MT-3.3.4.2": {
+      "status": "PASS",
+      "description": "Calculate SSOT loadability metrics",
+      "warnings": [],
+      "result": {
+        "loadableFiles": 28,
+        "totalFiles": 28,
+        "loadabilityPercentage": 100.0,
+        "failedFiles": 0
+      },
+      "microTask": "MT-3.3.4.2",
+      "errors": []
+    }
+  },
+  "batch": "3.1.4"
+}

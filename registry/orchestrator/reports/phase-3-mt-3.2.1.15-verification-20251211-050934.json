@@ -1,0 +1,44 @@
+{
+  "description": "Scan for Master_ROUTES_BACKEND.csv",
+  "overallStatus": "PASS",
+  "microTask": "MT-3.2.1.15",
+  "verifiedAt": "2025-12-11T05:09:34.0529588+03:00",
+  "targetPath": "registry/master/Master_ROUTES_BACKEND.csv",
+  "allPassed": true,
+  "evidence": {
+    "hasContent": true,
+    "lastModified": "2025-12-09T23:34:08.0276499+03:00",
+    "fileSize": 174074,
+    "readable": true,
+    "csvStructure": {
+      "expectedColumnsCount": 2,
+      "expectedColumnsFound": [
+        "path",
+        "method"
+      ],
+      "columns": [
+        "route_uid",
+        "operationId",
+        "path",
+        "pathLower",
+        "method",
+        "serviceHint",
+        "sourceFile",
+        "sourceType",
+        "hasApiOperation",
+        "apiTags",
+        "roles",
+        "guards",
+        "httpCode",
+        "normalized"
+      ],
+      "rowCount": 629,
+      "columnCount": 14,
+      "hasRows": true
+    },
+    "isValidCsv": true,
+    "executionReportStatus": "PASS",
+    "filePath": "registry\\master\\Master_ROUTES_BACKEND.csv",
+    "fileExists": true
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "overallStatus": "PASS",
+  "allPassed": true,
+  "verifiedAt": "2025-12-11T05:11:19.8139730+03:00",
+  "evidence": {
+    "lastModified": "2025-12-02T04:07:21.8708982+03:00",
+    "isValidCsv": true,
+    "readable": true,
+    "fileSize": 8934926,
+    "filePath": "registry\\master\\Master_DASH_ACTIONS.csv",
+    "hasContent": true,
+    "fileExists": true,
+    "executionReportStatus": "PASS",
+    "csvStructure": {
+      "columns": [
+        "op_uid",
+        "hub_id",
+        "tab_id",
+        "action_id",
+        "label",
+        "type",
+        "related_service",
+        "source_file",
+        "is_from_ui",
+        "extracted_at"
+      ],
+      "rowCount": 43271,
+      "hasRows": true,
+      "expectedColumnsCount": 1,
+      "expectedColumnsFound": [
+        "type"
+      ],
+      "columnCount": 10
+    }
+  },
+  "targetPath": "registry/master/Master_DASH_ACTIONS.csv",
+  "description": "Scan for Master_DASH_ACTIONS.csv",
+  "microTask": "MT-3.2.1.16"
+}

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.0.0",
+  "file": "Master_DASH_ACTIONS.csv",
+  "path": "registry/master/Master_DASH_ACTIONS.csv",
+  "description": "Schema definition for Master Dashboard Actions CSV file",
+  "columns": {
+    "op_uid": {
+      "required": true,
+      "type": "string",
+      "description": "Unique operation identifier"
+    },
+    "hub_id": {
+      "required": false,
+      "type": "string",
+      "description": "Dashboard hub identifier"
+    },
+    "tab_id": {
+      "required": false,
+      "type": "string",
+      "description": "Tab identifier within hub"
+    },
+    "action_id": {
+      "required": false,
+      "type": "string",
+      "description": "Action identifier"
+    },
+    "label": {
+      "required": false,
+      "type": "string",
+      "description": "Action label"
+    },
+    "type": {
+      "required": false,
+      "type": "string",
+      "description": "Action type"
+    },
+    "related_service": {
+      "required": false,
+      "type": "string",
+      "description": "Related service code"
+    },
+    "source_file": {
+      "required": false,
+      "type": "string",
+      "description": "Source file path"
+    },
+    "is_from_ui": {
+      "required": false,
+      "type": "boolean",
+      "description": "Whether action is from UI code"
+    },
+    "extracted_at": {
+      "required": false,
+      "type": "string",
+      "description": "Extraction timestamp"
+    }
+  },
+  "requiredColumns": [
+    "op_uid"
+  ],
+  "optionalColumns": [
+    "hub_id",
+    "tab_id",
+    "action_id",
+    "label",
+    "type",
+    "related_service",
+    "source_file",
+    "is_from_ui",
+    "extracted_at"
+  ]
+}
+

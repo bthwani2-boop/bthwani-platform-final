@@ -562,3 +562,6 @@ Write-Host "  Low severity: $totalLowSeverity" -ForegroundColor White
 
 
 
+
+
+

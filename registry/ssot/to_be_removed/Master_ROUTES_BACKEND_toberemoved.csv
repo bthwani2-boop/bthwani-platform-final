@@ -1,0 +1,290 @@
+"route_uid","operationId","path","pathLower","method","serviceHint","sourceFile","sourceType","hasApiOperation","apiTags","roles","guards","httpCode","normalized",record_status
+return this.bookingqueryservice.findbypartner(user.sub,query","GET","ARB","services/srv-arb/src/interfaces/controllers/arb-bookings.controller.ts","nestjs-controller","False","","","JwtAuthGuard","","True",ACTIVE
+  @useguards(idempotencyguard","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-hr-api.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+  @useguards(idempotencyguard","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-orders-api.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+@financialoperation(","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-orders.controller.ts","nestjs-controller","False","","customer;partner","RbacGuard;RateLimitGuard","","True",ACTIVE
+    @request() req: any","POST","MODULES","src/modules/controlplane/controllers/runtime-variables.controller.ts","nestjs-controller","False","","","RbacGuard;StepupAuthGuard;DualApprovalGuard","","True"
+}","GET","MODULES","src/modules/field/controllers/field-partners.controller.ts","nestjs-controller","False","","","","","True",ACTIVE
+    }","GET","MODULES","src/modules/field/controllers/field-tasks.controller.ts","nestjs-controller","False","","","","","True"
+  @httpcode(httpstatus.created","POST","FIN","services/srv-fin/src/interfaces/controllers/fin-party.controller.ts","nestjs-controller","True","","","","","True"
+@useguards(jwtauthguard","GET","ARB","services/srv-arb/src/interfaces/controllers/arb-amendments.controller.ts","nestjs-controller","False","","","JwtAuthGuard","","True",ACTIVE,ACTIVE
+@body(","POST","ARB","services/srv-arb/src/interfaces/controllers/arb-bookings.controller.ts","nestjs-controller","False","","","JwtAuthGuard;IdempotencyGuard","","True",ACTIVE
+return this.offerservice.search(query","GET","ARB","services/srv-arb/src/interfaces/controllers/arb-offers.controller.ts","nestjs-controller","False","","","JwtAuthGuard;IdempotencyGuard","","True",ACTIVE
+    @body(","POST","ARB","services/srv-arb/src/interfaces/controllers/arb-offers.controller.ts","nestjs-controller","False","","","JwtAuthGuard;IdempotencyGuard","","True"
+@httpcode(httpstatus.accepted","POST","KNZ","services/srv-knz/src/interfaces/controllers/export.controller.ts","nestjs-controller","False","","admin;finance;ops","","","True",ACTIVE
+  @httpcode(httpstatus.created","POST","KNZ","services/srv-knz/src/interfaces/controllers/fees-admin.controller.ts","nestjs-controller","False","","admin","","","True"
+  @httpcode(httpstatus.created","POST","KNZ","services/srv-knz/src/interfaces/controllers/public-order.controller.ts","nestjs-controller","False","","","","","True"
+@public(","POST","KNZ","services/srv-knz/src/interfaces/controllers/public-reporting.controller.ts","nestjs-controller","False","","","","","True",ACTIVE
+  @useguards(stepupguard","POST","WLT","services/srv-wlt/src/interfaces/controllers/wlt-settlements.controller.ts","nestjs-controller","True","","","StepUpGuard","","True"
+  @useguards(idempotencyguard","POST","ASSETS","services/srv-assets/src/interfaces/controllers/assets-assignment.controller.ts","nestjs-controller","True","","admin;hr","JwtAuthGuard;RbacGuard","","True"
+  @useguards(idempotencyguard","POST","CONTROLPLANE","services/srv-controlplane/src/interfaces/controllers/providers.controller.ts","nestjs-controller","True","","admin;ops","JwtAuthGuard;RbacGuard","","True"
+    @request() req: any","POST","CONTROLPLANE","services/srv-controlplane/src/interfaces/controllers/runtime-variables.controller.ts","nestjs-controller","False","","","","","True"
+  @useguards(idempotencyguard","POST","HR","services/srv-hr/src/interfaces/controllers/hr-employee.controller.ts","nestjs-controller","True","","admin","JwtAuthGuard;RbacGuard","","True"
+@useguards(idempotencyguard","POST","HR","services/srv-hr/src/interfaces/controllers/hr-holidays.controller.ts","nestjs-controller","True","","admin","IdempotencyGuard","","True",ACTIVE
+"ASSETS:PATCH:/assets/assignments/{id}","assets_get_assignment","/assets/assignments/{id}","/assets/assignments/{id}","PATCH","ASSETS","services/srv-assets/src/interfaces/controllers/assets-assignment.controller.ts","nestjs-controller","True","","admin;hr","IdempotencyGuard","","True"
+    @Request() req: any","/api/control-plane/runtime-vars/)
+"CONTROLPLANE:PUT:/api/control-plane/providers/{id}","controlplane_get_provider","/api/control-plane/providers/{id}","/api/control-plane/providers/{id}","PUT","CONTROLPLANE","services/srv-controlplane/src/interfaces/controllers/providers.controller.ts","nestjs-controller","True","","admin;ops","IdempotencyGuard","","True"
+  @UseGuards(JwtAuthGuard","/api/arb/bookings/{booking_id}/amendments/)
+"ASSETS:GET:/health/ready","assets_health_check","/health/ready","/health/ready","GET","ASSETS","services/srv-assets/src/interfaces/controllers/assets-health.controller.ts","nestjs-controller","True","","","","","True"
+    return this.bookingQueryService.findByCustomer(user.sub, query","","/api/arb/bookings/)
+    return this.bookingQueryService.findByCustomer(user.sub, query","/api/arb/bookings/)
+    return this.bookingQueryService.findByPartner(user.sub, query","","/api/arb/bookings/)
+    return this.bookingQueryService.findByPartner(user.sub, query","/api/arb/bookings/)
+return this.bookingqueryservice.findbypartner(user.sub,query","GET","ARB","services/srv-arb/src/interfaces/controllers/arb-bookings.controller.ts","nestjs-controller","False","","","JwtAuthGuard","","True",ACTIVE
+"ASSETS:DELETE:/assets/assets/{id}/dispose","assets_archive_asset","/assets/assets/{id}/dispose","/assets/assets/{id}/dispose","DELETE","ASSETS","services/srv-assets/src/interfaces/controllers/assets-asset.controller.ts","nestjs-controller","True","","admin","IdempotencyGuard","","True"
+    @Request() req: any","/api/control-plane/feature-flags/)
+  @UseGuards(JwtAuthGuard, IdempotencyGuard)
+  @useguards(jwtauthguard, idempotencyguard)
+  @UseGuards(JwtAuthGuard, IdempotencyGuard)
+  @UseGuards(JwtAuthGuard, IdempotencyGuard)
+  @useguards(jwtauthguard, idempotencyguard)
+  @UseGuards(JwtAuthGuard, IdempotencyGuard)
+  @UseGuards(JwtAuthGuard, IdempotencyGuard)
+  @useguards(jwtauthguard, idempotencyguard)
+"MODULES:POST:/api/amn/trips/{id}/accept","captain_amn_offers","/api/amn/trips/{id}/accept","/api/amn/trips/{id}/accept","POST","MODULES","src/modules/captain/controllers/captain-jobs.controller.ts","nestjs-controller","True","","","IdempotencyGuard","","True"
+  @UseGuards(IdempotencyGuard, WalletLedgerGuard)
+  @useguards(idempotencyguard, walletledgerguard)
+"MODULES:GET:/wallet/me/earnings","captain_wallet_balance","/wallet/me/earnings","/wallet/me/earnings","GET","MODULES","src/modules/captain/controllers/captain-earnings.controller.ts","nestjs-controller","True","","","","","True"
+    return this.partnersService.listPartners(user.sub, {
+    return this.partnersservice.listpartners(user.sub, {
+return this.tasksService.listTasks(user.sub,{,ACTIVE
+    return this.tasksService.listTasks(user.sub, {
+    return this.tasksservice.listtasks(user.sub, {
+"SND:GET:/api/snd/support/cases/{case_id}","snd_support_cases_list","/api/snd/support/cases/{case_id}","/api/snd/support/cases/{case_id}","GET","SND","services/srv-snd/src/interfaces/controllers/snd-support.controller.ts","nestjs-controller","True","","","","","True"
+  async listTasks(@Query() query: ListTasksDto, @CurrentUser() user: JwtPayload): Promise<unknown> {
+  async listtasks(@query() query: listtasksdto, @currentuser() user: jwtpayload): promise<unknown> {
+    @Body(","/api/arb/offers/)
+"CONTROLPLANE:PUT:/api/control-plane/security/csp","controlplane_get_csp_header","/api/control-plane/security/csp","/api/control-plane/security/csp","PUT","CONTROLPLANE","services/srv-controlplane/src/interfaces/controllers/security.controller.ts","nestjs-controller","True","","admin;security","IdempotencyGuard","","True"
+return this.offerservice.search(query","GET","ARB","services/srv-arb/src/interfaces/controllers/arb-offers.controller.ts","nestjs-controller","False","","","JwtAuthGuard;IdempotencyGuard","","True",ACTIVE
+}","GET","MODULES","src/modules/field/controllers/field-partners.controller.ts","nestjs-controller","False","","","","","True",ACTIVE
+    }","GET","MODULES","src/modules/field/controllers/field-tasks.controller.ts","nestjs-controller","False","","","","","True"
+@body(","POST","ARB","services/srv-arb/src/interfaces/controllers/arb-bookings.controller.ts","nestjs-controller","False","","","JwtAuthGuard;IdempotencyGuard","","True",ACTIVE
+    @body(","POST","ARB","services/srv-arb/src/interfaces/controllers/arb-offers.controller.ts","nestjs-controller","False","","","JwtAuthGuard;IdempotencyGuard","","True"
+@useguards(idempotencyguard","POST","ASSETS","services/srv-assets/src/interfaces/controllers/assets-asset.controller.ts","nestjs-controller","True","","admin","JwtAuthGuard;RbacGuard","","True",ACTIVE
+  @useguards(idempotencyguard","POST","ASSETS","services/srv-assets/src/interfaces/controllers/assets-assignment.controller.ts","nestjs-controller","True","","admin;hr","JwtAuthGuard;RbacGuard","","True"
+@request() req: any","POST","CONTROLPLANE","services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts","nestjs-controller","False","","","","","True",ACTIVE,ACTIVE
+  @useguards(idempotencyguard","POST","CONTROLPLANE","services/srv-controlplane/src/interfaces/controllers/providers.controller.ts","nestjs-controller","True","","admin;ops","JwtAuthGuard;RbacGuard","","True"
+    @request() req: any","POST","CONTROLPLANE","services/srv-controlplane/src/interfaces/controllers/runtime-variables.controller.ts","nestjs-controller","False","","","","","True"
+@httpcode(httpstatus.created","POST","DSH","services/srv-dsh/src/application/thwani/controllers/thwani-user.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True",ACTIVE
+  @useguards(idempotencyguard","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-hr-api.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+  @useguards(idempotencyguard","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-orders-api.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+@financialoperation(","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-orders.controller.ts","nestjs-controller","False","","customer;partner","RbacGuard;RateLimitGuard","","True",ACTIVE
+@httpcode(httpstatus.created","POST","FIN","services/srv-fin/src/interfaces/controllers/fin-journal.controller.ts","nestjs-controller","True","","","","","True",ACTIVE
+  @httpcode(httpstatus.created","POST","FIN","services/srv-fin/src/interfaces/controllers/fin-party.controller.ts","nestjs-controller","True","","","","","True"
+@useguards(idempotencyguard","POST","HR","services/srv-hr/src/interfaces/controllers/hr-contracts.controller.ts","nestjs-controller","True","","admin","IdempotencyGuard","","True",ACTIVE
+  @useguards(idempotencyguard","POST","HR","services/srv-hr/src/interfaces/controllers/hr-employee.controller.ts","nestjs-controller","True","","admin","JwtAuthGuard;RbacGuard","","True"
+@useguards(idempotencyguard","POST","HR","services/srv-hr/src/interfaces/controllers/hr-holidays.controller.ts","nestjs-controller","True","","admin","IdempotencyGuard","","True",ACTIVE
+@httpcode(httpstatus.created","POST","KNZ","services/srv-knz/src/interfaces/controllers/categories-admin.controller.ts","nestjs-controller","False","","admin","","","True",ACTIVE,ACTIVE
+@httpcode(httpstatus.accepted","POST","KNZ","services/srv-knz/src/interfaces/controllers/export.controller.ts","nestjs-controller","False","","admin;finance;ops","","","True",ACTIVE
+  @httpcode(httpstatus.created","POST","KNZ","services/srv-knz/src/interfaces/controllers/fees-admin.controller.ts","nestjs-controller","False","","admin","","","True"
+  @httpcode(httpstatus.created","POST","KNZ","services/srv-knz/src/interfaces/controllers/public-order.controller.ts","nestjs-controller","False","","","","","True"
+@public(","POST","KNZ","services/srv-knz/src/interfaces/controllers/public-reporting.controller.ts","nestjs-controller","False","","","","","True",ACTIVE
+@apibearerauth(","POST","KWD","services/srv-kwd/src/interfaces/controllers/kwd-public.controller.ts","nestjs-controller","True","","","","","True",ACTIVE
+  @httpcode(httpstatus.created","POST","SND","services/srv-snd/src/interfaces/controllers/snd-user.controller.ts","nestjs-controller","True","","","JwtAuthGuard","","True"
+  @useguards(stepupguard","POST","WLT","services/srv-wlt/src/interfaces/controllers/wlt-settlements.controller.ts","nestjs-controller","True","","","StepUpGuard","","True"
+  @httpcode(httpstatus.created","POST","CONFIG","src/config/controllers/config.controller.ts","nestjs-controller","False","","","","","True"
+@request() req: any","POST","MODULES","src/modules/controlplane/controllers/feature-flags.controller.ts","nestjs-controller","False","","","RbacGuard;StepupAuthGuard;DualApprovalGuard","","True",ACTIVE
+    @request() req: any","POST","MODULES","src/modules/controlplane/controllers/runtime-variables.controller.ts","nestjs-controller","False","","","RbacGuard;StepupAuthGuard;DualApprovalGuard","","True"
+  @httpcode(httpstatus.created","POST","SHARED","src/shared/controllers/banners-admin.controller.ts","nestjs-controller","False","","admin;ops","JwtAuthGuard;RbacGuard","","True"
+"MODULES:POST:/api/dls/jobs/{id}/accept","captain_dls_jobs_offers","/api/dls/jobs/{id}/accept","/api/dls/jobs/{id}/accept","POST","MODULES","src/modules/captain/controllers/captain-jobs.controller.ts","nestjs-controller","True","","","IdempotencyGuard","","True"
+"ESF:GET:/esf/requests/{request_id}/messages","esf_me_profile_get","/esf/requests/{request_id}/messages","/esf/requests/{request_id}/messages","GET","ESF","services/srv-esf/src/interfaces/controllers/esf-user.controller.ts","nestjs-controller","True","","","","","True"
+"MODULES:POST:/auth/otp/verify","captain_auth_login","/auth/otp/verify","/auth/otp/verify","POST","MODULES","src/modules/captain/controllers/captain-auth.controller.ts","nestjs-controller","True","","","IdempotencyGuard","","True"
+  @HttpCode(HttpStatus.CREATED","/api/admin/banners/)
+      ...(query.priority !== undefined && { priority: query.priority }),
+    }","GET","MODULES","src/modules/field/controllers/field-tasks.controller.ts","nestjs-controller","False","","","","","True"
+  async listtasks(@query() query: listtasksdto, @currentuser() user: jwtpayload): promise<unknown> {
+    }","/field/tasks/)
+  async listTasks(@Query() query: ListTasksDto, @CurrentUser() user: JwtPayload): Promise<unknown> {
+    }","","/field/tasks/)
+async listTasks(@Query() query: ListTasksDto,@CurrentUser() user: JwtPayload): Promise<unknown> {,ACTIVE,ACTIVE,ACTIVE
+...(query.search !== undefined && { search: query.search }),,ACTIVE
+}","GET","MODULES","src/modules/field/controllers/field-partners.controller.ts","nestjs-controller","False","","","","","True",ACTIVE
+  ): promise<unknown> {
+  ): Promise<unknown> {
+    @body() createdto: createruntimevariabledto,
+    @request() req: any","POST","MODULES","src/modules/controlplane/controllers/runtime-variables.controller.ts","nestjs-controller","False","","","RbacGuard;StepupAuthGuard;DualApprovalGuard","","True"
+    @Body() createDto: CreateRuntimeVariableDto,
+@body() createdto: createfeatureflagdto,,ACTIVE
+    @Body() createDto: CreateFeatureFlagDto,
+"MODULES:GET:/api/amn/offers","captain_amn_offers","/api/amn/offers","/api/amn/offers","GET","MODULES","src/modules/captain/controllers/captain-jobs.controller.ts","nestjs-controller","True","","","","","True",ACTIVE
+"MODULES:GET:/api/dls/jobs/offers","captain_dls_jobs_offers","/api/dls/jobs/offers","/api/dls/jobs/offers","GET","MODULES","src/modules/captain/controllers/captain-jobs.controller.ts","nestjs-controller","True","","captain","JwtAuthGuard","","True",ACTIVE
+"MODULES:GET:/wallet/me/balance","captain_wallet_balance","/wallet/me/balance","/wallet/me/balance","GET","MODULES","src/modules/captain/controllers/captain-earnings.controller.ts","nestjs-controller","True","","captain","JwtAuthGuard","","True",ACTIVE
+"MODULES:POST:/auth/login","captain_auth_login","/auth/login","/auth/login","POST","MODULES","src/modules/captain/controllers/captain-auth.controller.ts","nestjs-controller","True","","","","","True",ACTIVE
+  @HttpCode(HttpStatus.CREATED","/admin/config/)
+  @UseGuards(StepUpGuard","/wallet/settlements/)
+  @useguards(stepupguard","POST","WLT","services/srv-wlt/src/interfaces/controllers/wlt-settlements.controller.ts","nestjs-controller","True","","","StepUpGuard","","True"
+  @useguards(idempotencyguard)
+"SND:GET:/api/snd/support/cases","snd_support_cases_list","/api/snd/support/cases","/api/snd/support/cases","GET","SND","services/srv-snd/src/interfaces/controllers/snd-support.controller.ts","nestjs-controller","True","","","JwtAuthGuard;RbacGuard","","True",ACTIVE
+@httpcode(httpstatus.created),ACTIVE
+@httpcode(httpstatus.created),ACTIVE
+@public(","POST","KNZ","services/srv-knz/src/interfaces/controllers/public-reporting.controller.ts","nestjs-controller","False","","","","","True",ACTIVE
+  @HttpCode(HttpStatus.CREATED","/knz/orders/)
+  @httpcode(httpstatus.created","POST","KNZ","services/srv-knz/src/interfaces/controllers/public-order.controller.ts","nestjs-controller","False","","","","","True"
+  @HttpCode(HttpStatus.CREATED","/knz/admin/fees/)
+  @httpcode(httpstatus.created","POST","KNZ","services/srv-knz/src/interfaces/controllers/fees-admin.controller.ts","nestjs-controller","False","","admin","","","True"
+@HttpCode(HttpStatus.ACCEPTED","/knz/export/),ACTIVE
+@httpcode(httpstatus.accepted","POST","KNZ","services/srv-knz/src/interfaces/controllers/export.controller.ts","nestjs-controller","False","","admin;finance;ops","","","True",ACTIVE
+@HttpCode(HttpStatus.CREATED","/knz/admin/categories/),ACTIVE,ACTIVE
+@httpcode(httpstatus.created),ACTIVE
+@useguards(idempotencyguard","POST","HR","services/srv-hr/src/interfaces/controllers/hr-holidays.controller.ts","nestjs-controller","True","","admin","IdempotencyGuard","","True",ACTIVE
+  @httpcode(httpstatus.created)
+  @useguards(idempotencyguard","POST","HR","services/srv-hr/src/interfaces/controllers/hr-employee.controller.ts","nestjs-controller","True","","admin","JwtAuthGuard;RbacGuard","","True"
+@httpcode(httpstatus.created),ACTIVE
+  @HttpCode(HttpStatus.CREATED","/fin/parties/)
+  @httpcode(httpstatus.created","POST","FIN","services/srv-fin/src/interfaces/controllers/fin-party.controller.ts","nestjs-controller","True","","","","","True"
+@HttpCode(HttpStatus.CREATED","/fin/journal/),ACTIVE
+"ESF:GET:/esf/me/profile","esf_me_profile_get","/esf/me/profile","/esf/me/profile","GET","ESF","services/srv-esf/src/interfaces/controllers/esf-user.controller.ts","nestjs-controller","True","","","","","True",ACTIVE
+@useguards(idempotencyguard,walletledgerguard),ACTIVE
+@financialoperation(","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-orders.controller.ts","nestjs-controller","False","","customer;partner","RbacGuard;RateLimitGuard","","True",ACTIVE
+  @FinancialOperation(","/dls/orders/)
+  @FinancialOperation(","","/dls/orders/)
+  @UseGuards(IdempotencyGuard","/api/dls/orders/)
+  @useguards(idempotencyguard","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-orders-api.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+  @UseGuards(IdempotencyGuard","/api/dsh/hr/employees/)
+  @useguards(idempotencyguard","POST","DSH","services/srv-dsh/src/interfaces/controllers/dsh-hr-api.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+@useguards(idempotencyguard),ACTIVE
+"CONTROLPLANE:GET:/api/control-plane/security/csp","controlplane_get_csp_header","/api/control-plane/security/csp","/api/control-plane/security/csp","GET","CONTROLPLANE","services/srv-controlplane/src/interfaces/controllers/security.controller.ts","nestjs-controller","True","","admin;ops;security","","","True",ACTIVE
+    @body() createdto: createruntimevariabledto,
+    @request() req: any","POST","CONTROLPLANE","services/srv-controlplane/src/interfaces/controllers/runtime-variables.controller.ts","nestjs-controller","False","","","","","True"
+"CONTROLPLANE:GET:/api/control-plane/providers/{id}","controlplane_get_provider","/api/control-plane/providers/{id}","/api/control-plane/providers/{id}","GET","CONTROLPLANE","services/srv-controlplane/src/interfaces/controllers/providers.controller.ts","nestjs-controller","True","","admin;ops","","","True",ACTIVE
+  @UseGuards(IdempotencyGuard","/api/control-plane/providers/)
+  @useguards(idempotencyguard","POST","CONTROLPLANE","services/srv-controlplane/src/interfaces/controllers/providers.controller.ts","nestjs-controller","True","","admin;ops","JwtAuthGuard;RbacGuard","","True"
+@body() createdto: createfeatureflagdto,,ACTIVE,ACTIVE
+"ASSETS:GET:/health","assets_health_check","/health","/health","GET","ASSETS","services/srv-assets/src/interfaces/controllers/assets-health.controller.ts","nestjs-controller","True","","","","","True",ACTIVE
+"ASSETS:GET:/assets/assignments/{id}","assets_get_assignment","/assets/assignments/{id}","/assets/assignments/{id}","GET","ASSETS","services/srv-assets/src/interfaces/controllers/assets-assignment.controller.ts","nestjs-controller","True","","admin;hr","","","True",ACTIVE
+  @httpcode(httpstatus.created)
+  @useguards(idempotencyguard","POST","ASSETS","services/srv-assets/src/interfaces/controllers/assets-assignment.controller.ts","nestjs-controller","True","","admin;hr","JwtAuthGuard;RbacGuard","","True"
+"ASSETS:DELETE:/assets/assets/{id}/archive","assets_archive_asset","/assets/assets/{id}/archive","/assets/assets/{id}/archive","DELETE","ASSETS","services/srv-assets/src/interfaces/controllers/assets-asset.controller.ts","nestjs-controller","True","","admin","IdempotencyGuard","","True",ACTIVE
+@httpcode(httpstatus.created),ACTIVE
+  async createoffer(
+    @body(","POST","ARB","services/srv-arb/src/interfaces/controllers/arb-offers.controller.ts","nestjs-controller","False","","","JwtAuthGuard;IdempotencyGuard","","True"
+    @Body(","/api/arb/offers/)
+  async createOffer(
+    @Body(","","/api/arb/offers/)
+"ARB:POST:/api/arb/offers/)
+async searchoffers(@query() query: searchoffersdto): promise<unknown> {,ACTIVE
+return this.offerservice.search(query","GET","ARB","services/srv-arb/src/interfaces/controllers/arb-offers.controller.ts","nestjs-controller","False","","","JwtAuthGuard;IdempotencyGuard","","True",ACTIVE
+): promise<unknown> {,ACTIVE
+return this.bookingqueryservice.findbypartner(user.sub,query","GET","ARB","services/srv-arb/src/interfaces/controllers/arb-bookings.controller.ts","nestjs-controller","False","","","JwtAuthGuard","","True",ACTIVE
+  ): Promise<unknown> {
+  ): Promise<unknown> {
+  ): Promise<unknown> {
+): Promise<unknown> {,ACTIVE
+async createbooking(,ACTIVE
+@body(","POST","ARB","services/srv-arb/src/interfaces/controllers/arb-bookings.controller.ts","nestjs-controller","False","","","JwtAuthGuard;IdempotencyGuard","","True",ACTIVE
+    @Body(","/api/arb/bookings/)
+    @Body(","","/api/arb/bookings/)
+"ARB:POST:/api/arb/bookings/)
+@UseGuards(JwtAuthGuard","/api/arb/bookings/{booking_id}/amendments/),ACTIVE,ACTIVE
+  @UseGuards(JwtAuthGuard","","/api/arb/bookings/{booking_id}/amendments/)
+@HttpCode(HttpStatus.CREATED","/api/arb/bookings/{booking_id}/amendments/),ACTIVE
+  @HttpCode(HttpStatus.CREATED","","/api/arb/bookings/{booking_id}/amendments/)
+  @HttpCode(HttpStatus.CREATED","","/api/admin/banners/)
+      ...(query.priority !== undefined && { priority: query.priority }),
+...(query.priority !== undefined && { priority: query.priority }),,ACTIVE
+"MODULES:GET:/field/tasks/),ACTIVE,ACTIVE,ACTIVE
+"MODULES:POST:/field/partners/{partner_id}/reject","","/field/partners/{partner_id}/reject","/field/partners/{partner_id}/reject","POST","MODULES","src/modules/field/controllers/field-partners.controller.ts","nestjs-controller","False","","","","","True"
+    @currentuser() user: jwtpayload,
+    @CurrentUser() user: JwtPayload,
+    @CurrentUser() user: JwtPayload,
+"MODULES:GET:/field/partners/),ACTIVE,ACTIVE
+"MODULES:POST:/field/partners/{partner_id}/readiness","","/field/partners/{partner_id}/readiness","/field/partners/{partner_id}/readiness","POST","MODULES","src/modules/field/controllers/field-partners.controller.ts","nestjs-controller","False","","","","","True"
+  async create(
+"MODULES:POST:/api/control-plane/runtime-vars/),ACTIVE,ACTIVE
+@request() req: any","POST","MODULES","src/modules/controlplane/controllers/feature-flags.controller.ts","nestjs-controller","False","","","RbacGuard;StepupAuthGuard;DualApprovalGuard","","True",ACTIVE
+  async create(
+  async create(
+@RequireStepup(SensitivityLevel.MEDIUM),ACTIVE,ACTIVE,ACTIVE
+@RequirePermissions(Permission.FEATURE_FLAG_CREATE),ACTIVE,ACTIVE,ACTIVE
+"MODULES:POST:/api/control-plane/feature-flags/),ACTIVE,ACTIVE
+"MODULES:POST:/api/dls/jobs/{id}/pod/photo","captain_dls_jobs_pod_photo","/api/dls/jobs/{id}/pod/photo","/api/dls/jobs/{id}/pod/photo","POST","MODULES","src/modules/captain/controllers/captain-pod.controller.ts","nestjs-controller","True","","","IdempotencyGuard","","True"
+  @HttpCode(HttpStatus.CREATED","","/admin/config/)
+  @HttpCode(HttpStatus.CREATED","/api/snd/requests/)
+@ApiBearerAuth(","/api/kawader/),ACTIVE
+  @HttpCode(HttpStatus.CREATED","","/knz/admin/categories/)
+  @UseGuards(IdempotencyGuard","/api/hr/contracts/)
+  @HttpCode(HttpStatus.CREATED","fin_create_journal_entry","/fin/journal/)
+@UseGuards(IdempotencyGuard,WalletLedgerGuard),ACTIVE
+"DSH:GET:/api/dls/orders/{order_id}/tracking","","/api/dls/orders/{order_id}/tracking","/api/dls/orders/{order_id}/tracking","GET","DSH","services/srv-dsh/src/interfaces/controllers/dsh-orders-api.controller.ts","nestjs-controller","False","","","","","True"
+  @HttpCode(HttpStatus.CREATED","/api/dls/thwani/requests/)
+"DSH:POST:/api/dls/thwani/requests/),ACTIVE,ACTIVE
+"DSH:POST:/api/dls/thwani/captain/requests/{request_id}/messages","","/api/dls/thwani/captain/requests/{request_id}/messages","/api/dls/thwani/captain/requests/{request_id}/messages","POST","DSH","services/srv-dsh/src/application/thwani/controllers/thwani-captain.controller.ts","nestjs-controller","False","","","IdempotencyGuard","","True"
+"CONTROLPLANE:POST:/api/control-plane/runtime-vars/)
+async create(,ACTIVE
+"CONTROLPLANE:POST:/api/control-plane/feature-flags/),ACTIVE,ACTIVE
+"CONTROLPLANE:GET:/api/control-plane/audit/logs/{entityType}/{entityId}","controlplane_get_entity_history","/api/control-plane/audit/logs/{entityType}/{entityId}","/api/control-plane/audit/logs/{entitytype}/{entityid}","GET","CONTROLPLANE","services/srv-controlplane/src/interfaces/controllers/audit.controller.ts","nestjs-controller","True","","admin;ops","","","True"
+@UseGuards(IdempotencyGuard","/assets/assets/),ACTIVE
+  @HttpCode(HttpStatus.CREATED)
+async createOffer(,ACTIVE
+@HttpCode(HttpStatus.CREATED),ACTIVE
+  @UseGuards(JwtAuthGuard, IdempotencyGuard)
+"ARB:GET:/api/arb/offers/{offer_id}","","/api/arb/offers/{offer_id}","/api/arb/offers/{offer_id}","GET","ARB","services/srv-arb/src/interfaces/controllers/arb-offers.controller.ts","nestjs-controller","False","","","JwtAuthGuard;IdempotencyGuard","","True"
+    return this.offerService.search(query","","/api/arb/offers/)
+"ARB:GET:/api/arb/offers/),ACTIVE,ACTIVE
+"ARB:GET:/api/arb/bookings/{booking_id}/chat/audit","","/api/arb/bookings/{booking_id}/chat/audit","/api/arb/bookings/{booking_id}/chat/audit","GET","ARB","services/srv-arb/src/interfaces/controllers/arb-chat.controller.ts","nestjs-controller","False","","","JwtAuthGuard","","True"
+    @CurrentUser() user: JwtPayload,
+@CurrentUser() user: JwtPayload,,ACTIVE
+@UseGuards(JwtAuthGuard),ACTIVE,ACTIVE
+"ARB:GET:/api/arb/bookings/)
+    @CurrentUser() user: JwtPayload,
+@CurrentUser() user: JwtPayload,,ACTIVE,ACTIVE
+@UseGuards(JwtAuthGuard),ACTIVE,ACTIVE,ACTIVE
+"ARB:GET:/api/arb/bookings/),ACTIVE,ACTIVE,ACTIVE
+"ARB:GET:/api/arb/bookings/{booking_id}","","/api/arb/bookings/{booking_id}","/api/arb/bookings/{booking_id}","GET","ARB","services/srv-arb/src/interfaces/controllers/arb-bookings.controller.ts","nestjs-controller","False","","","JwtAuthGuard","","True",ACTIVE
+  async createBooking(
+async createBooking(,ACTIVE
+@HttpCode(HttpStatus.CREATED),ACTIVE,ACTIVE,ACTIVE
+@UseGuards(JwtAuthGuard,IdempotencyGuard),ACTIVE,ACTIVE
+"ARB:POST:/api/arb/bookings/{booking_id}/amendments/{amendment_id}/reject","","/api/arb/bookings/{booking_id}/amendments/{amendment_id}/reject","/api/arb/bookings/{booking_id}/amendments/{amendment_id}/reject","POST","ARB","services/srv-arb/src/interfaces/controllers/arb-amendments.controller.ts","nestjs-controller","False","","","JwtAuthGuard;IdempotencyGuard","","True"
+"ARB:GET:/api/arb/bookings/{booking_id}/amendments/),ACTIVE
+@UseGuards(JwtAuthGuard,IdempotencyGuard),ACTIVE
+"ARB:POST:/api/arb/bookings/{booking_id}/amendments/),ACTIVE
+"ARB:GET:/api/arb/admin/kpis","","/api/arb/admin/kpis","/api/arb/admin/kpis","GET","ARB","services/srv-arb/src/interfaces/controllers/arb-admin.controller.ts","nestjs-controller","False","","","JwtAuthGuard","","True"
+    return this.bookingQueryService.findByCustomer(user.sub, query","","/api/arb/bookings/)
+    return this.bookingQueryService.findByPartner(user.sub, query","","/api/arb/bookings/)
+@httpcode(httpstatus.created",POST,SHARED,src/shared/controllers/banners-admin.controller.ts,nestjs-controller,False,,admin;ops,false,,True,,,,DUPLICATE_NORMALIZED
+return this.tasksservice.listtasks(user.sub,{,,,,,,,,,,,,,DUPLICATE_NORMALIZED
+return this.tasksService.listTasks(user.sub,{,,,,,,,,,,,,,DUPLICATE_NORMALIZED
+return this.tasksService.listTasks(user.sub,{,ACTIVE,,,,,,,,,,,,ACTIVE
+    return this.partnersservice.listpartners(user.sub, {
+    return this.partnersService.listPartners(user.sub, {
+...(query.status !== undefined && { status: query.status }),,ACTIVE,ACTIVE,ACTIVE,,,,,,,,,,ACTIVE
+...(query.limit !== undefined && { limit: query.limit }),,ACTIVE,ACTIVE,ACTIVE,,,,,,,,,,ACTIVE
+...(query.cursor !== undefined && { cursor: query.cursor }),,ACTIVE,ACTIVE,ACTIVE,,,,,,,,,,ACTIVE
+return this.partnersService.listPartners(user.sub,{,ACTIVE,ACTIVE,ACTIVE,ACTIVE,,,,,,,,,ACTIVE
+): Promise<unknown> {,ACTIVE,ACTIVE,ACTIVE,ACTIVE,,,,,,,,,,DUPLICATE_NORMALIZED
+...(query.search !== undefined && { search: query.search }),,ACTIVE,ACTIVE,,,,,,,,,,,ACTIVE
+async listPartners(,ACTIVE,ACTIVE,ACTIVE,,,,,,,,,,,ACTIVE
+    @Request() req: any","/api/control-plane/runtime-vars/)
+@RequirePermissions(Permission.RUNTIME_VAR_CREATE),ACTIVE,ACTIVE
+    @Request() req: any","/api/control-plane/feature-flags/)
+@RequireApproval(ChangeType.CREATE),ACTIVE,,,,,,,,,,,,,ACTIVE
+@httpcode(httpstatus.created",POST,CONFIG,src/config/controllers/config.controller.ts,nestjs-controller,False,,,,,True,,,,DUPLICATE_NORMALIZED
+@UseGuards(StepUpGuard","/wallet/admin/config/),ACTIVE,ACTIVE,ACTIVE
+@httpcode(httpstatus.created",POST,SND,services/srv-snd/src/interfaces/controllers/snd-user.controller.ts,nestjs-controller,True,,,true,,True,,
+@apibearerauth(",POST,KWD,services/srv-kwd/src/interfaces/controllers/kwd-public.controller.ts,nestjs-controller,True,,,,,True,ACTIVE,,ACTIVE
+@HttpCode(HttpStatus.CREATED),ACTIVE,ACTIVE
+@httpcode(httpstatus.created",POST,KNZ,services/srv-knz/src/interfaces/controllers/categories-admin.controller.ts,nestjs-controller,False,,admin,,,True,,ACTIVE,,DUPLICATE_NORMALIZED
+@useguards(idempotencyguard",POST,HR,services/srv-hr/src/interfaces/controllers/hr-contracts.controller.ts,nestjs-controller,True,,admin,true,,True,ACTIVE,
+@httpcode(httpstatus.created",POST,FIN,services/srv-fin/src/interfaces/controllers/fin-journal.controller.ts,nestjs-controller,True,,,,,True,ACTIVE,,,DUPLICATE_NORMALIZED
+"DSH:POST:/dls/orders/),ACTIVE,ACTIVE
+@httpcode(httpstatus.created",POST,DSH,services/srv-dsh/src/application/thwani/controllers/thwani-user.controller.ts,nestjs-controller,False,,,true,,True,ACTIVE,
+@UseGuards(IdempotencyGuard),ACTIVE,,,,,,,,,,,,,ACTIVE
+async create(,ACTIVE,ACTIVE,,,,,,,,,,,,DUPLICATE_NORMALIZED
+@request() req: any",POST,CONTROLPLANE,services/srv-controlplane/src/interfaces/controllers/feature-flags.controller.ts,nestjs-controller,False,,,,,True,,ACTIVE
+async create(,ACTIVE,ACTIVE,ACTIVE,,,,,,,,,,,ACTIVE
+@useguards(idempotencyguard",POST,ASSETS,services/srv-assets/src/interfaces/controllers/assets-asset.controller.ts,nestjs-controller,True,,admin,false,,True,ACTIVE,,ACTIVE
+  @useguards(jwtauthguard, idempotencyguard)
+  @UseGuards(JwtAuthGuard, IdempotencyGuard)
+async searchOffers(@Query() query: SearchOffersDto): Promise<unknown> {,ACTIVE,,,,,,,,,,,,,DUPLICATE_NORMALIZED
+async searchOffers(@Query() query: SearchOffersDto): Promise<unknown> {,ACTIVE,ACTIVE,,,,,,,,,,,,ACTIVE
+return this.bookingQueryService.findByPartner(user.sub,"query""","/api/arb/bookings/)
+async listPartnerBookings(,ACTIVE,,,,,,,,,,,,,ACTIVE
+): promise<unknown> {,ACTIVE,ACTIVE,ACTIVE,ACTIVE,ACTIVE,ACTIVE,ACTIVE
+return this.bookingQueryService.findByCustomer(user.sub,"query""","/api/arb/bookings/)
+@Query() query: ListBookingsDto,,ACTIVE,ACTIVE,ACTIVE,,,,,,,,,,ACTIVE
+async listBookings(,ACTIVE,ACTIVE,ACTIVE,,,,,,,,,,,ACTIVE
+@useguards(jwtauthguard,idempotencyguard),,,,,,,,,,,,,DUPLICATE_NORMALIZED
+@UseGuards(JwtAuthGuard,IdempotencyGuard),,,,,,,,,,,,,DUPLICATE_NORMALIZED
+"@httpcode(httpstatus.created""",POST,ARB,services/srv-arb/src/interfaces/controllers/arb-amendments.controller.ts,nestjs-controller,False,,,false,,True,,ACTIVE,,ACTIVE
+ARB:PATCH:/api/arb/admin/config,,/api/arb/admin/config,/api/arb/admin/config,PATCH,ARB,services/srv-arb/src/interfaces/controllers/arb-admin.controller.ts,nestjs-controller,False,,,JwtAuthGuard;StepUpGuard;IdempotencyGuard,,True,DUPLICATE_NORMALIZED

@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.0.0",
+  "file": "Master_ROUTES_FRONTEND_WEB.csv",
+  "path": "registry/master/Master_ROUTES_FRONTEND_WEB.csv",
+  "description": "Schema definition for Master Frontend Web Routes CSV file",
+  "columns": {
+    "call_uid": {
+      "required": true,
+      "type": "string",
+      "description": "Unique call identifier"
+    },
+    "type": {
+      "required": false,
+      "type": "string",
+      "description": "Call type (api-route, api-client, etc.)"
+    },
+    "url": {
+      "required": false,
+      "type": "string",
+      "description": "Full URL"
+    },
+    "path": {
+      "required": false,
+      "type": "string",
+      "description": "API path"
+    },
+    "pathLower": {
+      "required": false,
+      "type": "string",
+      "description": "Lowercase path for matching"
+    },
+    "method": {
+      "required": false,
+      "type": "string",
+      "description": "HTTP method"
+    },
+    "surface": {
+      "required": false,
+      "type": "string",
+      "description": "Surface identifier"
+    },
+    "sourceFile": {
+      "required": false,
+      "type": "string",
+      "description": "Source file path"
+    },
+    "serviceHint": {
+      "required": false,
+      "type": "string",
+      "description": "Service hint"
+    },
+    "operationId": {
+      "required": false,
+      "type": "string",
+      "description": "Operation ID"
+    },
+    "hubName": {
+      "required": false,
+      "type": "string",
+      "description": "Dashboard hub name"
+    },
+    "normalized": {
+      "required": false,
+      "type": "boolean",
+      "description": "Whether route is normalized"
+    }
+  },
+  "requiredColumns": [
+    "call_uid"
+  ],
+  "optionalColumns": [
+    "type",
+    "url",
+    "path",
+    "pathLower",
+    "method",
+    "surface",
+    "sourceFile",
+    "serviceHint",
+    "operationId",
+    "hubName",
+    "normalized"
+  ]
+}
+

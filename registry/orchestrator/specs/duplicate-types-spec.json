@@ -1,0 +1,280 @@
+{
+  "specVersion": "1.0.0",
+  "description": "Specification for duplicate types classification in SSOT files",
+  "lastUpdated": "2025-12-11T14:10:00+03:00",
+  "criticalDuplicateTypes": [
+    {
+      "type": "operationId",
+      "severity": "CRITICAL",
+      "description": "Duplicate operationId values in SSOT files. Each operationId must be unique within its context.",
+      "affectedFiles": [
+        "registry/master/Master_OAS_OPERATIONS.csv",
+        "registry/master/Master_OPERATIONS_UNIVERSE_normalized.csv",
+        "registry/master/Master_ROUTES_BACKEND.csv",
+        "registry/master/Master_ROUTES_FRONTEND_WEB.csv",
+        "registry/master/Master_ROUTES_FRONTEND_MOBILE.csv"
+      ],
+      "detectionMethod": "Group by operationId field and count occurrences",
+      "classificationRule": "If count > 1 and not intentionally shared across services/surfaces, mark as CRITICAL",
+      "resolutionRequired": true,
+      "blocksPhaseCompletion": true
+    },
+    {
+      "type": "path",
+      "severity": "CRITICAL",
+      "description": "Duplicate API paths with same HTTP method. Each path+method combination should be unique per service.",
+      "affectedFiles": [
+        "registry/master/Master_OPERATIONS_UNIVERSE_normalized.csv",
+        "registry/master/Master_OAS_OPERATIONS.csv",
+        "registry/master/Master_ROUTES_BACKEND.csv"
+      ],
+      "detectionMethod": "Group by path + method combination and count occurrences",
+      "classificationRule": "If count > 1 within same service, mark as CRITICAL. Cross-service paths may be acceptable.",
+      "resolutionRequired": true,
+      "blocksPhaseCompletion": true
+    },
+    {
+      "type": "screen_id",
+      "severity": "CRITICAL",
+      "description": "Duplicate screen_id values in screens catalog. Each screen_id must be unique.",
+      "affectedFiles": [
+        "contracts/ui/Master_SCREENS_CATALOG.csv",
+        "contracts/trace/Master_TRACEABILITY.csv"
+      ],
+      "detectionMethod": "Group by screen_id field and count occurrences",
+      "classificationRule": "If count > 1, mark as CRITICAL. Screen IDs must be globally unique.",
+      "resolutionRequired": true,
+      "blocksPhaseCompletion": true
+    }
+  ],
+  "nonCriticalDuplicateTypes": [
+    {
+      "type": "runtime_var_key",
+      "severity": "MEDIUM",
+      "description": "Duplicate runtime variable keys across different services. May be intentional if variables are service-specific.",
+      "affectedFiles": [
+        "contracts/runtime/Master_RUNTIME_VARS_CATALOG.csv"
+      ],
+      "detectionMethod": "Group by key field and count occurrences",
+      "classificationRule": "If count > 1 and same service, mark as MEDIUM. Cross-service duplicates may be acceptable.",
+      "resolutionRequired": false,
+      "blocksPhaseCompletion": false
+    },
+    {
+      "type": "op_uid",
+      "severity": "LOW",
+      "description": "Duplicate op_uid values. May occur if same operation appears in multiple contexts.",
+      "affectedFiles": [
+        "registry/master/Master_OPERATIONS_UNIVERSE_normalized.csv",
+        "registry/master/Master_DASH_ACTIONS.csv"
+      ],
+      "detectionMethod": "Group by op_uid field and count occurrences",
+      "classificationRule": "If count > 1, mark as LOW. Requires manual review to determine if intentional.",
+      "resolutionRequired": false,
+      "blocksPhaseCompletion": false
+    },
+    {
+      "type": "route_uid",
+      "severity": "LOW",
+      "description": "Duplicate route_uid values. May occur in route mapping files.",
+      "affectedFiles": [
+        "registry/master/Master_ROUTES_BACKEND.csv",
+        "registry/master/Master_ROUTES_FRONTEND_WEB.csv",
+        "registry/master/Master_ROUTES_FRONTEND_MOBILE.csv"
+      ],
+      "detectionMethod": "Group by route_uid field and count occurrences",
+      "classificationRule": "If count > 1, mark as LOW. Requires manual review.",
+      "resolutionRequired": false,
+      "blocksPhaseCompletion": false
+    },
+    {
+      "type": "controller_uid",
+      "severity": "LOW",
+      "description": "Duplicate controller_uid values. May occur in controller mapping files.",
+      "affectedFiles": [
+        "registry/master/Master_CONTROLLERS_BACKEND.csv"
+      ],
+      "detectionMethod": "Group by controller_uid field and count occurrences",
+      "classificationRule": "If count > 1, mark as LOW. Requires manual review.",
+      "resolutionRequired": false,
+      "blocksPhaseCompletion": false
+    },
+    {
+      "type": "call_uid",
+      "severity": "LOW",
+      "description": "Duplicate call_uid values in frontend routes. May occur if same API call is used in multiple places.",
+      "affectedFiles": [
+        "registry/master/Master_ROUTES_FRONTEND_WEB.csv",
+        "registry/master/Master_ROUTES_FRONTEND_MOBILE.csv"
+      ],
+      "detectionMethod": "Group by call_uid field and count occurrences",
+      "classificationRule": "If count > 1, mark as LOW. May be intentional for shared API calls.",
+      "resolutionRequired": false,
+      "blocksPhaseCompletion": false
+    },
+    {
+      "type": "mapping_uid",
+      "severity": "LOW",
+      "description": "Duplicate mapping_uid values in endpoint mapping files.",
+      "affectedFiles": [
+        "registry/master/Master_ENDPOINT_OPENAPI_MAPPING.csv"
+      ],
+      "detectionMethod": "Group by mapping_uid field and count occurrences",
+      "classificationRule": "If count > 1, mark as LOW. Requires manual review.",
+      "resolutionRequired": false,
+      "blocksPhaseCompletion": false
+    }
+  ],
+  "classificationRules": {
+    "criticalCriteria": [
+      "operationId duplicates within same service",
+      "path + method duplicates within same service",
+      "screen_id duplicates globally",
+      "Any duplicate that causes ambiguity in API routing",
+      "Any duplicate that breaks traceability mapping"
+    ],
+    "nonCriticalCriteria": [
+      "Duplicates across different services (if intentional)",
+      "Duplicates in UID fields (if used for different purposes)",
+      "Duplicates in optional/meta fields",
+      "Duplicates that don't affect functionality"
+    ],
+    "autoClassification": {
+      "enabled": true,
+      "rules": [
+        {
+          "condition": "operationId duplicate AND same service_code",
+          "classification": "CRITICAL"
+        },
+        {
+          "condition": "path + method duplicate AND same service_code",
+          "classification": "CRITICAL"
+        },
+        {
+          "condition": "screen_id duplicate",
+          "classification": "CRITICAL"
+        },
+        {
+          "condition": "operationId duplicate AND different service_code",
+          "classification": "MEDIUM",
+          "requiresReview": true
+        },
+        {
+          "condition": "path + method duplicate AND different service_code",
+          "classification": "LOW",
+          "requiresReview": true
+        }
+      ]
+    }
+  },
+  "validationRules": {
+    "zeroCriticalUnclassified": {
+      "enabled": true,
+      "description": "All critical duplicates must be classified. Zero unclassified critical duplicates required for PHASE_4 completion.",
+      "threshold": 0,
+      "blocksPhaseCompletion": true
+    },
+    "classificationCoverage": {
+      "enabled": true,
+      "description": "All duplicates must be classified (critical or non-critical). 100% classification coverage required.",
+      "threshold": 100,
+      "unit": "percentage"
+    }
+  },
+  "fileSpecificRules": {
+    "Master_OAS_OPERATIONS.csv": {
+      "criticalFields": ["operationId", "operation_id"],
+      "detectionFields": ["operationId", "operation_id", "path", "method"],
+      "uniqueConstraints": [
+        {
+          "fields": ["operationId", "service_code"],
+          "severity": "CRITICAL"
+        },
+        {
+          "fields": ["path", "method", "service_code"],
+          "severity": "CRITICAL"
+        }
+      ]
+    },
+    "Master_OPERATIONS_UNIVERSE_normalized.csv": {
+      "criticalFields": ["operationId", "path"],
+      "detectionFields": ["operationId", "path", "method", "service"],
+      "uniqueConstraints": [
+        {
+          "fields": ["operationId", "service"],
+          "severity": "CRITICAL"
+        },
+        {
+          "fields": ["path", "method", "service"],
+          "severity": "CRITICAL"
+        }
+      ]
+    },
+    "Master_SCREENS_CATALOG.csv": {
+      "criticalFields": ["ScreenId"],
+      "detectionFields": ["ScreenId", "screen_id"],
+      "uniqueConstraints": [
+        {
+          "fields": ["ScreenId"],
+          "severity": "CRITICAL",
+          "scope": "global"
+        }
+      ]
+    },
+    "Master_TRACEABILITY.csv": {
+      "criticalFields": ["ScreenId", "OperationId"],
+      "detectionFields": ["ScreenId", "OperationId", "Path", "Method"],
+      "uniqueConstraints": [
+        {
+          "fields": ["ScreenId"],
+          "severity": "CRITICAL",
+          "scope": "global"
+        }
+      ]
+    },
+    "Master_ROUTES_BACKEND.csv": {
+      "criticalFields": ["operationId", "path"],
+      "detectionFields": ["operationId", "path", "method", "serviceHint"],
+      "uniqueConstraints": [
+        {
+          "fields": ["operationId", "serviceHint"],
+          "severity": "CRITICAL"
+        },
+        {
+          "fields": ["path", "method", "serviceHint"],
+          "severity": "CRITICAL"
+        }
+      ]
+    },
+    "Master_ROUTES_FRONTEND_WEB.csv": {
+      "criticalFields": ["operationId"],
+      "detectionFields": ["operationId", "path", "method"],
+      "uniqueConstraints": [
+        {
+          "fields": ["operationId"],
+          "severity": "MEDIUM",
+          "note": "May be shared across surfaces"
+        }
+      ]
+    },
+    "Master_ROUTES_FRONTEND_MOBILE.csv": {
+      "criticalFields": ["operationId"],
+      "detectionFields": ["operationId", "path", "method"],
+      "uniqueConstraints": [
+        {
+          "fields": ["operationId"],
+          "severity": "MEDIUM",
+          "note": "May be shared across apps"
+        }
+      ]
+    }
+  },
+  "notes": [
+    "Critical duplicates block PHASE_4 completion and must be resolved.",
+    "Non-critical duplicates should be reviewed but don't block phase completion.",
+    "All duplicates must be classified (no unclassified duplicates allowed).",
+    "Classification is based on context: same service vs cross-service, same surface vs cross-surface.",
+    "Some duplicates may be intentional (e.g., shared operations across surfaces) and should be marked as such."
+  ]
+}
+

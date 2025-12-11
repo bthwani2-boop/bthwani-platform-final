@@ -1,0 +1,102 @@
+﻿{
+  "timestamp": "2025-12-11T20:01:12.7513048+03:00",
+  "phase": "PHASE_4",
+  "task": "7.1",
+  "taskName": "Schema Violations Expanded",
+  "repoRoot": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform",
+  "sourceReport": "registry\\orchestrator\\reports\\phase-4-task-4.3-schema-compliance.json",
+  "summary": {
+    "totalViolations": 7,
+    "violationsByType": {
+      "WrongType": 6,
+      "StructureError": 1
+    },
+    "violationsByFile": {
+      "registry/master/Master_ROUTES_BACKEND.csv": 6,
+      "registry/SSOT_INDEX.json": 1
+    },
+    "violationsBySeverity": {
+      "WARNING": 0,
+      "ERROR": 7
+    }
+  },
+  "violations": [
+    {
+      "file": "registry/master/Master_ROUTES_BACKEND.csv",
+      "row_key": "ROW-31",
+      "row_number": 31,
+      "column": "httpCode",
+      "violation_type": "WrongType",
+      "current_value": "ACTIVE",
+      "expected_rule": "Expected type: number",
+      "error_message": "Expected number, got: 'ACTIVE'",
+      "severity": "ERROR"
+    },
+    {
+      "file": "registry/master/Master_ROUTES_BACKEND.csv",
+      "row_key": "ROW-32",
+      "row_number": 32,
+      "column": "httpCode",
+      "violation_type": "WrongType",
+      "current_value": "ACTIVE",
+      "expected_rule": "Expected type: number",
+      "error_message": "Expected number, got: 'ACTIVE'",
+      "severity": "ERROR"
+    },
+    {
+      "file": "registry/master/Master_ROUTES_BACKEND.csv",
+      "row_key": "ROW-49",
+      "row_number": 49,
+      "column": "httpCode",
+      "violation_type": "WrongType",
+      "current_value": "ACTIVE",
+      "expected_rule": "Expected type: number",
+      "error_message": "Expected number, got: 'ACTIVE'",
+      "severity": "ERROR"
+    },
+    {
+      "file": "registry/master/Master_ROUTES_BACKEND.csv",
+      "row_key": "ROW-104",
+      "row_number": 104,
+      "column": "httpCode",
+      "violation_type": "WrongType",
+      "current_value": "ACTIVE",
+      "expected_rule": "Expected type: number",
+      "error_message": "Expected number, got: 'ACTIVE'",
+      "severity": "ERROR"
+    },
+    {
+      "file": "registry/master/Master_ROUTES_BACKEND.csv",
+      "row_key": "ROW-420",
+      "row_number": 420,
+      "column": "httpCode",
+      "violation_type": "WrongType",
+      "current_value": "ACTIVE",
+      "expected_rule": "Expected type: number",
+      "error_message": "Expected number, got: 'ACTIVE'",
+      "severity": "ERROR"
+    },
+    {
+      "file": "registry/master/Master_ROUTES_BACKEND.csv",
+      "row_key": "ROW-534",
+      "row_number": 534,
+      "column": "httpCode",
+      "violation_type": "WrongType",
+      "current_value": "ACTIVE",
+      "expected_rule": "Expected type: number",
+      "error_message": "Expected number, got: 'ACTIVE'",
+      "severity": "ERROR"
+    },
+    {
+      "file": "registry/SSOT_INDEX.json",
+      "row_key": "JSON_FILE",
+      "row_number": 0,
+      "column": "STRUCTURE",
+      "violation_type": "StructureError",
+      "current_value": "",
+      "expected_rule": "Valid JSON structure",
+      "error_message": "Missing required 'entries' field.",
+      "severity": "ERROR"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "overallStatus": "FAIL",
+  "keyMetrics": {
+    "inventoryFileCount": 4828,
+    "inventoryAccuracy": 100.0,
+    "gitFileCount": 4828,
+    "ssotFilesFound": 16,
+    "ssotFilesLoadability": 100.0
+  },
+  "verifiedAt": "2025-12-11T05:32:19.0306874+03:00",
+  "acceptanceCriteria": {
+    "AC1_FILE_INVENTORY_EXISTS": true,
+    "AC3_ALL_SSOT_EXIST": true,
+    "AC4_ALL_SSOT_LOADABLE": true,
+    "AC2_INVENTORY_ACCURACY_100": true,
+    "FILE_INVENTORY_COMPLETE_exists": true
+  },
+  "phase": "PHASE_3",
+  "pillars": {
+    "Pillar 2": {
+      "passedMicroTasks": 0,
+      "failedBatches": 0,
+      "status": "PASS",
+      "failedMicroTasks": 0,
+      "passedBatches": 0
+    },
+    "Pillar 1": {
+      "passedMicroTasks": 0,
+      "failedBatches": 0,
+      "status": "PASS_WITH_WARNINGS",
+      "failedMicroTasks": 0,
+      "passedBatches": 0
+    },
+    "Pillar 3": {
+      "passedMicroTasks": 19,
+      "failedBatches": 0,
+      "status": "PASS",
+      "failedMicroTasks": 0,
+      "passedBatches": 4
+    }
+  },
+  "summary": {
+    "failedBatches": 0,
+    "totalMicroTasks": 19,
+    "passedBatches": 4,
+    "failedPillars": 1,
+    "passedMicroTasks": 19,
+    "failedMicroTasks": 0,
+    "totalPillars": 3,
+    "passedPillars": 2,
+    "totalBatches": 4
+  },
+  "phaseName": "SSOT Inventory Bootstrap"
+}

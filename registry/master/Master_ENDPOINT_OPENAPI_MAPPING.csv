@@ -1,4 +1,4 @@
-"mapping_uid","source","endpoint_uid","endpoint_path","endpoint_method","endpoint_operationId","matched","openApiOperationId","openApiPath","matchType","matchConfidence"
+"mapping_uid","source","endpoint_uid","endpoint_path","endpoint_method","endpoint_operationId","matched","openApiOperationId","openApiPath","matchType","matchConfidence",record_status
 "backend-1","backend","AMN:GET:/api/amn/captain/offers","/api/amn/captain/offers","GET","","False","","","none","0"
 "backend-2","backend","AMN:POST:/api/amn/captain/offers/{id}/accept","/api/amn/captain/offers/{id}/accept","POST","","False","","","none","0"
 "backend-3","backend","AMN:GET:/api/amn/captain/trips","/api/amn/captain/trips","GET","","False","","","none","0"
@@ -31,39 +31,39 @@
   @UseGuards(JwtAuthGuard, IdempotencyGuard)
   @HttpCode(HttpStatus.CREATED","/api/arb/bookings/{booking_id}/amendments/)
   @UseGuards(JwtAuthGuard, IdempotencyGuard)
-  @HttpCode(HttpStatus.CREATED","POST","","False","","","none","0"
+@HttpCode(HttpStatus.CREATED","POST","","False","","",false,"0"
 "backend-30","backend","ARB:GET:/api/arb/bookings/{booking_id}/amendments/)
-  @UseGuards(JwtAuthGuard","/api/arb/bookings/{booking_id}/amendments/)
-  @UseGuards(JwtAuthGuard","GET","","False","","","none","0"
+@UseGuards(JwtAuthGuard","/api/arb/bookings/{booking_id}/amendments/),ACTIVE,ACTIVE,ACTIVE
+@UseGuards(JwtAuthGuard","GET","","False","","",false,"0",ACTIVE
 "backend-31","backend","ARB:POST:/api/arb/bookings/{booking_id}/amendments/{amendment_id}/accept","/api/arb/bookings/{booking_id}/amendments/{amendment_id}/accept","POST","","False","","","none","0"
 "backend-32","backend","ARB:POST:/api/arb/bookings/{booking_id}/amendments/{amendment_id}/reject","/api/arb/bookings/{booking_id}/amendments/{amendment_id}/reject","POST","","False","","","none","0"
 "backend-33","backend","ARB:POST:/api/arb/bookings/)
-  @UseGuards(JwtAuthGuard, IdempotencyGuard)
-  @HttpCode(HttpStatus.CREATED)
-  async createBooking(
+@UseGuards(JwtAuthGuard,IdempotencyGuard),ACTIVE,ACTIVE,ACTIVE
+@HttpCode(HttpStatus.CREATED),ACTIVE,ACTIVE,ACTIVE
+async createBooking(,ACTIVE
     @Body(","/api/arb/bookings/)
   @UseGuards(JwtAuthGuard, IdempotencyGuard)
-  @HttpCode(HttpStatus.CREATED)
-  async createBooking(
-    @Body(","POST","","False","","","none","0"
+@HttpCode(HttpStatus.CREATED),ACTIVE
+async createBooking(,ACTIVE,ACTIVE,ACTIVE
+@Body(","POST","","False","","",false,"0",ACTIVE
 "backend-34","backend","ARB:GET:/api/arb/bookings/{booking_id}","/api/arb/bookings/{booking_id}","GET","","False","","","none","0"
-"backend-35","backend","ARB:GET:/api/arb/bookings/)
-  @UseGuards(JwtAuthGuard)
-  async listBookings(
-    @Query() query: ListBookingsDto,
-    @CurrentUser() user: JwtPayload,
-  ): Promise<unknown> {
+"backend-35","backend","ARB:GET:/api/arb/bookings/),ACTIVE,ACTIVE,ACTIVE
+@UseGuards(JwtAuthGuard),ACTIVE,ACTIVE,ACTIVE,ACTIVE
+async listBookings(,ACTIVE,ACTIVE,ACTIVE,ACTIVE
+@Query() query: ListBookingsDto,,ACTIVE,ACTIVE,ACTIVE,ACTIVE
+@CurrentUser() user: JwtPayload,,ACTIVE,ACTIVE,ACTIVE
+): Promise<unknown> {,ACTIVE
     return this.bookingQueryService.findByCustomer(user.sub, query","/api/arb/bookings/)
   @UseGuards(JwtAuthGuard)
   async listBookings(
     @Query() query: ListBookingsDto,
-    @CurrentUser() user: JwtPayload,
-  ): Promise<unknown> {
-    return this.bookingQueryService.findByCustomer(user.sub, query","GET","","False","","","none","0"
+@CurrentUser() user: JwtPayload,,ACTIVE
+): Promise<unknown> {,ACTIVE,ACTIVE,ACTIVE
+return this.bookingQueryService.findByCustomer(user.sub,query","GET","","False","","","none","0",ACTIVE
 "backend-36","backend","ARB:POST:/api/arb/bookings/{booking_id}/status","/api/arb/bookings/{booking_id}/status","POST","","False","","","none","0"
 "backend-37","backend","ARB:GET:/api/arb/bookings/)
-  @UseGuards(JwtAuthGuard)
-  async listPartnerBookings(
+@UseGuards(JwtAuthGuard),ACTIVE,ACTIVE,ACTIVE
+async listPartnerBookings(,ACTIVE
     @Query() query: ListBookingsDto,
     @CurrentUser() user: JwtPayload,
   ): Promise<unknown> {
@@ -72,29 +72,29 @@
   async listPartnerBookings(
     @Query() query: ListBookingsDto,
     @CurrentUser() user: JwtPayload,
-  ): Promise<unknown> {
-    return this.bookingQueryService.findByPartner(user.sub, query","GET","","False","","","none","0"
+): Promise<unknown> {,ACTIVE,ACTIVE,ACTIVE
+return this.bookingQueryService.findByPartner(user.sub,query","GET","","False","","","none","0",ACTIVE
 "backend-38","backend","ARB:POST:/api/arb/bookings/{booking_id}/confirm","/api/arb/bookings/{booking_id}/confirm","POST","","False","","","none","0"
 "backend-39","backend","ARB:POST:/api/arb/bookings/{booking_id}/reject","/api/arb/bookings/{booking_id}/reject","POST","","False","","","none","0"
 "backend-40","backend","ARB:GET:/api/arb/bookings/{booking_id}/chat/messages","/api/arb/bookings/{booking_id}/chat/messages","GET","","False","","","none","0"
 "backend-41","backend","ARB:POST:/api/arb/bookings/{booking_id}/chat/messages","/api/arb/bookings/{booking_id}/chat/messages","POST","","False","","","none","0"
 "backend-42","backend","ARB:POST:/api/arb/bookings/{booking_id}/chat/escalate","/api/arb/bookings/{booking_id}/chat/escalate","POST","","False","","","none","0"
 "backend-43","backend","ARB:GET:/api/arb/bookings/{booking_id}/chat/audit","/api/arb/bookings/{booking_id}/chat/audit","GET","","False","","","none","0"
-"backend-44","backend","ARB:GET:/api/arb/offers/)
-  async searchOffers(@Query() query: SearchOffersDto): Promise<unknown> {
-    return this.offerService.search(query","/api/arb/offers/)
-  async searchOffers(@Query() query: SearchOffersDto): Promise<unknown> {
-    return this.offerService.search(query","GET","","False","","","none","0"
+"backend-44","backend","ARB:GET:/api/arb/offers/),ACTIVE,ACTIVE
+async searchOffers(@Query() query: SearchOffersDto): Promise<unknown> {,ACTIVE
+return this.offerService.search(query","/api/arb/offers/),ACTIVE
+async searchOffers(@Query() query: SearchOffersDto): Promise<unknown> {,ACTIVE,ACTIVE,ACTIVE
+return this.offerService.search(query","GET","","False","","",false,"0",ACTIVE
 "backend-45","backend","ARB:GET:/api/arb/offers/{offer_id}","/api/arb/offers/{offer_id}","GET","","False","","","none","0"
 "backend-46","backend","ARB:POST:/api/arb/offers/)
   @UseGuards(JwtAuthGuard, IdempotencyGuard)
-  @HttpCode(HttpStatus.CREATED)
-  async createOffer(
+@HttpCode(HttpStatus.CREATED),ACTIVE,ACTIVE,ACTIVE
+async createOffer(,ACTIVE
     @Body(","/api/arb/offers/)
   @UseGuards(JwtAuthGuard, IdempotencyGuard)
   @HttpCode(HttpStatus.CREATED)
   async createOffer(
-    @Body(","POST","","False","","","none","0"
+@Body(","POST","","False","","",false,"0"
 "backend-47","backend","ARB:PATCH:/api/arb/offers/{offer_id}","/api/arb/offers/{offer_id}","PATCH","","False","","","none","0"
 "backend-48","backend","ARB:GET:/api/arb/support/disputes","/api/arb/support/disputes","GET","","False","","","none","0"
 "backend-49","backend","ARB:GET:/api/arb/support/bookings/{booking_id}","/api/arb/support/bookings/{booking_id}","GET","","False","","","none","0"
@@ -103,7 +103,7 @@
   @HttpCode(HttpStatus.CREATED)
   @UseGuards(IdempotencyGuard","/assets/assets/)
   @HttpCode(HttpStatus.CREATED)
-  @UseGuards(IdempotencyGuard","POST","assets_create_asset","False","","","none","0"
+@UseGuards(IdempotencyGuard","POST","assets_create_asset","False","","",false,"0"
 "backend-52","backend","ASSETS:GET:/assets/assets","/assets/assets","GET","assets_list_assets","True","a","/assets/assets","exact","100"
 "backend-53","backend","ASSETS:GET:/assets/assets/search","/assets/assets/search","GET","assets_search_assets","False","","","none","0"
 "backend-54","backend","ASSETS:GET:/assets/assets/{id}","/assets/assets/{id}","GET","assets_get_asset","False","","","none","0"
@@ -114,7 +114,7 @@
   @HttpCode(HttpStatus.CREATED)
   @UseGuards(IdempotencyGuard","/assets/assignments/)
   @HttpCode(HttpStatus.CREATED)
-  @UseGuards(IdempotencyGuard","POST","assets_assign_asset","False","","","none","0"
+@UseGuards(IdempotencyGuard","POST","assets_assign_asset","False","","",false,"0"
 "backend-59","backend","ASSETS:GET:/assets/assignments","/assets/assignments","GET","assets_list_assignments","False","","","none","0"
 "backend-60","backend","ASSETS:GET:/assets/assignments/{id}","/assets/assignments/{id}","GET","assets_get_assignment","False","","","none","0"
 "backend-61","backend","ASSETS:PATCH:/assets/assignments/{id}","/assets/assignments/{id}","PATCH","assets_get_assignment","False","","","none","0"
@@ -125,13 +125,13 @@
 "backend-66","backend","ASSETS:GET:/health/ready","/health/ready","GET","assets_health_check","False","","","none","0"
 "backend-67","backend","CONTROLPLANE:GET:/api/control-plane/audit/logs","/api/control-plane/audit/logs","GET","controlplane_query_audit_logs","False","","","none","0"
 "backend-68","backend","CONTROLPLANE:GET:/api/control-plane/audit/logs/{entityType}/{entityId}","/api/control-plane/audit/logs/{entityType}/{entityId}","GET","controlplane_get_entity_history","False","","","none","0"
-"backend-69","backend","CONTROLPLANE:POST:/api/control-plane/feature-flags/)
-  async create(
-    @Body() createDto: CreateFeatureFlagDto,
+"backend-69","backend","CONTROLPLANE:POST:/api/control-plane/feature-flags/),ACTIVE,ACTIVE,ACTIVE
+async create(,ACTIVE,ACTIVE,ACTIVE
+@Body() createDto: CreateFeatureFlagDto,,ACTIVE
     @Request() req: any","/api/control-plane/feature-flags/)
-  async create(
-    @Body() createDto: CreateFeatureFlagDto,
-    @Request() req: any","POST","","False","","","none","0"
+async create(,ACTIVE
+@Body() createDto: CreateFeatureFlagDto,,ACTIVE,ACTIVE,ACTIVE
+@Request() req: any","POST","","False","","",false,"0",ACTIVE
 "backend-70","backend","CONTROLPLANE:GET:/api/control-plane/feature-flags","/api/control-plane/feature-flags","GET","","False","","","none","0"
 "backend-71","backend","CONTROLPLANE:GET:/api/control-plane/feature-flags/{id}","/api/control-plane/feature-flags/{id}","GET","","False","","","none","0"
 "backend-72","backend","CONTROLPLANE:GET:/api/control-plane/feature-flags/key/{key}","/api/control-plane/feature-flags/key/{key}","GET","","False","","","none","0"
@@ -142,18 +142,18 @@
 "backend-77","backend","CONTROLPLANE:GET:/api/control-plane/feature-flags/{key}/history","/api/control-plane/feature-flags/{key}/history","GET","","False","","","none","0"
 "backend-78","backend","CONTROLPLANE:POST:/api/control-plane/providers/)
   @UseGuards(IdempotencyGuard","/api/control-plane/providers/)
-  @UseGuards(IdempotencyGuard","POST","controlplane_create_provider","False","","","none","0"
+@UseGuards(IdempotencyGuard","POST","controlplane_create_provider","False","","",false,"0"
 "backend-79","backend","CONTROLPLANE:GET:/api/control-plane/providers","/api/control-plane/providers","GET","controlplane_list_providers","False","","","none","0"
 "backend-80","backend","CONTROLPLANE:GET:/api/control-plane/providers/{id}","/api/control-plane/providers/{id}","GET","controlplane_get_provider","False","","","none","0"
 "backend-81","backend","CONTROLPLANE:PUT:/api/control-plane/providers/{id}","/api/control-plane/providers/{id}","PUT","controlplane_get_provider","False","","","none","0"
 "backend-82","backend","CONTROLPLANE:GET:/api/control-plane/providers/{id}/health","/api/control-plane/providers/{id}/health","GET","controlplane_get_provider_health","False","","","none","0"
 "backend-83","backend","CONTROLPLANE:POST:/api/control-plane/runtime-vars/)
-  async create(
-    @Body() createDto: CreateRuntimeVariableDto,
+async create(,ACTIVE,ACTIVE,ACTIVE
+@Body() createDto: CreateRuntimeVariableDto,,ACTIVE
     @Request() req: any","/api/control-plane/runtime-vars/)
   async create(
     @Body() createDto: CreateRuntimeVariableDto,
-    @Request() req: any","POST","","False","","","none","0"
+@Request() req: any","POST","","False","","",false,"0"
 "backend-84","backend","CONTROLPLANE:GET:/api/control-plane/runtime-vars","/api/control-plane/runtime-vars","GET","","True","c","/api/control-plane/runtime-vars","exact","100"
 "backend-85","backend","CONTROLPLANE:GET:/api/control-plane/runtime-vars/{id}","/api/control-plane/runtime-vars/{id}","GET","","False","","","none","0"
 "backend-86","backend","CONTROLPLANE:GET:/api/control-plane/runtime-vars/key/{key}","/api/control-plane/runtime-vars/key/{key}","GET","","False","","","none","0"
@@ -172,11 +172,11 @@
 "backend-99","backend","DSH:POST:/api/dls/thwani/captain/requests/{request_id}/close-code","/api/dls/thwani/captain/requests/{request_id}/close-code","POST","","False","","","none","0"
 "backend-100","backend","DSH:GET:/api/dls/thwani/captain/requests/{request_id}/messages","/api/dls/thwani/captain/requests/{request_id}/messages","GET","","False","","","none","0"
 "backend-101","backend","DSH:POST:/api/dls/thwani/captain/requests/{request_id}/messages","/api/dls/thwani/captain/requests/{request_id}/messages","POST","","False","","","none","0"
-"backend-102","backend","DSH:POST:/api/dls/thwani/requests/)
-  @UseGuards(IdempotencyGuard)
+"backend-102","backend","DSH:POST:/api/dls/thwani/requests/),ACTIVE,ACTIVE,ACTIVE
+@UseGuards(IdempotencyGuard),ACTIVE
   @HttpCode(HttpStatus.CREATED","/api/dls/thwani/requests/)
   @UseGuards(IdempotencyGuard)
-  @HttpCode(HttpStatus.CREATED","POST","","False","","","none","0"
+@HttpCode(HttpStatus.CREATED","POST","","False","","",false,"0"
 "backend-103","backend","DSH:GET:/api/dls/thwani/requests","/api/dls/thwani/requests","GET","","False","","","none","0"
 "backend-104","backend","DSH:GET:/api/dls/thwani/requests/{request_id}","/api/dls/thwani/requests/{request_id}","GET","","False","","","none","0"
 "backend-105","backend","DSH:POST:/api/dls/thwani/requests/{request_id}/status","/api/dls/thwani/requests/{request_id}/status","POST","","False","","","none","0"
@@ -243,7 +243,7 @@
 "backend-166","backend","DSH:GET:/api/dsh/hr/employees","/api/dsh/hr/employees","GET","","False","","","none","0"
 "backend-167","backend","DSH:POST:/api/dsh/hr/employees/)
   @UseGuards(IdempotencyGuard","/api/dsh/hr/employees/)
-  @UseGuards(IdempotencyGuard","POST","","False","","","none","0"
+@UseGuards(IdempotencyGuard","POST","","False","","",false,"0"
 "backend-168","backend","DSH:GET:/api/dsh/hr/employees/{employee_id}","/api/dsh/hr/employees/{employee_id}","GET","","False","","","none","0"
 "backend-169","backend","DSH:PATCH:/api/dsh/hr/employees/{employee_id}","/api/dsh/hr/employees/{employee_id}","PATCH","","False","","","none","0"
 "backend-170","backend","DSH:POST:/api/dsh/hr/employees/{employee_id}/deactivate","/api/dsh/hr/employees/{employee_id}/deactivate","POST","","False","","","none","0"
@@ -266,7 +266,7 @@
 "backend-187","backend","DSH:GET:/api/dls/orders","/api/dls/orders","GET","","False","","","none","0"
 "backend-188","backend","DSH:POST:/api/dls/orders/)
   @UseGuards(IdempotencyGuard","/api/dls/orders/)
-  @UseGuards(IdempotencyGuard","POST","","False","","","none","0"
+@UseGuards(IdempotencyGuard","POST","","False","","",false,"0"
 "backend-189","backend","DSH:GET:/api/dls/orders/{order_id}","/api/dls/orders/{order_id}","GET","","False","","","none","0"
 "backend-190","backend","DSH:PATCH:/api/dls/orders/{order_id}","/api/dls/orders/{order_id}","PATCH","","False","","","none","0"
 "backend-191","backend","DSH:POST:/api/dls/orders/{order_id}/cancel","/api/dls/orders/{order_id}/cancel","POST","","False","","","none","0"
@@ -286,8 +286,8 @@
 "backend-205","backend","DSH:POST:/dls/orders/)
   @UseGuards(IdempotencyGuard, WalletLedgerGuard)
   @FinancialOperation(","/dls/orders/)
-  @UseGuards(IdempotencyGuard, WalletLedgerGuard)
-  @FinancialOperation(","POST","","False","","","none","0"
+@UseGuards(IdempotencyGuard,WalletLedgerGuard),ACTIVE,ACTIVE,ACTIVE
+@FinancialOperation(","POST","","False","","",false,"0",ACTIVE
 "backend-206","backend","DSH:GET:/dls/orders/{order_id}","/dls/orders/{order_id}","GET","","False","","","none","0"
 "backend-207","backend","DSH:GET:/dls/orders","/dls/orders","GET","","False","","","none","0"
 "backend-208","backend","DSH:PATCH:/dls/orders/{order_id}/cancel","/dls/orders/{order_id}/cancel","PATCH","","False","","","none","0"
@@ -399,7 +399,7 @@
 "backend-314","backend","FIN:POST:/fin/export/settlement","/fin/export/settlement","POST","fin_export_settlement","False","","","none","0"
 "backend-315","backend","FIN:POST:/fin/journal/)
   @HttpCode(HttpStatus.CREATED","/fin/journal/)
-  @HttpCode(HttpStatus.CREATED","POST","fin_create_journal_entry","False","","","none","0"
+@HttpCode(HttpStatus.CREATED","POST","fin_create_journal_entry","False","","",false,"0"
 "backend-316","backend","FIN:GET:/fin/journal/{id}","/fin/journal/{id}","GET","fin_get_journal_entry","False","","","none","0"
 "backend-317","backend","FIN:POST:/fin/journal/{id}","/fin/journal/{id}","POST","fin_post_journal_entry","False","","","none","0"
 "backend-318","backend","FIN:POST:/fin/journal/{id}/reverse","/fin/journal/{id}/reverse","POST","fin_reverse_journal_entry","False","","","none","0"
@@ -409,7 +409,7 @@
 "backend-322","backend","FIN:GET:/fin/ledger/accounts/{id}","/fin/ledger/accounts/{id}","GET","fin_get_ledger_account","False","","","none","0"
 "backend-323","backend","FIN:POST:/fin/parties/)
   @HttpCode(HttpStatus.CREATED","/fin/parties/)
-  @HttpCode(HttpStatus.CREATED","POST","fin_create_party","False","","","none","0"
+@HttpCode(HttpStatus.CREATED","POST","fin_create_party","False","","",false,"0"
 "backend-324","backend","FIN:GET:/fin/parties","/fin/parties","GET","fin_list_parties","False","","","none","0"
 "backend-325","backend","FIN:GET:/fin/parties/{id}","/fin/parties/{id}","GET","fin_get_party","False","","","none","0"
 "backend-326","backend","HR:POST:/api/hr/attendance/record","/api/hr/attendance/record","POST","hr_record_attendance","False","","","none","0"
@@ -423,21 +423,21 @@
   @HttpCode(HttpStatus.CREATED)
   @UseGuards(IdempotencyGuard","/api/hr/contracts/)
   @HttpCode(HttpStatus.CREATED)
-  @UseGuards(IdempotencyGuard","POST","hr_contract_create","False","","","none","0"
+@UseGuards(IdempotencyGuard","POST","hr_contract_create","False","","",false,"0"
 "backend-334","backend","HR:PATCH:/api/hr/contracts/{contract_id}","/api/hr/contracts/{contract_id}","PATCH","hr_contract_update","False","","","none","0"
 "backend-335","backend","HR:POST:/api/hr/employees/)
   @HttpCode(HttpStatus.CREATED)
   @UseGuards(IdempotencyGuard","/api/hr/employees/)
   @HttpCode(HttpStatus.CREATED)
-  @UseGuards(IdempotencyGuard","POST","hr_create_employee","False","","","none","0"
+@UseGuards(IdempotencyGuard","POST","hr_create_employee","False","","",false,"0"
 "backend-336","backend","HR:GET:/api/hr/employees","/api/hr/employees","GET","hr_list_employees","True","h","/api/hr/employees","exact","100"
 "backend-337","backend","HR:GET:/api/hr/employees/{id}","/api/hr/employees/{id}","GET","hr_get_employee","False","","","none","0"
 "backend-338","backend","HR:GET:/api/hr/holidays","/api/hr/holidays","GET","hr_holidays_list","False","","","none","0"
 "backend-339","backend","HR:POST:/api/hr/holidays/)
   @HttpCode(HttpStatus.CREATED)
   @UseGuards(IdempotencyGuard","/api/hr/holidays/)
-  @HttpCode(HttpStatus.CREATED)
-  @UseGuards(IdempotencyGuard","POST","hr_holiday_create","False","","","none","0"
+@HttpCode(HttpStatus.CREATED),ACTIVE,ACTIVE,ACTIVE
+@UseGuards(IdempotencyGuard","POST","hr_holiday_create","False","","",false,"0",ACTIVE
 "backend-340","backend","HR:POST:/api/hr/incentives/configure","/api/hr/incentives/configure","POST","hr_incentives_configure","False","","","none","0"
 "backend-341","backend","HR:GET:/api/hr/leaves","/api/hr/leaves","GET","hr_leaves_list","False","","","none","0"
 "backend-342","backend","HR:POST:/api/hr/leaves/request","/api/hr/leaves/request","POST","hr_create_leave_request","False","","","none","0"
@@ -461,19 +461,19 @@
 "backend-360","backend","KNZ:POST:/knz/admin/abuse/listings/{id}/moderate","/knz/admin/abuse/listings/{id}/moderate","POST","","False","","","none","0"
 "backend-361","backend","KNZ:PUT:/knz/admin/abuse/reports/{id}/resolve","/knz/admin/abuse/reports/{id}/resolve","PUT","","False","","","none","0"
 "backend-362","backend","KNZ:POST:/knz/admin/categories/)
-  @HttpCode(HttpStatus.CREATED","/knz/admin/categories/)
-  @HttpCode(HttpStatus.CREATED","POST","","False","","","none","0"
+@HttpCode(HttpStatus.CREATED","/knz/admin/categories/),ACTIVE,ACTIVE,ACTIVE
+@HttpCode(HttpStatus.CREATED","POST","","False","","",false,"0",ACTIVE
 "backend-363","backend","KNZ:PUT:/knz/admin/categories/{category_id}","/knz/admin/categories/{category_id}","PUT","","False","","","none","0"
 "backend-364","backend","KNZ:GET:/knz/admin/categories/{category_id}","/knz/admin/categories/{category_id}","GET","","False","","","none","0"
 "backend-365","backend","KNZ:GET:/knz/admin/categories","/knz/admin/categories","GET","","False","","","none","0"
 "backend-366","backend","KNZ:POST:/knz/admin/categories/{category_id}/enable","/knz/admin/categories/{category_id}/enable","POST","","False","","","none","0"
 "backend-367","backend","KNZ:POST:/knz/admin/categories/{category_id}/disable","/knz/admin/categories/{category_id}/disable","POST","","False","","","none","0"
 "backend-368","backend","KNZ:POST:/knz/export/)
-  @HttpCode(HttpStatus.ACCEPTED","/knz/export/)
-  @HttpCode(HttpStatus.ACCEPTED","POST","","False","","","none","0"
+@HttpCode(HttpStatus.ACCEPTED","/knz/export/),ACTIVE,ACTIVE,ACTIVE
+@HttpCode(HttpStatus.ACCEPTED","POST","","False","","",false,"0",ACTIVE
 "backend-369","backend","KNZ:POST:/knz/admin/fees/)
   @HttpCode(HttpStatus.CREATED","/knz/admin/fees/)
-  @HttpCode(HttpStatus.CREATED","POST","","False","","","none","0"
+@HttpCode(HttpStatus.CREATED","POST","","False","","",false,"0"
 "backend-370","backend","KNZ:PUT:/knz/admin/fees/{id}","/knz/admin/fees/{id}","PUT","","False","","","none","0"
 "backend-371","backend","KNZ:GET:/knz/admin/fees/{id}","/knz/admin/fees/{id}","GET","","False","","","none","0"
 "backend-372","backend","KNZ:GET:/knz/admin/fees","/knz/admin/fees","GET","","False","","","none","0"
@@ -489,7 +489,7 @@
 "backend-382","backend","KNZ:GET:/knz/listings/favorites","/knz/listings/favorites","GET","","False","","","none","0"
 "backend-383","backend","KNZ:POST:/knz/orders/)
   @HttpCode(HttpStatus.CREATED","/knz/orders/)
-  @HttpCode(HttpStatus.CREATED","POST","","False","","","none","0"
+@HttpCode(HttpStatus.CREATED","POST","","False","","",false,"0"
 "backend-384","backend","KNZ:GET:/knz/orders/{id}","/knz/orders/{id}","GET","","False","","","none","0"
 "backend-385","backend","KNZ:GET:/knz/orders","/knz/orders","GET","","False","","","none","0"
 "backend-386","backend","KNZ:POST:/knz/orders/{id}/pay","/knz/orders/{id}/pay","POST","","False","","","none","0"
@@ -498,8 +498,8 @@
 "backend-389","backend","KNZ:POST:/knz/reports/)
   @HttpCode(HttpStatus.CREATED)
   @Public(","/knz/reports/)
-  @HttpCode(HttpStatus.CREATED)
-  @Public(","POST","","False","","","none","0"
+@HttpCode(HttpStatus.CREATED),ACTIVE,ACTIVE,ACTIVE
+@Public(","POST","","False","","",false,"0",ACTIVE
 "backend-390","backend","KNZ:GET:/knz/reporting/listings","/knz/reporting/listings","GET","","False","","","none","0"
 "backend-391","backend","KNZ:GET:/knz/reporting/listings/{id}","/knz/reporting/listings/{id}","GET","","False","","","none","0"
 "backend-392","backend","KNZ:GET:/knz/reporting/orders","/knz/reporting/orders","GET","","False","","","none","0"
@@ -522,8 +522,8 @@
 "backend-409","backend","KWD:POST:/api/kawader/)
   @HttpCode(HttpStatus.CREATED)
   @ApiBearerAuth(","/api/kawader/)
-  @HttpCode(HttpStatus.CREATED)
-  @ApiBearerAuth(","POST","kwd_listing_create","False","","","none","0"
+@HttpCode(HttpStatus.CREATED),ACTIVE,ACTIVE,ACTIVE
+@ApiBearerAuth(","POST","kwd_listing_create","False","","",false,"0",ACTIVE
 "backend-410","backend","KWD:PATCH:/api/kawader/{id}","/api/kawader/{id}","PATCH","kwd_listing_update","False","","","none","0"
 "backend-411","backend","KWD:DELETE:/api/kawader/{id}","/api/kawader/{id}","DELETE","kwd_listing_delete","False","","","none","0"
 "backend-412","backend","KWD:POST:/api/kawader/{id}/report","/api/kawader/{id}/report","POST","kwd_listing_report","False","","","none","0"
@@ -567,7 +567,7 @@
   @UseGuards(IdempotencyGuard)
   @HttpCode(HttpStatus.CREATED","/api/snd/requests/)
   @UseGuards(IdempotencyGuard)
-  @HttpCode(HttpStatus.CREATED","POST","snd_requests_create","False","","","none","0"
+@HttpCode(HttpStatus.CREATED","POST","snd_requests_create","False","","",false,"0"
 "backend-450","backend","SND:GET:/api/snd/requests","/api/snd/requests","GET","snd_requests_list_user","False","","","none","0"
 "backend-451","backend","SND:GET:/api/snd/requests/{request_id}","/api/snd/requests/{request_id}","GET","snd_request_get_user","False","","","none","0"
 "backend-452","backend","SND:POST:/api/snd/requests/{request_id}","/api/snd/requests/{request_id}","POST","snd_request_status_update","False","","","none","0"
@@ -578,8 +578,8 @@
 "backend-457","backend","WLT:GET:/wallet/cod/captains/{captain_id}/limits","/wallet/cod/captains/{captain_id}/limits","GET","wlt_cod_captains_limits","False","","","none","0"
 "backend-458","backend","WLT:GET:/wallet/admin/config","/wallet/admin/config","GET","wlt_config_get","False","","","none","0"
 "backend-459","backend","WLT:PATCH:/wallet/admin/config/)
-  @UseGuards(StepUpGuard","/wallet/admin/config/)
-  @UseGuards(StepUpGuard","PATCH","wlt_config_update","False","","","none","0"
+@UseGuards(StepUpGuard","/wallet/admin/config/),ACTIVE,ACTIVE,ACTIVE
+@UseGuards(StepUpGuard","PATCH","wlt_config_update","False","","",false,"0",ACTIVE
 "backend-460","backend","WLT:POST:/wallet/admin/config/publish","/wallet/admin/config/publish","POST","wlt_config_publish","False","","","none","0"
 "backend-461","backend","WLT:POST:/wallet/admin/config/rollback","/wallet/admin/config/rollback","POST","wlt_config_rollback","False","","","none","0"
 "backend-462","backend","WLT:POST:/wallet/exports/statements","/wallet/exports/statements","POST","wlt_exports_statements","False","","","none","0"
@@ -596,7 +596,7 @@
 "backend-473","backend","WLT:GET:/wallet/settlements","/wallet/settlements","GET","wlt_settlements_list","False","","","none","0"
 "backend-474","backend","WLT:POST:/wallet/settlements/)
   @UseGuards(StepUpGuard","/wallet/settlements/)
-  @UseGuards(StepUpGuard","POST","wlt_settlements_create","False","","","none","0"
+@UseGuards(StepUpGuard","POST","wlt_settlements_create","False","","",false,"0"
 "backend-475","backend","WLT:POST:/wallet/settlements/{batch_id}/approve","/wallet/settlements/{batch_id}/approve","POST","wlt_settlements_approve","False","","","none","0"
 "backend-476","backend","WLT:GET:/subscriptions/status","/subscriptions/status","GET","wlt_subscriptions_status","False","","","none","0"
 "backend-477","backend","WLT:GET:/subscriptions/plans","/subscriptions/plans","GET","wlt_subscriptions_plans","False","","","none","0"
@@ -611,7 +611,7 @@
 "backend-486","backend","CONFIG:GET:/admin/config/{key}","/admin/config/{key}","GET","","False","","","none","0"
 "backend-487","backend","CONFIG:POST:/admin/config/)
   @HttpCode(HttpStatus.CREATED","/admin/config/)
-  @HttpCode(HttpStatus.CREATED","POST","","False","","","none","0"
+@HttpCode(HttpStatus.CREATED","POST","","False","","",false,"0"
 "backend-488","backend","CONFIG:PUT:/admin/config/{key}","/admin/config/{key}","PUT","","False","","","none","0"
 "backend-489","backend","CONFIG:DELETE:/admin/config/{key}","/admin/config/{key}","DELETE","","False","","","none","0"
 "backend-490","backend","CONFIG:GET:/api/admin/service-flags","/api/admin/service-flags","GET","admin_service_flags_list","False","","","none","0"
@@ -645,10 +645,10 @@
 "backend-518","backend","MODULES:POST:/api/dls/location","/api/dls/location","POST","captain_dls_location_update","False","","","none","0"
 "backend-519","backend","MODULES:POST:/api/dls/jobs/{id}/pod/code","/api/dls/jobs/{id}/pod/code","POST","captain_dls_jobs_pod_code","False","","","none","0"
 "backend-520","backend","MODULES:POST:/api/dls/jobs/{id}/pod/photo","/api/dls/jobs/{id}/pod/photo","POST","captain_dls_jobs_pod_photo","False","","","none","0"
-"backend-521","backend","MODULES:POST:/api/control-plane/feature-flags/)
-  @RequirePermissions(Permission.FEATURE_FLAG_CREATE)
-  @RequireStepup(SensitivityLevel.MEDIUM)
-  @RequireApproval(ChangeType.CREATE)
+"backend-521","backend","MODULES:POST:/api/control-plane/feature-flags/),ACTIVE,ACTIVE,ACTIVE
+@RequirePermissions(Permission.FEATURE_FLAG_CREATE),ACTIVE,ACTIVE,ACTIVE,ACTIVE
+@RequireStepup(SensitivityLevel.MEDIUM),ACTIVE,ACTIVE,ACTIVE,ACTIVE
+@RequireApproval(ChangeType.CREATE),ACTIVE
   async create(
     @Body() createDto: CreateFeatureFlagDto,
     @Request() req: any","/api/control-plane/feature-flags/)
@@ -657,9 +657,9 @@
   @RequireApproval(ChangeType.CREATE)
   async create(
     @Body() createDto: CreateFeatureFlagDto,
-    @Request() req: any","POST","","False","","","none","0"
-"backend-522","backend","MODULES:POST:/api/control-plane/runtime-vars/)
-  @RequirePermissions(Permission.RUNTIME_VAR_CREATE)
+@Request() req: any","POST","","False","","",false,"0"
+"backend-522","backend","MODULES:POST:/api/control-plane/runtime-vars/),ACTIVE,ACTIVE,ACTIVE
+@RequirePermissions(Permission.RUNTIME_VAR_CREATE),ACTIVE
   @RequireStepup(SensitivityLevel.MEDIUM)
   @RequireApproval(ChangeType.CREATE)
   async create(
@@ -670,7 +670,7 @@
   @RequireApproval(ChangeType.CREATE)
   async create(
     @Body() createDto: CreateRuntimeVariableDto,
-    @Request() req: any","POST","","False","","","none","0"
+@Request() req: any","POST","","False","","",false,"0"
 "backend-523","backend","MODULES:POST:/field/auth/login","/field/auth/login","POST","","False","","","none","0"
 "backend-524","backend","MODULES:POST:/field/auth/verify","/field/auth/verify","POST","","False","","","none","0"
 "backend-525","backend","MODULES:GET:/field/auth/me","/field/auth/me","GET","","False","","","none","0"
@@ -685,16 +685,16 @@
 "backend-534","backend","MODULES:POST:/field/partners/{partner_id}/kyc-docs","/field/partners/{partner_id}/kyc-docs","POST","","False","","","none","0"
 "backend-535","backend","MODULES:POST:/field/partners/{partner_id}/consent","/field/partners/{partner_id}/consent","POST","","False","","","none","0"
 "backend-536","backend","MODULES:POST:/field/partners/{partner_id}/readiness","/field/partners/{partner_id}/readiness","POST","","False","","","none","0"
-"backend-537","backend","MODULES:GET:/field/partners/)
-  async listPartners(
-    @Query() query: ListPartnersDto,
+"backend-537","backend","MODULES:GET:/field/partners/),ACTIVE,ACTIVE,ACTIVE
+async listPartners(,ACTIVE,ACTIVE,ACTIVE,ACTIVE
+@Query() query: ListPartnersDto,,ACTIVE
     @CurrentUser() user: JwtPayload,
-  ): Promise<unknown> {
-    return this.partnersService.listPartners(user.sub, {
-      ...(query.cursor !== undefined && { cursor: query.cursor }),
-      ...(query.limit !== undefined && { limit: query.limit }),
-      ...(query.status !== undefined && { status: query.status }),
-      ...(query.search !== undefined && { search: query.search }),
+): Promise<unknown> {,ACTIVE,ACTIVE,ACTIVE
+return this.partnersService.listPartners(user.sub,{,ACTIVE,ACTIVE,ACTIVE,ACTIVE
+...(query.cursor !== undefined && { cursor: query.cursor }),,ACTIVE,ACTIVE,ACTIVE,ACTIVE
+...(query.limit !== undefined && { limit: query.limit }),,ACTIVE,ACTIVE,ACTIVE,ACTIVE
+...(query.status !== undefined && { status: query.status }),,ACTIVE,ACTIVE,ACTIVE
+...(query.search !== undefined && { search: query.search }),,ACTIVE
     }","/field/partners/)
   async listPartners(
     @Query() query: ListPartnersDto,
@@ -703,9 +703,9 @@
     return this.partnersService.listPartners(user.sub, {
       ...(query.cursor !== undefined && { cursor: query.cursor }),
       ...(query.limit !== undefined && { limit: query.limit }),
-      ...(query.status !== undefined && { status: query.status }),
-      ...(query.search !== undefined && { search: query.search }),
-    }","GET","","False","","","none","0"
+...(query.status !== undefined && { status: query.status }),,ACTIVE
+...(query.search !== undefined && { search: query.search }),,ACTIVE,ACTIVE,ACTIVE
+}","GET","","False","","",false,"0",ACTIVE
 "backend-538","backend","MODULES:GET:/field/partners/{partner_id}","/field/partners/{partner_id}","GET","","False","","","none","0"
 "backend-539","backend","MODULES:POST:/field/partners/{partner_id}/visits","/field/partners/{partner_id}/visits","POST","","False","","","none","0"
 "backend-540","backend","MODULES:POST:/field/partners/{partner_id}/identity","/field/partners/{partner_id}/identity","POST","","False","","","none","0"
@@ -722,13 +722,13 @@
 "backend-551","backend","MODULES:GET:/field/partners/pending","/field/partners/pending","GET","","False","","","none","0"
 "backend-552","backend","MODULES:POST:/field/partners/{partner_id}/approve","/field/partners/{partner_id}/approve","POST","","False","","","none","0"
 "backend-553","backend","MODULES:POST:/field/partners/{partner_id}/reject","/field/partners/{partner_id}/reject","POST","","False","","","none","0"
-"backend-554","backend","MODULES:GET:/field/tasks/)
-  async listTasks(@Query() query: ListTasksDto, @CurrentUser() user: JwtPayload): Promise<unknown> {
-    return this.tasksService.listTasks(user.sub, {
+"backend-554","backend","MODULES:GET:/field/tasks/),ACTIVE,ACTIVE,ACTIVE
+async listTasks(@Query() query: ListTasksDto,@CurrentUser() user: JwtPayload): Promise<unknown> {,ACTIVE,ACTIVE,ACTIVE,ACTIVE
+return this.tasksService.listTasks(user.sub,{,ACTIVE
       ...(query.cursor !== undefined && { cursor: query.cursor }),
       ...(query.limit !== undefined && { limit: query.limit }),
-      ...(query.status !== undefined && { status: query.status }),
-      ...(query.priority !== undefined && { priority: query.priority }),
+...(query.status !== undefined && { status: query.status }),,ACTIVE,ACTIVE,ACTIVE
+...(query.priority !== undefined && { priority: query.priority }),,ACTIVE
     }","/field/tasks/)
   async listTasks(@Query() query: ListTasksDto, @CurrentUser() user: JwtPayload): Promise<unknown> {
     return this.tasksService.listTasks(user.sub, {
@@ -736,7 +736,7 @@
       ...(query.limit !== undefined && { limit: query.limit }),
       ...(query.status !== undefined && { status: query.status }),
       ...(query.priority !== undefined && { priority: query.priority }),
-    }","GET","","False","","","none","0"
+}","GET","","False","","",false,"0"
 "backend-555","backend","MODULES:GET:/field/tasks/today","/field/tasks/today","GET","","False","","","none","0"
 "backend-556","backend","MODULES:GET:/field/tasks/{task_id}","/field/tasks/{task_id}","GET","","False","","","none","0"
 "backend-557","backend","MODULES:PATCH:/field/tasks/{task_id}/status","/field/tasks/{task_id}/status","PATCH","","False","","","none","0"
@@ -801,7 +801,7 @@
 "backend-616","backend","MODULES:GET:/partner/portal/branches","/partner/portal/branches","GET","","False","","","none","0"
 "backend-617","backend","SHARED:POST:/api/admin/banners/)
   @HttpCode(HttpStatus.CREATED","/api/admin/banners/)
-  @HttpCode(HttpStatus.CREATED","POST","","False","","","none","0"
+@HttpCode(HttpStatus.CREATED","POST","","False","","",false,"0"
 "backend-618","backend","SHARED:GET:/api/admin/banners","/api/admin/banners","GET","","False","","","none","0"
 "backend-619","backend","SHARED:GET:/api/admin/banners/{id}","/api/admin/banners/{id}","GET","","False","","","none","0"
 "backend-620","backend","SHARED:PUT:/api/admin/banners/{id}","/api/admin/banners/{id}","PUT","","False","","","none","0"
