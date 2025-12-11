@@ -1,0 +1,38 @@
+{
+  "overallStatus": "PASS",
+  "executedAt": "2025-12-11T02:03:27.3521452+03:00",
+  "microTasks": {
+    "MT-3.1.1.2": {
+      "hasAnalysisResults": true,
+      "hasModeSelection": true,
+      "hasCurrentPhase": true,
+      "hasLayerResults": true,
+      "status": "PASS"
+    },
+    "MT-3.1.2.2": {
+      "metricsMatch": true,
+      "status": "PASS",
+      "differences": []
+    },
+    "MT-3.1.1.1": {
+      "activeReportPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\reports\\active-report.json",
+      "fileSize": 956459,
+      "status": "PASS",
+      "jsonValid": true
+    },
+    "MT-3.1.2.1": {
+      "missingFields": [],
+      "status": "PASS",
+      "requiredFields": [
+        "version",
+        "task",
+        "sessionId",
+        "generatedAt",
+        "data"
+      ],
+      "jsonValid": true
+    }
+  },
+  "phase": "PHASE_1_REALITY_SCAN",
+  "task": "Task_1.3_Active_Report_Validation"
+}

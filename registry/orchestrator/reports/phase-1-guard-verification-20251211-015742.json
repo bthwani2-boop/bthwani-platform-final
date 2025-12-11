@@ -1,0 +1,104 @@
+{
+  "phase": "PHASE_1_REALITY_SCAN",
+  "overallStatus": "PASS",
+  "found": 19,
+  "missing": 0,
+  "guards": [
+    {
+      "name": "G-ORC-ACTIVATION",
+      "status": "FOUND",
+      "file": "enforcement\\activation-manager.ps1"
+    },
+    {
+      "name": "G-ORC-PATH-VALIDATION",
+      "status": "FOUND",
+      "file": "core\\orchestrator-path-validator.ps1"
+    },
+    {
+      "name": "G-ORC-STATE-FILE",
+      "status": "FOUND",
+      "file": "enforcement\\activation-manager.ps1"
+    },
+    {
+      "name": "G-ORC-MODULE-LOAD",
+      "status": "FOUND",
+      "file": "core\\config-loader.ps1"
+    },
+    {
+      "name": "G-ORC-PREFLIGHT",
+      "status": "FOUND",
+      "file": "core\\global-guards.ps1"
+    },
+    {
+      "name": "G-ORC-SESSION",
+      "status": "FOUND",
+      "file": "enforcement\\activation-manager.ps1"
+    },
+    {
+      "name": "G-ORC-LOGGING",
+      "status": "FOUND",
+      "file": "core\\logging.ps1"
+    },
+    {
+      "name": "G-ORC-BASIC-HEALTH",
+      "status": "FOUND",
+      "file": "core\\health-checker.ps1"
+    },
+    {
+      "name": "G-ORC-REALITY-SCAN",
+      "status": "FOUND",
+      "file": "analysis\\full-root-analysis.ps1"
+    },
+    {
+      "name": "G-PDDR-GENERATION",
+      "status": "FOUND",
+      "file": "analysis\\snapshot-generator.ps1"
+    },
+    {
+      "name": "G-ACTIVE-REPORT",
+      "status": "FOUND",
+      "file": "reports\\report-manager.ps1"
+    },
+    {
+      "name": "G-COMPONENT-AUDIT",
+      "status": "FOUND",
+      "file": "core\\health-checker.ps1"
+    },
+    {
+      "name": "G-BASIC-SSOT-EXISTENCE",
+      "status": "FOUND",
+      "file": "ssot\\ssot-validator.ps1"
+    },
+    {
+      "name": "G-HEALTH-CHECK",
+      "status": "FOUND",
+      "file": "core\\health-checker.ps1"
+    },
+    {
+      "name": "G-PULSE-MONITORING",
+      "status": "FOUND",
+      "file": "monitoring\\orc-pulse.ps1"
+    },
+    {
+      "name": "G-GIT-SAFETY",
+      "status": "FOUND",
+      "file": "guards\\git-safe-guard.ps1"
+    },
+    {
+      "name": "G-TERMINAL-GUARD-BASIC",
+      "status": "FOUND",
+      "file": "guards\\terminal-guard.ps1"
+    },
+    {
+      "name": "G-ANALYSIS-ONLY",
+      "status": "FOUND",
+      "file": "core\\global-guards.ps1"
+    },
+    {
+      "name": "G-NO-APPLY",
+      "status": "FOUND",
+      "file": "core\\repo-state-assessor.ps1"
+    }
+  ],
+  "verifiedAt": "2025-12-11T01:57:42.0783958+03:00"
+}

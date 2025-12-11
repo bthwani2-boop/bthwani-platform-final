@@ -1,133 +1,226 @@
 {
   "version": "1.0",
   "task": "Analyze repository structure and dependencies and generate an ANALYZE plan first (no direct APPLY yet)",
-  "sessionId": "ORCH-SESSION-20251210-175055-78357f1f",
-  "generatedAt": "2025-12-10T17:51:40.1639686+03:00",
+  "sessionId": "ORCH-SESSION-20251211-020342-3246d455",
+  "generatedAt": "2025-12-11T02:04:06.1892530+03:00",
   "data": {
     "governance": {
-      "currentPhase": "PHASE_0",
       "phaseTransitionPolicy": "GOV-PHASE-01: Manual governance action required",
       "phaseIndicators": {
-        "suggestedNextPhase": null,
         "gaps": [],
-        "currentPhase": "PHASE_0",
         "readiness": "unknown",
+        "suggestedNextPhase": null,
+        "currentPhase": "PHASE_0",
         "recommendation": "continue_current_phase",
         "completionPercentage": 0.0,
-        "calculatedAt": "2025-12-10T17:51:39.7839264+03:00"
-      }
-    },
-    "modeSelection": {
-      "mode": "B",
-      "detectionResult": {
-        "timestamp": "2025-12-10T17:50:32.8898027+03:00",
-        "inventoryVsGit": {
-          "gitTrackedCount": 3449,
-          "inventoryCount": 3243,
-          "mismatch": 206,
-          "mismatchPercent": 5.972745723398087,
-          "acceptable": false,
-          "margin": 5
-        },
-        "ssotArtifacts": {
-          "artifacts": {
-            "Master_Operations_Universe.csv": {
-              "found": true,
-              "valid": true,
-              "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\master\\Master_OPERATIONS_UNIVERSE.csv"
-            },
-            "TRACEABILITY": {
-              "found": false,
-              "valid": false,
-              "path": null
-            },
-            "Master_OpenAPI.yaml": {
-              "found": false,
-              "valid": false,
-              "path": null
-            },
-            "Master_SCREENS_CATALOG.csv": {
-              "found": false,
-              "valid": false,
-              "path": null
-            }
-          },
-          "allPresent": false,
-          "allValid": false,
-          "issues": []
-        },
-        "orchestratorHealth": {
-          "reportsFound": true,
-          "criticalIssues": [
-            "Found in COMPREHENSIVE_COMPONENT_STATUS_REPORT.md",
-            "Found in CROSS_LAYER_AUDIT_EXECUTIVE_SUMMARY.md",
-            "Found in CROSS_LAYER_AUDIT_SUMMARY.md",
-            "Found in EXTERNAL_OPENAPI_ANALYSIS_REPORT.md"
-          ],
-          "warnings": [
-            "Found in ANALYSIS_SUMMARY.md",
-            "Found in AUDIT_VERIFICATION_REPORT.md",
-            "Found in COMPREHENSIVE_COMPONENT_STATUS_REPORT.md",
-            "Found in CROSS_LAYER_AUDIT_EXECUTIVE_SUMMARY.md",
-            "Found in CROSS_LAYER_AUDIT_SUMMARY.md",
-            "Found in DEEP_AUDIT_COMPLETE_CERTIFICATION.md",
-            "Found in DEEP_CROSS_LAYER_ANALYSIS_REPORT.md",
-            "Found in deep-audit-summary.md"
-          ],
-          "healthStatus": "CRITICAL"
-        },
-        "chaosIndicators": [
-          "Multiple OpenAPI files found (55) - potential fragmentation"
-        ],
-        "overallState": "CHAOTIC",
-        "recommendedMode": "B"
+        "calculatedAt": "2025-12-11T02:04:05.7775540+03:00"
       },
-      "strategy": {
-        "name": "CHAOTIC_PARTIALLY_BROKEN",
-        "allowedActions": [
-          "ANALYZE"
-        ],
-        "ssoTTrustLevel": "LOW"
-      },
-      "reason": "Automatic detection: CHAOTIC"
+      "currentPhase": "PHASE_0"
     },
     "layerResults": {
+      "ssot": {
+        "presence": {
+          "stale": [],
+          "missing": [
+            {
+              "path": "registry\\master-ops\\Master_OPERATIONS_UNIVERSE_normalized.csv",
+              "exists": false
+            }
+          ],
+          "present": [
+            {
+              "path": "contracts\\master\\Master_OpenAPI.yaml",
+              "exists": true,
+              "lastWrite": "2025-12-02T01:07:19.8904339Z",
+              "sizeBytes": 81109,
+              "isStale": false
+            },
+            {
+              "path": "contracts\\ui\\Master_SCREENS_CATALOG.csv",
+              "exists": true,
+              "lastWrite": "2025-12-04T18:27:18.946488Z",
+              "sizeBytes": 274518,
+              "isStale": false
+            },
+            {
+              "path": "contracts\\trace\\Master_TRACEABILITY.csv",
+              "exists": true,
+              "lastWrite": "2025-12-04T03:45:18.4621764Z",
+              "sizeBytes": 1010732,
+              "isStale": false
+            },
+            {
+              "path": "contracts\\runtime\\Master_RUNTIME_VARS_CATALOG.csv",
+              "exists": true,
+              "lastWrite": "2025-12-04T00:17:16.5883834Z",
+              "sizeBytes": 111140,
+              "isStale": false
+            },
+            {
+              "path": "contracts\\ia\\IA_MAP.json",
+              "exists": true,
+              "lastWrite": "2025-12-02T12:57:47.6014452Z",
+              "sizeBytes": 34981,
+              "isStale": false
+            },
+            {
+              "path": "registry\\SSOT_INDEX.json",
+              "exists": true,
+              "lastWrite": "2025-12-09T22:20:14.2138583Z",
+              "sizeBytes": 54586,
+              "isStale": false
+            }
+          ]
+        },
+        "integrity": {
+          "entriesExist": 0,
+          "entriesMissing": [],
+          "masterFilesMissing": [
+            "registry\\master-ops\\Master_OPERATIONS_UNIVERSE_normalized.csv"
+          ],
+          "entriesInIndex": 0
+        },
+        "coverage": {
+          "timestamp": "2025-12-11T02:03:51.6829576+03:00",
+          "coverage": {
+            "ssoTFilePresence": 85.7,
+            "runtimeVarsCatalogued": 0,
+            "operationsDocumented": 0,
+            "screensLinked": 0
+          },
+          "percentages": {
+            "ssoTFilePresence": "85.7%",
+            "operationsDocumented": "0%",
+            "screensLinked": "0%"
+          }
+        }
+      },
       "dependencies": {
         "map": {
           "version": "1.0",
-          "scannedAt": "2025-12-10T17:51:16.4839937+03:00",
+          "scannedAt": "2025-12-11T02:03:51.7714534+03:00",
           "packages": {
-            "react-native": {
+            "react": {
+              "versions": {
+                "^18.3.1": [
+                  "apps\\app-captain\\package.json"
+                ],
+                "^19.0.0": [
+                  "package.json"
+                ],
+                "^18.2.0": [
+                  "web\\dashboards\\package.json",
+                  "web\\examples\\package.json",
+                  "web\\webapp\\package.json",
+                  "web\\website\\package.json"
+                ],
+                "18.2.0": [
+                  "apps\\app-field\\package.json",
+                  "apps\\app-partner\\package.json",
+                  "apps\\app-user\\package.json"
+                ]
+              },
               "locations": [
                 {
+                  "path": "package.json",
+                  "version": "^19.0.0"
+                },
+                {
                   "path": "apps\\app-captain\\package.json",
-                  "version": "0.72.7"
+                  "version": "^18.3.1"
                 },
                 {
                   "path": "apps\\app-field\\package.json",
-                  "version": "0.72.7"
+                  "version": "18.2.0"
                 },
                 {
                   "path": "apps\\app-partner\\package.json",
-                  "version": "0.72.7"
+                  "version": "18.2.0"
                 },
                 {
                   "path": "apps\\app-user\\package.json",
-                  "version": "0.72.10"
+                  "version": "18.2.0"
+                },
+                {
+                  "path": "web\\dashboards\\package.json",
+                  "version": "^18.2.0"
+                },
+                {
+                  "path": "web\\examples\\package.json",
+                  "version": "^18.2.0"
+                },
+                {
+                  "path": "web\\webapp\\package.json",
+                  "version": "^18.2.0"
+                },
+                {
+                  "path": "web\\website\\package.json",
+                  "version": "^18.2.0"
                 }
-              ],
+              ]
+            },
+            "prettier": {
               "versions": {
-                "0.72.7": [
+                "^3.3.3": [
+                  "package.json",
                   "apps\\app-captain\\package.json",
                   "apps\\app-field\\package.json",
-                  "apps\\app-partner\\package.json"
-                ],
-                "0.72.10": [
+                  "apps\\app-partner\\package.json",
                   "apps\\app-user\\package.json"
                 ]
-              }
+              },
+              "locations": [
+                {
+                  "path": "package.json",
+                  "version": "^3.3.3"
+                },
+                {
+                  "path": "apps\\app-captain\\package.json",
+                  "version": "^3.3.3"
+                },
+                {
+                  "path": "apps\\app-field\\package.json",
+                  "version": "^3.3.3"
+                },
+                {
+                  "path": "apps\\app-partner\\package.json",
+                  "version": "^3.3.3"
+                },
+                {
+                  "path": "apps\\app-user\\package.json",
+                  "version": "^3.3.3"
+                }
+              ]
             },
             "typescript": {
+              "versions": {
+                "~5.3.3": [
+                  "package.json"
+                ],
+                "^5.3.3": [
+                  "apps\\app-captain\\package.json",
+                  "apps\\app-field\\package.json",
+                  "apps\\app-partner\\package.json",
+                  "apps\\app-user\\package.json",
+                  "web\\dashboards\\package.json",
+                  "web\\examples\\package.json",
+                  "web\\webapp\\package.json",
+                  "web\\website\\package.json"
+                ],
+                "^5.0.0": [
+                  "services\\srv-amn\\package.json",
+                  "services\\srv-arb\\package.json",
+                  "services\\srv-dsh\\package.json",
+                  "services\\srv-esf\\package.json",
+                  "services\\srv-fin\\package.json",
+                  "services\\srv-hr\\package.json",
+                  "services\\srv-knz\\package.json",
+                  "services\\srv-kwd\\package.json",
+                  "services\\srv-mrf\\package.json",
+                  "services\\srv-snd\\package.json",
+                  "services\\srv-wlt\\package.json"
+                ]
+              },
               "locations": [
                 {
                   "path": "package.json",
@@ -209,9 +302,57 @@
                   "path": "web\\website\\package.json",
                   "version": "^5.3.3"
                 }
-              ],
+              ]
+            },
+            "react-native": {
               "versions": {
-                "^5.0.0": [
+                "0.72.7": [
+                  "apps\\app-captain\\package.json",
+                  "apps\\app-field\\package.json",
+                  "apps\\app-partner\\package.json"
+                ],
+                "0.72.10": [
+                  "apps\\app-user\\package.json"
+                ]
+              },
+              "locations": [
+                {
+                  "path": "apps\\app-captain\\package.json",
+                  "version": "0.72.7"
+                },
+                {
+                  "path": "apps\\app-field\\package.json",
+                  "version": "0.72.7"
+                },
+                {
+                  "path": "apps\\app-partner\\package.json",
+                  "version": "0.72.7"
+                },
+                {
+                  "path": "apps\\app-user\\package.json",
+                  "version": "0.72.10"
+                }
+              ]
+            },
+            "expo": {
+              "versions": {
+                "~49.0.0": [
+                  "apps\\app-user\\package.json"
+                ]
+              },
+              "locations": [
+                {
+                  "path": "apps\\app-user\\package.json",
+                  "version": "~49.0.0"
+                }
+              ]
+            },
+            "@nestjs/core": {
+              "versions": {
+                "^10.3.0": [
+                  "package.json"
+                ],
+                "^10.0.0": [
                   "services\\srv-amn\\package.json",
                   "services\\srv-arb\\package.json",
                   "services\\srv-dsh\\package.json",
@@ -223,53 +364,8 @@
                   "services\\srv-mrf\\package.json",
                   "services\\srv-snd\\package.json",
                   "services\\srv-wlt\\package.json"
-                ],
-                "~5.3.3": [
-                  "package.json"
-                ],
-                "^5.3.3": [
-                  "apps\\app-captain\\package.json",
-                  "apps\\app-field\\package.json",
-                  "apps\\app-partner\\package.json",
-                  "apps\\app-user\\package.json",
-                  "web\\dashboards\\package.json",
-                  "web\\examples\\package.json",
-                  "web\\webapp\\package.json",
-                  "web\\website\\package.json"
                 ]
-              }
-            },
-            "next": {
-              "locations": [
-                {
-                  "path": "web\\dashboards\\package.json",
-                  "version": "^16.0.3"
-                },
-                {
-                  "path": "web\\examples\\package.json",
-                  "version": "^14.0.0"
-                },
-                {
-                  "path": "web\\webapp\\package.json",
-                  "version": "^16.0.3"
-                },
-                {
-                  "path": "web\\website\\package.json",
-                  "version": "^14.0.0"
-                }
-              ],
-              "versions": {
-                "^14.0.0": [
-                  "web\\examples\\package.json",
-                  "web\\website\\package.json"
-                ],
-                "^16.0.3": [
-                  "web\\dashboards\\package.json",
-                  "web\\webapp\\package.json"
-                ]
-              }
-            },
-            "@nestjs/core": {
+              },
               "locations": [
                 {
                   "path": "package.json",
@@ -319,27 +415,54 @@
                   "path": "services\\srv-wlt\\package.json",
                   "version": "^10.0.0"
                 }
-              ],
+              ]
+            },
+            "next": {
               "versions": {
-                "^10.0.0": [
-                  "services\\srv-amn\\package.json",
-                  "services\\srv-arb\\package.json",
-                  "services\\srv-dsh\\package.json",
-                  "services\\srv-esf\\package.json",
-                  "services\\srv-fin\\package.json",
-                  "services\\srv-hr\\package.json",
-                  "services\\srv-knz\\package.json",
-                  "services\\srv-kwd\\package.json",
-                  "services\\srv-mrf\\package.json",
-                  "services\\srv-snd\\package.json",
-                  "services\\srv-wlt\\package.json"
+                "^14.0.0": [
+                  "web\\examples\\package.json",
+                  "web\\website\\package.json"
                 ],
-                "^10.3.0": [
-                  "package.json"
+                "^16.0.3": [
+                  "web\\dashboards\\package.json",
+                  "web\\webapp\\package.json"
                 ]
-              }
+              },
+              "locations": [
+                {
+                  "path": "web\\dashboards\\package.json",
+                  "version": "^16.0.3"
+                },
+                {
+                  "path": "web\\examples\\package.json",
+                  "version": "^14.0.0"
+                },
+                {
+                  "path": "web\\webapp\\package.json",
+                  "version": "^16.0.3"
+                },
+                {
+                  "path": "web\\website\\package.json",
+                  "version": "^14.0.0"
+                }
+              ]
             },
             "eslint": {
+              "versions": {
+                "^8.56.0": [
+                  "package.json",
+                  "apps\\app-captain\\package.json",
+                  "apps\\app-field\\package.json",
+                  "apps\\app-partner\\package.json",
+                  "apps\\app-user\\package.json",
+                  "web\\examples\\package.json",
+                  "web\\webapp\\package.json",
+                  "web\\website\\package.json"
+                ],
+                "^9.0.0": [
+                  "web\\dashboards\\package.json"
+                ]
+              },
               "locations": [
                 {
                   "path": "package.json",
@@ -377,127 +500,7 @@
                   "path": "web\\website\\package.json",
                   "version": "^8.56.0"
                 }
-              ],
-              "versions": {
-                "^8.56.0": [
-                  "package.json",
-                  "apps\\app-captain\\package.json",
-                  "apps\\app-field\\package.json",
-                  "apps\\app-partner\\package.json",
-                  "apps\\app-user\\package.json",
-                  "web\\examples\\package.json",
-                  "web\\webapp\\package.json",
-                  "web\\website\\package.json"
-                ],
-                "^9.0.0": [
-                  "web\\dashboards\\package.json"
-                ]
-              }
-            },
-            "prettier": {
-              "locations": [
-                {
-                  "path": "package.json",
-                  "version": "^3.3.3"
-                },
-                {
-                  "path": "apps\\app-captain\\package.json",
-                  "version": "^3.3.3"
-                },
-                {
-                  "path": "apps\\app-field\\package.json",
-                  "version": "^3.3.3"
-                },
-                {
-                  "path": "apps\\app-partner\\package.json",
-                  "version": "^3.3.3"
-                },
-                {
-                  "path": "apps\\app-user\\package.json",
-                  "version": "^3.3.3"
-                }
-              ],
-              "versions": {
-                "^3.3.3": [
-                  "package.json",
-                  "apps\\app-captain\\package.json",
-                  "apps\\app-field\\package.json",
-                  "apps\\app-partner\\package.json",
-                  "apps\\app-user\\package.json"
-                ]
-              }
-            },
-            "react": {
-              "locations": [
-                {
-                  "path": "package.json",
-                  "version": "^19.0.0"
-                },
-                {
-                  "path": "apps\\app-captain\\package.json",
-                  "version": "^18.3.1"
-                },
-                {
-                  "path": "apps\\app-field\\package.json",
-                  "version": "18.2.0"
-                },
-                {
-                  "path": "apps\\app-partner\\package.json",
-                  "version": "18.2.0"
-                },
-                {
-                  "path": "apps\\app-user\\package.json",
-                  "version": "18.2.0"
-                },
-                {
-                  "path": "web\\dashboards\\package.json",
-                  "version": "^18.2.0"
-                },
-                {
-                  "path": "web\\examples\\package.json",
-                  "version": "^18.2.0"
-                },
-                {
-                  "path": "web\\webapp\\package.json",
-                  "version": "^18.2.0"
-                },
-                {
-                  "path": "web\\website\\package.json",
-                  "version": "^18.2.0"
-                }
-              ],
-              "versions": {
-                "^18.3.1": [
-                  "apps\\app-captain\\package.json"
-                ],
-                "^18.2.0": [
-                  "web\\dashboards\\package.json",
-                  "web\\examples\\package.json",
-                  "web\\webapp\\package.json",
-                  "web\\website\\package.json"
-                ],
-                "^19.0.0": [
-                  "package.json"
-                ],
-                "18.2.0": [
-                  "apps\\app-field\\package.json",
-                  "apps\\app-partner\\package.json",
-                  "apps\\app-user\\package.json"
-                ]
-              }
-            },
-            "expo": {
-              "locations": [
-                {
-                  "path": "apps\\app-user\\package.json",
-                  "version": "~49.0.0"
-                }
-              ],
-              "versions": {
-                "~49.0.0": [
-                  "apps\\app-user\\package.json"
-                ]
-              }
+              ]
             }
           },
           "conflicts": [],
@@ -510,135 +513,12 @@
           "blocksApply": false
         }
       },
-      "ssot": {
-        "presence": {
-          "missing": [
-            {
-              "path": "registry\\master-ops\\Master_OPERATIONS_UNIVERSE_normalized.csv",
-              "exists": false
-            }
-          ],
-          "stale": [],
-          "present": [
-            {
-              "path": "contracts\\master\\Master_OpenAPI.yaml",
-              "exists": true,
-              "lastWrite": "2025-12-02T01:07:19.8904339Z",
-              "sizeBytes": 81109,
-              "isStale": false
-            },
-            {
-              "path": "contracts\\ui\\Master_SCREENS_CATALOG.csv",
-              "exists": true,
-              "lastWrite": "2025-12-04T18:27:18.946488Z",
-              "sizeBytes": 274518,
-              "isStale": false
-            },
-            {
-              "path": "contracts\\trace\\Master_TRACEABILITY.csv",
-              "exists": true,
-              "lastWrite": "2025-12-04T03:45:18.4621764Z",
-              "sizeBytes": 1010732,
-              "isStale": false
-            },
-            {
-              "path": "contracts\\runtime\\Master_RUNTIME_VARS_CATALOG.csv",
-              "exists": true,
-              "lastWrite": "2025-12-04T00:17:16.5883834Z",
-              "sizeBytes": 111140,
-              "isStale": false
-            },
-            {
-              "path": "contracts\\ia\\IA_MAP.json",
-              "exists": true,
-              "lastWrite": "2025-12-02T12:57:47.6014452Z",
-              "sizeBytes": 34981,
-              "isStale": false
-            },
-            {
-              "path": "registry\\SSOT_INDEX.json",
-              "exists": true,
-              "lastWrite": "2025-12-09T22:20:14.2138583Z",
-              "sizeBytes": 54586,
-              "isStale": false
-            }
-          ]
-        },
-        "coverage": {
-          "timestamp": "2025-12-10T17:51:16.1202431+03:00",
-          "coverage": {
-            "operationsDocumented": 0,
-            "ssoTFilePresence": 85.7,
-            "screensLinked": 0,
-            "runtimeVarsCatalogued": 0
-          },
-          "percentages": {
-            "ssoTFilePresence": "85.7%",
-            "operationsDocumented": "0%",
-            "screensLinked": "0%"
-          }
-        },
-        "integrity": {
-          "entriesExist": 0,
-          "entriesMissing": [],
-          "entriesInIndex": 0,
-          "masterFilesMissing": [
-            "registry\\master-ops\\Master_OPERATIONS_UNIVERSE_normalized.csv"
-          ]
-        }
-      },
       "reverseAnalysis": {
-        "analysisId": "9e9fb4642e6f4b9bb9dd2302cf8ac2cf",
-        "timestamp": "2025-12-10T17:51:21.8742416+03:00",
+        "analysisId": "cdae1dfef28f4837b9286278162b8641",
+        "timestamp": "2025-12-11T02:03:54.1817832+03:00",
         "repoRoot": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform",
         "findings": {
-          "functionalAnalysis": {
-            "architecturalGaps": [
-              {
-                "issue": "Master_OPERATIONS_UNIVERSE_normalized.csv not found",
-                "recommendation": "Create Operations Universe catalog"
-              }
-            ],
-            "incompleteFlows": [],
-            "missingOperations": []
-          },
           "reverseAnalysis": {
-            "deadEnds": [],
-            "unusedCode": [
-              {
-                "path": "services\\srv-amn\\src\\application\\services\\__tests__\\e2e-integration.spec.ts",
-                "reason": "Test file without corresponding source"
-              },
-              {
-                "path": "services\\srv-amn\\src\\tests\\amn.service.spec.ts",
-                "reason": "Test file without corresponding source"
-              },
-              {
-                "path": "services\\srv-arb\\src\\tests\\arb.service.spec.ts",
-                "reason": "Test file without corresponding source"
-              },
-              {
-                "path": "services\\srv-assets\\src\\application\\services\\__tests__\\asset.service.spec.ts",
-                "reason": "Test file without corresponding source"
-              },
-              {
-                "path": "services\\srv-assets\\src\\application\\services\\__tests__\\assignment.service.spec.ts",
-                "reason": "Test file without corresponding source"
-              },
-              {
-                "path": "services\\srv-assets\\src\\interfaces\\controllers\\__tests__\\assets-asset.controller.spec.ts",
-                "reason": "Test file without corresponding source"
-              },
-              {
-                "path": "services\\srv-controlplane\\src\\application\\services\\__tests__\\feature-flags.service.spec.ts",
-                "reason": "Test file without corresponding source"
-              },
-              {
-                "path": "services\\srv-controlplane\\src\\application\\services\\__tests__\\runtime-vars.service.spec.ts",
-                "reason": "Test file without corresponding source"
-              }
-            ],
-            "missingDependencies": [],
             "orphanFiles": [
               {
                 "path": "apps\\app-captain\\App.tsx",
@@ -4495,22 +4375,68 @@
                 "reason": "Not referenced in SSoT",
                 "recommendation": "Review and move to legacy/ or ToBeRemoved/ if unused"
               }
+            ],
+            "missingDependencies": [],
+            "deadEnds": [],
+            "unusedCode": [
+              {
+                "path": "services\\srv-amn\\src\\application\\services\\__tests__\\e2e-integration.spec.ts",
+                "reason": "Test file without corresponding source"
+              },
+              {
+                "path": "services\\srv-amn\\src\\tests\\amn.service.spec.ts",
+                "reason": "Test file without corresponding source"
+              },
+              {
+                "path": "services\\srv-arb\\src\\tests\\arb.service.spec.ts",
+                "reason": "Test file without corresponding source"
+              },
+              {
+                "path": "services\\srv-assets\\src\\application\\services\\__tests__\\asset.service.spec.ts",
+                "reason": "Test file without corresponding source"
+              },
+              {
+                "path": "services\\srv-assets\\src\\application\\services\\__tests__\\assignment.service.spec.ts",
+                "reason": "Test file without corresponding source"
+              },
+              {
+                "path": "services\\srv-assets\\src\\interfaces\\controllers\\__tests__\\assets-asset.controller.spec.ts",
+                "reason": "Test file without corresponding source"
+              },
+              {
+                "path": "services\\srv-controlplane\\src\\application\\services\\__tests__\\feature-flags.service.spec.ts",
+                "reason": "Test file without corresponding source"
+              },
+              {
+                "path": "services\\srv-controlplane\\src\\application\\services\\__tests__\\runtime-vars.service.spec.ts",
+                "reason": "Test file without corresponding source"
+              }
             ]
           },
-          "technicalAnalysis": {
-            "refactorCandidates": [],
-            "apiOrphans": [],
-            "missingTests": []
-          },
           "logicalAnalysis": {
+            "missingFlows": [],
+            "inconsistentStates": [],
             "integrationGaps": [
               {
                 "issue": "Failed to parse Traceability file",
                 "recommendation": "Check CSV format"
               }
+            ]
+          },
+          "technicalAnalysis": {
+            "apiOrphans": [],
+            "refactorCandidates": [],
+            "missingTests": []
+          },
+          "functionalAnalysis": {
+            "incompleteFlows": [],
+            "architecturalGaps": [
+              {
+                "issue": "Master_OPERATIONS_UNIVERSE_normalized.csv not found",
+                "recommendation": "Create Operations Universe catalog"
+              }
             ],
-            "inconsistentStates": [],
-            "missingFlows": []
+            "missingOperations": []
           }
         }
       },
@@ -4518,135 +4444,59 @@
         "duplicates": null
       }
     },
-    "zeroIgnoringGaps": [
-      {
-        "type": "SURFACE",
-        "name": "apps",
-        "status": "GAP",
-        "reason": "Surface not analyzed"
-      },
-      {
-        "type": "SURFACE",
-        "name": "web",
-        "status": "GAP",
-        "reason": "Surface not analyzed"
-      },
-      {
-        "type": "SURFACE",
-        "name": "dashboards",
-        "status": "GAP",
-        "reason": "Surface not analyzed"
-      },
-      {
-        "type": "SURFACE",
-        "name": "admin",
-        "status": "GAP",
-        "reason": "Surface not analyzed"
-      },
-      {
-        "type": "SURFACE",
-        "name": "ops",
-        "status": "GAP",
-        "reason": "Surface not analyzed"
-      },
-      {
-        "type": "SURFACE",
-        "name": "finance",
-        "status": "GAP",
-        "reason": "Surface not analyzed"
-      },
-      {
-        "type": "SURFACE",
-        "name": "hr",
-        "status": "GAP",
-        "reason": "Surface not analyzed"
-      },
-      {
-        "type": "LAYER",
-        "name": "Backend",
-        "status": "GAP",
-        "reason": "Layer not analyzed"
-      },
-      {
-        "type": "LAYER",
-        "name": "OpenAPI",
-        "status": "GAP",
-        "reason": "Layer not analyzed"
-      },
-      {
-        "type": "LAYER",
-        "name": "Frontend",
-        "status": "GAP",
-        "reason": "Layer not analyzed"
-      },
-      {
-        "type": "LAYER",
-        "name": "Dashboards",
-        "status": "GAP",
-        "reason": "Layer not analyzed"
-      },
-      {
-        "type": "LAYER",
-        "name": "Inventory",
-        "status": "GAP",
-        "reason": "Layer not analyzed"
-      },
-      {
-        "type": "LAYER",
-        "name": "Traceability",
-        "status": "GAP",
-        "reason": "Layer not analyzed"
-      }
-    ],
     "plan": {
-      "planPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\plans\\PLAN-2025-12-10-175140-1a40.json",
+      "planId": "PLAN-2025-12-11-020406-38a2",
       "status": "pending_approval",
-      "planId": "PLAN-2025-12-10-175140-1a40"
+      "planPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\plans\\PLAN-2025-12-11-020406-38a2.json"
     },
     "fullRootAnalysis": {
-      "timestamp": "2025-12-10T17:50:56.2817073+03:00",
+      "timestamp": "2025-12-11T02:03:43.3232604+03:00",
       "repoRoot": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform",
       "findings": {
         "filesByType": {
           ".Hashtable": 1,
-          ".mjs": 3,
-          ".json": 510,
-          ".log": 152,
-          ".py": 40,
-          ".ps1": 365,
-          ".tsbuildinfo": 2,
+          ".html": 10,
+          ".css": 5,
           ".tsx": 311,
-          ".pro": 1,
-          ".sh": 12,
-          ".exe": 2,
+          ".ts": 1501,
+          ".bat": 3,
           ".mdc": 2,
           ".dockerignore": 2,
-          ".gitkeep": 1,
-          ".map": 118,
-          ".ts": 1500,
-          ".yaml": 59,
-          ".java": 2,
-          ".zip": 1,
-          ".Dockerfile": 8,
-          ".md": 532,
-          ".gitignore": 4,
-          ".txt": 27,
-          ".csv": 111,
-          ".css": 5,
-          ".rscinfo": 1,
+          ".tsbuildinfo": 2,
+          ".md": 536,
           ".yml": 16,
-          ".xml": 2,
+          ".yaml": 59,
+          ".mjs": 3,
+          ".rscinfo": 1,
           "": 8,
+          ".csv": 111,
+          ".js": 206,
+          ".java": 2,
+          ".txt": 26,
+          ".ps1": 387,
+          ".json": 572,
+          ".py": 40,
+          ".log": 163,
           ".cjs": 1,
           ".gradle": 3,
-          ".bat": 3,
-          ".rego": 8,
-          ".html": 10,
-          ".js": 206,
           ".sql": 2,
-          ".properties": 2
+          ".pro": 1,
+          ".properties": 2,
+          ".zip": 1,
+          ".exe": 2,
+          ".sh": 12,
+          ".Dockerfile": 8,
+          ".map": 118,
+          ".gitkeep": 1,
+          ".rego": 8,
+          ".xml": 2,
+          ".gitignore": 4
         },
+        "totalFiles": 4132,
         "drift": {
+          "missing": [
+            ".cursor"
+          ],
           "extra": [
             ".github",
             ".vscode",
@@ -4674,12 +4524,12 @@
             "TRACEABILITY",
             "traces",
             "web"
-          ],
-          "missing": [
-            ".cursor"
           ]
         },
+        "stale": [],
+        "totalDirs": 0,
         "treeCompliance": {
+          "compliant": [],
           "nonCompliant": [
             {
               "path": "apps\\README.md",
@@ -14678,82 +14528,6 @@
               "reason": "Not in approved tree structure"
             },
             {
-              "path": "registry\\orchestrator\\audit\\audit-ORCH-SESSION-20251207-025257-565ea9a9-20251207-025257.json",
-              "reason": "Not in approved tree structure"
-            },
-            {
-              "path": "registry\\orchestrator\\audit\\audit-ORCH-SESSION-20251207-025257-565ea9a9-20251207-025616.json",
-              "reason": "Not in approved tree structure"
-            },
-            {
-              "path": "registry\\orchestrator\\audit\\audit-ORCH-SESSION-20251207-033256-e8a746b2-20251207-033256.json",
-              "reason": "Not in approved tree structure"
-            },
-            {
-              "path": "registry\\orchestrator\\audit\\audit-ORCH-SESSION-20251207-033256-e8a746b2-20251207-033415.json",
-              "reason": "Not in approved tree structure"
-            },
-            {
-              "path": "registry\\orchestrator\\audit\\audit-ORCH-SESSION-20251207-033605-b90944b6-20251207-033605.json",
-              "reason": "Not in approved tree structure"
-            },
-            {
-              "path": "registry\\orchestrator\\audit\\audit-ORCH-SESSION-20251207-033653-fd9d8230-20251207-033653.json",
-              "reason": "Not in approved tree structure"
-            },
-            {
-              "path": "registry\\orchestrator\\audit\\audit-ORCH-SESSION-20251207-033653-fd9d8230-20251207-033815.json",
-              "reason": "Not in approved tree structure"
-            },
-            {
-              "path": "registry\\orchestrator\\audit\\audit-ORCH-SESSION-20251207-033840-c8ec9983-20251207-033840.json",
-              "reason": "Not in approved tree structure"
-            },
-            {
-              "path": "registry\\orchestrator\\audit\\audit-ORCH-SESSION-20251207-042255-db843f73-20251207-042255.json",
-              "reason": "Not in approved tree structure"
-            },
-            {
-              "path": "registry\\orchestrator\\audit\\audit-ORCH-SESSION-20251207-044422-457fc4f0-20251207-044422.json",
-              "reason": "Not in approved tree structure"
-            },
-            {
-              "path": "registry\\orchestrator\\audit\\audit-ORCH-SESSION-20251207-044422-457fc4f0-20251207-044549.json",
-              "reason": "Not in approved tree structure"
-            },
-            {
-              "path": "registry\\orchestrator\\audit\\audit-ORCH-SESSION-20251207-052150-533b37a2-20251207-052150.json",
-              "reason": "Not in approved tree structure"
-            },
-            {
-              "path": "registry\\orchestrator\\audit\\audit-ORCH-SESSION-20251207-052150-533b37a2-20251207-052614.json",
-              "reason": "Not in approved tree structure"
-            },
-            {
-              "path": "registry\\orchestrator\\audit\\audit-ORCH-SESSION-20251207-052721-e3319d04-20251207-052721.json",
-              "reason": "Not in approved tree structure"
-            },
-            {
-              "path": "registry\\orchestrator\\audit\\audit-ORCH-SESSION-20251207-052721-e3319d04-20251207-054916.json",
-              "reason": "Not in approved tree structure"
-            },
-            {
-              "path": "registry\\orchestrator\\audit\\audit-ORCH-SESSION-20251207-052808-da9dbbc7-20251207-052808.json",
-              "reason": "Not in approved tree structure"
-            },
-            {
-              "path": "registry\\orchestrator\\audit\\audit-ORCH-SESSION-20251207-052808-da9dbbc7-20251207-055047.json",
-              "reason": "Not in approved tree structure"
-            },
-            {
-              "path": "registry\\orchestrator\\audit\\audit-ORCH-SESSION-20251207-221013-94619775-20251207-221013.json",
-              "reason": "Not in approved tree structure"
-            },
-            {
-              "path": "registry\\orchestrator\\audit\\audit-ORCH-SESSION-20251207-221456-e026ba83-20251207-221456.json",
-              "reason": "Not in approved tree structure"
-            },
-            {
               "path": "registry\\orchestrator\\audit\\audit-ORCH-SESSION-20251208-032317-c8e4e088-20251208-032318.json",
               "reason": "Not in approved tree structure"
             },
@@ -14979,6 +14753,66 @@
             },
             {
               "path": "registry\\orchestrator\\audit\\audit-ORCH-SESSION-20251210-175055-78357f1f-20251210-175055.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\audit\\audit-ORCH-SESSION-20251210-175055-78357f1f-20251210-175147.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\audit\\audit-ORCH-SESSION-20251210-180801-16c279af-20251210-180801.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\audit\\audit-ORCH-SESSION-20251210-181205-6479448d-20251210-181205.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\audit\\audit-ORCH-SESSION-20251210-190215-6047bae9-20251210-190215.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\audit\\audit-ORCH-SESSION-20251210-190527-e345a261-20251210-190527.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\audit\\audit-ORCH-SESSION-20251211-014711-4e0cdd11-20251211-014711.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\audit\\audit-ORCH-SESSION-20251211-014711-4e0cdd11-20251211-014732.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\audit\\audit-ORCH-SESSION-20251211-015431-4ffb0ad9-20251211-015431.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\audit\\audit-ORCH-SESSION-20251211-015443-8fbe9f5b-20251211-015443.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\audit\\audit-ORCH-SESSION-20251211-015443-8fbe9f5b-20251211-015459.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\audit\\audit-ORCH-SESSION-20251211-015540-56c77cab-20251211-015540.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\audit\\audit-ORCH-SESSION-20251211-015553-2fddbdb5-20251211-015553.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\audit\\audit-ORCH-SESSION-20251211-015553-2fddbdb5-20251211-015610.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\audit\\audit-ORCH-SESSION-20251211-020319-3652851c-20251211-020319.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\audit\\audit-ORCH-SESSION-20251211-020342-3246d455-20251211-020342.json",
               "reason": "Not in approved tree structure"
             },
             {
@@ -15754,6 +15588,50 @@
               "reason": "Not in approved tree structure"
             },
             {
+              "path": "registry\\orchestrator\\logs\\ORCH-SESSION-20251210-180801-16c279af.log",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\logs\\ORCH-SESSION-20251210-181205-6479448d.log",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\logs\\ORCH-SESSION-20251210-190215-6047bae9.log",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\logs\\ORCH-SESSION-20251210-190527-e345a261.log",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\logs\\ORCH-SESSION-20251211-014711-4e0cdd11.log",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\logs\\ORCH-SESSION-20251211-015431-4ffb0ad9.log",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\logs\\ORCH-SESSION-20251211-015443-8fbe9f5b.log",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\logs\\ORCH-SESSION-20251211-015540-56c77cab.log",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\logs\\ORCH-SESSION-20251211-015553-2fddbdb5.log",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\logs\\ORCH-SESSION-20251211-020319-3652851c.log",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\logs\\ORCH-SESSION-20251211-020342-3246d455.log",
+              "reason": "Not in approved tree structure"
+            },
+            {
               "path": "registry\\orchestrator\\logs\\orchestrator-20251206-030809-0c67c40b.log",
               "reason": "Not in approved tree structure"
             },
@@ -16110,6 +15988,10 @@
               "reason": "Not in approved tree structure"
             },
             {
+              "path": "registry\\orchestrator\\plans\\BTHWANI_ANALYSIS_AND_EXECUTION_PLAN.md",
+              "reason": "Not in approved tree structure"
+            },
+            {
               "path": "registry\\orchestrator\\plans\\CROSS_LAYER_DEEP_AUDIT_EXECUTION_PLAN.md",
               "reason": "Not in approved tree structure"
             },
@@ -16118,15 +16000,11 @@
               "reason": "Not in approved tree structure"
             },
             {
-              "path": "registry\\orchestrator\\plans\\PHASE_0_COMPLETE_ANALYSIS_AND_EXECUTION_PLAN.md",
+              "path": "registry\\orchestrator\\plans\\PHASE_0_COMPLETE_EXECUTION_PLAN.md",
               "reason": "Not in approved tree structure"
             },
             {
-              "path": "registry\\orchestrator\\plans\\PHASE_1_COMPLETE_ANALYSIS_AND_EXECUTION_PLAN.md",
-              "reason": "Not in approved tree structure"
-            },
-            {
-              "path": "registry\\orchestrator\\plans\\PHASE2_TASKS_BREAKDOWN.md",
+              "path": "registry\\orchestrator\\plans\\PHASE_1_COMPLETE_EXECUTION_PLAN.md",
               "reason": "Not in approved tree structure"
             },
             {
@@ -16143,6 +16021,22 @@
             },
             {
               "path": "registry\\orchestrator\\plans\\PLAN-2025-12-09-044518-fe0e.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\plans\\PLAN-2025-12-10-175140-1a40.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\plans\\PLAN-2025-12-11-014731-dc14.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\plans\\PLAN-2025-12-11-015459-e38a.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\plans\\PLAN-2025-12-11-015610-3a58.json",
               "reason": "Not in approved tree structure"
             },
             {
@@ -16226,10 +16120,6 @@
               "reason": "Not in approved tree structure"
             },
             {
-              "path": "registry\\orchestrator\\reports\\cross-layer-audit-log.txt",
-              "reason": "Not in approved tree structure"
-            },
-            {
               "path": "registry\\orchestrator\\reports\\DEEP_AUDIT_COMPLETE_CERTIFICATION.md",
               "reason": "Not in approved tree structure"
             },
@@ -16239,10 +16129,6 @@
             },
             {
               "path": "registry\\orchestrator\\reports\\DEEP_CROSS_LAYER_ANALYSIS_REPORT.md",
-              "reason": "Not in approved tree structure"
-            },
-            {
-              "path": "registry\\orchestrator\\reports\\deep-audit-comprehensive.json",
               "reason": "Not in approved tree structure"
             },
             {
@@ -16322,6 +16208,22 @@
               "reason": "Not in approved tree structure"
             },
             {
+              "path": "registry\\orchestrator\\reports\\execution-timings-ORCH-SESSION-20251210-175055-78357f1f.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\execution-timings-ORCH-SESSION-20251211-014711-4e0cdd11.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\execution-timings-ORCH-SESSION-20251211-015443-8fbe9f5b.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\execution-timings-ORCH-SESSION-20251211-015553-2fddbdb5.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
               "path": "registry\\orchestrator\\reports\\executive-summary-ORCH-SESSION-20251209-042628-53f09cc4.json",
               "reason": "Not in approved tree structure"
             },
@@ -16371,6 +16273,22 @@
             },
             {
               "path": "registry\\orchestrator\\reports\\executive-summary-ORCH-SESSION-20251210-070321-b1cce188.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\executive-summary-ORCH-SESSION-20251210-175055-78357f1f.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\executive-summary-ORCH-SESSION-20251211-014711-4e0cdd11.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\executive-summary-ORCH-SESSION-20251211-015443-8fbe9f5b.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\executive-summary-ORCH-SESSION-20251211-015553-2fddbdb5.json",
               "reason": "Not in approved tree structure"
             },
             {
@@ -16426,7 +16344,15 @@
               "reason": "Not in approved tree structure"
             },
             {
-              "path": "registry\\orchestrator\\reports\\operations-statistics.json",
+              "path": "registry\\orchestrator\\reports\\operations_diff_map.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\operations_livecode.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\operations_outlivecode.json",
               "reason": "Not in approved tree structure"
             },
             {
@@ -16438,7 +16364,15 @@
               "reason": "Not in approved tree structure"
             },
             {
+              "path": "registry\\orchestrator\\reports\\phase-0-complete-verification.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
               "path": "registry\\orchestrator\\reports\\phase-0-core-modules-test-20251210-171932.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-0-core-modules-verification.json",
               "reason": "Not in approved tree structure"
             },
             {
@@ -16447,6 +16381,26 @@
             },
             {
               "path": "registry\\orchestrator\\reports\\phase-0-guard-verification-20251210-171932.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-0-guards-verification.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-0-task-0.1-verification.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-0-task-0.2-state-file.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-0-task-0.3-directories.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-0-task-0.4-preflight.json",
               "reason": "Not in approved tree structure"
             },
             {
@@ -16463,6 +16417,178 @@
             },
             {
               "path": "registry\\orchestrator\\reports\\phase-0-verification-20251210-162314.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-0-verification-20251210-180802.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-0-verification-20251210-181206.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-0-verification-20251210-190216.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-0-verification-20251210-190528.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-1-complete-verification-20251210-190216.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-1-complete-verification-20251210-190528.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-1-component-verification-20251210-190148.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-1-component-verification-20251210-190512.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-1-component-verification-20251211-015504.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-1-component-verification-20251211-015615.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-1-component-verification-20251211-015748.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-1-comprehensive-verification-20251211-015724.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-1-comprehensive-verification-20251211-015755.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-1-comprehensive-verification-20251211-015828.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-1-error-detection-20251210-190146.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-1-error-detection-20251210-190510.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-1-error-detection-20251211-015502.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-1-error-detection-20251211-015613.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-1-error-detection.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-1-execute-all-20251210-190216.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-1-execute-all-20251210-190528.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-1-execute-all-apply-20251211-015504.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-1-execute-all-apply-20251211-015615.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-1-full-root-analysis-verification-20251210-190145.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-1-full-root-analysis-verification-20251210-190509.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-1-guard-verification-20251210-190147.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-1-guard-verification-20251210-190511.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-1-guard-verification-20251211-015503.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-1-guard-verification-20251211-015614.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-1-guard-verification-20251211-015742.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-1-metrics-calculation-test-20251210-190146.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-1-metrics-calculation-test-20251210-190221.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-1-metrics-calculation-test-20251210-190509.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-1-metrics-calculation-test-20251211-015500.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-1-metrics-calculation-test-20251211-015612.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-1-pddr-validation.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-1-reports-validation-20251210-190144.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-1-reports-validation-20251210-190508.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-1-ssot-existence.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-1-step-1-prerequisite-check-20251210-181206.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-1-task-1.1-full-root-analysis.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-1-task-1.1.2-validation.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\reports\\phase-1-task-1.4-metrics.json",
               "reason": "Not in approved tree structure"
             },
             {
@@ -16551,10 +16677,6 @@
             },
             {
               "path": "registry\\orchestrator\\reports\\TASK_1.1.1_STEP_BY_STEP_EXECUTION.md",
-              "reason": "Not in approved tree structure"
-            },
-            {
-              "path": "registry\\orchestrator\\reports\\task-2.1.1-openapi-operations-validated-summary.json",
               "reason": "Not in approved tree structure"
             },
             {
@@ -17299,6 +17421,38 @@
             },
             {
               "path": "registry\\orchestrator\\script-packs\\script-pack-ORCH-SESSION-20251210-161253-dbb7aa73.md",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\script-packs\\script-pack-ORCH-SESSION-20251210-175055-78357f1f.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\script-packs\\script-pack-ORCH-SESSION-20251210-175055-78357f1f.md",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\script-packs\\script-pack-ORCH-SESSION-20251211-014711-4e0cdd11.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\script-packs\\script-pack-ORCH-SESSION-20251211-014711-4e0cdd11.md",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\script-packs\\script-pack-ORCH-SESSION-20251211-015443-8fbe9f5b.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\script-packs\\script-pack-ORCH-SESSION-20251211-015443-8fbe9f5b.md",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\script-packs\\script-pack-ORCH-SESSION-20251211-015553-2fddbdb5.json",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "registry\\orchestrator\\script-packs\\script-pack-ORCH-SESSION-20251211-015553-2fddbdb5.md",
               "reason": "Not in approved tree structure"
             },
             {
@@ -18954,6 +19108,10 @@
               "reason": "Not in approved tree structure"
             },
             {
+              "path": "scripts\\orchestrator\\analyze-operations-complete.ts",
+              "reason": "Not in approved tree structure"
+            },
+            {
               "path": "scripts\\orchestrator\\auto-inventory-updater.ps1",
               "reason": "Not in approved tree structure"
             },
@@ -19099,6 +19257,10 @@
             },
             {
               "path": "scripts\\orchestrator\\run-analyze-external-openapi.ps1",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "scripts\\orchestrator\\run-analyze-operations-complete.ps1",
               "reason": "Not in approved tree structure"
             },
             {
@@ -19778,6 +19940,10 @@
               "reason": "Not in approved tree structure"
             },
             {
+              "path": "scripts\\orchestrator\\phases\\PHASE_0\\phase-0-core-modules-verification.ps1",
+              "reason": "Not in approved tree structure"
+            },
+            {
               "path": "scripts\\orchestrator\\phases\\PHASE_0\\phase-0-create-governance-ssot.ps1",
               "reason": "Not in approved tree structure"
             },
@@ -19786,11 +19952,91 @@
               "reason": "Not in approved tree structure"
             },
             {
+              "path": "scripts\\orchestrator\\phases\\PHASE_0\\phase-0-directory-verification.ps1",
+              "reason": "Not in approved tree structure"
+            },
+            {
               "path": "scripts\\orchestrator\\phases\\PHASE_0\\phase-0-execute-all.ps1",
               "reason": "Not in approved tree structure"
             },
             {
               "path": "scripts\\orchestrator\\phases\\PHASE_0\\phase-0-guard-verification.ps1",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "scripts\\orchestrator\\phases\\PHASE_0\\phase-0-guards-verification.ps1",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "scripts\\orchestrator\\phases\\PHASE_0\\phase-0-preflight-verification.ps1",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "scripts\\orchestrator\\phases\\PHASE_0\\phase-0-script-verification.ps1",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "scripts\\orchestrator\\phases\\PHASE_0\\phase-0-state-file-verification.ps1",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "scripts\\orchestrator\\phases\\PHASE_1\\phase-1-active-report-validation.ps1",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "scripts\\orchestrator\\phases\\PHASE_1\\phase-1-complete-verification.ps1",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "scripts\\orchestrator\\phases\\PHASE_1\\phase-1-component-verification.ps1",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "scripts\\orchestrator\\phases\\PHASE_1\\phase-1-comprehensive-verification.ps1",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "scripts\\orchestrator\\phases\\PHASE_1\\phase-1-error-detection.ps1",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "scripts\\orchestrator\\phases\\PHASE_1\\phase-1-execute-all-apply.ps1",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "scripts\\orchestrator\\phases\\PHASE_1\\phase-1-execute-all.ps1",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "scripts\\orchestrator\\phases\\PHASE_1\\phase-1-full-root-analysis-execution.ps1",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "scripts\\orchestrator\\phases\\PHASE_1\\phase-1-full-root-analysis-verification.ps1",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "scripts\\orchestrator\\phases\\PHASE_1\\phase-1-guard-verification.ps1",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "scripts\\orchestrator\\phases\\PHASE_1\\phase-1-metrics-calculation-test.ps1",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "scripts\\orchestrator\\phases\\PHASE_1\\phase-1-pddr-generation-validation.ps1",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "scripts\\orchestrator\\phases\\PHASE_1\\phase-1-reports-validation.ps1",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "scripts\\orchestrator\\phases\\PHASE_1\\phase-1-update-governance-ssot.ps1",
+              "reason": "Not in approved tree structure"
+            },
+            {
+              "path": "scripts\\orchestrator\\phases\\PHASE_1\\phase-1-validate-analysis-results.ps1",
               "reason": "Not in approved tree structure"
             },
             {
@@ -20813,14 +21059,164 @@
               "path": ".github\\workflows\\service-testing.yml",
               "reason": "Not in approved tree structure"
             }
-          ],
-          "compliant": []
-        },
-        "totalDirs": 0,
-        "totalFiles": 4033,
-        "stale": []
+          ]
+        }
       }
-    }
+    },
+    "modeSelection": {
+      "mode": "B",
+      "reason": "Automatic detection: CHAOTIC",
+      "detectionResult": {
+        "timestamp": "2025-12-11T02:03:29.6474909+03:00",
+        "inventoryVsGit": {
+          "gitTrackedCount": 3689,
+          "inventoryCount": 3243,
+          "mismatch": 446,
+          "mismatchPercent": 12.089997289238276,
+          "acceptable": false,
+          "margin": 5
+        },
+        "ssotArtifacts": {
+          "artifacts": {
+            "TRACEABILITY": {
+              "found": false,
+              "valid": false,
+              "path": null
+            },
+            "Master_OpenAPI.yaml": {
+              "found": false,
+              "valid": false,
+              "path": null
+            },
+            "Master_Operations_Universe.csv": {
+              "found": true,
+              "valid": true,
+              "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\master\\Master_OPERATIONS_UNIVERSE.csv"
+            },
+            "Master_SCREENS_CATALOG.csv": {
+              "found": false,
+              "valid": false,
+              "path": null
+            }
+          },
+          "allPresent": false,
+          "allValid": false,
+          "issues": []
+        },
+        "orchestratorHealth": {
+          "reportsFound": true,
+          "criticalIssues": [
+            "Found in COMPREHENSIVE_COMPONENT_STATUS_REPORT.md",
+            "Found in CROSS_LAYER_AUDIT_EXECUTIVE_SUMMARY.md",
+            "Found in CROSS_LAYER_AUDIT_SUMMARY.md",
+            "Found in EXTERNAL_OPENAPI_ANALYSIS_REPORT.md"
+          ],
+          "warnings": [
+            "Found in ANALYSIS_SUMMARY.md",
+            "Found in AUDIT_VERIFICATION_REPORT.md",
+            "Found in COMPREHENSIVE_COMPONENT_STATUS_REPORT.md",
+            "Found in CROSS_LAYER_AUDIT_EXECUTIVE_SUMMARY.md",
+            "Found in CROSS_LAYER_AUDIT_SUMMARY.md",
+            "Found in DEEP_AUDIT_COMPLETE_CERTIFICATION.md",
+            "Found in DEEP_CROSS_LAYER_ANALYSIS_REPORT.md",
+            "Found in deep-audit-summary.md"
+          ],
+          "healthStatus": "CRITICAL"
+        },
+        "chaosIndicators": [
+          "Multiple OpenAPI files found (55) - potential fragmentation"
+        ],
+        "overallState": "CHAOTIC",
+        "recommendedMode": "B"
+      },
+      "strategy": {
+        "name": "CHAOTIC_PARTIALLY_BROKEN",
+        "allowedActions": [
+          "ANALYZE"
+        ],
+        "ssoTTrustLevel": "LOW"
+      }
+    },
+    "zeroIgnoringGaps": [
+      {
+        "type": "SURFACE",
+        "name": "apps",
+        "status": "GAP",
+        "reason": "Surface not analyzed"
+      },
+      {
+        "type": "SURFACE",
+        "name": "web",
+        "status": "GAP",
+        "reason": "Surface not analyzed"
+      },
+      {
+        "type": "SURFACE",
+        "name": "dashboards",
+        "status": "GAP",
+        "reason": "Surface not analyzed"
+      },
+      {
+        "type": "SURFACE",
+        "name": "admin",
+        "status": "GAP",
+        "reason": "Surface not analyzed"
+      },
+      {
+        "type": "SURFACE",
+        "name": "ops",
+        "status": "GAP",
+        "reason": "Surface not analyzed"
+      },
+      {
+        "type": "SURFACE",
+        "name": "finance",
+        "status": "GAP",
+        "reason": "Surface not analyzed"
+      },
+      {
+        "type": "SURFACE",
+        "name": "hr",
+        "status": "GAP",
+        "reason": "Surface not analyzed"
+      },
+      {
+        "type": "LAYER",
+        "name": "Backend",
+        "status": "GAP",
+        "reason": "Layer not analyzed"
+      },
+      {
+        "type": "LAYER",
+        "name": "OpenAPI",
+        "status": "GAP",
+        "reason": "Layer not analyzed"
+      },
+      {
+        "type": "LAYER",
+        "name": "Frontend",
+        "status": "GAP",
+        "reason": "Layer not analyzed"
+      },
+      {
+        "type": "LAYER",
+        "name": "Dashboards",
+        "status": "GAP",
+        "reason": "Layer not analyzed"
+      },
+      {
+        "type": "LAYER",
+        "name": "Inventory",
+        "status": "GAP",
+        "reason": "Layer not analyzed"
+      },
+      {
+        "type": "LAYER",
+        "name": "Traceability",
+        "status": "GAP",
+        "reason": "Layer not analyzed"
+      }
+    ]
   },
-  "seal": "F7E6D029F4AC0279136308DBDCBEA5EB2FCC6A4C28950D2E0E9A6BE8BE67A1D7"
+  "seal": "B989CF2FA16A204ED678234057C544FF12992B8BD734D04744F152ADE9B4C22B"
 }

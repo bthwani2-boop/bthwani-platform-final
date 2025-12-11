@@ -1,0 +1,46 @@
+{
+  "allPassed": true,
+  "batch1_2_1": {
+    "status": "PASS",
+    "microTasks": {
+      "MT-3.1.4.2": {
+        "status": "PASS",
+        "result": {
+          "gitCount": 3689,
+          "difference": 0,
+          "inventoryCount": 3689,
+          "accuracyPercentage": 100.0
+        }
+      },
+      "MT-3.1.4.1": {
+        "status": "PASS"
+      }
+    }
+  },
+  "overallStatus": "PASS",
+  "phase": "PHASE_3_SSOT_INVENTORY_BOOTSTRAP",
+  "batch1_2_2": {
+    "status": "PASS",
+    "microTasks": {
+      "MT-3.1.5.2": {
+        "status": "PASS",
+        "result": {
+          "gitCount": 3689,
+          "allMatch": true,
+          "txtCount": 3689,
+          "jsonCount": 3689
+        }
+      },
+      "MT-3.1.5.1": {
+        "status": "PASS",
+        "result": {
+          "lineCount": 3689,
+          "fileExists": true,
+          "ageHours": 0.05
+        }
+      }
+    }
+  },
+  "wave": "Wave_1.2_Inventory_Regeneration",
+  "verifiedAt": "2025-12-11T04:35:17.4713031+03:00"
+}

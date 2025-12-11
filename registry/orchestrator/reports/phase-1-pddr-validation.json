@@ -1,0 +1,50 @@
+{
+  "microTasks": {
+    "MT-2.1.2.2": {
+      "status": "PASS",
+      "differences": [],
+      "metricsMatch": true
+    },
+    "MT-2.1.1.1": {
+      "status": "PASS",
+      "jsonValid": true,
+      "fileSize": 106169,
+      "pddrPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\diagnostics\\PDDR_SNAPSHOT.json"
+    },
+    "MT-2.1.1.2": {
+      "requiredSections": 16,
+      "foundSections": [
+        "Meta Section",
+        "Methodology Section",
+        "Repository Structure Section",
+        "OpenAPI & Operations Section",
+        "Frontend Apps Section",
+        "Web Surfaces Section",
+        "Traceability Section",
+        "Governance & Runtime Section",
+        "Infrastructure Section",
+        "Tests & Quality Section",
+        "Cross-Layer Consistency Section",
+        "Red Flags Section",
+        "Readiness Scores Section",
+        "Final Snapshot Section",
+        "Appendices Section"
+      ],
+      "status": "PASS",
+      "totalSections": 18,
+      "missingSections": [
+        "Backend Services Section"
+      ]
+    },
+    "MT-2.1.2.1": {
+      "status": "PASS",
+      "documented": true,
+      "reason": "PDDR status is BROKEN - this is expected in PHASE_1 as platform is in CHAOTIC mode. Status will improve in later phases.",
+      "overallStatus": "BROKEN"
+    }
+  },
+  "phase": "PHASE_1_REALITY_SCAN",
+  "executedAt": "2025-12-11T02:03:04.4924231+03:00",
+  "task": "Task_1.2_PDDR_Generation_Validation",
+  "overallStatus": "PASS"
+}

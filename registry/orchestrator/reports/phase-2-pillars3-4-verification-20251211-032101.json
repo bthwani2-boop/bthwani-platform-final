@@ -1,0 +1,83 @@
+{
+  "pillars": [
+    "Pillar_3_Heartbeat_Verification",
+    "Pillar_4_Error_Detection"
+  ],
+  "overallStatus": "PASS_WITH_WARNINGS",
+  "pillar3": {
+    "warnCount": 2,
+    "failCount": 2,
+    "passCount": 8,
+    "microTasks": {
+      "MT-2.3.1.2": {
+        "allExist": true,
+        "status": "PASS"
+      },
+      "MT-2.3.1.3": {
+        "status": "PASS"
+      },
+      "MT-2.3.3.2": {
+        "status": "PASS"
+      },
+      "MT-2.3.3.1": {
+        "status": "WARN"
+      },
+      "MT-2.3.4.2": {
+        "status": "WARN"
+      },
+      "MT-2.3.2.2": {
+        "status": "PASS"
+      },
+      "MT-2.3.4.3": {
+        "status": "WARN"
+      },
+      "MT-2.3.4.1": {
+        "status": "PASS"
+      },
+      "MT-2.3.5.1": {
+        "status": "PASS"
+      },
+      "MT-2.3.5.2": {
+        "status": "PASS"
+      },
+      "MT-2.3.1.1": {
+        "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\scripts\\orchestrator\\enforcement\\heartbeat.ps1",
+        "exists": true,
+        "status": "PASS"
+      },
+      "MT-2.3.2.1": {
+        "status": "WARN"
+      }
+    }
+  },
+  "verifiedAt": "2025-12-11T03:21:01.3589803+03:00",
+  "allPassed": true,
+  "phase": "PHASE_2_ORCHESTRATOR_STABILITY",
+  "pillar4": {
+    "warnCount": 2,
+    "failCount": 0,
+    "passCount": 3,
+    "microTasks": {
+      "MT-2.4.1.3": {
+        "status": "PASS",
+        "errorCount": 0
+      },
+      "MT-2.4.1.2": {
+        "status": "WARN",
+        "errorCount": 1003
+      },
+      "MT-2.4.2.1": {
+        "status": "WARN",
+        "errorCount": 2
+      },
+      "MT-2.4.1.1": {
+        "status": "PASS",
+        "errorCount": 0
+      },
+      "MT-2.4.2.2": {
+        "status": "PASS",
+        "errorCount": 0
+      }
+    }
+  }
+}

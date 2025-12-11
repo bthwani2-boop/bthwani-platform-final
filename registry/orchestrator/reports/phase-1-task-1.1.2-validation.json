@@ -1,0 +1,33 @@
+{
+  "microTasks": {
+    "MT-1.1.2.2": {
+      "differencePercent": 0.0,
+      "withinMargin": true,
+      "margin": 5,
+      "difference": 0,
+      "analysisFileCount": 3243,
+      "inventoryFileCount": 3243,
+      "status": "PASS"
+    },
+    "MT-1.1.2.1": {
+      "status": "PASS",
+      "jsonValid": true,
+      "missingFields": [],
+      "requiredFields": [
+        "phase",
+        "task",
+        "executedAt",
+        "analysisResult",
+        "coverageResult",
+        "metrics",
+        "microTasks",
+        "overallStatus"
+      ]
+    }
+  },
+  "overallStatus": "PASS",
+  "phase": "PHASE_1_REALITY_SCAN",
+  "executedAt": "2025-12-11T01:50:51.1838256+03:00",
+  "errors": [],
+  "task": "Task_1.1.2_Validate_Analysis_Results"
+}

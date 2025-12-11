@@ -1,0 +1,46 @@
+{
+  "completionPercentage": 87.5,
+  "phase": "PHASE_1_REALITY_SCAN",
+  "overallStatus": "FAIL",
+  "mode": "APPLY",
+  "tasksTotal": 8,
+  "tasksCompleted": 7,
+  "tasks": {
+    "Task_1.1": {
+      "status": "PASS",
+      "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\reports\\phase-1-task-1.1-full-root-analysis.json"
+    },
+    "Task_1.4": {
+      "status": "PASS",
+      "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\reports\\phase-1-task-1.4-metrics.json"
+    },
+    "Task_1.3": {
+      "status": "PASS",
+      "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\reports\\active-report.json"
+    },
+    "Task_1.2": {
+      "status": "PASS",
+      "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\diagnostics\\PDDR_SNAPSHOT.json"
+    },
+    "Task_Guards_Verification": {
+      "status": "PASS",
+      "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\reports\\phase-1-guards-verification.json"
+    },
+    "Task_SSOT_Existence": {
+      "status": "FAIL",
+      "error": "The property 'locations' cannot be found on this object. Verify that the property exists and can be set."
+    },
+    "Task_Error_Detection": {
+      "status": "PASS",
+      "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\reports\\phase-1-error-detection.json"
+    },
+    "Task_Component_Verification": {
+      "status": "PASS",
+      "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\reports\\phase-1-component-verification.json"
+    }
+  },
+  "errors": [
+    "Task SSOT Existence: Failed"
+  ],
+  "executedAt": "2025-12-11T01:54:20.0740384+03:00"
+}

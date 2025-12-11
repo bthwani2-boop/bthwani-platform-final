@@ -1,0 +1,280 @@
+{
+  "executedAt": "2025-12-11T04:27:24.1950458+03:00",
+  "overallStatus": "WARN",
+  "microTasks": {
+    "MT-2.6.1.2": {
+      "guard": "G-ORC-SELF-HEALING",
+      "callable": true,
+      "status": "PASS",
+      "found": true
+    },
+    "MT-2.6.2.1": {
+      "callableCount": 5,
+      "totalGuards": 19,
+      "guards": {
+        "G-PHASE-0-GUARD-7": {
+          "callable": false,
+          "location": null,
+          "found": false
+        },
+        "G-PHASE-0-GUARD-1": {
+          "callable": false,
+          "location": null,
+          "found": false
+        },
+        "G-ACTIVE-REPORT": {
+          "callable": true,
+          "location": "reports/report-manager.ps1",
+          "found": true
+        },
+        "G-TERMINAL-GUARD-BASIC": {
+          "callable": false,
+          "location": null,
+          "found": false
+        },
+        "G-PHASE-0-GUARD-6": {
+          "callable": false,
+          "location": null,
+          "found": false
+        },
+        "G-PDDR-GENERATION": {
+          "callable": true,
+          "location": "analysis/snapshot-generator.ps1",
+          "found": true
+        },
+        "G-BASIC-SSOT-EXISTENCE": {
+          "callable": false,
+          "location": null,
+          "found": false
+        },
+        "G-NO-APPLY": {
+          "callable": false,
+          "location": null,
+          "found": false
+        },
+        "G-HEALTH-CHECK": {
+          "callable": true,
+          "location": "core/health-checker.ps1",
+          "found": true
+        },
+        "G-PHASE-0-GUARD-2": {
+          "callable": false,
+          "location": null,
+          "found": false
+        },
+        "G-PHASE-0-GUARD-5": {
+          "callable": false,
+          "location": null,
+          "found": false
+        },
+        "G-COMPONENT-AUDIT": {
+          "callable": false,
+          "location": null,
+          "found": false
+        },
+        "G-ORC-REALITY-SCAN": {
+          "callable": true,
+          "location": "analysis/full-root-analysis.ps1",
+          "found": true
+        },
+        "G-GIT-SAFETY": {
+          "callable": false,
+          "location": null,
+          "found": false
+        },
+        "G-ANALYSIS-ONLY": {
+          "callable": false,
+          "location": null,
+          "found": false
+        },
+        "G-PHASE-0-GUARD-4": {
+          "callable": false,
+          "location": null,
+          "found": false
+        },
+        "G-PHASE-0-GUARD-3": {
+          "callable": false,
+          "location": null,
+          "found": false
+        },
+        "G-PHASE-0-GUARD-8": {
+          "callable": false,
+          "location": null,
+          "found": false
+        },
+        "G-PULSE-MONITORING": {
+          "callable": true,
+          "location": "monitoring/orc-pulse.ps1",
+          "found": true
+        }
+      },
+      "status": "WARN",
+      "foundCount": 5
+    },
+    "MT-2.6.3.1": {
+      "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\reports\\phase-2-guards-verification.json",
+      "fileSize": 6873,
+      "status": "PASS"
+    },
+    "MT-2.6.1.3": {
+      "guard": "G-ORC-STATE-PERSISTENCE",
+      "callable": true,
+      "status": "PASS",
+      "found": true
+    },
+    "MT-2.6.1.5": {
+      "guard": "G-ORC-SESSION-MANAGEMENT",
+      "callable": false,
+      "status": "WARN",
+      "found": false
+    },
+    "MT-2.6.1.1": {
+      "location": null,
+      "guard": "G-ORC-COMPONENT-STABILITY",
+      "callable": false,
+      "status": "WARN",
+      "found": false
+    },
+    "MT-2.6.1.4": {
+      "guard": "G-ORC-ERROR-HANDLING",
+      "callable": false,
+      "status": "WARN",
+      "found": false
+    }
+  },
+  "task": "Task_2.6_Guards_Verification",
+  "phase": "PHASE_2_ORCHESTRATOR_STABILITY",
+  "guards": {
+    "phase1": {
+      "G-PHASE-0-GUARD-7": {
+        "callable": false,
+        "location": null,
+        "found": false
+      },
+      "G-PHASE-0-GUARD-1": {
+        "callable": false,
+        "location": null,
+        "found": false
+      },
+      "G-ACTIVE-REPORT": {
+        "callable": true,
+        "location": "reports/report-manager.ps1",
+        "found": true
+      },
+      "G-TERMINAL-GUARD-BASIC": {
+        "callable": false,
+        "location": null,
+        "found": false
+      },
+      "G-PHASE-0-GUARD-6": {
+        "callable": false,
+        "location": null,
+        "found": false
+      },
+      "G-PDDR-GENERATION": {
+        "callable": true,
+        "location": "analysis/snapshot-generator.ps1",
+        "found": true
+      },
+      "G-BASIC-SSOT-EXISTENCE": {
+        "callable": false,
+        "location": null,
+        "found": false
+      },
+      "G-NO-APPLY": {
+        "callable": false,
+        "location": null,
+        "found": false
+      },
+      "G-HEALTH-CHECK": {
+        "callable": true,
+        "location": "core/health-checker.ps1",
+        "found": true
+      },
+      "G-PHASE-0-GUARD-2": {
+        "callable": false,
+        "location": null,
+        "found": false
+      },
+      "G-PHASE-0-GUARD-5": {
+        "callable": false,
+        "location": null,
+        "found": false
+      },
+      "G-COMPONENT-AUDIT": {
+        "callable": false,
+        "location": null,
+        "found": false
+      },
+      "G-ORC-REALITY-SCAN": {
+        "callable": true,
+        "location": "analysis/full-root-analysis.ps1",
+        "found": true
+      },
+      "G-GIT-SAFETY": {
+        "callable": false,
+        "location": null,
+        "found": false
+      },
+      "G-ANALYSIS-ONLY": {
+        "callable": false,
+        "location": null,
+        "found": false
+      },
+      "G-PHASE-0-GUARD-4": {
+        "callable": false,
+        "location": null,
+        "found": false
+      },
+      "G-PHASE-0-GUARD-3": {
+        "callable": false,
+        "location": null,
+        "found": false
+      },
+      "G-PHASE-0-GUARD-8": {
+        "callable": false,
+        "location": null,
+        "found": false
+      },
+      "G-PULSE-MONITORING": {
+        "callable": true,
+        "location": "monitoring/orc-pulse.ps1",
+        "found": true
+      }
+    },
+    "phase2": {
+      "G-ORC-ERROR-HANDLING": {
+        "functionName": null,
+        "callable": false,
+        "location": null,
+        "found": false
+      },
+      "G-ORC-STATE-PERSISTENCE": {
+        "functionName": "Write-Info",
+        "callable": true,
+        "location": "scripts\\orchestrator\\repo-orchestrator.ps1",
+        "found": true
+      },
+      "G-ORC-COMPONENT-STABILITY": {
+        "functionName": null,
+        "callable": false,
+        "location": null,
+        "found": false
+      },
+      "G-ORC-SESSION-MANAGEMENT": {
+        "functionName": null,
+        "callable": false,
+        "location": null,
+        "found": false
+      },
+      "G-ORC-SELF-HEALING": {
+        "callable": true,
+        "location": "scripts/orchestrator/core/self-healing.ps1",
+        "found": true
+      }
+    },
+    "found": 7,
+    "callable": 7,
+    "total": 24
+  }
+}

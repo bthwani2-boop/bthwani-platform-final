@@ -1,0 +1,369 @@
+{
+  "overallStatus": "PASS",
+  "verifiedAt": "2025-12-11T00:48:35.2845107+03:00",
+  "tasks": [
+    {
+      "name": "Script Verification",
+      "reportPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\reports\\phase-0-task-0.1-verification.json",
+      "status": "PASS",
+      "duration": 3.1266241,
+      "task": "Task_0.1",
+      "exitCode": 0,
+      "script": "phase-0-script-verification.ps1",
+      "errors": []
+    },
+    {
+      "name": "State File Verification",
+      "reportPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\reports\\phase-0-task-0.2-state-file.json",
+      "status": "PASS",
+      "duration": 1.0756649,
+      "task": "Task_0.2",
+      "exitCode": 0,
+      "script": "phase-0-state-file-verification.ps1",
+      "errors": []
+    },
+    {
+      "name": "Directory Verification",
+      "reportPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\reports\\phase-0-task-0.3-directories.json",
+      "status": "PASS",
+      "duration": 1.0725239,
+      "task": "Task_0.3",
+      "exitCode": 0,
+      "script": "phase-0-directory-verification.ps1",
+      "errors": []
+    },
+    {
+      "name": "Core Modules Verification",
+      "reportPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\reports\\phase-0-core-modules-verification.json",
+      "status": "PASS",
+      "duration": 4.7998636,
+      "task": "Core_Modules",
+      "exitCode": 0,
+      "script": "phase-0-core-modules-verification.ps1",
+      "errors": []
+    },
+    {
+      "name": "Guards Verification",
+      "reportPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\reports\\phase-0-guards-verification.json",
+      "status": "PASS",
+      "duration": 1.0572277,
+      "task": "Guards",
+      "exitCode": 0,
+      "script": "phase-0-guards-verification.ps1",
+      "errors": []
+    },
+    {
+      "name": "Pre-flight Verification",
+      "reportPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\reports\\phase-0-task-0.4-preflight.json",
+      "status": "PASS",
+      "duration": 1.9258682,
+      "task": "Task_0.4",
+      "exitCode": 0,
+      "script": "phase-0-preflight-verification.ps1",
+      "errors": []
+    }
+  ],
+  "overallCompletion": 100.0,
+  "keyMetrics": {
+    "guardImplementation": "8/8 (100%)",
+    "loadability": "100%",
+    "componentAvailability": "4/4 (100%)",
+    "fileExistence": "100%"
+  },
+  "acceptanceCriteria": {
+    "All 4 components are available": true,
+    "All 4 core modules are loadable": true,
+    "All 12 directories exist": true,
+    "State file exists and is readable/writable": true,
+    "All 8 guards are implemented": true,
+    "Main script exists and is loadable": true,
+    "Pre-flight test passes (or WARN acceptable)": true
+  },
+  "phase": "PHASE_0_BOOTSTRAP_ORC_FILES",
+  "taskResults": {
+    "Task_0.2": {
+      "jsonContent": {
+        "orchestrator_active": true,
+        "last_activated_at": "2025-12-10T19:05:27.5802494+03:00",
+        "last_session_id": "ORCH-SESSION-20251210-190527-e345a261",
+        "approved_mode": "analyze",
+        "protection_level": "strict",
+        "mode": "B",
+        "modeSelection": {
+          "reason": "Automatic detection: CHAOTIC",
+          "mode": "B"
+        }
+      },
+      "jsonValid": true,
+      "stateFilePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\orchestrator-state.json",
+      "exists": true,
+      "readable": true,
+      "overallStatus": "PASS",
+      "fileMetadata": {
+        "lastModified": "2025-12-10T19:05:27.586587+03:00",
+        "size": 333
+      },
+      "jsonParseErrors": [],
+      "task": "Task_0.2_State_File_Verification",
+      "verifiedAt": "2025-12-11T00:48:39.3517171+03:00",
+      "writable": true,
+      "writeTestErrors": [],
+      "phase": "PHASE_0_BOOTSTRAP_ORC_FILES"
+    },
+    "Task_0.1": {
+      "exists": true,
+      "verifiedAt": "2025-12-11T00:48:36.2680726+03:00",
+      "syntaxValid": true,
+      "overallStatus": "PASS",
+      "task": "Task_0.1_Script_Verification",
+      "loadErrors": [],
+      "readable": true,
+      "loadable": true,
+      "fileMetadata": {
+        "size": 80522,
+        "lineCount": 1640,
+        "lastModified": "2025-12-10T17:01:37.5499924+03:00"
+      },
+      "scriptPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\scripts\\orchestrator\\universal-agent-orchestrator.ps1",
+      "syntaxErrors": [],
+      "phase": "PHASE_0_BOOTSTRAP_ORC_FILES"
+    },
+    "Task_0.3": {
+      "found": 12,
+      "task": "Task_0.3_Directory_Verification",
+      "totalRequired": 12,
+      "overallStatus": "PASS",
+      "verifiedAt": "2025-12-11T00:48:40.4386071+03:00",
+      "missing": 0,
+      "phase": "PHASE_0_BOOTSTRAP_ORC_FILES",
+      "directories": [
+        {
+          "name": "core",
+          "category": "Scripts",
+          "type": "Script",
+          "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\scripts\\orchestrator\\core",
+          "accessible": true,
+          "exists": true
+        },
+        {
+          "name": "ssot",
+          "category": "Scripts",
+          "type": "Script",
+          "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\scripts\\orchestrator\\ssot",
+          "accessible": true,
+          "exists": true
+        },
+        {
+          "name": "analysis",
+          "category": "Scripts",
+          "type": "Script",
+          "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\scripts\\orchestrator\\analysis",
+          "accessible": true,
+          "exists": true
+        },
+        {
+          "name": "guards",
+          "category": "Scripts",
+          "type": "Script",
+          "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\scripts\\orchestrator\\guards",
+          "accessible": true,
+          "exists": true
+        },
+        {
+          "name": "enforcement",
+          "category": "Scripts",
+          "type": "Script",
+          "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\scripts\\orchestrator\\enforcement",
+          "accessible": true,
+          "exists": true
+        },
+        {
+          "name": "monitoring",
+          "category": "Scripts",
+          "type": "Script",
+          "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\scripts\\orchestrator\\monitoring",
+          "accessible": true,
+          "exists": true
+        },
+        {
+          "name": "orchestrator registry",
+          "category": "Registry",
+          "type": "Registry",
+          "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator",
+          "accessible": true,
+          "exists": true
+        },
+        {
+          "name": "sessions",
+          "category": "Registry",
+          "type": "Registry",
+          "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\sessions",
+          "accessible": true,
+          "exists": true
+        },
+        {
+          "name": "reports",
+          "category": "Registry",
+          "type": "Registry",
+          "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\reports",
+          "accessible": true,
+          "exists": true
+        },
+        {
+          "name": "plans",
+          "category": "Registry",
+          "type": "Registry",
+          "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\plans",
+          "accessible": true,
+          "exists": true
+        },
+        {
+          "name": "logs",
+          "category": "Registry",
+          "type": "Registry",
+          "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\logs",
+          "accessible": true,
+          "exists": true
+        },
+        {
+          "name": "governance",
+          "category": "Registry",
+          "type": "Registry",
+          "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\governance",
+          "accessible": true,
+          "exists": true
+        }
+      ]
+    },
+    "Core_Modules": {
+      "modules": [
+        {
+          "name": "ActivationManager",
+          "found": true,
+          "loadable": true,
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\scripts\\orchestrator\\enforcement\\activation-manager.ps1",
+          "loadErrors": [],
+          "functionFound": true
+        },
+        {
+          "name": "ConfigLoader",
+          "found": true,
+          "loadable": true,
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\scripts\\orchestrator\\core\\config-loader.ps1",
+          "loadErrors": [],
+          "functionFound": true
+        },
+        {
+          "name": "GlobalGuards",
+          "found": true,
+          "loadable": true,
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\scripts\\orchestrator\\core\\global-guards.ps1",
+          "loadErrors": [],
+          "functionFound": true
+        },
+        {
+          "name": "OrchestratorPathGuard",
+          "found": true,
+          "loadable": true,
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\scripts\\orchestrator\\guards\\orchestrator-path-guard.ps1",
+          "loadErrors": [],
+          "functionFound": false
+        }
+      ],
+      "task": "Core_Modules_Verification",
+      "overallStatus": "PASS",
+      "totalRequired": 4,
+      "phase": "PHASE_0_BOOTSTRAP_ORC_FILES",
+      "verifiedAt": "2025-12-11T00:48:41.5047664+03:00",
+      "found": 4,
+      "loadable": 4
+    },
+    "Task_0.4": {
+      "task": "Task_0.4_Preflight_Verification",
+      "warnings": 0,
+      "fatalErrors": 0,
+      "errors": [],
+      "preflightExecuted": true,
+      "warningsList": [],
+      "phase": "PHASE_0_BOOTSTRAP_ORC_FILES",
+      "preflightImplemented": true,
+      "overallStatus": "PASS",
+      "verifiedAt": "2025-12-11T00:48:47.3773434+03:00"
+    },
+    "Guards": {
+      "overallStatus": "PASS",
+      "found": 8,
+      "guards": [
+        {
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\scripts\\orchestrator\\enforcement\\activation-manager.ps1",
+          "name": "G-ORC-ACTIVATION",
+          "found": true,
+          "functionFound": true,
+          "callable": true,
+          "searchErrors": []
+        },
+        {
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\scripts\\orchestrator\\core\\orchestrator-path-validator.ps1",
+          "name": "G-ORC-PATH-VALIDATION",
+          "found": true,
+          "functionFound": true,
+          "callable": true,
+          "searchErrors": []
+        },
+        {
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\scripts\\orchestrator\\enforcement\\activation-manager.ps1",
+          "name": "G-ORC-STATE-FILE",
+          "found": true,
+          "functionFound": true,
+          "callable": true,
+          "searchErrors": []
+        },
+        {
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\scripts\\orchestrator\\core\\config-loader.ps1",
+          "name": "G-ORC-MODULE-LOAD",
+          "found": true,
+          "functionFound": true,
+          "callable": true,
+          "searchErrors": []
+        },
+        {
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\scripts\\orchestrator\\core\\global-guards.ps1",
+          "name": "G-ORC-PREFLIGHT",
+          "found": true,
+          "functionFound": true,
+          "callable": true,
+          "searchErrors": []
+        },
+        {
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\scripts\\orchestrator\\enforcement\\activation-manager.ps1",
+          "name": "G-ORC-SESSION",
+          "found": true,
+          "functionFound": true,
+          "callable": true,
+          "searchErrors": []
+        },
+        {
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\scripts\\orchestrator\\core\\logging.ps1",
+          "name": "G-ORC-LOGGING",
+          "found": true,
+          "functionFound": true,
+          "callable": true,
+          "searchErrors": []
+        },
+        {
+          "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\scripts\\orchestrator\\core\\health-checker.ps1",
+          "name": "G-ORC-BASIC-HEALTH",
+          "found": true,
+          "functionFound": true,
+          "callable": true,
+          "searchErrors": []
+        }
+      ],
+      "phase": "PHASE_0_BOOTSTRAP_ORC_FILES",
+      "task": "Guards_Verification",
+      "totalRequired": 8,
+      "callable": 8,
+      "verifiedAt": "2025-12-11T00:48:46.3690171+03:00"
+    }
+  }
+}

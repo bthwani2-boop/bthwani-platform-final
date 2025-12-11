@@ -1,0 +1,104 @@
+{
+  "phase": "PHASE_1_REALITY_SCAN",
+  "guards": [
+    {
+      "name": "G-ORC-ACTIVATION",
+      "status": "MISSING",
+      "file": "enforcement\\activation-manager.ps1"
+    },
+    {
+      "name": "G-ORC-PATH-VALIDATION",
+      "status": "MISSING",
+      "file": "core\\orchestrator-path-validator.ps1"
+    },
+    {
+      "name": "G-ORC-STATE-FILE",
+      "status": "MISSING",
+      "file": "enforcement\\activation-manager.ps1"
+    },
+    {
+      "name": "G-ORC-MODULE-LOAD",
+      "status": "MISSING",
+      "file": "core\\config-loader.ps1"
+    },
+    {
+      "name": "G-ORC-PREFLIGHT",
+      "status": "MISSING",
+      "file": "core\\global-guards.ps1"
+    },
+    {
+      "name": "G-ORC-SESSION",
+      "status": "MISSING",
+      "file": "enforcement\\activation-manager.ps1"
+    },
+    {
+      "name": "G-ORC-LOGGING",
+      "status": "MISSING",
+      "file": "core\\logging.ps1"
+    },
+    {
+      "name": "G-ORC-BASIC-HEALTH",
+      "status": "MISSING",
+      "file": "core\\health-checker.ps1"
+    },
+    {
+      "name": "G-ORC-REALITY-SCAN",
+      "status": "MISSING",
+      "file": "analysis\\full-root-analysis.ps1"
+    },
+    {
+      "name": "G-PDDR-GENERATION",
+      "status": "MISSING",
+      "file": "analysis\\snapshot-generator.ps1"
+    },
+    {
+      "name": "G-ACTIVE-REPORT",
+      "status": "MISSING",
+      "file": "reports\\report-manager.ps1"
+    },
+    {
+      "name": "G-COMPONENT-AUDIT",
+      "status": "MISSING",
+      "file": "core\\health-checker.ps1"
+    },
+    {
+      "name": "G-BASIC-SSOT-EXISTENCE",
+      "status": "MISSING",
+      "file": "ssot\\ssot-validator.ps1"
+    },
+    {
+      "name": "G-HEALTH-CHECK",
+      "status": "MISSING",
+      "file": "core\\health-checker.ps1"
+    },
+    {
+      "name": "G-PULSE-MONITORING",
+      "status": "MISSING",
+      "file": "monitoring\\orc-pulse.ps1"
+    },
+    {
+      "name": "G-GIT-SAFETY",
+      "status": "MISSING",
+      "file": "guards\\git-safe-guard.ps1"
+    },
+    {
+      "name": "G-TERMINAL-GUARD-BASIC",
+      "status": "MISSING",
+      "file": "guards\\terminal-guard.ps1"
+    },
+    {
+      "name": "G-ANALYSIS-ONLY",
+      "status": "MISSING",
+      "file": "core\\global-guards.ps1"
+    },
+    {
+      "name": "G-NO-APPLY",
+      "status": "MISSING",
+      "file": "core\\repo-state-assessor.ps1"
+    }
+  ],
+  "verifiedAt": "2025-12-11T02:08:43.9278209+03:00",
+  "found": 0,
+  "missing": 19,
+  "overallStatus": "FAIL"
+}

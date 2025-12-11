@@ -1,0 +1,81 @@
+{
+  "phase": "PHASE_2_ORCHESTRATOR_STABILITY",
+  "verifiedAt": "2025-12-11T03:59:59.5493551+03:00",
+  "keyMetrics": {},
+  "completionPercentage": 81.2,
+  "acceptanceCriteria": {
+    "AC-6": {
+      "accessible": true,
+      "status": "PASS"
+    },
+    "AC-3": {
+      "target": 95,
+      "stabilityScore": 85.0,
+      "status": "WARN"
+    },
+    "AC-5": {
+      "fatalErrors": 0,
+      "componentErrors": 0,
+      "status": "PASS"
+    },
+    "AC-1": {
+      "target": 80,
+      "status": "PASS",
+      "componentCount": 81
+    },
+    "AC-8": {
+      "target": 25,
+      "totalGuards": 24,
+      "guardsFound": 24,
+      "status": "PASS"
+    },
+    "AC-4": {
+      "target": 30,
+      "heartbeatAge": 999,
+      "status": "WARN"
+    },
+    "AC-7": {
+      "note": "Health score comparison requires historical data",
+      "status": "PASS"
+    },
+    "AC-2": {
+      "target": 95,
+      "status": "WARN",
+      "healthScore": 66.05
+    }
+  },
+  "pillars": {},
+  "reports": {
+    "Pillar 2: Self-Healing": {
+      "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\reports\\phase-2-task-2.2-self-healing.json",
+      "exists": true
+    },
+    "Pillar 3: Heartbeat": {
+      "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\reports\\phase-2-task-2.3-heartbeat.json",
+      "exists": true
+    },
+    "Pillar 5: State Persistence": {
+      "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\reports\\phase-2-state-persistence-execution-20251211-032233.json",
+      "exists": true,
+      "count": 1
+    },
+    "Pillar 7: Components": {
+      "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\reports\\phase-2-component-verification.json",
+      "exists": true
+    },
+    "Pillar 4: Error Detection": {
+      "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\reports\\phase-2-error-detection-20251211-031911.json",
+      "exists": true,
+      "count": 1
+    },
+    "Pillar 6: Guards": {
+      "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\reports\\phase-2-guards-verification.json",
+      "exists": true
+    },
+    "Pillar 1: Component Audit": {
+      "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\reports\\component-audit.json",
+      "exists": true
+    }
+  },
+  "overallStatus": "PASS_WITH_WARNINGS"
+}

@@ -1,0 +1,54 @@
+{
+  "numericEvidence": {
+    "MT-3.1.5.1": {
+      "lineCount": 3689,
+      "formatValid": true,
+      "fileExists": true
+    },
+    "MT-3.1.5.2": {
+      "gitCount": 3689,
+      "allMatch": true,
+      "txtCount": 3689,
+      "accuracyPercentage": 100.0,
+      "jsonCount": 3689
+    }
+  },
+  "verifiedAt": "2025-12-11T04:38:11.1613027+03:00",
+  "overallStatus": "PASS",
+  "allPassed": true,
+  "microTasks": {
+    "MT-3.1.5.1": {
+      "evidence": {
+        "nonEmptyLineCount": 3689,
+        "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\FILE_INVENTORY_COMPLETE.txt",
+        "hasEmptyLines": false,
+        "formatValid": true,
+        "lastModified": "2025-12-11T04:32:12.9442645+03:00",
+        "ageHours": 0.1,
+        "invalidLineCount": 0,
+        "lineCount": 3689,
+        "fileExists": true,
+        "fileSize": 200486
+      },
+      "status": "PASS"
+    },
+    "MT-3.1.5.2": {
+      "evidence": {
+        "accuracyPercentage": 100.0,
+        "jsonCount": 3689,
+        "gitCount": 3689,
+        "txtCount": 3689,
+        "allMatch": true,
+        "differences": {
+          "gitVsTxt": 0,
+          "jsonVsTxt": 0,
+          "gitVsJson": 0
+        },
+        "sampleMatch": true
+      },
+      "status": "PASS"
+    }
+  },
+  "batch": "Batch_1.2.2_Generate_TXT_Inventory",
+  "phase": "PHASE_3_SSOT_INVENTORY_BOOTSTRAP"
+}

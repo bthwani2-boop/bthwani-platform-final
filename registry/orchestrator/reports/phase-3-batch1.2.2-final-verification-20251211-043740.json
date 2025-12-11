@@ -1,0 +1,54 @@
+{
+  "numericEvidence": {
+    "MT-3.1.5.1": {
+      "fileExists": true,
+      "lineCount": 3689,
+      "formatValid": true
+    },
+    "MT-3.1.5.2": {
+      "jsonCount": 3689,
+      "gitCount": 3689,
+      "allMatch": true,
+      "txtCount": 3689,
+      "accuracyPercentage": 100.0
+    }
+  },
+  "allPassed": false,
+  "phase": "PHASE_3_SSOT_INVENTORY_BOOTSTRAP",
+  "microTasks": {
+    "MT-3.1.5.1": {
+      "evidence": {
+        "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\FILE_INVENTORY_COMPLETE.txt",
+        "fileExists": true,
+        "lastModified": "2025-12-11T04:32:12.9442645+03:00",
+        "lineCount": 3689,
+        "ageHours": 0.09,
+        "formatValid": true,
+        "nonEmptyLineCount": 3689,
+        "hasEmptyLines": false,
+        "invalidLineCount": 0,
+        "fileSize": 200486
+      },
+      "status": "PASS"
+    },
+    "MT-3.1.5.2": {
+      "evidence": {
+        "allMatch": true,
+        "txtCount": 3689,
+        "gitCount": 3689,
+        "jsonCount": 3689,
+        "error": "Cannot find an overload for \"Min\" and the argument count: \"4\".",
+        "accuracyPercentage": 100.0,
+        "differences": {
+          "jsonVsTxt": 0,
+          "gitVsJson": 0,
+          "gitVsTxt": 0
+        }
+      },
+      "status": "FAIL"
+    }
+  },
+  "batch": "Batch_1.2.2_Generate_TXT_Inventory",
+  "verifiedAt": "2025-12-11T04:37:38.4730051+03:00",
+  "overallStatus": "FAIL"
+}

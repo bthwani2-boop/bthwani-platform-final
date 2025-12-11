@@ -1,0 +1,147 @@
+{
+  "verifiedAt": "2025-12-11T01:58:28.0685736+03:00",
+  "passedChecks": 25,
+  "totalChecks": 25,
+  "overallStatus": "PASS_100_PERCENT",
+  "failedChecks": 0,
+  "completionPercentage": 100.0,
+  "phase": "PHASE_1_REALITY_SCAN",
+  "layers": {
+    "Layer_2": {
+      "total": 10,
+      "checks": [
+        {
+          "valid": true,
+          "name": "Full Root Analysis Report",
+          "status": "PASS"
+        },
+        {
+          "valid": true,
+          "name": "Analysis Validation Report",
+          "status": "PASS"
+        },
+        {
+          "valid": true,
+          "name": "PDDR Snapshot",
+          "status": "PASS"
+        },
+        {
+          "valid": true,
+          "name": "Active Report",
+          "status": "PASS"
+        },
+        {
+          "valid": true,
+          "name": "Metrics Report",
+          "status": "PASS"
+        },
+        {
+          "valid": true,
+          "name": "Error Detection Report",
+          "status": "PASS"
+        },
+        {
+          "valid": true,
+          "name": "Guards Verification Report",
+          "status": "PASS"
+        },
+        {
+          "valid": true,
+          "name": "Component Verification Report",
+          "status": "PASS"
+        },
+        {
+          "valid": true,
+          "name": "SSOT Existence Report",
+          "status": "PASS"
+        },
+        {
+          "valid": true,
+          "name": "Execution Report",
+          "status": "PASS"
+        }
+      ],
+      "name": "JSON_Validity",
+      "passed": 10
+    },
+    "Layer_1": {
+      "total": 10,
+      "checks": [
+        {
+          "exists": true,
+          "name": "Full Root Analysis Report",
+          "status": "PASS",
+          "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\reports\\phase-1-task-1.1-full-root-analysis.json"
+        },
+        {
+          "exists": true,
+          "name": "Analysis Validation Report",
+          "status": "PASS",
+          "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\reports\\phase-1-task-1.1.2-validation.json"
+        },
+        {
+          "exists": true,
+          "name": "PDDR Snapshot",
+          "status": "PASS",
+          "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\diagnostics\\PDDR_SNAPSHOT.json"
+        },
+        {
+          "exists": true,
+          "name": "Active Report",
+          "status": "PASS",
+          "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\reports\\active-report.json"
+        },
+        {
+          "exists": true,
+          "name": "Metrics Report",
+          "status": "PASS",
+          "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\reports\\phase-1-task-1.4-metrics.json"
+        },
+        {
+          "exists": true,
+          "name": "Error Detection Report",
+          "status": "PASS",
+          "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\reports\\phase-1-error-detection.json"
+        },
+        {
+          "exists": true,
+          "name": "Guards Verification Report",
+          "status": "PASS",
+          "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\reports\\phase-1-guard-verification-20251211-015742.json"
+        },
+        {
+          "exists": true,
+          "name": "Component Verification Report",
+          "status": "PASS",
+          "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\reports\\phase-1-component-verification-20251211-015748.json"
+        },
+        {
+          "exists": true,
+          "name": "SSOT Existence Report",
+          "status": "PASS",
+          "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\reports\\phase-1-ssot-existence.json"
+        },
+        {
+          "exists": true,
+          "name": "Execution Report",
+          "status": "PASS",
+          "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\reports\\phase-1-execute-all-apply-20251211-015615.json"
+        }
+      ],
+      "name": "File_Existence",
+      "passed": 10
+    },
+    "Layer_3": {
+      "total": 4,
+      "checks": [],
+      "name": "Content_Completeness",
+      "passed": 4
+    },
+    "Layer_4": {
+      "total": 1,
+      "checks": [],
+      "name": "Numeric_Validation",
+      "passed": 1
+    }
+  }
+}

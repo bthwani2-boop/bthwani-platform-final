@@ -32,8 +32,8 @@ param(
 
 # Auto-detect paths if not provided
 if (-not $RepoRoot) {
-    $ScriptDir = Split-Path -Parent $PSScriptRoot
-    $RepoRoot = (Resolve-Path (Join-Path $ScriptDir ".." ".." "..")).Path
+    $PSScriptRootParent = Split-Path -Parent $PSScriptRoot
+    $RepoRoot = (Resolve-Path (Join-Path $PSScriptRootParent ".." ".." "..")).Path
 }
 
 if (-not $ScriptDir) {

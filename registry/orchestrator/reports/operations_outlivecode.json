@@ -1,0 +1,1344 @@
+{
+  "operations": [
+    {
+      "path": "/api/bi/widgets/{widget_id}/chart",
+      "method": "GET",
+      "operationId": "bi_widget_chart",
+      "summary": "Get widget chart data",
+      "tags": [
+        "APP-DASHBI"
+      ],
+      "parameters": [
+        {
+          "name": "widget_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "description": "Widget ID"
+        },
+        {
+          "name": "period",
+          "in": "query",
+          "schema": {
+            "type": "string",
+            "enum": [
+              "hourly",
+              "daily",
+              "weekly",
+              "monthly",
+              "yearly"
+            ]
+          },
+          "description": "Data period"
+        },
+        {
+          "name": "from_date",
+          "in": "query",
+          "schema": {
+            "type": "string",
+            "format": "date"
+          },
+          "description": "Start date (inclusive)"
+        },
+        {
+          "name": "to_date",
+          "in": "query",
+          "schema": {
+            "type": "string",
+            "format": "date"
+          },
+          "description": "End date (inclusive)"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Chart data",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WidgetChartData"
+              }
+            }
+          }
+        },
+        "401": {
+          "$ref": "#/components/responses/Unauthorized"
+        },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
+        },
+        "500": {
+          "$ref": "#/components/responses/InternalServerError"
+        }
+      }
+    },
+    {
+      "path": "/api/notif/preference",
+      "method": "GET",
+      "operationId": "notif_preferences_get",
+      "summary": "Get notification preferences",
+      "tags": [
+        "APP-USER"
+      ],
+      "responses": {
+        "200": {
+          "description": "Notification preferences",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NotificationPreferences"
+              }
+            }
+          }
+        },
+        "401": {
+          "$ref": "#/components/responses/Unauthorized"
+        },
+        "500": {
+          "$ref": "#/components/responses/InternalServerError"
+        }
+      }
+    },
+    {
+      "path": "/api/notif/preference",
+      "method": "PATCH",
+      "operationId": "notif_preferences_update",
+      "summary": "Update notification preferences",
+      "tags": [
+        "APP-USER"
+      ],
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Idempotency-Key"
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/UpdateNotificationPreferencesRequest"
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "Preferences updated successfully",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NotificationPreferences"
+              }
+            }
+          }
+        },
+        "400": {
+          "$ref": "#/components/responses/BadRequest"
+        },
+        "401": {
+          "$ref": "#/components/responses/Unauthorized"
+        },
+        "500": {
+          "$ref": "#/components/responses/InternalServerError"
+        }
+      }
+    },
+    {
+      "path": "/api/notif/settings",
+      "method": "GET",
+      "operationId": "notif_setting_get",
+      "summary": "Get notification settings",
+      "tags": [
+        "APP-USER"
+      ],
+      "responses": {
+        "200": {
+          "description": "Notification settings",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NotificationSettings"
+              }
+            }
+          }
+        },
+        "401": {
+          "$ref": "#/components/responses/Unauthorized"
+        },
+        "500": {
+          "$ref": "#/components/responses/InternalServerError"
+        }
+      }
+    },
+    {
+      "path": "/api/notif/settings",
+      "method": "PATCH",
+      "operationId": "notif_setting_update",
+      "summary": "Update notification settings",
+      "tags": [
+        "APP-USER"
+      ],
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Idempotency-Key"
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/UpdateNotificationSettingsRequest"
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "Settings updated successfully",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NotificationSettings"
+              }
+            }
+          }
+        },
+        "400": {
+          "$ref": "#/components/responses/BadRequest"
+        },
+        "401": {
+          "$ref": "#/components/responses/Unauthorized"
+        },
+        "500": {
+          "$ref": "#/components/responses/InternalServerError"
+        }
+      }
+    },
+    {
+      "path": "/api/partner/kyc/user",
+      "method": "GET",
+      "operationId": "partner_kyc_status",
+      "summary": "Get KYC status",
+      "tags": [
+        "Authentication"
+      ],
+      "responses": {
+        "200": {
+          "description": "KYC status",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KYCStatus"
+              }
+            }
+          }
+        },
+        "401": {
+          "$ref": "#/components/responses/Unauthorized"
+        },
+        "500": {
+          "$ref": "#/components/responses/InternalServerError"
+        }
+      }
+    },
+    {
+      "path": "/api/partner/kyc/user",
+      "method": "POST",
+      "operationId": "partner_kyc_update",
+      "summary": "Update KYC information",
+      "tags": [
+        "Authentication"
+      ],
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Idempotency-Key"
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/UpdateKYCRequest"
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "KYC updated successfully",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KYCStatus"
+              }
+            }
+          }
+        },
+        "400": {
+          "$ref": "#/components/responses/BadRequest"
+        },
+        "401": {
+          "$ref": "#/components/responses/Unauthorized"
+        },
+        "500": {
+          "$ref": "#/components/responses/InternalServerError"
+        }
+      }
+    },
+    {
+      "path": "/api/partner/drivers",
+      "method": "GET",
+      "operationId": "partner_drivers_list",
+      "summary": "List partner drivers",
+      "tags": [
+        "Store"
+      ],
+      "parameters": [
+        {
+          "name": "status",
+          "in": "query",
+          "schema": {
+            "type": "string",
+            "enum": [
+              "active",
+              "inactive",
+              "suspended"
+            ]
+          },
+          "description": "Filter by driver status"
+        },
+        {
+          "$ref": "#/components/parameters/Cursor"
+        },
+        {
+          "$ref": "#/components/parameters/Limit"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "List of drivers",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/Driver"
+                    }
+                  },
+                  "nextCursor": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "401": {
+          "$ref": "#/components/responses/Unauthorized"
+        },
+        "500": {
+          "$ref": "#/components/responses/InternalServerError"
+        }
+      }
+    },
+    {
+      "path": "/api/partner/finance/balance",
+      "method": "GET",
+      "operationId": "partner_finance_balance",
+      "summary": "Get partner balance",
+      "tags": [
+        "Finance"
+      ],
+      "responses": {
+        "200": {
+          "description": "Partner balance",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartnerBalance"
+              }
+            }
+          }
+        },
+        "401": {
+          "$ref": "#/components/responses/Unauthorized"
+        },
+        "500": {
+          "$ref": "#/components/responses/InternalServerError"
+        }
+      }
+    },
+    {
+      "path": "/api/partner/finance/reports",
+      "method": "GET",
+      "operationId": "partner_finance_reports",
+      "summary": "Get finance reports",
+      "tags": [
+        "Finance"
+      ],
+      "parameters": [
+        {
+          "name": "period",
+          "in": "query",
+          "schema": {
+            "type": "string",
+            "enum": [
+              "daily",
+              "weekly",
+              "monthly",
+              "yearly"
+            ],
+            "default": "monthly"
+          },
+          "description": "Report period"
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "schema": {
+            "type": "string",
+            "enum": [
+              "revenue",
+              "expenses",
+              "profit",
+              "settlements"
+            ],
+            "default": "revenue"
+          },
+          "description": "Report type"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Finance reports",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "reports": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/FinanceReport"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "401": {
+          "$ref": "#/components/responses/Unauthorized"
+        },
+        "500": {
+          "$ref": "#/components/responses/InternalServerError"
+        }
+      }
+    },
+    {
+      "path": "/api/partner/finance/payments",
+      "method": "POST",
+      "operationId": "partner_finance_payment",
+      "summary": "Process partner payment",
+      "tags": [
+        "Finance"
+      ],
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Idempotency-Key"
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProcessPaymentRequest"
+            }
+          }
+        }
+      },
+      "responses": {
+        "201": {
+          "description": "Payment processed successfully",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaymentResult"
+              }
+            }
+          }
+        },
+        "400": {
+          "$ref": "#/components/responses/BadRequest"
+        },
+        "401": {
+          "$ref": "#/components/responses/Unauthorized"
+        },
+        "409": {
+          "$ref": "#/components/responses/Conflict"
+        },
+        "500": {
+          "$ref": "#/components/responses/InternalServerError"
+        }
+      }
+    },
+    {
+      "path": "/api/partner/operations/alerts",
+      "method": "GET",
+      "operationId": "partner_ops_alerts",
+      "summary": "Get operations alerts",
+      "tags": [
+        "Store"
+      ],
+      "parameters": [
+        {
+          "name": "status",
+          "in": "query",
+          "schema": {
+            "type": "string",
+            "enum": [
+              "active",
+              "acknowledged",
+              "resolved"
+            ],
+            "default": "active"
+          },
+          "description": "Filter by alert status"
+        },
+        {
+          "$ref": "#/components/parameters/Cursor"
+        },
+        {
+          "$ref": "#/components/parameters/Limit"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Operations alerts",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/OperationsAlert"
+                    }
+                  },
+                  "nextCursor": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "401": {
+          "$ref": "#/components/responses/Unauthorized"
+        },
+        "500": {
+          "$ref": "#/components/responses/InternalServerError"
+        }
+      }
+    },
+    {
+      "path": "/api/partner/operations/alerts",
+      "method": "POST",
+      "operationId": "partner_ops_create_alert",
+      "summary": "Create operations alert",
+      "tags": [
+        "Store"
+      ],
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Idempotency-Key"
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/CreateAlertRequest"
+            }
+          }
+        }
+      },
+      "responses": {
+        "201": {
+          "description": "Alert created successfully",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OperationsAlert"
+              }
+            }
+          }
+        },
+        "400": {
+          "$ref": "#/components/responses/BadRequest"
+        },
+        "401": {
+          "$ref": "#/components/responses/Unauthorized"
+        },
+        "500": {
+          "$ref": "#/components/responses/InternalServerError"
+        }
+      }
+    },
+    {
+      "path": "/api/partner/operations/alerts/{alert_id}/ack",
+      "method": "POST",
+      "operationId": "partner_ops_acknowledge",
+      "summary": "Acknowledge alert",
+      "tags": [
+        "Store"
+      ],
+      "parameters": [
+        {
+          "name": "alert_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "description": "Alert ID"
+        },
+        {
+          "$ref": "#/components/parameters/Idempotency-Key"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Alert acknowledged successfully",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OperationsAlert"
+              }
+            }
+          }
+        },
+        "400": {
+          "$ref": "#/components/responses/BadRequest"
+        },
+        "401": {
+          "$ref": "#/components/responses/Unauthorized"
+        },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
+        },
+        "500": {
+          "$ref": "#/components/responses/InternalServerError"
+        }
+      }
+    },
+    {
+      "path": "/api/privacy/consent",
+      "method": "GET",
+      "operationId": "privacy_consent_get",
+      "summary": "Get privacy consent status",
+      "tags": [
+        "APP-USER"
+      ],
+      "responses": {
+        "200": {
+          "description": "Privacy consent status",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PrivacyConsent"
+              }
+            }
+          }
+        },
+        "401": {
+          "$ref": "#/components/responses/Unauthorized"
+        },
+        "500": {
+          "$ref": "#/components/responses/InternalServerError"
+        }
+      }
+    },
+    {
+      "path": "/api/privacy/consent",
+      "method": "PATCH",
+      "operationId": "privacy_consent_update",
+      "summary": "Update privacy consent",
+      "tags": [
+        "APP-USER"
+      ],
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Idempotency-Key"
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/UpdatePrivacyConsentRequest"
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "Consent updated successfully",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PrivacyConsent"
+              }
+            }
+          }
+        },
+        "400": {
+          "$ref": "#/components/responses/BadRequest"
+        },
+        "401": {
+          "$ref": "#/components/responses/Unauthorized"
+        },
+        "500": {
+          "$ref": "#/components/responses/InternalServerError"
+        }
+      }
+    },
+    {
+      "path": "/api/privacy/sessions",
+      "method": "GET",
+      "operationId": "privacy_sessions_list",
+      "summary": "List active sessions",
+      "tags": [
+        "APP-USER"
+      ],
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Cursor"
+        },
+        {
+          "$ref": "#/components/parameters/Limit"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "List of active sessions",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/UserSession"
+                    }
+                  },
+                  "nextCursor": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "401": {
+          "$ref": "#/components/responses/Unauthorized"
+        },
+        "500": {
+          "$ref": "#/components/responses/InternalServerError"
+        }
+      }
+    },
+    {
+      "path": "/api/privacy/sessions/{session_id}/revoke",
+      "method": "POST",
+      "operationId": "privacy_session_revoke",
+      "summary": "Revoke session",
+      "tags": [
+        "APP-USER"
+      ],
+      "parameters": [
+        {
+          "name": "session_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "description": "Session ID to revoke"
+        },
+        {
+          "$ref": "#/components/parameters/Idempotency-Key"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Session revoked successfully",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "example": "Session revoked successfully"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "401": {
+          "$ref": "#/components/responses/Unauthorized"
+        },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
+        },
+        "500": {
+          "$ref": "#/components/responses/InternalServerError"
+        }
+      }
+    },
+    {
+      "path": "/api/privacy/settings",
+      "method": "GET",
+      "operationId": "privacy_get",
+      "summary": "Get privacy settings",
+      "tags": [
+        "APP-USER"
+      ],
+      "responses": {
+        "200": {
+          "description": "Privacy settings",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PrivacySettings"
+              }
+            }
+          }
+        },
+        "401": {
+          "$ref": "#/components/responses/Unauthorized"
+        },
+        "500": {
+          "$ref": "#/components/responses/InternalServerError"
+        }
+      }
+    },
+    {
+      "path": "/api/privacy/settings",
+      "method": "PATCH",
+      "operationId": "privacy_update",
+      "summary": "Update privacy settings",
+      "tags": [
+        "APP-USER"
+      ],
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Idempotency-Key"
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/UpdatePrivacySettingsRequest"
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "Settings updated successfully",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PrivacySettings"
+              }
+            }
+          }
+        },
+        "400": {
+          "$ref": "#/components/responses/BadRequest"
+        },
+        "401": {
+          "$ref": "#/components/responses/Unauthorized"
+        },
+        "500": {
+          "$ref": "#/components/responses/InternalServerError"
+        }
+      }
+    },
+    {
+      "path": "/api/support/faqs",
+      "method": "GET",
+      "operationId": "support_faq_list",
+      "summary": "List FAQs",
+      "tags": [
+        "APP-USER"
+      ],
+      "parameters": [
+        {
+          "name": "category",
+          "in": "query",
+          "schema": {
+            "type": "string"
+          },
+          "description": "Filter by FAQ category"
+        },
+        {
+          "name": "search",
+          "in": "query",
+          "schema": {
+            "type": "string"
+          },
+          "description": "Search in FAQ content"
+        },
+        {
+          "$ref": "#/components/parameters/Cursor"
+        },
+        {
+          "$ref": "#/components/parameters/Limit"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "List of FAQs",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/FAQ"
+                    }
+                  },
+                  "nextCursor": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "401": {
+          "$ref": "#/components/responses/Unauthorized"
+        },
+        "500": {
+          "$ref": "#/components/responses/InternalServerError"
+        }
+      }
+    },
+    {
+      "path": "/api/support/chats",
+      "method": "POST",
+      "operationId": "support_chat_init",
+      "summary": "Initialize support chat",
+      "tags": [
+        "APP-USER"
+      ],
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Idempotency-Key"
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/InitChatRequest"
+            }
+          }
+        }
+      },
+      "responses": {
+        "201": {
+          "description": "Chat session initialized",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SupportChat"
+              }
+            }
+          }
+        },
+        "400": {
+          "$ref": "#/components/responses/BadRequest"
+        },
+        "401": {
+          "$ref": "#/components/responses/Unauthorized"
+        },
+        "500": {
+          "$ref": "#/components/responses/InternalServerError"
+        }
+      }
+    },
+    {
+      "path": "/api/support/chats/{chat_id}/messages",
+      "method": "GET",
+      "operationId": "support_chat_messages",
+      "summary": "Get chat messages",
+      "tags": [
+        "APP-USER"
+      ],
+      "parameters": [
+        {
+          "name": "chat_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "description": "Chat session ID"
+        },
+        {
+          "$ref": "#/components/parameters/Cursor"
+        },
+        {
+          "$ref": "#/components/parameters/Limit"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Chat messages",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/ChatMessage"
+                    }
+                  },
+                  "nextCursor": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "401": {
+          "$ref": "#/components/responses/Unauthorized"
+        },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
+        },
+        "500": {
+          "$ref": "#/components/responses/InternalServerError"
+        }
+      }
+    },
+    {
+      "path": "/api/support/chats/{chat_id}/messages",
+      "method": "POST",
+      "operationId": "support_chat_reply",
+      "summary": "Send chat message",
+      "tags": [
+        "APP-USER"
+      ],
+      "parameters": [
+        {
+          "name": "chat_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "description": "Chat session ID"
+        },
+        {
+          "$ref": "#/components/parameters/Idempotency-Key"
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SendMessageRequest"
+            }
+          }
+        }
+      },
+      "responses": {
+        "201": {
+          "description": "Message sent successfully",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatMessage"
+              }
+            }
+          }
+        },
+        "400": {
+          "$ref": "#/components/responses/BadRequest"
+        },
+        "401": {
+          "$ref": "#/components/responses/Unauthorized"
+        },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
+        },
+        "500": {
+          "$ref": "#/components/responses/InternalServerError"
+        }
+      }
+    },
+    {
+      "path": "/api/support/calls",
+      "method": "GET",
+      "operationId": "support_call_list",
+      "summary": "List support calls",
+      "tags": [
+        "APP-USER"
+      ],
+      "parameters": [
+        {
+          "name": "status",
+          "in": "query",
+          "schema": {
+            "type": "string",
+            "enum": [
+              "completed",
+              "missed",
+              "scheduled"
+            ]
+          },
+          "description": "Filter by call status"
+        },
+        {
+          "$ref": "#/components/parameters/Cursor"
+        },
+        {
+          "$ref": "#/components/parameters/Limit"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "List of support calls",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/SupportCall"
+                    }
+                  },
+                  "nextCursor": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "401": {
+          "$ref": "#/components/responses/Unauthorized"
+        },
+        "500": {
+          "$ref": "#/components/responses/InternalServerError"
+        }
+      }
+    },
+    {
+      "path": "/api/support/calls/{call_id}",
+      "method": "GET",
+      "operationId": "support_call_detail",
+      "summary": "Get call details",
+      "tags": [
+        "APP-USER"
+      ],
+      "parameters": [
+        {
+          "name": "call_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "description": "Call ID"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Call details",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SupportCall"
+              }
+            }
+          }
+        },
+        "401": {
+          "$ref": "#/components/responses/Unauthorized"
+        },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
+        },
+        "500": {
+          "$ref": "#/components/responses/InternalServerError"
+        }
+      }
+    },
+    {
+      "path": "/api/support/tickets",
+      "method": "POST",
+      "operationId": "support_ticket_open",
+      "summary": "Open support ticket",
+      "tags": [
+        "APP-USER"
+      ],
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Idempotency-Key"
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/OpenTicketRequest"
+            }
+          }
+        }
+      },
+      "responses": {
+        "201": {
+          "description": "Support ticket opened",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SupportTicket"
+              }
+            }
+          }
+        },
+        "400": {
+          "$ref": "#/components/responses/BadRequest"
+        },
+        "401": {
+          "$ref": "#/components/responses/Unauthorized"
+        },
+        "500": {
+          "$ref": "#/components/responses/InternalServerError"
+        }
+      }
+    },
+    {
+      "path": "/api/support/tickets/{ticket_id}",
+      "method": "GET",
+      "operationId": "support_ticket_status",
+      "summary": "Get ticket status",
+      "tags": [
+        "APP-USER"
+      ],
+      "parameters": [
+        {
+          "name": "ticket_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "description": "Ticket ID"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Ticket status",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SupportTicket"
+              }
+            }
+          }
+        },
+        "401": {
+          "$ref": "#/components/responses/Unauthorized"
+        },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
+        },
+        "500": {
+          "$ref": "#/components/responses/InternalServerError"
+        }
+      }
+    }
+  ],
+  "statistics": {
+    "totalOperations": 28,
+    "pathsBreakdown": {
+      "/api/bi/widgets/{widget_id}/chart": 1,
+      "/api/notif/preference": 2,
+      "/api/notif/settings": 2,
+      "/api/partner/kyc/user": 2,
+      "/api/partner/drivers": 1,
+      "/api/partner/finance/balance": 1,
+      "/api/partner/finance/reports": 1,
+      "/api/partner/finance/payments": 1,
+      "/api/partner/operations/alerts": 2,
+      "/api/partner/operations/alerts/{alert_id}/ack": 1,
+      "/api/privacy/consent": 2,
+      "/api/privacy/sessions": 1,
+      "/api/privacy/sessions/{session_id}/revoke": 1,
+      "/api/privacy/settings": 2,
+      "/api/support/faqs": 1,
+      "/api/support/chats": 1,
+      "/api/support/chats/{chat_id}/messages": 2,
+      "/api/support/calls": 1,
+      "/api/support/calls/{call_id}": 1,
+      "/api/support/tickets": 1,
+      "/api/support/tickets/{ticket_id}": 1
+    },
+    "methodsBreakdown": {
+      "GET": 16,
+      "PATCH": 4,
+      "POST": 8
+    },
+    "tagsBreakdown": {
+      "APP-DASHBI": 1,
+      "APP-USER": 18,
+      "Authentication": 2,
+      "Store": 4,
+      "Finance": 3
+    }
+  },
+  "metadata": {
+    "scanTimestamp": "2025-12-10T22:35:23.068Z",
+    "source": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml"
+  }
+}

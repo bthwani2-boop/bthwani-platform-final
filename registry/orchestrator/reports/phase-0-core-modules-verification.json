@@ -1,0 +1,43 @@
+{
+  "modules": [
+    {
+      "name": "ActivationManager",
+      "found": true,
+      "loadable": true,
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\scripts\\orchestrator\\enforcement\\activation-manager.ps1",
+      "loadErrors": [],
+      "functionFound": true
+    },
+    {
+      "name": "ConfigLoader",
+      "found": true,
+      "loadable": true,
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\scripts\\orchestrator\\core\\config-loader.ps1",
+      "loadErrors": [],
+      "functionFound": true
+    },
+    {
+      "name": "GlobalGuards",
+      "found": true,
+      "loadable": true,
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\scripts\\orchestrator\\core\\global-guards.ps1",
+      "loadErrors": [],
+      "functionFound": true
+    },
+    {
+      "name": "OrchestratorPathGuard",
+      "found": true,
+      "loadable": true,
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\scripts\\orchestrator\\guards\\orchestrator-path-guard.ps1",
+      "loadErrors": [],
+      "functionFound": false
+    }
+  ],
+  "task": "Core_Modules_Verification",
+  "overallStatus": "PASS",
+  "totalRequired": 4,
+  "phase": "PHASE_0_BOOTSTRAP_ORC_FILES",
+  "verifiedAt": "2025-12-11T00:48:41.5047664+03:00",
+  "found": 4,
+  "loadable": 4
+}

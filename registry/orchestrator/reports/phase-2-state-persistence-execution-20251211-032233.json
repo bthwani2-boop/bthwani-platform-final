@@ -1,0 +1,89 @@
+{
+  "stateFile": {
+    "properties": [
+      "orchestrator_active",
+      "last_activated_at",
+      "last_session_id",
+      "approved_mode",
+      "protection_level",
+      "mode",
+      "modeSelection"
+    ],
+    "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\orchestrator-state.json",
+    "writable": true,
+    "readable": true,
+    "hasPersistedData": true,
+    "structureValid": true,
+    "data": {
+      "orchestrator_active": true,
+      "last_activated_at": "2025-12-11T02:04:07.0457743+03:00",
+      "last_session_id": "ORCH-SESSION-20251211-020342-3246d455",
+      "approved_mode": "analyze",
+      "protection_level": "strict",
+      "mode": "B",
+      "modeSelection": {
+        "reason": "Automatic detection: CHAOTIC",
+        "mode": "B"
+      }
+    },
+    "exists": true
+  },
+  "executedAt": "2025-12-11T03:22:33.6864878+03:00",
+  "microTasks": {
+    "MT-2.5.2.1": {
+      "presentFields": [
+        "orchestrator_active",
+        "last_activated_at",
+        "approved_mode",
+        "mode",
+        "last_session_id"
+      ],
+      "structureValid": true,
+      "missingFields": [],
+      "requiredFields": [
+        "orchestrator_active",
+        "last_activated_at"
+      ],
+      "status": "PASS"
+    },
+    "MT-2.5.1.2": {
+      "properties": [
+        "orchestrator_active",
+        "last_activated_at",
+        "last_session_id",
+        "approved_mode",
+        "protection_level",
+        "mode",
+        "modeSelection"
+      ],
+      "jsonValid": true,
+      "readable": true,
+      "status": "PASS"
+    },
+    "MT-2.5.1.3": {
+      "writable": true,
+      "writeTestPassed": true,
+      "status": "PASS"
+    },
+    "MT-2.5.1.1": {
+      "exists": true,
+      "lastModified": "2025-12-11T02:04:07.1057831+03:00",
+      "filePath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\orchestrator\\orchestrator-state.json",
+      "fileSize": 333,
+      "status": "PASS"
+    },
+    "MT-2.5.2.2": {
+      "fileAge": 1.31,
+      "hasPersistedData": true,
+      "persistenceEvidence": [
+        "last_activated_at: 12/11/2025 02:04:07 (age: 1.31 hours)",
+        "orchestrator_active: True",
+        "File age: 1.31 hours"
+      ],
+      "status": "PASS"
+    }
+  },
+  "overallStatus": "PASS",
+  "phase": "PHASE_2_ORCHESTRATOR_STABILITY",
+  "task": "Task_2.5_State_Persistence"
+}
