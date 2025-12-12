@@ -1,0 +1,16 @@
+{
+  "note": "This repo intentionally does NOT store large local-only extracted artifacts. The file below must exist locally for certain build/design tasks.",
+  "local_only_assets": [
+    {
+      "git_policy": "IGNORED_AND_PURGED_FROM_HISTORY",
+      "required_for": [
+        "design-trace",
+        "screen-trace synthesis",
+        "future build inputs"
+      ],
+      "storage_policy": "LOCAL_ONLY",
+      "path": "registry/orchestrator/extracted/screens_traces_full.json"
+    }
+  ],
+  "generated_at": "2025-12-13T00:46:45"
+}
