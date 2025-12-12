@@ -1,27 +1,63 @@
 {
   "version": "1.0",
-  "scannedAt": "2025-12-11T02:03:51.7714534+03:00",
+  "scannedAt": "2025-12-13T02:35:14.0754493+03:00",
   "packages": {
-    "react": {
+    "eslint": {
+      "locations": [
+        {
+          "path": "package.json",
+          "version": "^8.56.0"
+        },
+        {
+          "path": "apps\\app-captain\\package.json",
+          "version": "^8.56.0"
+        },
+        {
+          "path": "apps\\app-field\\package.json",
+          "version": "^8.56.0"
+        },
+        {
+          "path": "apps\\app-partner\\package.json",
+          "version": "^8.56.0"
+        },
+        {
+          "path": "apps\\app-user\\package.json",
+          "version": "^8.56.0"
+        },
+        {
+          "path": "web\\dashboards\\package.json",
+          "version": "^9.0.0"
+        },
+        {
+          "path": "web\\examples\\package.json",
+          "version": "^8.56.0"
+        },
+        {
+          "path": "web\\webapp\\package.json",
+          "version": "^8.56.0"
+        },
+        {
+          "path": "web\\website\\package.json",
+          "version": "^8.56.0"
+        }
+      ],
       "versions": {
-        "^18.3.1": [
-          "apps\\app-captain\\package.json"
-        ],
-        "^19.0.0": [
-          "package.json"
-        ],
-        "^18.2.0": [
-          "web\\dashboards\\package.json",
+        "^8.56.0": [
+          "package.json",
+          "apps\\app-captain\\package.json",
+          "apps\\app-field\\package.json",
+          "apps\\app-partner\\package.json",
+          "apps\\app-user\\package.json",
           "web\\examples\\package.json",
           "web\\webapp\\package.json",
           "web\\website\\package.json"
         ],
-        "18.2.0": [
-          "apps\\app-field\\package.json",
-          "apps\\app-partner\\package.json",
-          "apps\\app-user\\package.json"
+        "^9.0.0": [
+          "web\\dashboards\\package.json"
         ]
-      },
+      }
+    },
+    "react": {
       "locations": [
         {
           "path": "package.json",
@@ -59,18 +95,71 @@
           "path": "web\\website\\package.json",
           "version": "^18.2.0"
         }
-      ]
-    },
-    "prettier": {
+      ],
       "versions": {
-        "^3.3.3": [
-          "package.json",
-          "apps\\app-captain\\package.json",
+        "^19.0.0": [
+          "package.json"
+        ],
+        "18.2.0": [
           "apps\\app-field\\package.json",
           "apps\\app-partner\\package.json",
           "apps\\app-user\\package.json"
+        ],
+        "^18.3.1": [
+          "apps\\app-captain\\package.json"
+        ],
+        "^18.2.0": [
+          "web\\dashboards\\package.json",
+          "web\\examples\\package.json",
+          "web\\webapp\\package.json",
+          "web\\website\\package.json"
         ]
-      },
+      }
+    },
+    "react-native": {
+      "locations": [
+        {
+          "path": "apps\\app-captain\\package.json",
+          "version": "0.72.7"
+        },
+        {
+          "path": "apps\\app-field\\package.json",
+          "version": "0.72.7"
+        },
+        {
+          "path": "apps\\app-partner\\package.json",
+          "version": "0.72.7"
+        },
+        {
+          "path": "apps\\app-user\\package.json",
+          "version": "0.72.10"
+        }
+      ],
+      "versions": {
+        "0.72.10": [
+          "apps\\app-user\\package.json"
+        ],
+        "0.72.7": [
+          "apps\\app-captain\\package.json",
+          "apps\\app-field\\package.json",
+          "apps\\app-partner\\package.json"
+        ]
+      }
+    },
+    "expo": {
+      "locations": [
+        {
+          "path": "apps\\app-user\\package.json",
+          "version": "~49.0.0"
+        }
+      ],
+      "versions": {
+        "~49.0.0": [
+          "apps\\app-user\\package.json"
+        ]
+      }
+    },
+    "prettier": {
       "locations": [
         {
           "path": "package.json",
@@ -92,37 +181,48 @@
           "path": "apps\\app-user\\package.json",
           "version": "^3.3.3"
         }
-      ]
-    },
-    "typescript": {
+      ],
       "versions": {
-        "~5.3.3": [
-          "package.json"
-        ],
-        "^5.3.3": [
+        "^3.3.3": [
+          "package.json",
           "apps\\app-captain\\package.json",
           "apps\\app-field\\package.json",
           "apps\\app-partner\\package.json",
-          "apps\\app-user\\package.json",
-          "web\\dashboards\\package.json",
-          "web\\examples\\package.json",
-          "web\\webapp\\package.json",
-          "web\\website\\package.json"
-        ],
-        "^5.0.0": [
-          "services\\srv-amn\\package.json",
-          "services\\srv-arb\\package.json",
-          "services\\srv-dsh\\package.json",
-          "services\\srv-esf\\package.json",
-          "services\\srv-fin\\package.json",
-          "services\\srv-hr\\package.json",
-          "services\\srv-knz\\package.json",
-          "services\\srv-kwd\\package.json",
-          "services\\srv-mrf\\package.json",
-          "services\\srv-snd\\package.json",
-          "services\\srv-wlt\\package.json"
+          "apps\\app-user\\package.json"
         ]
-      },
+      }
+    },
+    "next": {
+      "locations": [
+        {
+          "path": "web\\dashboards\\package.json",
+          "version": "^16.0.3"
+        },
+        {
+          "path": "web\\examples\\package.json",
+          "version": "^14.0.0"
+        },
+        {
+          "path": "web\\webapp\\package.json",
+          "version": "^16.0.3"
+        },
+        {
+          "path": "web\\website\\package.json",
+          "version": "^14.0.0"
+        }
+      ],
+      "versions": {
+        "^16.0.3": [
+          "web\\dashboards\\package.json",
+          "web\\webapp\\package.json"
+        ],
+        "^14.0.0": [
+          "web\\examples\\package.json",
+          "web\\website\\package.json"
+        ]
+      }
+    },
+    "typescript": {
       "locations": [
         {
           "path": "package.json",
@@ -204,57 +304,12 @@
           "path": "web\\website\\package.json",
           "version": "^5.3.3"
         }
-      ]
-    },
-    "react-native": {
+      ],
       "versions": {
-        "0.72.7": [
-          "apps\\app-captain\\package.json",
-          "apps\\app-field\\package.json",
-          "apps\\app-partner\\package.json"
-        ],
-        "0.72.10": [
-          "apps\\app-user\\package.json"
-        ]
-      },
-      "locations": [
-        {
-          "path": "apps\\app-captain\\package.json",
-          "version": "0.72.7"
-        },
-        {
-          "path": "apps\\app-field\\package.json",
-          "version": "0.72.7"
-        },
-        {
-          "path": "apps\\app-partner\\package.json",
-          "version": "0.72.7"
-        },
-        {
-          "path": "apps\\app-user\\package.json",
-          "version": "0.72.10"
-        }
-      ]
-    },
-    "expo": {
-      "versions": {
-        "~49.0.0": [
-          "apps\\app-user\\package.json"
-        ]
-      },
-      "locations": [
-        {
-          "path": "apps\\app-user\\package.json",
-          "version": "~49.0.0"
-        }
-      ]
-    },
-    "@nestjs/core": {
-      "versions": {
-        "^10.3.0": [
+        "~5.3.3": [
           "package.json"
         ],
-        "^10.0.0": [
+        "^5.0.0": [
           "services\\srv-amn\\package.json",
           "services\\srv-arb\\package.json",
           "services\\srv-dsh\\package.json",
@@ -266,8 +321,20 @@
           "services\\srv-mrf\\package.json",
           "services\\srv-snd\\package.json",
           "services\\srv-wlt\\package.json"
+        ],
+        "^5.3.3": [
+          "apps\\app-captain\\package.json",
+          "apps\\app-field\\package.json",
+          "apps\\app-partner\\package.json",
+          "apps\\app-user\\package.json",
+          "web\\dashboards\\package.json",
+          "web\\examples\\package.json",
+          "web\\webapp\\package.json",
+          "web\\website\\package.json"
         ]
-      },
+      }
+    },
+    "@nestjs/core": {
       "locations": [
         {
           "path": "package.json",
@@ -317,92 +384,25 @@
           "path": "services\\srv-wlt\\package.json",
           "version": "^10.0.0"
         }
-      ]
-    },
-    "next": {
+      ],
       "versions": {
-        "^14.0.0": [
-          "web\\examples\\package.json",
-          "web\\website\\package.json"
+        "^10.0.0": [
+          "services\\srv-amn\\package.json",
+          "services\\srv-arb\\package.json",
+          "services\\srv-dsh\\package.json",
+          "services\\srv-esf\\package.json",
+          "services\\srv-fin\\package.json",
+          "services\\srv-hr\\package.json",
+          "services\\srv-knz\\package.json",
+          "services\\srv-kwd\\package.json",
+          "services\\srv-mrf\\package.json",
+          "services\\srv-snd\\package.json",
+          "services\\srv-wlt\\package.json"
         ],
-        "^16.0.3": [
-          "web\\dashboards\\package.json",
-          "web\\webapp\\package.json"
+        "^10.3.0": [
+          "package.json"
         ]
-      },
-      "locations": [
-        {
-          "path": "web\\dashboards\\package.json",
-          "version": "^16.0.3"
-        },
-        {
-          "path": "web\\examples\\package.json",
-          "version": "^14.0.0"
-        },
-        {
-          "path": "web\\webapp\\package.json",
-          "version": "^16.0.3"
-        },
-        {
-          "path": "web\\website\\package.json",
-          "version": "^14.0.0"
-        }
-      ]
-    },
-    "eslint": {
-      "versions": {
-        "^8.56.0": [
-          "package.json",
-          "apps\\app-captain\\package.json",
-          "apps\\app-field\\package.json",
-          "apps\\app-partner\\package.json",
-          "apps\\app-user\\package.json",
-          "web\\examples\\package.json",
-          "web\\webapp\\package.json",
-          "web\\website\\package.json"
-        ],
-        "^9.0.0": [
-          "web\\dashboards\\package.json"
-        ]
-      },
-      "locations": [
-        {
-          "path": "package.json",
-          "version": "^8.56.0"
-        },
-        {
-          "path": "apps\\app-captain\\package.json",
-          "version": "^8.56.0"
-        },
-        {
-          "path": "apps\\app-field\\package.json",
-          "version": "^8.56.0"
-        },
-        {
-          "path": "apps\\app-partner\\package.json",
-          "version": "^8.56.0"
-        },
-        {
-          "path": "apps\\app-user\\package.json",
-          "version": "^8.56.0"
-        },
-        {
-          "path": "web\\dashboards\\package.json",
-          "version": "^9.0.0"
-        },
-        {
-          "path": "web\\examples\\package.json",
-          "version": "^8.56.0"
-        },
-        {
-          "path": "web\\webapp\\package.json",
-          "version": "^8.56.0"
-        },
-        {
-          "path": "web\\website\\package.json",
-          "version": "^8.56.0"
-        }
-      ]
+      }
     }
   },
   "conflicts": [],
